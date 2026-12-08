@@ -31,7 +31,7 @@ Using pure formal theorem proving (Lean 4) across verbatim statutory texts sourc
 
 Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
 
-1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](.github/ISSUE_TEMPLATE/legal-loophole.md), [Legal Review Template](.github/ISSUE_TEMPLATE/legal-review.md), or [New Statute Proposal Template](.github/ISSUE_TEMPLATE/new-statute.md).
+1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md), [Legal Review Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md), or [New Statute Proposal Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md).
 2. **Contribute via an AI Assistant**: Replace the bracketed note below and send it to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Cursor):
 
 ```text

@@ -7,14 +7,14 @@
 ## 方式一：通过网页提交线索与意见
 
 1. **提交疑似法律逻辑漏洞或算例冲突线索**
-   - 直接打开 [法律漏洞 / 冲突线索模板](.github/ISSUE_TEMPLATE/legal-loophole.md) 提交一条反馈；
+   - 直接打开 [法律漏洞 / 冲突线索模板](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md) 提交一条反馈；
    - 只需用自然语言写清：**相关法条原文 + 触发场景（具体工资金额、工龄或亲属关系）+ 实务影响 + 您的修改建议**；
    - 如果事例来源于真实案件，请务必做好姓名、公司名、案号等个人隐私与涉密信息脱敏。
 2. **对现有结论做“法条忠实性”对抗复核**
    - 审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)；
-   - 使用 [法条核对与法学复核模板](.github/ISSUE_TEMPLATE/legal-review.md) 指出：哪些情形已被最新司法解释解决、哪些属于立法有意留白、以及修法草案是否符合我国立法技术规范。
+   - 使用 [法条核对与法学复核模板](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md) 指出：哪些情形已被最新司法解释解决、哪些属于立法有意留白、以及修法草案是否符合我国立法技术规范。
 3. **提名下一批需要“数学体检”的中国法律法规**
-   - 使用 [新增法规建议模板](.github/ISSUE_TEMPLATE/new-statute.md)，推荐社会关注度高或计算/顺位复杂的法规（如《公司法》《企业破产法》《社会保险法》《刑法》总则等）。
+   - 使用 [新增法规建议模板](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md)，推荐社会关注度高或计算/顺位复杂的法规（如《公司法》《企业破产法》《社会保险法》《刑法》总则等）。
 
 ---
 
