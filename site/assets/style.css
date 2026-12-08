@@ -207,6 +207,12 @@ main, .site-footer {
   transition: color 0.3s var(--ease-silk);
 }
 
+.bm-dash {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
 .bm-fold {
   display: inline-block;
   overflow: hidden;
@@ -221,7 +227,13 @@ main, .site-footer {
 }
 
 /* Compact state on scroll (smoothly re-expands on hover!) */
-.site-header.is-compact .brand-link:not(:hover) .bm-fold {
+.site-header.is-compact .brand-link:not(:hover) .bm-dash {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.bm-fold {
   max-width: 0;
   opacity: 0;
   transform: translateY(-1px);
@@ -482,7 +494,7 @@ main, .site-footer {
   color: var(--ink);
 }
 
-.hero-art-brand span {
+.hero-art-brand .bm-accent {
   color: var(--accent);
 }
 
@@ -1902,7 +1914,13 @@ main, .site-footer {
     letter-spacing: 0.07em;
   }
 
-  .brand-link:not(:hover) .bm-fold {
+  .brand-link:not(:hover) .bm-dash {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.bm-fold {
     max-width: 0;
     opacity: 0;
   }

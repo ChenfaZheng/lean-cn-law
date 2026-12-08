@@ -104,7 +104,7 @@ BRAND_SVG = """<svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
   <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
   <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
 </svg>
-<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>"""
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>"""
 
 EPIGRAPH_CREST = """<svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
   <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -564,7 +564,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261209c">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261209e">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
