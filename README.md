@@ -1,21 +1,30 @@
-<p><img src="site/assets/logo.svg" height="40" alt="LEAN CN LAW"></p>
+<p><img src="site/assets/logo.svg" height="40" alt="LEAN-CHINA-LAW"></p>
 
 # 中国法律体系形式化建模与立法验证
 
-[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**第一期公众报告**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**第一期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**认识 Lean（互动科普）**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html) | [**演进路线图**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**English**](README_EN.md)
+[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**认识 Lean（原理导读）**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html) | [**第一期公众报告**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**第一期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**演进路线图**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**English**](README_EN.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
 
-`lean-cn-law` 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
+LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 
 目前已完成第一期试点（v0.1），覆盖《劳动合同法》《个人所得税法》《中华人民共和国民法典（继承编）》及配套行政法规、司法解释共 **6 部权威文本、284 条**；长期全法典扩展路线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
 ---
 
-## 一、第一期试点核心发现（6 部官方文本 / 284 条）
+## 一、什么是 Lean 与法律形式化？为什么这件事至关重要？
+
+- **什么是 Lean 4**：Lean 4 是数学与计算机科学前沿的**交互式定理证明器**（2026 年底，数学家 Levent Alpöge 与 Claude 基于 Lean 4 给出了约 1,700 万行、数日内即获社区机器验真的**黎曼猜想与广义黎曼猜想**完整形式化证明，并进一步推进 **abc 猜想**等数论难题的形式化）。普通软件测试只能检查抽样样例，大语言模型则存在概率幻觉；而 Lean 内核能从底层公理出发，一次性证明一条规则对**无穷多种输入永远成立**，或将藏在极窄临界缝隙（如“月薪多 1 元”）中的反例精准逼出。
+- **什么是法律形式化与边界克制**：将官方成文法中的刚性算式、门槛、顺位与引用关系转译为精确的类型与函数，同时恪守法学“开放纹理（Open Texture）”边界——凡“情节严重”“合理期限”等需要法官衡平裁量的条文，显式标记为保留区，绝不让机器越界替代人工裁量。
+- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（内核证明 284 条编号连续、90 处体内交叉引用全部有效）→ ③ **精确算术语义层**（禁用浮点数，纯整数“分”与精确分数 `Frac` 建模，同时证明漏洞反例、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，91 条公开定理全部通过 `#print axioms` 审计）。
+- **为什么是今天（大模型 × Lean 4 的历史窗口）**：大语言模型打破了过去三百年手工形式化法典的人力瓶颈，Lean 4 内核则以 100% 确定性消灭大模型幻觉。两者结合，首次让“为中国成文法体系建立立法事前风洞与可信法律 AI 确定性底座”成为可落地的开源基础设施。完整原理与三组交互演示详见 [**《认识 Lean：原理、架构与前景》**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html)。
+
+---
+
+## 二、第一期试点核心发现（6 部官方文本 / 284 条）
 
 作为全法律体系工程的第一期试点，我们逐字收录并核对了上述 **6 部权威法律、行政法规与司法解释**（共 **284 条、410 款、199 项**），用计算机数学证明器（Lean 4）对全部 **90 处**体内交叉引用做了有效性检验，同时将 **85 条**包含“合理期限”“情节严重”“可以酌情”等字样的条文诚实标记为**需要法官结合生活情理作判断的弹性条款**，不强行替代人工裁量。
 
@@ -37,24 +46,24 @@
 
 ---
 
-## 二、双轨分期报告与阅读导览
+## 三、从入门到深入：在线阅读导览
 
-- **在线阅读门户**：[**https://www.yykspace.com/lean-cn-law/**](https://www.yykspace.com/lean-cn-law/)（汇总各期公众报告、研究报告与项目资料，支持电脑与手机在线阅读）
+- **在线阅读门户**：[**https://www.yykspace.com/lean-cn-law/**](https://www.yykspace.com/lean-cn-law/)（支持中英双语切换及电脑、手机端阅读）
+- **零基础入门**：[认识 Lean：什么是 Lean、法律形式化原理与系统架构](https://www.yykspace.com/lean-cn-law/docs/about-lean.html)
 - **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例）：
   - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://www.yykspace.com/lean-cn-law/public/phase-1.html)
 - **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
   - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://www.yykspace.com/lean-cn-law/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
-- **项目演进、科普与复核资料**：
-  - [认识 Lean（零基础互动科普页）](https://www.yykspace.com/lean-cn-law/docs/about-lean.html)
+- **演进规划与复核档案**：
   - [演进路线图](https://www.yykspace.com/lean-cn-law/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
   - [多轮独立复核与收敛记录](https://www.yykspace.com/lean-cn-law/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
   - [参与共建与线索提交指南](https://www.yykspace.com/lean-cn-law/docs/contributing.html)（[Markdown 原稿](CONTRIBUTING.md)）
 
-> 与其他开源项目的关系：[`lexifina/china-law`](https://github.com/lexifina/china-law) 高质量保存了中国法律的历史版本，但其漏洞检测目录至今标注“尚未运行”；`lexifina/lean-us-law` 聚焦美国法律。**`lean-cn-law`** 弥补了中国现行法律形式化漏洞核验与修法推演的空白，并在底层数据格式上同时兼容上述两套生态，方便未来扩展到《公司法》《破产法》《刑法》与《民法典》全编。
+> 与其他开源项目的关系：[`lexifina/china-law`](https://github.com/lexifina/china-law) 高质量保存了中国法律的历史版本，但其漏洞检测目录至今标注“尚未运行”；`lexifina/lean-us-law` 聚焦美国法律。**LEAN-CHINA-LAW** 弥补了中国现行法律形式化漏洞核验与修法推演的空白，并在底层数据格式上同时兼容上述两套生态，方便未来扩展到《公司法》《破产法》《刑法》与《民法典》全编。
 
 ---
 
-## 三、参与共建
+## 四、参与共建
 
 欢迎法学研究者、立法工作者、实务律师、财税与人力从业者，以及关注法律细节的读者通过以下方式参与：
 
@@ -72,7 +81,7 @@
 
 ---
 
-## 四、署名、版权协议与免责声明
+## 五、署名、版权协议与免责声明
 
 - **发起与主要作者**：余荫铠（Yin-Kai Yu）。本项目长期开放共建，热忱期待更多法学研究者、立法与司法实务工作者、财税/人力从业者及技术同好共同加入。
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。

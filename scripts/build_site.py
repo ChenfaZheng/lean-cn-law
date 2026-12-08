@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build synchronized bilingual (ZH / EN) HTML pages for the lean-cn-law online reader portal.
+"""Build synchronized bilingual (ZH / EN) HTML pages for the LEAN-CHINA-LAW online reader portal.
 
 Site architecture (two serialized publication tracks + cross-phase project pages in ZH & EN):
   Chinese (site/):
@@ -47,7 +47,7 @@ ZH_DOC_SPECS = [
         "lang": "zh",
         "lang_switch_href": "../en/docs/contributing.html",
         "page_title": "参与共建与线索提交指南",
-        "description": "向 lean-cn-law 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。",
+        "description": "向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。",
     },
     {
         "src": ROOT / "docs" / "audit-log.md",
@@ -510,7 +510,7 @@ def render_shell(
     )
 
     if is_en:
-        nav_labels = ("Portal", "Public Reports", "Research Reports", "About Lean", "Roadmap", "Contribute")
+        nav_labels = ("Portal", "About Lean", "Public Reports", "Research Reports", "Roadmap", "Contribute")
         lang_btn = f'<a class="lang-switch" href="{html.escape(lang_switch_href, quote=True)}" aria-label="切换中文">中文</a>'
         theme_label = "Pneuma"
         theme_aria = "Toggle reading theme"
@@ -531,7 +531,7 @@ def render_shell(
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
-        nav_labels = ("门户", "公众报告", "研究报告", "认识 Lean", "演进路线", "参与共建")
+        nav_labels = ("门户", "认识 Lean", "公众报告", "研究报告", "演进路线", "参与共建")
         lang_btn = f'<a class="lang-switch" href="{html.escape(lang_switch_href, quote=True)}" aria-label="Switch to English">EN</a>'
         theme_label = "芒"
         theme_aria = "切换阅读主题"
@@ -556,7 +556,7 @@ def render_shell(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)} — LEAN CN LAW</title>
+  <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
   <meta name="author" content="{html.escape(author_meta, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/{canonical_rel}">
@@ -564,7 +564,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_root}assets/style.css">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261209c">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -576,9 +576,9 @@ def render_shell(
       </a>
       <nav class="header-nav" aria-label="Main navigation">
         <a href="../index.html">{nav_labels[0]}</a>
-        <a href="../public/phase-1.html"{nav_attr('public')}>{nav_labels[1]}</a>
-        <a href="../research/phase-1.html"{nav_attr('research')}>{nav_labels[2]}</a>
-        <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[3]}</a>
+        <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[1]}</a>
+        <a href="../public/phase-1.html"{nav_attr('public')}>{nav_labels[2]}</a>
+        <a href="../research/phase-1.html"{nav_attr('research')}>{nav_labels[3]}</a>
         <a href="../docs/roadmap.html"{nav_attr('roadmap')}>{nav_labels[4]}</a>
         <a href="../docs/contributing.html"{nav_attr('contributing')}>{nav_labels[5]}</a>
         {lang_btn}
@@ -623,7 +623,7 @@ def render_shell(
     </div>
   </footer>
 
-  <script src="{asset_root}assets/app.js"></script>
+  <script src="{asset_root}assets/app.js?v=20261209c"></script>
 </body>
 </html>
 """
@@ -735,7 +735,7 @@ def render_phase1_research_zh() -> str:
     return render_shell(
         lang="zh",
         title="第一期研究报告：三部民生法律及配套规范的形式化验证与立法建议",
-        description="LEAN CN LAW 第一期完整研究报告：覆盖《劳动合同法》《个人所得税法》《民法典》继承编及配套规定共 284 条的结构核验、11 项 Lean 4 定理证明、修法草案对照与法条映射索引。",
+        description="LEAN-CHINA-LAW 第一期完整研究报告：覆盖《劳动合同法》《个人所得税法》《民法典》继承编及配套规定共 284 条的结构核验、11 项 Lean 4 定理证明、修法草案对照与法条映射索引。",
         canonical_rel="research/phase-1.html",
         nav_active="research",
         lang_switch_href="../en/research/phase-1.html",
@@ -878,7 +878,7 @@ def render_redirect(target: str, label: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta http-equiv="refresh" content="0; url={html.escape(target, quote=True)}">
-  <title>正在前往{html.escape(label)} — LEAN CN LAW</title>
+  <title>正在前往{html.escape(label)} — LEAN-CHINA-LAW</title>
   <link rel="canonical" href="{html.escape(target, quote=True)}">
 </head>
 <body>

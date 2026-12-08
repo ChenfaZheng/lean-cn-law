@@ -14,7 +14,7 @@ That is only the prologue. Across four clear, pragmatic, and ambitious stages, w
 
 ![Four-stage roadmap milestone overview for formalizing the PRC legal system](../../site/figures/en/roadmap-timeline.svg)
 
-| Stage | Core Coverage | Key Capability Leap | Direct Value to Society and the Rule of Law |
+| Stage | Core Coverage | Key Capability Leap | Societal & Rule-of-Law Value |
 |---|---|---|---|
 | **Stage I (`v0.1`, Completed)** | *Labor Contract Law*, *Individual Income Tax Law*, *Civil Code* Book VI (Succession), plus implementing regulations and judicial interpretation (6 texts, 284 articles) | Closed the full loop: verbatim corpus checks, exact modeling, defect proofs, and amendment re-verification | Published Phase-1 Public and Research Reports, proving the methodology is rigorous and practical |
 | **Stage II (`v0.2`, Near-Term)** | All 7 books of the *Civil Code* (1,260 articles), plus the *Company Law*, *Enterprise Bankruptcy Law*, and *Criminal Law* General Provisions | Horizontal unification of core civil, commercial, and criminal codes, paired with automated boundary counterexample search | Covers high-risk zones in business operations, secured-creditor priority, corporate governance, and criminal sentencing |

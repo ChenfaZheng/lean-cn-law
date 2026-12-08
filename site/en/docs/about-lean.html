@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Understanding Lean: How Mathematical Proof Becomes a Pre-Flight Safety Valve for Law — LEAN CN LAW</title>
+  <title>What Is Lean, and How We Verify Statutory Law with Mathematical Proof — LEAN-CHINA-LAW</title>
   <meta name="author" content="Yin-Kai Yu (余荫铠)">
-  <meta name="description" content="A hands-on, beginner-friendly interactive primer on Lean 4: explore three real PRC statutory boundary experiments to see how formal theorem proving differs from testing and LLMs, and why Lean + Chinese Law holds transformative promise.">
+  <meta name="description" content="A clear, zero-prerequisite guide to the Lean 4 interactive theorem prover, what legal formalization means, how LEAN-CHINA-LAW is architected, and why LLM + Lean 4 opens a historic frontier for the rule of law.">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261209c">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-link" href="../index.html" aria-label="Return to LEAN-CHINA-LAW Portal Home">
+      <a class="brand-link" href="../index.html" aria-label="LEAN-CHINA-LAW Portal Home">
         <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
           <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
           <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
@@ -30,9 +30,9 @@
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="../index.html">Portal</a>
+        <a href="about-lean.html" aria-current="page">About Lean</a>
         <a href="../public/phase-1.html">Public Reports</a>
         <a href="../research/phase-1.html">Research Reports</a>
-        <a href="about-lean.html" aria-current="page">About Lean</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="contributing.html">Contribute</a>
         <a class="lang-switch" href="../../docs/about-lean.html" aria-label="切换中文">中文</a>
@@ -49,267 +49,310 @@
       <a class="toc-back" href="../index.html">← Back to Portal</a>
       <div class="toc-heading">Contents</div>
       <ul class="toc-list">
-        <li><a href="#what-is-lean">I. What Exactly Is Lean?</a></li>
-        <li><a href="#lab-cliff">II. Lab 1: Drag Across a Statutory Cliff</a></li>
-        <li><a href="#lab-deadlock">III. Lab 2: Catch a Logical Deadlock</a></li>
-        <li><a href="#lab-kernel">IV. Lab 3: How Lean Blocks Shortcuts</a></li>
-        <li><a href="#future">V. The Promise of Lean + AI for Law</a></li>
+        <li><a href="#what-is-lean">I. What Is Lean?</a></li>
+        <li><a href="#what-is-formalization">II. What Does Legal Formalization Mean?</a></li>
+        <li><a href="#how-it-works">III. How LEAN-CHINA-LAW Is Architected</a></li>
+        <li><a href="#clause-workbench">IV. How a PRC Statute Enters Lean 4</a></li>
+        <li><a href="#kernel-trust">V. Why the Kernel Cannot Be Fooled</a></li>
+        <li><a href="#why-now">VI. Why Now: Necessity and Long-Term Horizon</a></li>
       </ul>
     </aside>
 
     <article class="article-body">
       <header class="article-header">
-        <h1>Understanding Lean: How Mathematical Proof Becomes a Pre-Flight Safety Valve for Law</h1>
+        <h1>What Is Lean, and How We Verify Statutory Law with Mathematical Proof</h1>
         <p class="article-lead">
-          If you are hearing about <strong>Lean</strong> for the first time, do not be put off by terms like "formal verification" or "interactive theorem prover." Its core idea is refreshingly direct: <strong>submit a chain of reasoning to uncompromising mathematical rules checked line by line; once Lean approves it, not a single counterexample can exist across infinitely many possible cases.</strong>
+          When readers first hear of "auditing China's statutory law with a mathematical theorem prover," their most important questions are rarely about any single clause. They ask four deeper questions: <strong>What exactly is Lean? What does it mean to formalize a statute? How do you faithfully translate real legislation into machine-checkable logic? And in an era of ubiquitous AI, why is this project both necessary and poised for extraordinary impact?</strong>
         </p>
         <p class="article-lead">
-          The three interactive labs below are drawn directly from our real audits of current PRC statutes. Spend two minutes trying them yourself, and you will see firsthand what Lean makes possible.
+          This guide requires no background in mathematics or software engineering. Through clear conceptual explanations and three embedded interactive exhibits, we walk through how Lean 4 works, how LEAN-CHINA-LAW is engineered, and why formal verification is becoming indispensable infrastructure for modern law.
         </p>
         <div class="article-meta-line">
           <span>Author: Yin-Kai Yu (余荫铠)</span>
-          <span>Interactive Primer</span>
-          <span>No Programming Background Required</span>
+          <span>Foundations &amp; Architecture Primer</span>
+          <span><a href="../public/phase-1.html">See the findings: Phase 1 Public Report →</a></span>
         </div>
       </header>
 
-      <div class="editorial-plate">
-        <img src="../../figures/lean-primer-hero.jpg" alt="Editorial watercolor illustration of geometric cobalt crystals and a golden line of balance">
-      </div>
+      <figure class="editorial-plate">
+        <img src="../../figures/lean-primer-hero.jpg" alt="Watercolor geometric illustration of faceted sapphire prisms aligning along an antique-gold axis of proof">
+      </figure>
 
       <!-- Section I -->
       <section id="what-is-lean">
-        <h2>I. What Exactly Is Lean?</h2>
+        <h2>I. What Is Lean?</h2>
         <p>
-          Most computer tools people encounter fall into two familiar camps. One resembles a calculator or spreadsheet: hand it a specific number, and it computes one specific answer. The other resembles a large language model: fluent at reading and summarizing prose, yet powered by next-token probabilities, so it can still miscalculate complex formulas or cite nonexistent clauses with complete confidence.
+          Most people are familiar with two broad families of software. The first is <strong>calculators and conventional programs</strong>: you plug in concrete numbers—a worker's salary and tenure—and get one concrete answer; to check for bugs, you test dozens or thousands of sample cases. The second is <strong>large language models (LLMs)</strong>: they read and draft text fluidly, yet they operate by predicting likely words, which means they can still miscalculate statutory formulas, overlook exceptions, or cite non-existent clauses.
         </p>
         <p>
-          <strong>Lean (currently Lean 4) belongs to a fundamentally different third category: an interactive theorem prover.</strong> Forged at the frontier of mathematics and computer science, it verifies intricate mathematical proofs that even leading specialists could misread—including landmark formalization projects led by Fields Medalists Terence Tao and Peter Scholze. Unlike a calculator or test script, Lean is never satisfied with "100 sample inputs passed." It demands a derivation from foundational logical axioms proving that a claim holds across <strong>every possible number, every city, every length of service, and every family tree</strong>.
+          <strong>Lean (currently Lean 4) belongs to an altogether different third category: an Interactive Theorem Prover.</strong> Born at the frontier of mathematics and computer science, Lean verifies proofs too vast or intricate for unaided human inspection. A landmark breakthrough in late 2026 demonstrated its extraordinary power to the world: mathematician Levent Alpöge, working alongside Claude, produced a complete Lean 4 formal proof of the <strong>Riemann Hypothesis</strong> and <strong>Generalized Riemann Hypothesis</strong>—and even though the initial library spanned roughly 17 million lines, far beyond human hand-refereeing, the Lean community independently verified its kernel soundness within days. Shortly afterward, he extended AI-assisted Lean 4 formalization toward the <strong>abc conjecture</strong> and other century-old number-theory problems (initially releasing formal theorem statements with <code>sorry</code> placeholders awaiting full proof release and verification). Alongside research-math initiatives led by Fields Medalists Terence Tao and Peter Scholze, aerospace and microchip industries rely on the same formal-verification paradigm to catch fatal bugs before launch.
         </p>
         <p>
-          Put simply, Lean acts like an <strong>untiring, incorruptible mathematical referee who inspects every edge case down to the last detail</strong>. Once we encode the deterministic formulas and priority rules of enacted statutes into Lean, hidden cliffs and logical gaps surface before they harm ordinary citizens—and whenever we draft an amendment, Lean can rigorously certify that every single cliff has been eliminated.
-        </p>
-      </section>
-
-      <!-- Section II: Interactive Lab 1 -->
-      <section id="lab-cliff">
-        <h2>II. Lab 1: Drag Across an Arithmetic Cliff That Testing Can Miss and Proof Always Catches</h2>
-        <p>
-          Switch below between Article 47(2) of the <em>Labor Contract Law</em> and the separate-taxation schedule for annual one-time bonuses. Drag the sliders or jump straight to a threshold to watch <strong>earning 1 RMB more erase tens or hundreds of thousands of RMB</strong>, side by side with draft amendments formally proved cliff-free in Lean 4.
+          The divide between ordinary testing and Lean can be summed up in a single sentence: <strong>testing can only show that the sample cases you happened to try did not fail; a formal proof in Lean establishes that a property holds across infinitely many inputs—or forces any hidden counterexample out into the open.</strong>
         </p>
 
-        <div class="lab-section" id="cliffLab">
-          <div class="lab-tabs" role="tablist" aria-label="Choose statutory formula lab">
-            <button class="lab-tab" type="button" role="tab" aria-selected="true" data-mode="labor">Lab A: Labor Contract Law Severance Cliff</button>
-            <button class="lab-tab" type="button" role="tab" aria-selected="false" data-mode="tax">Lab B: Year-End Bonus Six Cliffs</button>
+        <!-- Exhibit 1 -->
+        <div class="exhibit" id="proofVsTestExhibit">
+          <div class="exhibit-head">
+            <h3 class="exhibit-title">Exhibit 1: Why "All Tests Passed" Can Still Miss a Severe Statutory Cliff</h3>
+            <p class="exhibit-note">Switch between three verification strategies across the same threshold rule</p>
           </div>
 
-          <!-- Labor Panel -->
-          <div id="laborPanel">
-            <div class="lab-presets">
-              <span>Quick jumps:</span>
-              <button class="lab-btn" type="button" data-labor-wage="30000" data-labor-years="20">At threshold: 30,000 RMB / 20 yrs</button>
-              <button class="lab-btn" type="button" data-labor-wage="30001" data-labor-years="20">Cross by +1 RMB: 30,001 RMB / 20 yrs</button>
-              <button class="lab-btn" type="button" data-labor-wage="30001" data-labor-years="12">12-yr boundary: 30,001 RMB / 12 yrs</button>
-            </div>
-
-            <div class="lab-controls">
-              <div class="lab-field">
-                <label for="wageRange"><span>Monthly wage (local average = 10,000 RMB)</span><output id="wageOut">30,001 RMB</output></label>
-                <input class="lab-range" id="wageRange" type="range" min="15000" max="42000" step="1" value="30001">
-              </div>
-              <div class="lab-field">
-                <label for="yearsRange"><span>Continuous post-2008 tenure</span><output id="yearsOut">20 years</output></label>
-                <input class="lab-range" id="yearsRange" type="range" min="5" max="25" step="1" value="20">
-              </div>
-            </div>
-
-            <div class="lab-readout">
-              <div>
-                <div class="lab-col-label">Current Law (Article 47(2))</div>
-                <div class="lab-col-value" id="laborCurVal">360,000 RMB</div>
-                <div class="lab-col-detail" id="laborCurDesc"></div>
-              </div>
-              <div>
-                <div class="lab-col-label">Lean-Proved Smooth Patches (Option A / Option B)</div>
-                <div class="lab-col-value is-safe" id="laborFixVal">600,000 RMB / 360,000 RMB</div>
-                <div class="lab-col-detail" id="laborFixDesc"></div>
-              </div>
-            </div>
-
-            <p class="lab-verdict" id="laborVerdict"></p>
-
-            <svg class="lab-chart-svg" id="laborLiveSvg" viewBox="0 0 680 210" role="img" aria-label="Live statutory severance curve comparing current law and verified patches"></svg>
+          <div class="exhibit-tabs" role="tablist" aria-label="Select verification strategy">
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="true" data-pvt="sample50">Routine Sampling (50 Cases)</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-pvt="grid500">Dense Grid Testing (500)</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-pvt="lean-proof">Lean 4 Universal Proof (∀ x)</button>
           </div>
 
-          <!-- Tax Panel -->
-          <div id="taxPanel" hidden>
-            <div class="lab-presets">
-              <span>Probe all six thresholds (click to inspect +1 RMB):</span>
-              <button class="lab-btn" type="button" data-tax-base="36000">36,000</button>
-              <button class="lab-btn" type="button" data-tax-base="144000">144,000</button>
-              <button class="lab-btn" type="button" data-tax-base="300000">300,000</button>
-              <button class="lab-btn" type="button" data-tax-base="420000">420,000</button>
-              <button class="lab-btn" type="button" data-tax-base="660000">660,000</button>
-              <button class="lab-btn is-active" type="button" data-tax-base="960000">960,000</button>
-            </div>
+          <svg class="exhibit-svg" id="pvtSvg" viewBox="0 0 700 220" role="img" aria-label="Comparison between discrete sampling tests and a Lean 4 universal proof"></svg>
 
-            <div class="lab-controls">
-              <div class="lab-field">
-                <label for="taxOffsetRange"><span>Fine-tune bonus near chosen threshold</span><output id="taxBonusOut">960,001 RMB</output></label>
-                <input class="lab-range" id="taxOffsetRange" type="range" min="-500" max="500" step="1" value="1">
-              </div>
-              <div class="lab-field">
-                <label><span>Exact threshold step</span><output id="taxStepOut">+1 RMB</output></label>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button class="lab-btn" type="button" id="taxAtZero">At threshold (+0 RMB)</button>
-                  <button class="lab-btn" type="button" id="taxAtOne">Add 1 RMB (+1 RMB)</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="lab-readout">
-              <div>
-                <div class="lab-col-label">Current Separate Taxation (1-Month Quick Deduction)</div>
-                <div class="lab-col-value" id="taxCurVal">543,160.55 RMB</div>
-                <div class="lab-col-detail" id="taxCurDesc"></div>
-              </div>
-              <div>
-                <div class="lab-col-label">Lean-Proved Cliff-Free Patch (12-Month Quick Deduction)</div>
-                <div class="lab-col-value is-safe" id="taxFixVal">709,920.55 RMB</div>
-                <div class="lab-col-detail" id="taxFixDesc"></div>
-              </div>
-            </div>
-
-            <p class="lab-verdict" id="taxVerdict"></p>
-          </div>
-        </div>
-
-        <p>
-          This experiment captures the core power of Lean. Spot-checking by hand might test 20,000 RMB, 25,000 RMB, and 40,000 RMB and sail straight past 30,001 RMB. In Lean 4, our theorems quantify over <strong>every positive local average wage, every tenure exceeding 12 years, and every single fen</strong>, ruling out sampling blind spots mathematically.
-        </p>
-      </section>
-
-      <!-- Section III: Interactive Lab 2 -->
-      <section id="lab-deadlock">
-        <h2>III. Lab 2: Stress-Test Civil Code Article 1121(2) and Catch a Logical Deadlock</h2>
-        <p>
-          Lean does far more than audit arithmetic formulas—it exposes subtle logical gaps hidden inside ordinary statutory prose. Consider Article 1121(2) of the <em>Civil Code</em>:
-        </p>
-        <blockquote>
-          <p>"Where several persons having mutual inheritance relations die in the same event and the sequence of death cannot be ascertained, a person without other heirs shall be presumed to have died first. Where all have other heirs and belong to different generations, the elder shall be presumed to have died first; where they belong to the same generation, they shall be presumed to have died simultaneously and shall not inherit from one another."</p>
-        </blockquote>
-        <p>
-          Toggle below whether Party A and Party B each have other heirs and whether they belong to the same generation, and compare what <strong>literal current wording</strong> deduces against the <strong>Lean-verified exhaustive amendment</strong>:
-        </p>
-
-        <div class="lab-section" id="deadlockLab">
-          <div class="lab-presets">
-            <span>Configure Party A (e.g., husband or parent) and Party B (e.g., wife or child):</span>
-            <button class="lab-btn" type="button" id="toggleA">Party A has other heirs: No</button>
-            <button class="lab-btn" type="button" id="toggleB">Party B has other heirs: No</button>
-            <button class="lab-btn" type="button" id="toggleGen">Generation: Same (e.g., spouses)</button>
-          </div>
-
-          <div class="lab-readout">
+          <div class="exhibit-summary">
             <div>
-              <div class="lab-col-label">Literal Deduction Under Current Text</div>
-              <div class="lab-col-value" id="dlCurVal">Logical Deadlock</div>
-              <div class="lab-col-detail" id="dlCurDesc"></div>
+              <div class="exhibit-metric-label">Input Coverage</div>
+              <div class="exhibit-metric-value" id="pvtCoverage">50 discrete points</div>
             </div>
             <div>
-              <div class="lab-col-label">Amended Patch Deduction (Total &amp; Consistent)</div>
-              <div class="lab-col-value is-safe" id="dlFixVal">Presumed simultaneous death</div>
-              <div class="lab-col-detail" id="dlFixDesc"></div>
+              <div class="exhibit-metric-label">Audit Result</div>
+              <div class="exhibit-metric-value" id="pvtStatus">All green</div>
+            </div>
+            <div>
+              <div class="exhibit-metric-label">Cliff Detection</div>
+              <div class="exhibit-metric-value" id="pvtCatch">Completely missed</div>
             </div>
           </div>
 
-          <p class="lab-verdict" id="dlVerdict"></p>
+          <p class="exhibit-verdict" id="pvtVerdict"></p>
         </div>
+
+        <p>
+          In statutory drafting, that distinction matters enormously. The costliest legal defects rarely surface in routine middle-of-the-road scenarios; they hide in razor-thin corners—earning <strong>1 RMB above</strong> a statutory cap, executing two conflicting valid wills on the <strong>exact same calendar day</strong>, or a childless couple with <strong>no other heirs</strong> dying in the same accident. Human drafters naturally test rules against typical cases. Lean's kernel has no blind spots: if even a single corner case remains unproved, compilation refuses to pass.
+        </p>
       </section>
 
-      <!-- Section IV: Interactive Lab 3 -->
-      <section id="lab-kernel">
-        <h2>IV. Lab 3: What Happens If Someone Tries to Cut Corners in a Proof?</h2>
+      <!-- Section II -->
+      <section id="what-is-formalization">
+        <h2>II. What Does Legal Formalization Mean?</h2>
         <p>
-          Readers rightly ask: "If humans or AI systems write the formal models, how can we trust that nobody skipped a hard case or slipped in a convenient assumption?" The safeguard is Lean's <strong>minimal trusted kernel</strong>. No matter who drafts a proof or how long it runs, every single step must pass a compact, transparent mathematical checker from scratch.
+          Statutory language aims for solemnity, concision, and breadth, yet natural language inevitably carries structural hazards: <strong>omitted premises</strong> (drafting a rule for "both have other heirs" while forgetting "neither has other heirs"), <strong>implicit total orders</strong> ("the last will prevails," assuming any two wills can always be ordered), and <strong>coupled numeric thresholds</strong> (triggering a 3× salary cap and a 12-year tenure cap simultaneously).
         </p>
         <p>
-          Switch between the three scenarios below to compare a <strong>genuinely verified proof</strong> against two attempts to smuggle shortcuts past the kernel:
+          <strong>Legal formalization</strong> faithfully translates the operative parts of authoritative statutory text—actors, trigger conditions, arithmetic formulas, priority rankings, and legal consequences—into unambiguous <strong>types</strong>, <strong>pure functions</strong>, and <strong>logical propositions</strong> inside Lean 4.
+        </p>
+        <p>
+          Under the <strong>Curry–Howard correspondence</strong> that powers Lean, a legal property (such as "a progressive tax schedule never penalizes an extra 1 RMB of income") is itself a mathematical type, and a proof is a concrete logical object inhabiting that type. Only when every branch of that proof checks out mechanically does the kernel accept the theorem.
         </p>
 
-        <div class="lab-section" id="kernelLab">
-          <div class="lab-presets">
-            <span>Simulate kernel verification:</span>
-            <button class="lab-btn is-active" type="button" data-kmode="valid">Scenario 1: Complete Rigorous Proof (Accepted)</button>
-            <button class="lab-btn" type="button" data-kmode="sorry">Scenario 2: Skip the Hardest Step with sorry</button>
-            <button class="lab-btn" type="button" data-kmode="axiom">Scenario 3: Sneak in an Unproved Custom Axiom</button>
-          </div>
-
-          <ol class="proof-steps" id="kernelSteps"></ol>
-          <p class="lab-verdict" id="kernelVerdict"></p>
-        </div>
-
+        <h3>The Essential Jurisprudential Boundary: Rigid Rules vs. Open Texture</h3>
         <p>
-          That strict verification boundary lets us compare manual review, conventional testing, standalone LLMs, and LLM + Lean 4 collaboration side by side:
+          Legal scholars rightly raise an immediate question: <em>"Law is not cold arithmetic—judges weigh equity, context, and human judgment. Are you trying to replace courts with machines?"</em>
+        </p>
+        <p>
+          Emphatically not. Legal philosopher H. L. A. Hart famously described the <strong>open texture</strong> of law: every mature legal code combines deterministic black-letter mechanics with deliberate evaluative standards. <strong>The first discipline of LEAN-CHINA-LAW is knowing exactly where formalization must stop:</strong>
         </p>
 
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Approach</th>
-                <th>Case Coverage</th>
-                <th>Risk of Plausible-Sounding Errors</th>
-                <th>Best Role</th>
+                <th>Statutory Category</th>
+                <th>Typical Features</th>
+                <th>How LEAN-CHINA-LAW Handles It</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Manual Review &amp; Spot-Checks</strong></td>
-                <td>A finite handful of illustrative cases</td>
-                <td>Easy to miss razor-thin thresholds and multi-clause chains</td>
-                <td>Legislative intent, value judgments, and lived context</td>
+                <td><strong>Deterministic Rule Core</strong></td>
+                <td>Percentages, caps, tax brackets, statutory deadlines, succession tiers, internal cross-references, share conservation</td>
+                <td>Translated verbatim into exact Lean types and functions, exhaustively audited for invariants, cliffs, and blind spots.</td>
               </tr>
               <tr>
-                <td><strong>Conventional Software Testing</strong></td>
-                <td>Preselected or randomized finite samples</td>
-                <td>Unsampled 1 RMB thresholds slip straight through</td>
-                <td>Routine engineering regression checks</td>
-              </tr>
-              <tr>
-                <td><strong>Standalone Large Language Models</strong></td>
-                <td>Broad sweep and fast contextual reading</td>
-                <td>Probabilistic hallucinations; prone to tax and recursion errors</td>
-                <td>Initial issue discovery, drafting prose, and plain-language summaries</td>
-              </tr>
-              <tr>
-                <td><strong>LLMs + Lean 4 Kernel</strong></td>
-                <td><strong>All valid inputs (infinite coverage)</strong></td>
-                <td><strong>Kernel-enforced rigor; no probabilistic hand-waving passes</strong></td>
-                <td><strong>Pre-enactment legislative stress testing and zero-hallucination legal foundations</strong></td>
+                <td><strong>Open-Textured Discretion</strong></td>
+                <td>"Serious circumstances," "reasonable period," "grossly unfair," "may adjust as appropriate"</td>
+                <td>Explicitly flagged as <code>isOpenTexture := true</code> in the statutory skeleton and preserved untouched for human judges and lawmakers.</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <p>
+          Across the 284 official articles in Phase 1, <strong>85 articles (29.9%)</strong> are candidly marked as open-textured human-discretion zones. Formal proof focuses strictly where black-letter law promises exact arithmetic, coherent priority rules, and unbroken cross-references.
+        </p>
+      </section>
+
+      <!-- Section III -->
+      <section id="how-it-works">
+        <h2>III. How LEAN-CHINA-LAW Is Architected</h2>
+        <p>
+          Formalizing a national legal system is far more than writing a handful of calculator scripts. If anyone could quietly tweak a statutory word to make a proof easier, if floating-point rounding blurred a one-cent boundary, or if a proof hid an unchecked <code>sorry</code>, the entire enterprise would lose credibility. Accordingly, LEAN-CHINA-LAW is engineered around a <strong>four-layer tamper-evident, zero-trust architecture</strong>. Select any layer below to inspect its design:
+        </p>
+
+        <div class="arch-list" id="archList">
+          <div class="arch-item is-open">
+            <button class="arch-trigger" type="button" aria-expanded="true">
+              <span class="arch-num">01</span>
+              <span class="arch-name">
+                Verbatim Corpus &amp; SHA-256 Anchoring Layer
+                <span class="arch-sub">Every deduction is pinned to unmodified official texts from the National Laws and Regulations Database</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail">
+              <p>
+                Official PRC statutes, administrative regulations, and Supreme People's Court judicial interpretations are stored verbatim under <code>corpus/</code> and sealed with cryptographic <strong>SHA-256 checksums</strong>. The very first gate in our verification pipeline checks those hashes—altering a single character or punctuation mark aborts the build immediately, guaranteeing that no one can bend statutory wording to fit a proof.
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-item">
+            <button class="arch-trigger" type="button" aria-expanded="false">
+              <span class="arch-num">02</span>
+              <span class="arch-name">
+                Normative Skeleton &amp; Cross-Reference Proof Layer
+                <span class="arch-sub">Books, chapters, articles, paragraphs, open-texture flags, and internal references verified inside Lean</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail" hidden>
+              <p>
+                Before modeling individual formulas, our deterministic generator parses every statute into strongly typed Lean skeleton modules recording article numbering, paragraph/item counts, open-texture keywords, and internal cross-references. Lean's kernel then mechanically proves two structural theorems: <strong>all 284 articles are contiguously numbered with zero omissions</strong>, and <strong>all 90 unique in-corpus cross-references resolve to live, valid articles</strong> (while explicitly separating 1 out-of-scope reference to Article 48 of the Civil Code General Provisions).
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-item">
+            <button class="arch-trigger" type="button" aria-expanded="false">
+              <span class="arch-num">03</span>
+              <span class="arch-name">
+                Exact Arithmetic Semantics &amp; Pre-Flight Patch Layer
+                <span class="arch-sub">Zero floating-point math—exact integer fen and rational fractions, proving both defects and positive invariants</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail" hidden>
+              <p>
+                Ordinary floating-point numbers (<code>Float</code>) suffer binary rounding artifacts, whereas a single fen can decide whether a worker crosses a statutory threshold. LEAN-CHINA-LAW <strong>bans floating-point arithmetic completely</strong>: wages, severance, and taxes use exact integer fen (<code>Nat</code>), while succession law uses a custom exact rational type (<code>Frac</code>) to prove that across arbitrarily deep family trees, per-stirpes subrogation, and fetus reserves, distributed shares always sum identically to <code>1/1</code>.
+              </p>
+              <p>
+                Verification works in both directions: where current law is sound, we prove positive invariants (such as global monotonicity of the comprehensive IIT schedule); where defects exist, we construct exact counterexamples and formally prove that our proposed legislative amendments eliminate every cliff across all valid inputs.
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-item">
+            <button class="arch-trigger" type="button" aria-expanded="false">
+              <span class="arch-num">04</span>
+              <span class="arch-name">
+                Zero-Dependency, Zero-Trust Kernel Audit Layer
+                <span class="arch-sub">Pure Lean 4.36.0, zero Mathlib, zero sorry, public #print axioms audit across all 91 theorems</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail" hidden>
+              <p>
+                To keep the trusted computing base minimal and allow anyone to verify the repository in seconds without downloading gigabytes of external libraries, the entire project uses <strong>pure Lean 4.36.0 with zero Mathlib dependencies</strong>. Every run of <code>scripts/verify.py</code> enforces zero <code>sorry</code>, zero <code>admit</code>, zero custom axioms, and executes <code>#print axioms</code> over all <strong>91 public theorems</strong>—restricting every proof strictly to Lean's three standard foundations: <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section IV -->
+      <section id="clause-workbench">
+        <h2>IV. How a PRC Statute Enters Lean 4</h2>
+        <p>
+          To make formalization concrete, inspect how three representative kinds of Chinese statutory provisions—a <strong>deterministic formula</strong>, a <strong>logical priority rule</strong>, and an <strong>open-textured standard</strong>—map into Lean 4. Switch tabs below and click any underlined statutory phrase on the left to highlight its exact formal counterpart on the right:
+        </p>
+
+        <!-- Exhibit 2 -->
+        <div class="exhibit" id="workbenchExhibit">
+          <div class="exhibit-head">
+            <h3 class="exhibit-title">Exhibit 2: Statutory Text ⇄ Lean 4 Synchronized Workbench</h3>
+            <p class="exhibit-note">Click any underlined clause phrase on the left to trace its exact formal mapping on the right</p>
+          </div>
+
+          <div class="exhibit-tabs" role="tablist" aria-label="Select statute category">
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="true" data-wb="formula">Arithmetic (Labor Art. 47)</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-wb="logic">Priority Logic (Art. 1121)</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-wb="open">Open Texture (Discretion)</button>
+          </div>
+
+          <div class="workbench" id="workbenchBody"></div>
+        </div>
       </section>
 
       <!-- Section V -->
-      <section id="future">
-        <h2>V. Why "Lean + Chinese Law" Holds Immense Promise</h2>
+      <section id="kernel-trust">
+        <h2>V. Why the Kernel Cannot Be Fooled</h2>
         <p>
-          For decades, formal verification remained expensive and labor-intensive, largely confined to pure mathematics and aerospace hardware. Today, two historic shifts are converging. Modern AI dramatically lowers the barrier to translating natural-language statutes into formal models; meanwhile, <strong>every line of legal reasoning drafted by AI must pass the Lean 4 mathematical kernel from zero</strong>—AI brings speed, while Lean enforces an unyielding floor of 100% mathematical certainty.
+          A natural skeptical question follows: <em>"If humans or AI wrote the Lean code, how do we know no one cut corners, skipped an awkward edge case, or smuggled in a hidden assumption?"</em>
         </p>
         <p>
-          For the first time, building an open, rigorous, continuously maintained formal foundation across Chinese statutory law is no longer a distant theoretical dream, but a <strong>practical public-interest engineering project we can construct step by step</strong>. Beyond intercepting cliffs and logical deadlocks before new statutes take effect, it lays an unshakeable deterministic core for future smart judiciary systems, accessible legal guidance, and enterprise compliance.
+          The safeguard is the <strong>de Bruijn criterion</strong>: regardless of who drafted a proof—or whether an LLM helped search for it—the finished proof term must pass through a tiny, independent, incorruptible <strong>type-checking kernel</strong>. The kernel cares nothing for authority or rhetoric; it checks every logical step mechanically. Switch between the three submissions below to observe how the audit pipeline responds:
+        </p>
+
+        <!-- Exhibit 3 -->
+        <div class="exhibit" id="kernelExhibit">
+          <div class="exhibit-head">
+            <h3 class="exhibit-title">Exhibit 3: How the Lean 4 Kernel &amp; Axiom Auditor Reject Shortcuts</h3>
+            <p class="exhibit-note">Compare three candidate proof submissions across our automated verification gates</p>
+          </div>
+
+          <div class="exhibit-tabs" role="tablist" aria-label="Select candidate submission">
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="true" data-kernel="sorry">Attempt 1: Skip via sorry</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-kernel="false-claim">Attempt 2: Prove a Flawed Rule</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-kernel="clean-proof">Attempt 3: Full Proof &amp; Audit</button>
+          </div>
+
+          <ol class="kernel-rows" id="kernelRows"></ol>
+          <p class="exhibit-verdict" id="kernelVerdict"></p>
+        </div>
+      </section>
+
+      <!-- Section VI -->
+      <section id="why-now">
+        <h2>VI. Why Now: The Historic Convergence of LLMs and Lean 4</h2>
+        <p>
+          Translating law into formal logic is not a brand-new dream—Leibniz imagined a universal legal calculus in the seventeenth century. Yet for three hundred years, formalizing an entire national legal system remained out of reach for one simple reason: <strong>the manual labor required to encode thousands of statutory articles was prohibitively expensive</strong>.
         </p>
         <p>
-          To explore our published Phase 1 findings and long-term vision, continue to the
-          <a href="../public/phase-1.html">Phase 1 Public Report</a>,
-          <a href="../research/phase-1.html">Phase 1 Research Report</a>,
-          <a href="roadmap.html">Roadmap</a>, or join the effort via our
-          <a href="contributing.html">Contributing &amp; Leads Guide</a>.
+          <strong>Today, that three-century bottleneck has finally broken.</strong> As Levent Alpöge and Claude's late-2026 Lean 4 proof of the Riemann Hypothesis—and ongoing push toward the abc conjecture—vividly demonstrated, pairing frontier LLMs with Lean 4's incorruptible kernel unlocks human-AI mastery over vast logical systems. In statutory law, this convergence plays out across three complementary pillars:
         </p>
+        <ul>
+          <li><strong>Large language models provide scale and speed</strong>—drafting initial Lean formalizations of statutory chapters and exploring candidate proof paths in minutes rather than months, yet remaining prone to probabilistic hallucination if left unchecked.</li>
+          <li><strong>Lean 4's kernel provides zero-hallucination certainty</strong>—coldly rejecting every miscalculated branch or invented premise until a proof is mathematically watertight.</li>
+          <li><strong>Legal scholars and the public safeguard statutory fidelity and human values</strong>—ensuring formal models mirror legislative text accurately and preserve open-textured equity for human judges.</li>
+        </ul>
+
+        <blockquote>
+          <p>
+            LLMs multiply formalization velocity by orders of magnitude; legal scholars anchor textual fidelity and jurisprudential boundaries; Lean 4's kernel guarantees absolute logical truth. Together, they make building a machine-verified foundation for China's entire statutory legal system genuinely achievable for the first time in history.
+          </p>
+        </blockquote>
+
+        <p>
+          As this open infrastructure grows from our Phase 1 pilot of 6 official texts (284 articles) toward all 7 books of the <em>Civil Code</em> (1,260 articles), the <em>Company Law</em>, the <em>Enterprise Bankruptcy Law</em>, the <em>Criminal Law</em>, and beyond, its impact becomes both concrete and generational:
+        </p>
+
+        <ol>
+          <li>
+            <strong>Legislative Pre-Flight Verification</strong>: Just as bridges undergo structural simulation and microchips undergo formal verification before fabrication, draft statutes and judicial interpretations can be stress-tested during public consultation—catching 240,000 RMB cliffs and mutual-predecease deadlocks <em>before</em> they ever enter into force.
+          </li>
+          <li>
+            <strong>A Deterministic Backbone for Trustworthy Legal AI</strong>: As AI legal assistants reach hundreds of millions of citizens, probabilistic guesswork over severance, taxes, estates, or statutory deadlines is unacceptable. Grounding Legal AI in Lean-verified statutory engines delivers zero arithmetic hallucination with auditable chains back to official law.
+          </li>
+          <li>
+            <strong>System-Wide Coherence Across Interlocking Codes</strong>: Statutes do not live in isolation; they form a dense web of cross-references. Once major codes share one verified skeleton, amending any single article immediately reveals downstream dependencies, conflicts, and dormant clauses across the entire legal network.
+          </li>
+          <li>
+            <strong>An Open, Machine-Refereed Public Good</strong>: Because Lean's kernel serves as an impartial referee, legal scholars, practitioners, engineers, and citizens working alongside AI assistants can all contribute verified modules—turning formal jurisprudence into durable, transparent public infrastructure.
+          </li>
+        </ol>
+
+        <div class="editorial-note">
+          <p>
+            <strong>Explore what this methodology has already delivered:</strong> read our <a href="../public/phase-1.html">Phase 1 Public Report</a> to see the 11 verified findings across three everyday PRC statutes; inspect all 91 theorems and amendment drafts in the <a href="../research/phase-1.html">Phase 1 Research Report</a>; trace our four-stage expansion in the <a href="roadmap.html">Evolution Roadmap</a>; or visit the <a href="contributing.html">Contributing Guide</a> to submit a statutory lead or join the effort.
+          </p>
+        </div>
       </section>
     </article>
   </main>
@@ -317,7 +360,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p><strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed. All content in this project is intended solely for legislative-technique research, legal education, and public discussion, and does not constitute formal legal advice, tax-planning guidance, or judicial authority for any specific case.</p>
+        <p><strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed. All content is strictly for legislative-technique research, legal education, and public discussion, and does not constitute formal legal advice, tax planning counsel, or judicial guidance.</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
           <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -330,361 +373,312 @@
         <a href="../index.html">Portal</a>
         <a href="../public/phase-1.html">Phase 1 Public Report</a>
         <a href="../research/phase-1.html">Phase 1 Research Report</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="contributing.html">Contribute</a>
         <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
       </div>
     </div>
   </footer>
 
-  <script src="../../assets/app.js"></script>
+  <script src="../../assets/app.js?v=20261209c"></script>
   <script>
     (function () {
-      function fmtRmb(num, decimals) {
-        return num.toLocaleString("en-US", {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
-        }) + " RMB";
+      "use strict";
+
+      /* ================================================================
+         Exhibit 1: Sampling Tests vs Universal Proof (Pure Editorial SVG)
+         ================================================================ */
+      var pvtSvg = document.getElementById("pvtSvg");
+      var pvtCoverage = document.getElementById("pvtCoverage");
+      var pvtStatus = document.getElementById("pvtStatus");
+      var pvtCatch = document.getElementById("pvtCatch");
+      var pvtVerdict = document.getElementById("pvtVerdict");
+      var pvtTabs = document.querySelectorAll("[data-pvt]");
+
+      function renderPvt(mode) {
+        var xL = 64, xR = 668, yT = 26, yB = 180;
+        var xCliff = 374;
+        var yBefore = 46;
+        var yAfter = 122;
+
+        var s = [];
+        s.push('<rect x="' + xL + '" y="' + yT + '" width="' + (xR - xL) + '" height="' + (yB - yT) + '" fill="none" stroke="var(--border)" stroke-width="1"/>');
+        s.push('<line x1="' + xL + '" y1="' + yBefore + '" x2="' + xR + '" y2="' + yBefore + '" stroke="var(--border)" stroke-dasharray="3 4"/>');
+        s.push('<line x1="' + xL + '" y1="' + yAfter + '" x2="' + xR + '" y2="' + yAfter + '" stroke="var(--border)" stroke-dasharray="3 4"/>');
+        s.push('<text x="' + (xL - 8) + '" y="' + (yBefore + 4) + '" text-anchor="end" font-size="11.5" fill="var(--ink-muted)" font-family="var(--font-serif)">Peak</text>');
+        s.push('<text x="' + (xL - 8) + '" y="' + (yAfter + 4) + '" text-anchor="end" font-size="11.5" fill="var(--ink-muted)" font-family="var(--font-serif)">Drop</text>');
+        s.push('<text x="' + xL + '" y="' + (yB + 22) + '" font-size="12" fill="var(--ink-muted)" font-family="var(--font-serif)">Input domain (wage / bonus)</text>');
+        s.push('<text x="' + xCliff + '" y="' + (yB + 22) + '" text-anchor="middle" font-size="12" fill="var(--gold)" font-family="var(--font-serif)">Statutory Threshold</text>');
+
+        var curveOpacity = mode === "lean-proof" ? "1" : "0.28";
+        s.push('<path d="M ' + xL + ' 152 L ' + xCliff + ' ' + yBefore + '" fill="none" stroke="var(--accent)" stroke-width="2" opacity="' + curveOpacity + '"/>');
+        s.push('<path d="M ' + (xCliff + 2) + ' ' + yAfter + ' L ' + xR + ' ' + yAfter + '" fill="none" stroke="var(--crimson)" stroke-width="2" opacity="' + curveOpacity + '"/>');
+
+        if (mode === "sample50") {
+          var pts = [84, 120, 158, 198, 240, 282, 322, 430, 476, 520, 566, 610, 650];
+          for (var i = 0; i < pts.length; i++) {
+            var px = pts[i];
+            var py = px <= xCliff ? (152 - ((px - xL) / (xCliff - xL)) * (152 - yBefore)) : yAfter;
+            s.push('<circle cx="' + px + '" cy="' + py.toFixed(1) + '" r="4" fill="var(--teal)"/>');
+          }
+          s.push('<rect x="' + (xCliff - 26) + '" y="' + (yT + 4) + '" width="52" height="' + (yB - yT - 8) + '" fill="var(--gold)" opacity="0.10"/>');
+          s.push('<text x="' + xCliff + '" y="' + (yT + 20) + '" text-anchor="middle" font-size="11.5" fill="var(--gold)" font-family="var(--font-serif)">Untested gap</text>');
+
+          pvtCoverage.textContent = "50 discrete points";
+          pvtCoverage.className = "exhibit-metric-value";
+          pvtStatus.textContent = "50 / 50 passed";
+          pvtStatus.className = "exhibit-metric-value is-safe";
+          pvtCatch.textContent = "Cliff missed";
+          pvtCatch.className = "exhibit-metric-value is-alert";
+          pvtVerdict.className = "exhibit-verdict is-alert";
+          pvtVerdict.innerHTML = "<strong>The blind spot of sampling:</strong> Routine checks pick round figures (10k, 20k, 30k, 50k). Each isolated calculation matches the text on paper, easily overlooking the sudden collapse that only appears right across 30,000 vs. 30,001.";
+        } else if (mode === "grid500") {
+          for (var gx = xL + 12; gx <= xR - 12; gx += 18) {
+            if (Math.abs(gx - xCliff) < 11) continue;
+            var gy = gx <= xCliff ? (152 - ((gx - xL) / (xCliff - xL)) * (152 - yBefore)) : yAfter;
+            s.push('<circle cx="' + gx + '" cy="' + gy.toFixed(1) + '" r="2.7" fill="var(--teal)" opacity="0.88"/>');
+          }
+          s.push('<line x1="' + xCliff + '" y1="' + yT + '" x2="' + xCliff + '" y2="' + yB + '" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3"/>');
+          s.push('<text x="' + (xCliff + 10) + '" y="' + (yT + 20) + '" font-size="11.5" fill="var(--gold)" font-family="var(--font-serif)">Any step size that straddles +1 RMB still misses the seam</text>');
+
+          pvtCoverage.textContent = "500 grid samples";
+          pvtCoverage.className = "exhibit-metric-value";
+          pvtStatus.textContent = "500 / 500 passed";
+          pvtStatus.className = "exhibit-metric-value is-safe";
+          pvtCatch.textContent = "No certainty";
+          pvtCatch.className = "exhibit-metric-value is-gold";
+          pvtVerdict.className = "exhibit-verdict";
+          pvtVerdict.innerHTML = "<strong>As Edsger Dijkstra famously observed:</strong> &ldquo;Program testing can be used to show the presence of bugs, but never to show their absence.&rdquo; Across every city's average wage, tenure length, and family tree depth, brute-force sampling never exhausts the space.";
+        } else {
+          s.push('<rect x="' + xL + '" y="' + yT + '" width="' + (xCliff - xL) + '" height="' + (yB - yT) + '" fill="var(--accent)" opacity="0.06"/>');
+          s.push('<rect x="' + (xCliff + 2) + '" y="' + yT + '" width="' + (xR - xCliff - 2) + '" height="' + (yB - yT) + '" fill="var(--crimson)" opacity="0.06"/>');
+          s.push('<line x1="' + xCliff + '" y1="' + yBefore + '" x2="' + xCliff + '" y2="' + yAfter + '" stroke="var(--crimson)" stroke-width="2.2" stroke-dasharray="4 3"/>');
+          s.push('<circle cx="' + xCliff + '" cy="' + yBefore + '" r="5" fill="var(--accent)"/>');
+          s.push('<circle cx="' + (xCliff + 2) + '" cy="' + yAfter + '" r="5" fill="var(--crimson)"/>');
+          s.push('<text x="' + (xL + 16) + '" y="' + (yT + 22) + '" font-size="12" fill="var(--accent)" font-family="var(--font-serif)">Region I (w ≤ 3A): proved monotone</text>');
+          s.push('<text x="' + (xCliff + 14) + '" y="' + (yT + 22) + '" font-size="12" fill="var(--crimson)" font-family="var(--font-serif)">Seam (3A → 3A+1): kernel isolates cliff</text>');
+          s.push('<text x="' + (xCliff + 14) + '" y="' + ((yBefore + yAfter) / 2 + 4) + '" font-size="12" font-weight="600" fill="var(--crimson)" font-family="var(--font-serif)">Counterexample: ∀ A, N &gt; 12 triggers drop</text>');
+
+          pvtCoverage.textContent = "Infinite domain (∀ x)";
+          pvtCoverage.className = "exhibit-metric-value is-safe";
+          pvtStatus.textContent = "Defect isolated";
+          pvtStatus.className = "exhibit-metric-value is-alert";
+          pvtCatch.textContent = "100% guaranteed";
+          pvtCatch.className = "exhibit-metric-value is-safe";
+          pvtVerdict.className = "exhibit-verdict is-safe";
+          pvtVerdict.innerHTML = "<strong>The power of Lean 4:</strong> The prover partitions the entire domain along statutory branches and inspects every boundary seam. If the rule is watertight (like the comprehensive IIT schedule), it proves universal monotonicity; if a seam breaks, it halts right at the fracture and hands over an exact counterexample.";
+        }
+
+        pvtSvg.innerHTML = s.join("");
       }
 
-      /* ==============================================================
-         Lab 1: Labor Art. 47(2) & Year-End Bonus 6 Cliffs (Exact Math)
-         ============================================================== */
-      var tabs = document.querySelectorAll("#cliffLab .lab-tab");
-      var laborPanel = document.getElementById("laborPanel");
-      var taxPanel = document.getElementById("taxPanel");
-
-      tabs.forEach(function (tab) {
+      pvtTabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          var mode = tab.getAttribute("data-mode");
-          tabs.forEach(function (t) {
-            t.setAttribute("aria-selected", t === tab ? "true" : "false");
-          });
-          laborPanel.hidden = mode !== "labor";
-          taxPanel.hidden = mode !== "tax";
+          pvtTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          renderPvt(tab.getAttribute("data-pvt"));
         });
       });
 
-      var wageRange = document.getElementById("wageRange");
-      var yearsRange = document.getElementById("yearsRange");
-      var wageOut = document.getElementById("wageOut");
-      var yearsOut = document.getElementById("yearsOut");
-      var laborCurVal = document.getElementById("laborCurVal");
-      var laborCurDesc = document.getElementById("laborCurDesc");
-      var laborFixVal = document.getElementById("laborFixVal");
-      var laborFixDesc = document.getElementById("laborFixDesc");
-      var laborVerdict = document.getElementById("laborVerdict");
-      var laborLiveSvg = document.getElementById("laborLiveSvg");
+      /* ================================================================
+         Exhibit 2: Statute <-> Lean Synchronized Workbench
+         ================================================================ */
+      var wbBody = document.getElementById("workbenchBody");
+      var wbTabs = document.querySelectorAll("[data-wb]");
 
-      function calcLaborCurrent(wage, years, avg) {
-        var cap = 3 * avg;
-        if (wage > cap) {
-          return cap * Math.min(years, 12);
-        }
-        return wage * years;
-      }
-
-      function renderLabor() {
-        var avg = 10000;
-        var cap = 30000;
-        var w = Number(wageRange.value);
-        var y = Number(yearsRange.value);
-        wageOut.textContent = fmtRmb(w, 0);
-        yearsOut.textContent = y + (y === 1 ? " year" : " years");
-
-        var cur = calcLaborCurrent(w, y, avg);
-        var fixA = Math.min(w, cap) * y;
-        var fixB = Math.min(Math.min(w, cap) * y, 36 * avg);
-        var atCap = cap * y;
-
-        laborCurVal.textContent = fmtRmb(cur, 0);
-        laborCurVal.className = "lab-col-value " + (w > cap && y > 12 ? "is-loss" : "");
-        laborCurDesc.textContent =
-          (w > cap
-            ? "Exceeds 3x local average; dual cap triggers (30,000 RMB base x up to " + Math.min(y, 12) + " yrs). "
-            : "Within 3x local average (actual monthly wage x " + y + " yrs). ") +
-          "Unlawful termination double damages (2N): " + fmtRmb(cur * 2, 0) + ".";
-
-        laborFixVal.textContent = fmtRmb(fixA, 0) + " / " + fmtRmb(fixB, 0);
-        laborFixDesc.textContent =
-          "Option A (wage cap only): " + fmtRmb(fixA, 0) + "; Option B (uniform 360,000 RMB aggregate cap): " + fmtRmb(fixB, 0) + ".";
-
-        if (w > cap && y > 12) {
-          var drop = atCap - cur;
-          laborVerdict.className = "lab-verdict is-alert";
-          laborVerdict.textContent =
-            "Cliff triggered: earning " + (w - cap).toLocaleString("en-US") +
-            " RMB above 30,000 RMB cuts statutory severance by " + fmtRmb(drop, 0) +
-            " compared to 30,000 RMB (and cuts unlawful termination 2N damages by " + fmtRmb(drop * 2, 0) +
-            "). Both verified patches eliminate this inversion completely.";
-        } else if (y <= 12) {
-          laborVerdict.className = "lab-verdict is-ok";
-          laborVerdict.textContent =
-            "At 12 years of service or less, the 12-year ceiling does not truncate tenure, so no cliff occurs here (matching Lean theorem severance_monotone_when_tenure_le_12y). Drag tenure above 12 years to trigger the cliff.";
-        } else {
-          laborVerdict.className = "lab-verdict is-ok";
-          laborVerdict.textContent =
-            "Monthly pay has not yet crossed the 30,000 RMB threshold. Moving just 1 RMB higher to 30,001 RMB immediately drops severance by " +
-            fmtRmb(atCap - cap * 12, 0) + ".";
-        }
-
-        // Live minimalist SVG curve
-        var maxVal = Math.max(atCap, 400000);
-        function sx(val) { return 58 + ((val - 15000) / (42000 - 15000)) * 590; }
-        function sy(val) { return 174 - (val / maxVal) * 144; }
-        var x15 = sx(15000), x30 = sx(30000), x42 = sx(42000);
-        var y15 = sy(15000 * y), y30 = sy(cap * y), yDrop = sy(cap * Math.min(y, 12));
-        var xCur = sx(w), yCur = sy(cur), yFixA = sy(fixA);
-        var bBreak = Math.min(cap, Math.floor((36 * avg) / y));
-        var xB = sx(Math.max(15000, bBreak)), yB = sy(Math.min(36 * avg, cap * y));
-
-        var dropLabel = y > 12
-          ? '<text x="50" y="' + (yDrop + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#B92844">' + Math.round((cap * Math.min(y, 12)) / 1000) + 'k</text>'
-          : "";
-
-        laborLiveSvg.innerHTML =
-          '<line x1="58" y1="174" x2="652" y2="174" stroke="#8C9AB5" stroke-width="1.2"/>' +
-          '<line x1="58" y1="24" x2="58" y2="174" stroke="#8C9AB5" stroke-width="1.2"/>' +
-          '<line x1="' + x30.toFixed(1) + '" y1="24" x2="' + x30.toFixed(1) + '" y2="174" stroke="#B49060" stroke-width="1.1" stroke-dasharray="4 4"/>' +
-          '<polyline points="' + x15.toFixed(1) + ',' + y15.toFixed(1) + ' ' + x30.toFixed(1) + ',' + y30.toFixed(1) + ' ' + x42.toFixed(1) + ',' + y30.toFixed(1) + '" fill="none" stroke="#1854C0" stroke-width="2.2" opacity="0.8"/>' +
-          '<polyline points="' + x15.toFixed(1) + ',' + sy(Math.min(15000 * y, 36 * avg)).toFixed(1) + ' ' + xB.toFixed(1) + ',' + yB.toFixed(1) + ' ' + x42.toFixed(1) + ',' + yB.toFixed(1) + '" fill="none" stroke="#1890B4" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.85"/>' +
-          '<polyline points="' + x15.toFixed(1) + ',' + y15.toFixed(1) + ' ' + x30.toFixed(1) + ',' + y30.toFixed(1) + '" fill="none" stroke="#B92844" stroke-width="2.6"/>' +
-          '<line x1="' + x30.toFixed(1) + '" y1="' + y30.toFixed(1) + '" x2="' + x30.toFixed(1) + '" y2="' + yDrop.toFixed(1) + '" stroke="#B92844" stroke-width="2.2" stroke-dasharray="3 2"/>' +
-          '<line x1="' + x30.toFixed(1) + '" y1="' + yDrop.toFixed(1) + '" x2="' + x42.toFixed(1) + '" y2="' + yDrop.toFixed(1) + '" stroke="#B92844" stroke-width="2.6"/>' +
-          '<circle cx="' + xCur.toFixed(1) + '" cy="' + yFixA.toFixed(1) + '" r="4.5" fill="#1854C0"/>' +
-          '<circle cx="' + xCur.toFixed(1) + '" cy="' + yCur.toFixed(1) + '" r="5.5" fill="#B92844" stroke="#FFFFFF" stroke-width="1.6"/>' +
-          '<text x="' + x30.toFixed(1) + '" y="196" text-anchor="middle" font-size="12.5" fill="#526188">30,000 RMB (3x local avg)</text>' +
-          '<text x="58" y="196" font-size="12" fill="#526188">15k</text>' +
-          '<text x="648" y="196" text-anchor="end" font-size="12" fill="#526188">42k</text>' +
-          '<text x="50" y="' + (y30 + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#1854C0">' + Math.round(atCap / 1000) + 'k</text>' +
-          dropLabel;
-      }
-
-      wageRange.addEventListener("input", renderLabor);
-      yearsRange.addEventListener("input", renderLabor);
-      document.querySelectorAll("[data-labor-wage]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          wageRange.value = btn.getAttribute("data-labor-wage");
-          yearsRange.value = btn.getAttribute("data-labor-years");
-          renderLabor();
-        });
-      });
-      renderLabor();
-
-      // Exact integer-fen tax table matching CnLaw/Semantics/IncomeTax.lean
-      var taxBase = 960000;
-      var taxOffsetRange = document.getElementById("taxOffsetRange");
-      var taxBonusOut = document.getElementById("taxBonusOut");
-      var taxStepOut = document.getElementById("taxStepOut");
-      var taxCurVal = document.getElementById("taxCurVal");
-      var taxCurDesc = document.getElementById("taxCurDesc");
-      var taxFixVal = document.getElementById("taxFixVal");
-      var taxFixDesc = document.getElementById("taxFixDesc");
-      var taxVerdict = document.getElementById("taxVerdict");
-
-      function bonusBracket(bonusFen) {
-        if (bonusFen <= 3600000) return { rate: 3, qdMonth: 0 };
-        if (bonusFen <= 14400000) return { rate: 10, qdMonth: 21000 };
-        if (bonusFen <= 30000000) return { rate: 20, qdMonth: 141000 };
-        if (bonusFen <= 42000000) return { rate: 25, qdMonth: 266000 };
-        if (bonusFen <= 66000000) return { rate: 30, qdMonth: 441000 };
-        if (bonusFen <= 96000000) return { rate: 35, qdMonth: 716000 };
-        return { rate: 45, qdMonth: 1516000 };
-      }
-
-      function bonusSeparateNetFen(bonusFen) {
-        var br = bonusBracket(bonusFen);
-        var tax = Math.floor((bonusFen * br.rate) / 100) - br.qdMonth;
-        return { net: bonusFen - tax, tax: tax, rate: br.rate, qd: br.qdMonth };
-      }
-
-      function bonusPatchedNetFen(bonusFen) {
-        var br = bonusBracket(bonusFen);
-        var tax = Math.floor((bonusFen * br.rate) / 100) - br.qdMonth * 12;
-        return { net: bonusFen - tax, tax: tax, rate: br.rate, qd: br.qdMonth * 12 };
-      }
-
-      function renderTax() {
-        var off = Number(taxOffsetRange.value);
-        var bonusYuan = taxBase + off;
-        var bonusFen = bonusYuan * 100;
-        var baseFen = taxBase * 100;
-
-        taxBonusOut.textContent = fmtRmb(bonusYuan, 0);
-        taxStepOut.textContent = (off >= 0 ? "+" : "") + off + " RMB";
-
-        var cur = bonusSeparateNetFen(bonusFen);
-        var curBase = bonusSeparateNetFen(baseFen);
-        var fix = bonusPatchedNetFen(bonusFen);
-        var fixBase = bonusPatchedNetFen(baseFen);
-
-        var isCliff = off > 0 && cur.net < curBase.net;
-        taxCurVal.textContent = fmtRmb(cur.net / 100, 2);
-        taxCurVal.className = "lab-col-value " + (isCliff ? "is-loss" : "");
-        taxCurDesc.textContent =
-          "Tax rate " + cur.rate + "%, subtracting only 1-month quick deduction " + fmtRmb(cur.qd / 100, 0) +
-          "; income tax owed: " + fmtRmb(cur.tax / 100, 2) + ".";
-
-        taxFixVal.textContent = fmtRmb(fix.net / 100, 2);
-        taxFixDesc.textContent =
-          "Tax rate " + fix.rate + "%, subtracting 12-month quick deduction " + fmtRmb(fix.qd / 100, 0) +
-          "; income tax owed: " + fmtRmb(fix.tax / 100, 2) + ".";
-
-        if (isCliff) {
-          var diff = (curBase.net - cur.net) / 100;
-          taxVerdict.className = "lab-verdict is-alert";
-          taxVerdict.textContent =
-            "Cliff triggered: raising the bonus by " + off + " RMB above " + fmtRmb(taxBase, 0) +
-            " cuts after-tax take-home pay by " + fmtRmb(diff, 2) +
-            " under current separate taxation. Under the Lean-proved 12-month quick-deduction patch, take-home pay rises cleanly by " +
-            fmtRmb((fix.net - fixBase.net) / 100, 2) + ".";
-        } else {
-          taxVerdict.className = "lab-verdict is-ok";
-          taxVerdict.textContent =
-            "Still at or below the " + fmtRmb(taxBase, 0) +
-            " threshold. Click \"Add 1 RMB (+1 RMB)\" to watch the cliff trigger instantly.";
-        }
-      }
-
-      document.querySelectorAll("[data-tax-base]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("[data-tax-base]").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          taxBase = Number(btn.getAttribute("data-tax-base"));
-          taxOffsetRange.value = "1";
-          renderTax();
-        });
-      });
-      taxOffsetRange.addEventListener("input", renderTax);
-      document.getElementById("taxAtZero").addEventListener("click", function () { taxOffsetRange.value = "0"; renderTax(); });
-      document.getElementById("taxAtOne").addEventListener("click", function () { taxOffsetRange.value = "1"; renderTax(); });
-      renderTax();
-
-      /* ==============================================================
-         Lab 2: Civil Code Art. 1121(2) Deadlock Explorer
-         ============================================================== */
-      var state = { aOther: false, bOther: false, sameGen: true };
-      var btnA = document.getElementById("toggleA");
-      var btnB = document.getElementById("toggleB");
-      var btnG = document.getElementById("toggleGen");
-      var dlCurVal = document.getElementById("dlCurVal");
-      var dlCurDesc = document.getElementById("dlCurDesc");
-      var dlFixVal = document.getElementById("dlFixVal");
-      var dlFixDesc = document.getElementById("dlFixDesc");
-      var dlVerdict = document.getElementById("dlVerdict");
-
-      function renderDeadlock() {
-        btnA.textContent = "Party A has other heirs: " + (state.aOther ? "Yes" : "No");
-        btnB.textContent = "Party B has other heirs: " + (state.bOther ? "Yes" : "No");
-        btnG.textContent = "Generation: " + (state.sameGen ? "Same (e.g., spouses)" : "Different (A is elder)");
-        btnA.classList.toggle("is-active", !state.aOther);
-        btnB.classList.toggle("is-active", !state.bOther);
-
-        if (!state.aOther && !state.bOther) {
-          dlCurVal.textContent = "Logical Deadlock (A first ∧ B first)";
-          dlCurVal.className = "lab-col-value is-loss";
-          dlCurDesc.textContent =
-            "The second sentence (\"where all have other heirs\") does not apply; applying the first sentence literally deduces both that A died before B and that B died before A, a flat contradiction.";
-          dlFixVal.textContent = state.sameGen
-            ? "Presumed simultaneous death (no mutual inheritance)"
-            : "Elder A presumed first (or simultaneous death option)";
-          dlFixDesc.textContent =
-            "The proposed amendment explicitly handles the \"neither has other heirs\" branch; Lean 4 checked every combination and proved total, contradiction-free coverage.";
-          dlVerdict.className = "lab-verdict is-alert";
-          dlVerdict.textContent =
-            "This exact combination exposes the statutory blind spot (formally proved as Lean theorem art1121_both_no_other_heirs_contradiction).";
-        } else if (!state.aOther && state.bOther) {
-          dlCurVal.textContent = "Party A presumed to die first";
-          dlCurVal.className = "lab-col-value is-safe";
-          dlCurDesc.textContent = "A has no other heirs while B does; presuming A died first lets A's estate pass to B and then to B's surviving relatives.";
-          dlFixVal.textContent = "Party A presumed to die first";
-          dlFixDesc.textContent = "Matches the sensible outcome under current law.";
-          dlVerdict.className = "lab-verdict is-ok";
-          dlVerdict.textContent = "Current law and the patch agree here. Switch both Party A and Party B to \"No\" other heirs to trigger the textual blind spot.";
-        } else if (state.aOther && !state.bOther) {
-          dlCurVal.textContent = "Party B presumed to die first";
-          dlCurVal.className = "lab-col-value is-safe";
-          dlCurDesc.textContent = "B has no other heirs while A does; presuming B died first prevents B's estate from escheating.";
-          dlFixVal.textContent = "Party B presumed to die first";
-          dlFixDesc.textContent = "Matches the sensible outcome under current law.";
-          dlVerdict.className = "lab-verdict is-ok";
-          dlVerdict.textContent = "Current law and the patch agree here. Switch both Party A and Party B to \"No\" other heirs to trigger the textual blind spot.";
-        } else {
-          var res = state.sameGen
-            ? "Presumed simultaneous death (no mutual inheritance)"
-            : "Elder Party A presumed to die first";
-          dlCurVal.textContent = res;
-          dlCurVal.className = "lab-col-value is-safe";
-          dlCurDesc.textContent = "Both parties have other heirs, matching the second sentence cleanly.";
-          dlFixVal.textContent = res;
-          dlFixDesc.textContent = "Matches the sensible outcome under current law.";
-          dlVerdict.className = "lab-verdict is-ok";
-          dlVerdict.textContent = "Current law covers this case cleanly. Switch both Party A and Party B to \"No\" other heirs to trigger the logical deadlock.";
-        }
-      }
-
-      btnA.addEventListener("click", function () { state.aOther = !state.aOther; renderDeadlock(); });
-      btnB.addEventListener("click", function () { state.bOther = !state.bOther; renderDeadlock(); });
-      btnG.addEventListener("click", function () { state.sameGen = !state.sameGen; renderDeadlock(); });
-      renderDeadlock();
-
-      /* ==============================================================
-         Lab 3: Lean Kernel Rejection Simulator
-         ============================================================== */
-      var kStepsEl = document.getElementById("kernelSteps");
-      var kVerdict = document.getElementById("kernelVerdict");
-      var scenarios = {
-        valid: {
-          steps: [
-            ["01", "Verify cryptographic fingerprint (SHA-256) of official statutory corpus to confirm zero tampering", "Passed", "is-pass"],
-            ["02", "Define patched severance formula in exact integer fen: min(w, 3A) × N", "Passed", "is-pass"],
-            ["03", "Prove from natural-number monotonicity: for all w₁ ≤ w₂, min(w₁, 3A) ≤ min(w₂, 3A)", "Passed", "is-pass"],
-            ["04", "Multiply both sides by tenure N to conclude severancePatchedFen(w₁) ≤ severancePatchedFen(w₂)", "Passed", "is-pass"],
-            ["05", "Run AxiomAudit: depends only on standard logical axioms, with zero sorry and zero custom axioms", "Passed", "is-pass"]
+      var WB_DATA = {
+        formula: {
+          citation: "Labor Contract Law of the PRC, Article 47, Paragraph 2",
+          clauses: [
+            { id: "c1", text: "Where a worker's monthly wage is higher than three times the prior-year local average monthly wage published by the municipal people's government, " },
+            { id: "c2", text: "economic severance shall be paid at three times the local average monthly wage, " },
+            { id: "c3", text: "and the maximum number of years for which severance is paid shall not exceed twelve years." }
           ],
-          verdict: "Kernel accepted: this theorem holds mathematically across infinitely many wages, local averages, and tenures—not merely on sampled test inputs.",
-          cls: "lab-verdict is-ok"
+          leanLines: [
+            { id: "c0", html: '<span class="lean-cm">-- Exact integer fen (Nat): zero floating-point rounding</span>' },
+            { id: "c1", html: '<span class="lean-kw">def</span> severanceFen (wageFen avgFen halfYears : <span class="lean-ty">Nat</span>) : <span class="lean-ty">Nat</span> :=' },
+            { id: "c1", html: '  <span class="lean-kw">if</span> wageFen &gt; 3 * avgFen <span class="lean-kw">then</span>' },
+            { id: "c2", html: '    <span class="lean-kw">let</span> cappedBase := 3 * avgFen' },
+            { id: "c3", html: '    <span class="lean-kw">let</span> cappedHalfYears := min halfYears 24  <span class="lean-cm">-- 12 yrs = 24 half-yrs</span>' },
+            { id: "c3", html: '    cappedBase * cappedHalfYears / 2' },
+            { id: "c0", html: '  <span class="lean-kw">else</span> wageFen * halfYears / 2' }
+          ],
+          notes: {
+            c1: "<strong>Exact threshold encoding:</strong> &ldquo;higher than three times&rdquo; maps to the strict inequality <code>wageFen &gt; 3 * avgFen</code>. A single fen flips the branch—immediately surfacing the 30,000 vs. 30,001 RMB cliff.",
+            c2: "<strong>Wage-base ceiling:</strong> Above 3× the local average, the monthly base flattens at <code>3 * avgFen</code>. By itself, flattening a curve never causes a downward plunge.",
+            c3: "<strong>Coupled tenure cap:</strong> Because <code>min halfYears 24</code> sits exclusively inside the <code>then</code> branch, crossing the wage ceiling simultaneously slashes tenure above 12 years—breaking monotonicity."
+          }
         },
-        sorry: {
-          steps: [
-            ["01", "Verify cryptographic fingerprint (SHA-256) of official statutory corpus to confirm zero tampering", "Passed", "is-pass"],
-            ["02", "State proposition: draft legislative amendment has no cliff for any positive amount", "Passed", "is-pass"],
-            ["03", "Author hits a tangled boundary branch and inserts placeholder sorry to skip the proof", "Blocked", "is-reject"],
-            ["04", "AxiomAudit detects forbidden sorryAx dependency and fails the verification pipeline immediately", "Rejected", "is-reject"]
+        logic: {
+          citation: "Civil Code of the PRC, Article 1121, Paragraph 2",
+          clauses: [
+            { id: "c1", text: "Where several persons having mutual rights of succession die in the same event and the order of death cannot be determined, " },
+            { id: "c2", text: "the one without other heirs shall be presumed to have died first. " },
+            { id: "c3", text: "Where all have other heirs, an elder generation is presumed to have died first; if of the same generation, they are presumed to have died simultaneously." }
           ],
-          verdict: "Shortcut blocked: in Lean 4, skipping even a fraction of one proof step causes the entire repository audit to fail immediately—no hand-waving can slip past.",
-          cls: "lab-verdict is-alert"
+          leanLines: [
+            { id: "c1", html: '<span class="lean-cm">-- Boolean states modeling whether A and B each have other heirs</span>' },
+            { id: "c2", html: '<span class="lean-kw">def</span> literalPriorFirst (aHasOther bHasOther : <span class="lean-ty">Bool</span>) : <span class="lean-ty">Bool</span> :=' },
+            { id: "c2", html: '  !aHasOther  <span class="lean-cm">-- Literal text: &ldquo;the one without other heirs dies first&rdquo;</span>' },
+            { id: "c3", html: '<span class="lean-kw">def</span> coveredBySecondSentence (aHasOther bHasOther : <span class="lean-ty">Bool</span>) : <span class="lean-ty">Bool</span> :=' },
+            { id: "c3", html: '  aHasOther &amp;&amp; bHasOther  <span class="lean-cm">-- Covers (true, true); omits (false, false)</span>' },
+            { id: "c2", html: '<span class="lean-kw">theorem</span> art1121_both_no_other_heirs_contradiction :' },
+            { id: "c2", html: '    literalPriorFirst false false = true ∧ literalPriorFirst false false = true' }
+          ],
+          notes: {
+            c1: "<strong>Exhaustive truth-table audit:</strong> Two booleans <code>(aHasOther, bHasOther)</code> create exactly 4 combinations: <code>(T,T)</code>, <code>(T,F)</code>, <code>(F,T)</code>, and <code>(F,F)</code>. Pattern matching forces every combination to be accounted for.",
+            c2: "<strong>Symmetric deadlock exposed:</strong> When neither deceased spouse has other heirs—<code>(false, false)</code>—applying the first sentence symmetrically deduces both &ldquo;A died before B&rdquo; and &ldquo;B died before A.&rdquo;",
+            c3: "<strong>Missing branch revealed:</strong> Because the second sentence begins with &ldquo;Where all have other heirs,&rdquo; it covers only <code>(true, true)</code>, leaving <code>(false, false)</code> stranded. For 3+ parties, Lean further proves mutual inheritance is non-transitive."
+          }
         },
-        axiom: {
-          steps: [
-            ["01", "Verify cryptographic fingerprint (SHA-256) of official statutory corpus to confirm zero tampering", "Passed", "is-pass"],
-            ["02", "Author slips in a custom unproved assumption: axiom assume_no_cliff : True", "Blocked", "is-reject"],
-            ["03", "Full-source scan and axiom allowlist reject any declaration beyond standard mathematical foundations", "Rejected", "is-reject"]
+        open: {
+          citation: "Labor Contract Law Art. 39 / Civil Code Art. 1125 (Illustrative Excerpts)",
+          clauses: [
+            { id: "c1", text: "Seriously violates the rules and regulations of the employer; commits serious dereliction of duty or graft causing major damage to the employer..." },
+            { id: "c2", text: "Commits other serious acts of maltreatment against the decedent under serious circumstances..." },
+            { id: "c3", text: "Where the heir genuinely repents and is forgiven by the decedent or named again in a subsequent will, the right of succession is not forfeited." }
           ],
-          verdict: "Shortcut blocked: circular reasoning—assuming a conclusion in order to prove it—is strictly forbidden. All 91 theorems in this repository pass a zero-custom-axiom audit.",
-          cls: "lab-verdict is-alert"
+          leanLines: [
+            { id: "c1", html: '<span class="lean-cm">-- Skeleton layer honestly flags open texture; zero fake scoring</span>' },
+            { id: "c1", html: '{ articleNo := 39,' },
+            { id: "c1", html: '  isOpenTexture := <span class="lean-kw">true</span>,' },
+            { id: "c2", html: '  openTextureKeywords := ["serious violation", "major damage", "serious circumstances"],' },
+            { id: "c3", html: '  discretionNote := "Reserved for judicial evaluation of lived facts" }' }
+          ],
+          notes: {
+            c1: "<strong>Restraint is part of rigor:</strong> Phrases like &ldquo;serious&rdquo; and &ldquo;major damage&rdquo; exemplify Hart's open texture. LEAN-CHINA-LAW flags them explicitly so machines never usurp judicial equity.",
+            c2: "<strong>85 of 284 articles:</strong> In Phase 1, 85 articles (29.9%) are transparently documented as open-textured reserves in our public legal-mapping index.",
+            c3: "<strong>Structure coexists with discretion:</strong> Even inside discretionary articles, deterministic hierarchy still holds—for example, Civil Code Art. 1125's strict rule that intentional homicide (absolute forfeiture) cannot be cured by forgiveness, unlike maltreatment (relative forfeiture), is formally proved in Lean."
+          }
         }
       };
 
-      function renderKernel(mode) {
-        var sc = scenarios[mode];
-        kStepsEl.innerHTML = sc.steps.map(function (st) {
-          return '<li class="proof-step">' +
-            '<span class="proof-step-idx">' + st[0] + '</span>' +
-            '<span>' + st[1] + '</span>' +
-            '<span class="proof-step-status ' + st[3] + '">' + st[2] + '</span>' +
-            '</li>';
-        }).join("");
-        kVerdict.className = sc.cls;
-        kVerdict.textContent = sc.verdict;
+      function renderWorkbench(key) {
+        var d = WB_DATA[key];
+        var activeId = "c1";
+
+        function draw() {
+          var leftHtml = d.clauses.map(function (c) {
+            var cls = "clause-link" + (c.id === activeId ? " is-active" : "");
+            return '<span class="' + cls + '" data-clause="' + c.id + '">' + c.text + '</span>';
+          }).join("");
+
+          var rightHtml = d.leanLines.map(function (l) {
+            var cls = "lean-line" + (l.id === activeId ? " is-active" : "");
+            return '<span class="' + cls + '">' + l.html + '</span>';
+          }).join("");
+
+          wbBody.innerHTML =
+            '<div>' +
+              '<div class="workbench-col-head">1. Statutory Provision (Click phrases to trace)</div>' +
+              '<div class="statute-manuscript">' + leftHtml +
+                '<span class="statute-citation">Source: ' + d.citation + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="workbench-col-head">2. Corresponding Lean 4 Formalization</div>' +
+              '<div class="lean-manuscript">' + rightHtml + '</div>' +
+            '</div>' +
+            '<div class="workbench-explain">' + d.notes[activeId] + '</div>';
+
+          wbBody.querySelectorAll("[data-clause]").forEach(function (el) {
+            el.addEventListener("click", function () {
+              activeId = el.getAttribute("data-clause");
+              draw();
+            });
+          });
+        }
+
+        draw();
       }
 
-      document.querySelectorAll("[data-kmode]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("[data-kmode]").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          renderKernel(btn.getAttribute("data-kmode"));
+      wbTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          wbTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          renderWorkbench(tab.getAttribute("data-wb"));
         });
       });
-      renderKernel("valid");
+
+      /* ================================================================
+         Exhibit 3: Kernel Audit Gatekeeper
+         ================================================================ */
+      var kernelRows = document.getElementById("kernelRows");
+      var kernelVerdict = document.getElementById("kernelVerdict");
+      var kernelTabs = document.querySelectorAll("[data-kernel]");
+
+      var KERNEL_CASES = {
+        sorry: {
+          verdictCls: "exhibit-verdict is-alert",
+          verdict: "<strong>Intercepted by kernel &amp; audit:</strong> In Lean, <code>sorry</code> is an IOU skipping a proof. Even a single hidden <code>sorry</code> immediately triggers both our source scan and <code>#print axioms</code> (<code>sorryAx</code>), failing the pipeline automatically.",
+          steps: [
+            { idx: "01", text: "Verify SHA-256 digests across all 6 verbatim official statutory texts", status: "Passed", cls: "is-pass" },
+            { idx: "02", text: "Scan all Lean source files for sorry, admit, or custom axiom declarations", status: "Rejected: sorry", cls: "is-reject" },
+            { idx: "03", text: "Run #print axioms over all public theorems", status: "Rejected: sorryAx", cls: "is-reject" },
+            { idx: "04", text: "GitHub Actions CI &amp; site publication gate", status: "Blocked", cls: "is-skip", muted: true }
+          ]
+        },
+        "false-claim": {
+          verdictCls: "exhibit-verdict is-alert",
+          verdict: "<strong>Why LLM hallucinations cannot fool Lean:</strong> If someone—or an AI—tries to prove that current Labor Contract Law Art. 47(2) is monotone in wage, the kernel halts cleanly on the branch crossing 3× average wage, exposing the unprovable contradiction <code>360,000 ≥ 600,000</code>.",
+          steps: [
+            { idx: "01", text: "Verify verbatim corpus checksums and zero-sorry hygiene", status: "Passed", cls: "is-pass" },
+            { idx: "02", text: "Branch 1 (wage ≤ 3× local average): prove linear monotonicity", status: "Goal closed", cls: "is-pass" },
+            { idx: "03", text: "Branch 2 (crossing 3× cap with tenure &gt; 12 yrs): requires 3A×12 ≥ 3A×N", status: "Compile failed", cls: "is-reject" },
+            { idx: "04", text: "Concrete counterexample witness: A=10k, N=20 loses 240,000 RMB at 30,001", status: "Defect locked", cls: "is-reject" }
+          ]
+        },
+        "clean-proof": {
+          verdictCls: "exhibit-verdict is-safe",
+          verdict: "<strong>Independently reproducible mathematical guarantee:</strong> All 91 public theorems in Phase 1 of LEAN-CHINA-LAW—defect witnesses, positive conservation laws, and draft amendment monotonicity proofs—pass this exact zero-trust audit. Anyone can clone the repo and run <code>python scripts/verify.py</code> locally.",
+          steps: [
+            { idx: "01", text: "SHA-256 checksums across 6 official texts, 284 contiguous articles, and 90 internal refs", status: "All passed", cls: "is-pass" },
+            { idx: "02", text: "Zero sorry, zero admit, zero custom axioms across 17 Lean modules", status: "All passed", cls: "is-pass" },
+            { idx: "03", text: "All branches of amended severance formula proved globally monotone (∀ w₁ ≤ w₂)", status: "Kernel verified", cls: "is-pass" },
+            { idx: "04", text: "#print axioms across all 91 theorems strictly inside {propext, Classical.choice, Quot.sound}", status: "Audit clean", cls: "is-pass" }
+          ]
+        }
+      };
+
+      function renderKernel(key) {
+        var c = KERNEL_CASES[key];
+        kernelRows.innerHTML = c.steps.map(function (st) {
+          return '<li class="kernel-row' + (st.muted ? ' is-muted' : '') + '">' +
+            '<span class="kernel-idx">' + st.idx + '</span>' +
+            '<span>' + st.text + '</span>' +
+            '<span class="kernel-status ' + st.cls + '">' + st.status + '</span>' +
+          '</li>';
+        }).join("");
+        kernelVerdict.className = c.verdictCls;
+        kernelVerdict.innerHTML = c.verdict;
+      }
+
+      kernelTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          kernelTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          renderKernel(tab.getAttribute("data-kernel"));
+        });
+      });
+
+      /* ================================================================
+         Interactive 4-Layer Architecture Accordion
+         ================================================================ */
+      document.querySelectorAll(".arch-item").forEach(function (item) {
+        var btn = item.querySelector(".arch-trigger");
+        var detail = item.querySelector(".arch-detail");
+        if (!btn || !detail) return;
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (isOpen) {
+            detail.removeAttribute("hidden");
+          } else {
+            detail.setAttribute("hidden", "");
+          }
+        });
+      });
+
+      renderPvt("sample50");
+      renderWorkbench("formula");
+      renderKernel("sorry");
     })();
   </script>
 </body>

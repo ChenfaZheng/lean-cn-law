@@ -1,6 +1,6 @@
-# 参与贡献指南（Contributing to `lean-cn-law`）
+# 参与贡献指南（Contributing to LEAN-CHINA-LAW）
 
-欢迎法学研究者、立法工作者、法官、律师、财税与人力从业者，以及关注公共法学的读者共同参与 `lean-cn-law` 的建设。
+欢迎法学研究者、立法工作者、法官、律师、财税与人力从业者，以及关注公共法学的读者共同参与 LEAN-CHINA-LAW 的建设。
 
 ---
 

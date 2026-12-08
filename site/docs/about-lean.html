@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>认识 Lean：数学证明如何成为法律的“事前安全阀” — LEAN CN LAW</title>
+  <title>什么是 Lean，以及我们如何用数学证明检验一部法律 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
-  <meta name="description" content="零基础互动科普：通过三个可亲手操作的真实法律实验，直观理解 Lean 4 计算机数学证明器是什么、它与大语言模型和普通测试的本质区别，以及“Lean + 中国法律”为何具有广阔前景。">
+  <meta name="description" content="零基础读懂交互式定理证明器 Lean 4、法律形式化的核心原理、LEAN-CHINA-LAW 的四层系统架构，以及大模型与形式化证明结合的法治前景。">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/docs/about-lean.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=20261209c">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+      <a class="brand-link" href="../index.html" aria-label="LEAN-CHINA-LAW 门户首页">
         <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
           <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
           <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
@@ -30,9 +30,9 @@
       </a>
       <nav class="header-nav" aria-label="主导航">
         <a href="../index.html">门户</a>
+        <a href="about-lean.html" aria-current="page">认识 Lean</a>
         <a href="../public/phase-1.html">公众报告</a>
         <a href="../research/phase-1.html">研究报告</a>
-        <a href="about-lean.html" aria-current="page">认识 Lean</a>
         <a href="roadmap.html">演进路线</a>
         <a href="contributing.html">参与共建</a>
         <a class="lang-switch" href="../en/docs/about-lean.html" aria-label="Switch to English">EN</a>
@@ -45,271 +45,315 @@
   </header>
 
   <main class="article-shell">
-    <aside class="article-toc" aria-label="目录">
+    <aside class="article-toc" aria-label="本文目录">
       <a class="toc-back" href="../index.html">← 返回门户首页</a>
       <div class="toc-heading">目录</div>
       <ul class="toc-list">
-        <li><a href="#what-is-lean">一、Lean 究竟是什么？</a></li>
-        <li><a href="#lab-cliff">二、体验一：亲手拖过法条断崖</a></li>
-        <li><a href="#lab-deadlock">三、体验二：抓住条文里的逻辑死锁</a></li>
-        <li><a href="#lab-kernel">四、体验三：Lean 如何拦截“蒙混过关”？</a></li>
-        <li><a href="#future">五、Lean 与 AI 结合的广阔前景</a></li>
+        <li><a href="#what-is-lean">一、什么是 Lean？</a></li>
+        <li><a href="#what-is-formalization">二、什么是法律的形式化？</a></li>
+        <li><a href="#how-it-works">三、LEAN-CHINA-LAW 的设计与工作原理</a></li>
+        <li><a href="#clause-workbench">四、一条中国法条如何走进 Lean</a></li>
+        <li><a href="#kernel-trust">五、为什么 Lean 的结论绝不会糊弄过去</a></li>
+        <li><a href="#why-now">六、为什么是今天：必要性与伟大前景</a></li>
       </ul>
     </aside>
 
     <article class="article-body">
       <header class="article-header">
-        <h1>认识 Lean：数学证明如何成为法律的“事前安全阀”</h1>
+        <h1>什么是 Lean，以及我们如何用数学证明检验一部法律</h1>
         <p class="article-lead">
-          如果您第一次听说 <strong>Lean</strong>，不必被“形式化验证”“定理证明器”这些名词吓住。它的核心思想非常朴素：<strong>把一段逻辑推理交由极其严苛的数学规则逐行核验，只要它点头放行，就意味着在无穷多种可能情形下都不存在哪怕一个反例。</strong>
+          当人们第一次听说“用数学定理证明器来检验中国成文法”时，最常问的往往不是某个具体法条的结果，而是四个更根本的问题：<strong>Lean 究竟是什么？把法律“形式化”意味着什么？一套成文法究竟怎样才能被写进证明器？以及在人工智能已经无处不在的今天，为什么这件事不仅必要，而且正迎来历史性的窗口？</strong>
         </p>
         <p class="article-lead">
-          下面的三个互动小实验，都直接取材于我们对中国现行法律的真实核验。花上两分钟亲手试一试，您就能直观感受到 Lean 的威力。
+          本文不需要任何数学或编程背景。我们希望通过清晰的概念拆解与三组嵌入文中的交互演示，带你完整理解 Lean 4 的原理与 LEAN-CHINA-LAW 的底层设计，看清这项工程为什么值得被长期投入。
         </p>
         <div class="article-meta-line">
           <span>作者：余荫铠（Yin-Kai Yu）</span>
-          <span>互动科普导览</span>
-          <span>零编程基础可体验</span>
+          <span>方法与原理导读</span>
+          <span><a href="../public/phase-1.html">看实际成果：第一期公众报告 →</a></span>
         </div>
       </header>
 
-      <div class="editorial-plate">
-        <img src="../figures/lean-primer-hero.jpg" alt="几何蓝晶与金色平衡线水彩插画">
-      </div>
+      <figure class="editorial-plate">
+        <img src="../figures/lean-primer-hero.jpg" alt="棱面晶体沿金色逻辑轴线由混沌迈向严谨秩序的水彩艺术插画">
+      </figure>
 
-      <!-- Section 1 -->
+      <!-- Section 1: What is Lean -->
       <section id="what-is-lean">
-        <h2>一、Lean 究竟是什么？</h2>
+        <h2>一、什么是 Lean？</h2>
         <p>
-          大多数人熟悉的计算机工具分为两类：一类像计算器或 Excel，给它代入一个具体数字，它算出一个具体答案；另一类像大语言模型，擅长阅读和总结，但靠概率预测下一个字，偶尔会一本正经地算错账或编造不存在的条文。
+          大多数人熟悉的计算机工具可以分为两类。第一类是<strong>计算器或传统程序</strong>：你输入一组具体数字（比如某位员工的工资与工龄），它算出一个具体结果；你想检查程序有没有错，只能挑几十个或几千个样例去测。第二类是近年来普及的<strong>大语言模型</strong>：它擅长阅读、总结和起草文本，但底层依赖概率预测下一个词，面对复杂条文时难免偶尔算错账、漏掉例外条件，甚至编造出看似逼真的法条编号。
         </p>
         <p>
-          <strong>Lean（当前主流版本为 Lean 4）则是完全不同的第三类工具——交互式定理证明器。</strong>它最早诞生于数学与计算机科学前沿，用来核验那些连顶级人类专家都可能看走眼的超长数学证明（包括菲尔兹奖得主陶哲轩、彼得·舒尔策等数学家主导的前沿数学形式化工程）。与普通计算器不同，Lean 不满足于“代入 100 组数字没出错”，而是要求你从最底层的逻辑公理出发，证明一条结论对<strong>所有可能的数字、所有城市、所有工龄、所有家谱结构</strong>永远成立。
+          <strong>Lean（当前主流版本为 Lean 4）属于截然不同的第三类工具——交互式定理证明器（Interactive Theorem Prover）。</strong>它最早诞生于数学与计算机科学前沿，用来检验那些连顶尖人类专家都可能看走眼的超长数学推导。2026 年底的一个里程碑事件更让全世界亲眼见识了它的威力：数学家 Levent Alpöge 与 Claude 协作，在 Lean 4 中完成了<strong>黎曼猜想与广义黎曼猜想</strong>的完整形式化证明——即便原始证明长达约 1,700 万行、远超人类审稿人的肉眼极限，Lean 社区仍凭借内核在短短数日内完成了独立机器验真；随后他又将 AI 与 Lean 4 推向 <strong>abc 猜想</strong>等数论世纪难题（先期公布形式化命题声明，完整证明尚待公开核验）。此外，陶哲轩、彼得·舒尔策等菲尔兹奖得主也在用 Lean 4 重建现代数学地基，航空航天与芯片验证领域同样依靠形式化方法在交付前排除致命隐患。
         </p>
         <p>
-          换句话说，Lean 就像一位<strong>永不疲倦、绝不放水、对每一个边界条件都斤斤计较的数学审稿人</strong>。当我们将国家现行法律中的刚性算式与顺位规则写进 Lean，它就能在条文伤害普通人之前，把隐藏在临界点上的断崖和逻辑漏洞一一照出来——并且当我们提出修法草案时，它还能严格证明“改完之后，所有断崖都彻底消失了”。
-        </p>
-      </section>
-
-      <!-- Section 2: Interactive Lab 1 -->
-      <section id="lab-cliff">
-        <h2>二、体验一：亲手拖过“测试可能漏掉、证明必然抓住”的算术断崖</h2>
-        <p>
-          在下方切换《劳动合同法》第四十七条第二款与全年一次性奖金单独计税规则，拖动滑块或直接点击临界点按钮，亲眼观察<strong>多赚 1 元瞬间反亏数万</strong>的断崖，并对比经过 Lean 4 证明全局平滑无断崖的修法方案。
+          Lean 与普通软件测试最本质的分水岭，可以用一句话概括：<strong>测试只能证明“我抽查的这几个样例没出错”，而 Lean 的形式化证明可以一次性证明“在无穷多种可能输入下，规则永远成立”，或者把躲在极窄缝隙里的唯一反例逼到阳光下。</strong>
         </p>
 
-        <div class="lab-section" id="cliffLab">
-          <div class="lab-tabs" role="tablist" aria-label="选择法律算式实验">
-            <button class="lab-tab" type="button" role="tab" aria-selected="true" data-mode="labor">实验 A：《劳动合同法》经济补偿断崖</button>
-            <button class="lab-tab" type="button" role="tab" aria-selected="false" data-mode="tax">实验 B：年终奖单独计税六大断崖</button>
+        <!-- Exhibit 1: Testing vs Proof -->
+        <div class="exhibit" id="proofVsTestExhibit">
+          <div class="exhibit-head">
+            <h3 class="exhibit-title">演示一：为什么“抽样测试全部通过”仍会放跑致命漏洞？</h3>
+            <p class="exhibit-note">切换三种检验方式，观察对同一条分段门槛规则的覆盖盲区</p>
           </div>
 
-          <!-- Labor Panel -->
-          <div id="laborPanel">
-            <div class="lab-presets">
-              <span>快速跳转：</span>
-              <button class="lab-btn" type="button" data-labor-wage="30000" data-labor-years="20">临界前：30,000 元 / 20年</button>
-              <button class="lab-btn" type="button" data-labor-wage="30001" data-labor-years="20">跨槛 +1 元：30,001 元 / 20年</button>
-              <button class="lab-btn" type="button" data-labor-wage="30001" data-labor-years="12">12年边界：30,001 元 / 12年</button>
-            </div>
-
-            <div class="lab-controls">
-              <div class="lab-field">
-                <label for="wageRange"><span>劳动者月工资（当地社平按 10,000 元计）</span><output id="wageOut">30,001 元</output></label>
-                <input class="lab-range" id="wageRange" type="range" min="15000" max="42000" step="1" value="30001">
-              </div>
-              <div class="lab-field">
-                <label for="yearsRange"><span>2008 年后连续工龄</span><output id="yearsOut">20 年</output></label>
-                <input class="lab-range" id="yearsRange" type="range" min="5" max="25" step="1" value="20">
-              </div>
-            </div>
-
-            <div class="lab-readout">
-              <div>
-                <div class="lab-col-label">现行法（第四十七条第二款）</div>
-                <div class="lab-col-value" id="laborCurVal">360,000 元</div>
-                <div class="lab-col-detail" id="laborCurDesc"></div>
-              </div>
-              <div>
-                <div class="lab-col-label">Lean 已证明平滑的修法方案（方案 A / 方案 B）</div>
-                <div class="lab-col-value is-safe" id="laborFixVal">600,000 元 / 360,000 元</div>
-                <div class="lab-col-detail" id="laborFixDesc"></div>
-              </div>
-            </div>
-
-            <p class="lab-verdict" id="laborVerdict"></p>
-
-            <svg class="lab-chart-svg" id="laborLiveSvg" viewBox="0 0 680 210" role="img" aria-label="经济补偿实时曲线图"></svg>
+          <div class="exhibit-tabs" role="tablist" aria-label="选择检验方式">
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="true" data-pvt="sample50">常规抽测（50 样例）</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-pvt="grid500">密集抽测（500 网格点）</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-pvt="lean-proof">Lean 4 全称证明（∀ x）</button>
           </div>
 
-          <!-- Tax Panel -->
-          <div id="taxPanel" hidden>
-            <div class="lab-presets">
-              <span>六大临界点一键试探（点击查看 +1 元瞬间）：</span>
-              <button class="lab-btn" type="button" data-tax-base="36000">3.6 万</button>
-              <button class="lab-btn" type="button" data-tax-base="144000">14.4 万</button>
-              <button class="lab-btn" type="button" data-tax-base="300000">30 万</button>
-              <button class="lab-btn" type="button" data-tax-base="420000">42 万</button>
-              <button class="lab-btn" type="button" data-tax-base="660000">66 万</button>
-              <button class="lab-btn is-active" type="button" data-tax-base="960000">96 万</button>
-            </div>
+          <svg class="exhibit-svg" id="pvtSvg" viewBox="0 0 700 220" role="img" aria-label="抽样测试与 Lean 全称证明对比图"></svg>
 
-            <div class="lab-controls">
-              <div class="lab-field">
-                <label for="taxOffsetRange"><span>在所选门槛附近微调年终奖</span><output id="taxBonusOut">960,001 元</output></label>
-                <input class="lab-range" id="taxOffsetRange" type="range" min="-500" max="500" step="1" value="1">
-              </div>
-              <div class="lab-field">
-                <label><span>精确一键切换</span><output id="taxStepOut">跨槛 +1 元</output></label>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button class="lab-btn" type="button" id="taxAtZero">恰好门槛（+0 元）</button>
-                  <button class="lab-btn" type="button" id="taxAtOne">多发一元（+1 元）</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="lab-readout">
-              <div>
-                <div class="lab-col-label">现行单独计税（只减 1 个月速算扣除数）</div>
-                <div class="lab-col-value" id="taxCurVal">543,160.55 元</div>
-                <div class="lab-col-detail" id="taxCurDesc"></div>
-              </div>
-              <div>
-                <div class="lab-col-label">Lean 已证明零断崖的修法补丁（年度速算扣除）</div>
-                <div class="lab-col-value is-safe" id="taxFixVal">709,920.55 元</div>
-                <div class="lab-col-detail" id="taxFixDesc"></div>
-              </div>
-            </div>
-
-            <p class="lab-verdict" id="taxVerdict"></p>
-          </div>
-        </div>
-
-        <p>
-          上面这个实验最能体现 Lean 的价值：如果靠人工抽查，你很可能会测试 2 万元、2.5 万元、4 万元而恰好错过 30,001 元；但在 Lean 4 里，我们证成的定理直接覆盖了<strong>所有大于 0 的社平工资、所有超过 12 年的工龄以及每一分钱的变动</strong>，从数学上彻底杜绝“抽查遗漏”。
-        </p>
-      </section>
-
-      <!-- Section 3: Interactive Lab 2 -->
-      <section id="lab-deadlock">
-        <h2>三、体验二：亲手“挑刺”《民法典》第一千一百二十一条，见证逻辑死锁</h2>
-        <p>
-          Lean 不仅擅长找数字算式的漏洞，更擅长抓住自然语言条文里肉眼极易滑过的逻辑缝隙。以《民法典》第一千一百二十一条第二款为例：
-        </p>
-        <blockquote>
-          <p>“相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”</p>
-        </blockquote>
-        <p>
-          试着在下方切换甲、乙两人是否各自还有其他继承人以及辈份关系，观察<strong>现行法字面逻辑</strong>与<strong>Lean 证明过全覆盖的修法补丁</strong>会分别推出什么结论：
-        </p>
-
-        <div class="lab-section" id="deadlockLab">
-          <div class="lab-presets">
-            <span>设定甲（如丈夫或父亲）与乙（如妻子或子女）的情形：</span>
-            <button class="lab-btn" type="button" id="toggleA">甲有其他继承人：无</button>
-            <button class="lab-btn" type="button" id="toggleB">乙有其他继承人：无</button>
-            <button class="lab-btn" type="button" id="toggleGen">两人辈份：同辈（如夫妻）</button>
-          </div>
-
-          <div class="lab-readout">
+          <div class="exhibit-summary">
             <div>
-              <div class="lab-col-label">现行法字面逻辑推理</div>
-              <div class="lab-col-value" id="dlCurVal">逻辑死锁</div>
-              <div class="lab-col-detail" id="dlCurDesc"></div>
+              <div class="exhibit-metric-label">覆盖范围</div>
+              <div class="exhibit-metric-value" id="pvtCoverage">50 个离散点</div>
             </div>
             <div>
-              <div class="lab-col-label">修法补丁推理（全情形无矛盾）</div>
-              <div class="lab-col-value is-safe" id="dlFixVal">推定同时死亡</div>
-              <div class="lab-col-detail" id="dlFixDesc"></div>
+              <div class="exhibit-metric-label">检验结论</div>
+              <div class="exhibit-metric-value" id="pvtStatus">全部亮绿灯</div>
+            </div>
+            <div>
+              <div class="exhibit-metric-label">对临界断崖的捕获能力</div>
+              <div class="exhibit-metric-value" id="pvtCatch">完全漏检</div>
             </div>
           </div>
 
-          <p class="lab-verdict" id="dlVerdict"></p>
+          <p class="exhibit-verdict" id="pvtVerdict"></p>
         </div>
+
+        <p>
+          这种差别在法律领域尤为致命。现实中许多法条漏洞并不是在“普通情况”下爆发的，而是精准隐藏在<strong>“恰好跨过门槛多 1 元”</strong>、<strong>“两份有效遗嘱恰好写在同一天”</strong>或<strong>“夫妻双方恰好都没有其他继承人”</strong>这类极端角落里。人工审读草案时，大脑天然习惯沿着常见案例思考；而 Lean 内核没有“习惯”二字——只要定义域里还剩哪怕一个未闭合的角落，证明就绝对通不过。
+        </p>
       </section>
 
-      <!-- Section 4: Interactive Lab 3 -->
-      <section id="lab-kernel">
-        <h2>四、体验三：如果有人想在证明里“偷工减料”，Lean 内核会怎样拦下？</h2>
+      <!-- Section 2: What is Formalization -->
+      <section id="what-is-formalization">
+        <h2>二、什么是“形式化”？从汉语成文法到无歧义逻辑</h2>
         <p>
-          很多人会问：“既然写模型的是人或 AI，凭什么相信你的结论不会夹带私货、偷偷跳过难题？”答案在于 Lean 的<strong>最小信任内核（Kernel）</strong>——不管谁写了多长的推导过程，最终都必须经过一个极其精简、公开透明的数学内核逐行检查。
+          汉语成文法讲究庄重、精炼与普适，但自然语言天生存在三种让机器和人类都容易产生分歧的现象：<strong>省略前提</strong>（例如前一句说“都有其他继承人”，却漏掉了“都没有其他继承人”的情形）、<strong>隐含比较</strong>（例如“以最后的遗嘱为准”，默认任意两份遗嘱总能分出先后）、以及<strong>多条交织的数值门槛</strong>（例如同时叠加“三倍基数封顶”与“十二年工龄封顶”）。
         </p>
         <p>
-          点击下方两个按钮，对比一条<strong>真实通过核验的证明</strong>，与一条<strong>试图走捷径或偷塞错误前提的伪证明</strong>，看看 Lean 内核如何反应：
+          所谓<strong>法律形式化（Legal Formalization）</strong>，就是忠实于官方文本原意，将法条中的主体身份、触发前提、计算公式、先后顺位与法律后果，精确转译为 Lean 里的<strong>数据类型（Types）</strong>、<strong>纯函数（Functions）</strong>与<strong>逻辑命题（Propositions）</strong>。
+        </p>
+        <p>
+          在 Lean 遵循的<strong>柯里—霍华德对应（Curry–Howard Correspondence）</strong>下，“一条法律性质”与“一个数学类型”是同一回事。例如，“综合所得常规税率表不会因为多赚一元而导致税后反降”本身就是一个清晰的类型；要想让 Lean 认可这句话，必须亲手构造出覆盖全部七档税率与所有非负整数收入的严密推导，才能换来内核的通过签章。
         </p>
 
-        <div class="lab-section" id="kernelLab">
-          <div class="lab-presets">
-            <span>模拟内核检查场景：</span>
-            <button class="lab-btn is-active" type="button" data-kmode="valid">场景 1：完整严谨证明（真实通过）</button>
-            <button class="lab-btn" type="button" data-kmode="sorry">场景 2：试图偷懒跳过最难的一步</button>
-            <button class="lab-btn" type="button" data-kmode="axiom">场景 3：试图私自编造一条“未经证明的前提”</button>
-          </div>
-
-          <ol class="proof-steps" id="kernelSteps"></ol>
-          <p class="lab-verdict" id="kernelVerdict"></p>
-        </div>
-
+        <h3>最重要的一道界线：刚性规则与“开放纹理”</h3>
         <p>
-          正因为存在这套硬核防线，我们才能把“人工审稿”“传统测试”“纯大语言模型”与“大模型 + Lean 4 协同”放在同一张表里清晰对比：
+          听到这里，熟悉法学的读者往往会提出最关键的质疑：<em>“法律不是冷冰冰的数学题，司法裁判需要结合社会常情、公序良俗与个案衡平，形式化岂不是想用机器取代法官？”</em>
+        </p>
+        <p>
+          恰恰相反。现代法哲学家哈特（H. L. A. Hart）早年提出了著名的<strong>“开放纹理（Open Texture）”</strong>理论：任何一部成熟法典都同时包含两类性质截然不同的规范。<strong>形式化的第一条纪律，就是严格区分这两类条款，绝不越俎代庖：</strong>
         </p>
 
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>方法</th>
-                <th>能覆盖多少情形</th>
-                <th>是否可能“一本正经算错”</th>
-                <th>适用定位</th>
+                <th>规范类型</th>
+                <th>典型条文特征</th>
+                <th>LEAN-CHINA-LAW 的处理原则</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>人工阅读与抽算</strong></td>
-                <td>有限若干个典型例子</td>
-                <td>容易遗漏极端边界与长链条组合</td>
-                <td>把握立法精神、价值判断与生活情理</td>
+                <td><strong>刚性规则内核</strong></td>
+                <td>比例、上限、税率表、起算时效、法定继承顺位、条文间交叉引用、总份额守恒</td>
+                <td>逐字建立无歧义的 Lean 数学与逻辑模型，穷举所有边界并证明正面性质或暴露漏洞。</td>
               </tr>
               <tr>
-                <td><strong>传统软件测试</strong></td>
-                <td>预设或随机的有限样本</td>
-                <td>未命中的 1 元临界点可能直接漏过</td>
-                <td>常规工程回归测试</td>
-              </tr>
-              <tr>
-                <td><strong>纯大语言模型</strong></td>
-                <td>广度大、理解语境快</td>
-                <td>存在概率幻觉，复杂税率与递归易算错</td>
-                <td>初筛线索、起草说明与通俗解读</td>
-              </tr>
-              <tr>
-                <td><strong>大语言模型 + Lean 4 内核</strong></td>
-                <td><strong>所有合法输入（无穷情形全覆盖）</strong></td>
-                <td><strong>数学内核把关，无法靠概率蒙混过关</strong></td>
-                <td><strong>立法草案事前压力测试与零幻觉法律底座</strong></td>
+                <td><strong>开放纹理裁量区</strong></td>
+                <td>“情节严重”“合理期限”“显失公平”“可以酌情”“其他情形”等价值判断词汇</td>
+                <td>在规范骨架中显式标记为 <code>isOpenTexture := true</code>，诚实保留给人类法官与立法机关，绝不编造黑盒量化公式。</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <p>
+          在第一期覆盖的 284 条官方条文中，我们正是据此将 <strong>85 条（29.9%）</strong>包含弹性裁量词汇的条文诚实划为人工判断保留区；而把数学证明的全部火力，精准集中在那些白纸黑字写死、本应毫厘不差的刚性逻辑与算式之上。
+        </p>
       </section>
 
-      <!-- Section 5 -->
-      <section id="future">
-        <h2>五、为什么“Lean + 中国法律”拥有广阔的前景？</h2>
+      <!-- Section 3: Architecture and Design of LEAN-CHINA-LAW -->
+      <section id="how-it-works">
+        <h2>三、如何对一部中国法律做形式化：LEAN-CHINA-LAW 的四层设计原理</h2>
         <p>
-          长期以来，形式化证明门槛高昂、编写耗时，过去主要服务于顶尖纯数学与航天芯片领域。但今天，两个历史性变化正在同时交汇：一方面，新一代人工智能极大降低了将自然语言法规转译为形式化模型的编写门槛；另一方面，<strong>AI 写的每一行法律推理都必须交由 Lean 4 数学内核从零复核</strong>——AI 负责提速，Lean 负责守住 100% 确定性的底线。
+          把中国现行成文法搬进 Lean 4，远不是“随手写几个计算公式脚本”那么简单。如果底层的法律文本被人改过字、或者模型用浮点数算出了舍入误差、或者证明里偷偷藏了一句跳过检查的 <code>sorry</code>，所有结论都会失去公信力。因此，LEAN-CHINA-LAW 从第一天起就按<strong>“四层防篡改与零信任架构”</strong>设计。点击下方任意一层，可展开查看具体工程原理：
+        </p>
+
+        <!-- Interactive 4-Layer Architecture Stack -->
+        <div class="arch-list" id="archList">
+          <div class="arch-item is-open">
+            <button class="arch-trigger" type="button" aria-expanded="true">
+              <span class="arch-num">01</span>
+              <span class="arch-name">
+                权威语料与防篡改锚定层（Verbatim Corpus &amp; SHA-256）
+                <span class="arch-sub">一切推演都锚定在国家法律法规数据库的一字不差原文之上</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail">
+              <p>
+                所有法律、行政法规与司法解释原文均直接收录自国家法律法规数据库，原样存放在 <code>corpus/</code> 目录中，并为每一部文本锁定 <strong>SHA-256 密码学哈希指纹</strong>。验证流水线的第一关就是核对这组指纹——即便有人只改动了一个标点、漏掉了一个“不”字，构建就会在启动前直接报错中断，彻底杜绝“为了方便证明而悄悄篡改法条”的可能。
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-item">
+            <button class="arch-trigger" type="button" aria-expanded="false">
+              <span class="arch-num">02</span>
+              <span class="arch-name">
+                规范骨架与全网引用验证层（Skeleton Layer）
+                <span class="arch-sub">把“编—章—节—条—款—项”与跨条文引用变成机器可检的结构体</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail" hidden>
+              <p>
+                在研究具体公式之前，生成管线先将整部法规逐条解析为强类型 Lean 骨架数据：记录每条的编号、款项数、开放纹理标记，以及所有“依照本法第 X 条”式的体内交叉引用。随后由 Lean 4 内核自动证明两项结构定理：第一，<strong>全部 284 条编号严格连续无缺漏</strong>；第二，<strong>全部 90 处体内交叉引用全部指向真实有效的现行条文</strong>（同时自动识别出指向《民法典》总则编第 48 条的 1 处跨编外部引用）。
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-item">
+            <button class="arch-trigger" type="button" aria-expanded="false">
+              <span class="arch-num">03</span>
+              <span class="arch-name">
+                精确算术语义与双向验证层（Exact Semantics &amp; Pre-Flight Proofs）
+                <span class="arch-sub">禁用浮点数，纯整数“分”与精确分数建模；既证漏洞，更证守恒与修法补丁</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail" hidden>
+              <p>
+                普通程序常用的浮点数（<code>Float</code>）存在二进制舍入误差，而在法律上差一分钱就可能跨过法定门槛。因此 LEAN-CHINA-LAW <strong>全面禁用浮点数</strong>：所有工资、补偿与税额统一以<strong>精确整数“分”（<code>Nat</code>）</strong>建模；继承编则自研了精确分数类型 <code>Frac</code>，用分子分母整除守恒证明“无论家谱多深、多少代孙辈代位、是否预留胎儿份额，所有人分得比例之和永远严格等于 <code>1/1</code>”。
+              </p>
+              <p>
+                每一项语义模块都执行<strong>双向检验</strong>：在现行法严谨的地方证明正面不变量（如个税综合所得常规税率表全域零断崖）；在现行法存在缺陷的地方构造确定反例；并为每一条修法建议草案编写对应的补丁函数，<strong>提前用数学证明“修完之后，断崖与死锁对所有合法输入彻底消失”</strong>。
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-item">
+            <button class="arch-trigger" type="button" aria-expanded="false">
+              <span class="arch-num">04</span>
+              <span class="arch-name">
+                零外部依赖与零信任公理审计层（Zero-Trust Kernel Audit）
+                <span class="arch-sub">纯 Lean 4.36.0、零 Mathlib 依赖、零 sorry、公开审计全部 91 条定理</span>
+              </span>
+              <span class="arch-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="arch-detail" hidden>
+              <p>
+                为了把“需要信任的代码量”压缩到极致，整个项目<strong>不依赖任何庞大的第三方数学库（零 Mathlib）</strong>，完全基于 Lean 4.36.0 标准库从零构建，任何人几秒内即可在本地独立编译复验。验证脚本 <code>scripts/verify.py</code> 会自动扫描全部 Lean 源码，确保不存在任何 <code>sorry</code>、<code>admit</code> 或自定义 <code>axiom</code>，并对全部 <strong>91 条公开定理</strong>逐一执行 <code>#print axioms</code>，强制所有证明仅依赖 Lean 语言最底层的三条标准数学公理（<code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Clause-to-Lean Workbench -->
+      <section id="clause-workbench">
+        <h2>四、一条中国法条是如何走进 Lean 4 的？</h2>
+        <p>
+          抽象谈完架构，让我们亲眼看一遍“把自然语言法条转译为 Lean 4 代码”的真实过程。下方工作台收录了三类最具代表性的中国法条——<strong>刚性算式型</strong>、<strong>逻辑顺位型</strong>与<strong>开放纹理型</strong>。切换顶部标签，并点击左侧带有下划线的法条关键词，右侧对应的 Lean 4 形式化语句会同步高亮并解释设计用意：
+        </p>
+
+        <!-- Exhibit 2: Statute <-> Lean Synchronized Workbench -->
+        <div class="exhibit" id="workbenchExhibit">
+          <div class="exhibit-head">
+            <h3 class="exhibit-title">演示二：成文法原文 ⇄ Lean 4 形式化建模同步拆解台</h3>
+            <p class="exhibit-note">点击左侧带下划线的法条短语，查看它如何精确映射到右侧 Lean 定义与证明目标</p>
+          </div>
+
+          <div class="exhibit-tabs" role="tablist" aria-label="选择法条类型样本">
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="true" data-wb="formula">刚性算式（劳动法第47条）</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-wb="logic">逻辑顺位（民法典第1121条）</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-wb="open">开放纹理（弹性裁量留白）</button>
+          </div>
+
+          <div class="workbench" id="workbenchBody"></div>
+        </div>
+      </section>
+
+      <!-- Section 5: Why the Kernel Cannot Be Fooled -->
+      <section id="kernel-trust">
+        <h2>五、为什么 Lean 的结论绝不会被“糊弄过去”？</h2>
+        <p>
+          读到这里，很多人会问：<em>“既然代码也是人（或者 AI）写的，怎么保证你们的证明没有偷偷放水、跳步或者编造前提？”</em>
         </p>
         <p>
-          这意味着，为整个中国法律体系建设一套公开、严密、可持续演进的形式化底座，在历史上第一次从“遥远的构想”变成了<strong>可以脚踏实地一步步建成的现实工程</strong>。它不仅能在法律生效前帮立法机关拦截断崖与死锁，更将为未来的智慧司法、普惠法律咨询与企业合规提供坚不可摧的确定性内核。
+          这正是交互式定理证明器最迷人的设计——<strong>德布鲁因准则（de Bruijn Criterion）</strong>：不管证明过程是谁写的、花了多长时间、有没有用 AI 帮忙搜索，最后都必须把整份推导提交给一个极小、独立、冷酷无情的<strong>核心类型检查器（Kernel）</strong>逐行重算。核心检查器不关心作者头衔，只看每一步是否严丝合缝。切换下方三种提交情形，观察内核的实时裁决：
+        </p>
+
+        <!-- Exhibit 3: Kernel Gatekeeper Simulation -->
+        <div class="exhibit" id="kernelExhibit">
+          <div class="exhibit-head">
+            <h3 class="exhibit-title">演示三：Lean 4 内核与公理审计器如何拦截“蒙混过关”</h3>
+            <p class="exhibit-note">切换三种不同的证明提交，查看四道自动校验关卡的执行结果</p>
+          </div>
+
+          <div class="exhibit-tabs" role="tablist" aria-label="选择提交给内核的证明">
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="true" data-kernel="sorry">塞入 sorry 跳过难证边界</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-kernel="false-claim">硬证有漏洞的现行法条</button>
+            <button class="exhibit-tab" type="button" role="tab" aria-selected="false" data-kernel="clean-proof">完整推导与公理审计</button>
+          </div>
+
+          <ol class="kernel-rows" id="kernelRows"></ol>
+          <p class="exhibit-verdict" id="kernelVerdict"></p>
+        </div>
+      </section>
+
+      <!-- Section 6: Necessity and Grand Vision -->
+      <section id="why-now">
+        <h2>六、为什么是今天：大模型 × Lean 4 的历史交汇与伟大前景</h2>
+        <p>
+          把法律翻译成数理逻辑，并不是今天才有的想法——早在十七世纪，莱布尼茨就曾梦想过用普遍演算消除法律歧义。但过去三百年间，这件事始终停留在小规模学术实验里，根本原因只有一个：<strong>纯手工形式化一整套国家法典的人力成本实在太高了</strong>。
         </p>
         <p>
-          如果您想继续了解我们已经做出的具体成果与未来蓝图，推荐阅读：
-          <a href="../public/phase-1.html">第一期公众报告</a>、
-          <a href="../research/phase-1.html">第一期研究报告</a>、
-          <a href="roadmap.html">演进路线图</a>，或直接前往
-          <a href="contributing.html">参与共建与线索提交指南</a>加入我们。
+          <strong>直到今天，这个持续了三百年的瓶颈被彻底打破了。</strong>2026 年底 Levent Alpöge 与 Claude 依托 Lean 4 攻克黎曼猜想并推进 abc 猜想形式化的实践已经证明：当大语言模型的海量推理探索与 Lean 4 内核的绝对确定性结合在一起时，人类与 AI 协同驾驭超大规模逻辑体系的能力发生了质的飞跃。在法律领域，这一历史交汇同样清晰：
         </p>
+        <ul>
+          <li><strong>大语言模型擅长“规模化翻译与证明搜索”，但天生带有概率幻觉</strong>——它能在几分钟内把几十条汉语法规草拟成 Lean 代码并尝试寻找反例，却不能让人盲目相信它的口头结论。</li>
+          <li><strong>Lean 4 内核擅长“零幻觉绝对裁决”，但自己不会读自然语言</strong>——只要大模型草拟的证明有一处跳步或算错，内核会立刻给出精准报错，把模型逼回正确轨道。</li>
+          <li><strong>法学研究者与公众守住“原文忠实度与价值边界”</strong>——确保形式化模型忠于中国成文法的立法原意，把该交由法官衡平的开放纹理清清楚楚地留在机器之外。</li>
+        </ul>
+
+        <blockquote>
+          <p>
+            大模型负责把成文法形式化的效率提升两个数量级，人类法学专家守住条文语义与价值尺度，Lean 4 内核则以绝对的数学确定性兜底把关。这三股力量的结合，首次让“为中国完整成文法体系建立机器可验证的逻辑底座”从理想变成了一项清晰可落地的开源工程。
+          </p>
+        </blockquote>
+
+        <p>
+          当这套开源基础设施从第一期 6 部文本（284 条），一步步成长为覆盖《民法典》全 7 编（1,260 条）、《公司法》《企业破产法》《刑法》乃至更广阔中国现行法律体系的公共基建时，它带来的改变将是深远而具体的：
+        </p>
+
+        <ol>
+          <li>
+            <strong>为国家立法装上“事前风洞实验室”（Legislative Pre-Flight）</strong>：桥梁动工前有力学仿真，芯片流片前有电路形式化验证。未来每一部法律修正案和司法解释在公开征求意见阶段，都可以先在公开的形式化模型里完成全边界压力测试，将“多赚一元反亏数十万”或“孤寡夫妻同时遇难逻辑死锁”这类隐蔽失误彻底拦截在正式生效之前。
+          </li>
+          <li>
+            <strong>终结法律 AI 幻觉的确定性脊梁</strong>：未来每个普通人都会通过 AI 助手咨询合同、赔偿、税务、房产与继承问题。单靠大模型“凭感觉猜数字”的时代注定危险；只有当法律 AI 在底层调用经 Lean 4 严格证明的确定性规则引擎时，它才能为十四亿人给出<strong>零算术误差、每一步都可追溯到国家正式法条与数学证明</strong>的可信回答。
+          </li>
+          <li>
+            <strong>打通中国成文法体系的全网逻辑体检仪</strong>：法律不是孤立的散页，而是互相援引的庞大网络。随着更多法典接入同一套 Lean 骨架，任何一部法律修订时，系统都能瞬间排查全网所有受影响的交叉引用、跨法冲突与沉睡条款。
+          </li>
+          <li>
+            <strong>人人可参与、机器可裁决的开放法治公共品</strong>：在传统研究中，跨学科协作极难达成共识；而在 LEAN-CHINA-LAW 里，Lean 内核就是客观透明的裁判。法学院师生可以提交条文线索与法学复核，执业律师与财税从业者可以反馈实务边界，普通读者甚至可以借助身边的 AI 助手协助补齐一部新法规的形式化草案——只要原文核对无误、内核编译通过，每一份贡献都将永久沉淀为公开透明的社会公共基础设施。
+          </li>
+        </ol>
+
+        <div class="editorial-note">
+          <p>
+            <strong>继续探索这套工程已经交出的第一份答卷：</strong>前往阅读<a href="../public/phase-1.html">《第一期公众报告》</a>，看这套方法如何在三部民生法律中发现 11 项关键边界并验证修法方案；查阅<a href="../research/phase-1.html">《第一期研究报告》</a>获取全部 91 条定理与修法草案对照；查看<a href="roadmap.html">《演进路线图》</a>了解从 284 条走向完整法律体系的四阶段蓝图；或进入<a href="contributing.html">《参与共建指南》</a>，留下你关注的下一部法规或法条线索。
+          </p>
+        </div>
       </section>
     </article>
   </main>
@@ -330,347 +374,318 @@
         <a href="../index.html">门户首页</a>
         <a href="../public/phase-1.html">第一期公众报告</a>
         <a href="../research/phase-1.html">第一期研究报告</a>
+        <a href="roadmap.html">演进路线</a>
+        <a href="contributing.html">参与共建</a>
         <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
     </div>
   </footer>
 
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=20261209c"></script>
   <script>
     (function () {
-      function fmtYuan(num, decimals) {
-        return num.toLocaleString("zh-CN", {
-          minimumFractionDigits: decimals,
-          maximumFractionDigits: decimals
-        }) + " 元";
+      "use strict";
+
+      /* ================================================================
+         Exhibit 1: Sampling Tests vs Universal Proof (Pure Editorial SVG)
+         ================================================================ */
+      var pvtSvg = document.getElementById("pvtSvg");
+      var pvtCoverage = document.getElementById("pvtCoverage");
+      var pvtStatus = document.getElementById("pvtStatus");
+      var pvtCatch = document.getElementById("pvtCatch");
+      var pvtVerdict = document.getElementById("pvtVerdict");
+      var pvtTabs = document.querySelectorAll("[data-pvt]");
+
+      function renderPvt(mode) {
+        var W = 700, H = 220;
+        var xL = 56, xR = 668, yT = 26, yB = 180;
+        var xCliff = 374; // represents threshold 3A
+        var yBefore = 46; // high plateau right before cliff
+        var yAfter = 122; // sharp drop right after cliff
+
+        var s = [];
+        s.push('<rect x="' + xL + '" y="' + yT + '" width="' + (xR - xL) + '" height="' + (yB - yT) + '" fill="none" stroke="var(--border)" stroke-width="1"/>');
+        // subtle grid hairlines
+        s.push('<line x1="' + xL + '" y1="' + yBefore + '" x2="' + xR + '" y2="' + yBefore + '" stroke="var(--border)" stroke-dasharray="3 4"/>');
+        s.push('<line x1="' + xL + '" y1="' + yAfter + '" x2="' + xR + '" y2="' + yAfter + '" stroke="var(--border)" stroke-dasharray="3 4"/>');
+        // axes labels
+        s.push('<text x="' + (xL - 8) + '" y="' + (yBefore + 4) + '" text-anchor="end" font-size="11.5" fill="var(--ink-muted)" font-family="var(--font-serif)">高补偿</text>');
+        s.push('<text x="' + (xL - 8) + '" y="' + (yAfter + 4) + '" text-anchor="end" font-size="11.5" fill="var(--ink-muted)" font-family="var(--font-serif)">跌落值</text>');
+        s.push('<text x="' + xL + '" y="' + (yB + 22) + '" font-size="12" fill="var(--ink-muted)" font-family="var(--font-serif)">输入定义域（如月工资 / 年终奖连续区间）</text>');
+        s.push('<text x="' + xCliff + '" y="' + (yB + 22) + '" text-anchor="middle" font-size="12" fill="var(--gold)" font-family="var(--font-serif)">法定临界门槛</text>');
+
+        // true underlying curve (faint in sampling modes, bold in proof mode)
+        var curveOpacity = mode === "lean-proof" ? "1" : "0.28";
+        s.push('<path d="M ' + xL + ' 152 L ' + xCliff + ' ' + yBefore + '" fill="none" stroke="var(--accent)" stroke-width="2" opacity="' + curveOpacity + '"/>');
+        s.push('<path d="M ' + (xCliff + 2) + ' ' + yAfter + ' L ' + xR + ' ' + yAfter + '" fill="none" stroke="var(--crimson)" stroke-width="2" opacity="' + curveOpacity + '"/>');
+
+        if (mode === "sample50") {
+          // 14 evenly spaced visible sample dots that look monotonically fine inside their regions, skipping the exact +1 jump comparison
+          var pts = [78, 114, 152, 194, 236, 278, 320, 430, 476, 520, 566, 610, 650];
+          for (var i = 0; i < pts.length; i++) {
+            var px = pts[i];
+            var py = px <= xCliff ? (152 - ((px - xL) / (xCliff - xL)) * (152 - yBefore)) : yAfter;
+            s.push('<circle cx="' + px + '" cy="' + py.toFixed(1) + '" r="4" fill="var(--teal)"/>');
+          }
+          s.push('<rect x="' + (xCliff - 26) + '" y="' + (yT + 4) + '" width="52" height="' + (yB - yT - 8) + '" fill="var(--gold)" opacity="0.10"/>');
+          s.push('<text x="' + xCliff + '" y="' + (yT + 20) + '" text-anchor="middle" font-size="11.5" fill="var(--gold)" font-family="var(--font-serif)">未抽中缝隙</text>');
+
+          pvtCoverage.textContent = "50 个离散点";
+          pvtCoverage.className = "exhibit-metric-value";
+          pvtStatus.textContent = "50 / 50 全部通过";
+          pvtStatus.className = "exhibit-metric-value is-safe";
+          pvtCatch.textContent = "漏检临界断崖";
+          pvtCatch.className = "exhibit-metric-value is-alert";
+          pvtVerdict.className = "exhibit-verdict is-alert";
+          pvtVerdict.innerHTML = "<strong>测试的局限：</strong>常规人工验算或单元测试往往只挑“1 万、2 万、3 万、5 万”等整数样例，每一组单独算出来似乎都合乎条文字面，却极易错过“30,000 与 30,001”紧挨着对比时才会显现的悬崖。";
+        } else if (mode === "grid500") {
+          for (var gx = xL + 12; gx <= xR - 12; gx += 18) {
+            if (Math.abs(gx - xCliff) < 11) continue; // still misses exact +1 pair
+            var gy = gx <= xCliff ? (152 - ((gx - xL) / (xCliff - xL)) * (152 - yBefore)) : yAfter;
+            s.push('<circle cx="' + gx + '" cy="' + gy.toFixed(1) + '" r="2.7" fill="var(--teal)" opacity="0.88"/>');
+          }
+          s.push('<line x1="' + xCliff + '" y1="' + yT + '" x2="' + xCliff + '" y2="' + yB + '" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 3"/>');
+          s.push('<text x="' + (xCliff + 10) + '" y="' + (yT + 20) + '" font-size="11.5" fill="var(--gold)" font-family="var(--font-serif)">若步长未踩中“恰好 +1 元”，盲区仍在</text>');
+
+          pvtCoverage.textContent = "500 个网格点";
+          pvtCoverage.className = "exhibit-metric-value";
+          pvtStatus.textContent = "500 / 500 全部通过";
+          pvtStatus.className = "exhibit-metric-value is-safe";
+          pvtCatch.textContent = "无法给出绝对保证";
+          pvtCatch.className = "exhibit-metric-value is-gold";
+          pvtVerdict.className = "exhibit-verdict";
+          pvtVerdict.innerHTML = "<strong>计算机科学大师迪杰斯特拉（Edsger Dijkstra）的名言：</strong>“测试只能证明错误的存在，却永远无法证明错误不存在。”对于涉及不同城市社平工资、不同工龄、不同家谱深度的组合空间，枚举永远穷举不完。";
+        } else {
+          // Universal proof decomposition: shaded full domain + exact counterexample lock
+          s.push('<rect x="' + xL + '" y="' + yT + '" width="' + (xCliff - xL) + '" height="' + (yB - yT) + '" fill="var(--accent)" opacity="0.06"/>');
+          s.push('<rect x="' + (xCliff + 2) + '" y="' + yT + '" width="' + (xR - xCliff - 2) + '" height="' + (yB - yT) + '" fill="var(--crimson)" opacity="0.06"/>');
+          s.push('<line x1="' + xCliff + '" y1="' + yBefore + '" x2="' + xCliff + '" y2="' + yAfter + '" stroke="var(--crimson)" stroke-width="2.2" stroke-dasharray="4 3"/>');
+          s.push('<circle cx="' + xCliff + '" cy="' + yBefore + '" r="5" fill="var(--accent)"/>');
+          s.push('<circle cx="' + (xCliff + 2) + '" cy="' + yAfter + '" r="5" fill="var(--crimson)"/>');
+          s.push('<text x="' + (xL + 16) + '" y="' + (yT + 22) + '" font-size="12" fill="var(--accent)" font-family="var(--font-serif)">区间 I（w ≤ 3A）：证明单调递增</text>');
+          s.push('<text x="' + (xCliff + 16) + '" y="' + (yT + 22) + '" font-size="12" fill="var(--crimson)" font-family="var(--font-serif)">边界拼合处（3A → 3A+1）：内核锁定反例</text>');
+          s.push('<text x="' + (xCliff + 14) + '" y="' + ((yBefore + yAfter) / 2 + 4) + '" font-size="12.5" font-weight="600" fill="var(--crimson)" font-family="var(--font-serif)">反例构造：∀ A, N &gt; 12 均触发断崖</text>');
+
+          pvtCoverage.textContent = "无穷定义域（∀ x）";
+          pvtCoverage.className = "exhibit-metric-value is-safe";
+          pvtStatus.textContent = "内核驳回并定位反例";
+          pvtStatus.className = "exhibit-metric-value is-alert";
+          pvtCatch.textContent = "100% 必然捕获";
+          pvtCatch.className = "exhibit-metric-value is-safe";
+          pvtVerdict.className = "exhibit-verdict is-safe";
+          pvtVerdict.innerHTML = "<strong>Lean 4 的本质优势：</strong>证明器把整个定义域按条件分支切成无遗漏的逻辑片区并检查接缝处。如果法条无懈可击（如个税综合所得税率表），它证成对任意收入永远单调；如果接缝处存在裂口，它必然停在裂口处并交出精确反例。";
+        }
+
+        pvtSvg.innerHTML = s.join("");
       }
 
-      /* ==============================================================
-         Lab 1: Labor Art. 47(2) & Year-End Bonus 6 Cliffs (Exact Math)
-         ============================================================== */
-      var tabs = document.querySelectorAll("#cliffLab .lab-tab");
-      var laborPanel = document.getElementById("laborPanel");
-      var taxPanel = document.getElementById("taxPanel");
-
-      tabs.forEach(function (tab) {
+      pvtTabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          var mode = tab.getAttribute("data-mode");
-          tabs.forEach(function (t) {
-            t.setAttribute("aria-selected", t === tab ? "true" : "false");
-          });
-          laborPanel.hidden = mode !== "labor";
-          taxPanel.hidden = mode !== "tax";
+          pvtTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          renderPvt(tab.getAttribute("data-pvt"));
         });
       });
 
-      var wageRange = document.getElementById("wageRange");
-      var yearsRange = document.getElementById("yearsRange");
-      var wageOut = document.getElementById("wageOut");
-      var yearsOut = document.getElementById("yearsOut");
-      var laborCurVal = document.getElementById("laborCurVal");
-      var laborCurDesc = document.getElementById("laborCurDesc");
-      var laborFixVal = document.getElementById("laborFixVal");
-      var laborFixDesc = document.getElementById("laborFixDesc");
-      var laborVerdict = document.getElementById("laborVerdict");
-      var laborLiveSvg = document.getElementById("laborLiveSvg");
+      /* ================================================================
+         Exhibit 2: Statute <-> Lean Synchronized Workbench
+         ================================================================ */
+      var wbBody = document.getElementById("workbenchBody");
+      var wbTabs = document.querySelectorAll("[data-wb]");
 
-      function calcLaborCurrent(wage, years, avg) {
-        var cap = 3 * avg;
-        if (wage > cap) {
-          return cap * Math.min(years, 12);
-        }
-        return wage * years;
-      }
-
-      function renderLabor() {
-        var avg = 10000;
-        var cap = 30000;
-        var w = Number(wageRange.value);
-        var y = Number(yearsRange.value);
-        wageOut.textContent = fmtYuan(w, 0);
-        yearsOut.textContent = y + " 年";
-
-        var cur = calcLaborCurrent(w, y, avg);
-        var fixA = Math.min(w, cap) * y;
-        var fixB = Math.min(Math.min(w, cap) * y, 36 * avg);
-        var atCap = cap * y;
-
-        laborCurVal.textContent = fmtYuan(cur, 0);
-        laborCurVal.className = "lab-col-value " + (w > cap && y > 12 ? "is-loss" : "");
-        laborCurDesc.textContent =
-          (w > cap ? "超过 3 倍社平，触发双封顶（基数 3 万 × 最多 " + Math.min(y, 12) + " 年）；" : "未超 3 倍社平（实发月薪 × " + y + " 年）；") +
-          "违法解除双倍赔偿（2N）为 " + fmtYuan(cur * 2, 0) + "。";
-
-        laborFixVal.textContent = fmtYuan(fixA, 0) + " / " + fmtYuan(fixB, 0);
-        laborFixDesc.textContent =
-          "方案 A（仅基数封顶）：" + fmtYuan(fixA, 0) + "；方案 B（统一 36 万元总额上限）：" + fmtYuan(fixB, 0) + "。";
-
-        if (w > cap && y > 12) {
-          var drop = atCap - cur;
-          laborVerdict.className = "lab-verdict is-alert";
-          laborVerdict.textContent =
-            "断崖触发：当前月薪比 30,000 元高出 " + (w - cap).toLocaleString("zh-CN") +
-            " 元，现行法经济补偿反而比月薪 30,000 元少拿 " + fmtYuan(drop, 0) +
-            "（违法辞退双倍赔偿少拿 " + fmtYuan(drop * 2, 0) + "）。两种修法方案均彻底消除此倒挂。";
-        } else if (y <= 12) {
-          laborVerdict.className = "lab-verdict is-ok";
-          laborVerdict.textContent =
-            "工龄不超过 12 年时，12 年封顶不会截断工龄，现行法此处尚未发生断崖（与 Lean 定理 severance_monotone_when_tenure_le_12y 一致）。把工龄拉到 13 年以上再试试！";
-        } else {
-          laborVerdict.className = "lab-verdict is-ok";
-          laborVerdict.textContent =
-            "当前月薪尚未超过 30,000 元门槛。只要向右多拨 1 元到 30,001 元，补偿金额将瞬间暴跌 " +
-            fmtYuan(atCap - cap * 12, 0) + "。";
-        }
-
-        // Live minimalist SVG curve
-        var maxVal = Math.max(atCap, 400000);
-        function sx(val) { return 58 + ((val - 15000) / (42000 - 15000)) * 590; }
-        function sy(val) { return 174 - (val / maxVal) * 144; }
-        var x15 = sx(15000), x30 = sx(30000), x42 = sx(42000);
-        var y15 = sy(15000 * y), y30 = sy(cap * y), yDrop = sy(cap * Math.min(y, 12));
-        var xCur = sx(w), yCur = sy(cur), yFixA = sy(fixA);
-        var bBreak = Math.min(cap, Math.floor((36 * avg) / y));
-        var xB = sx(Math.max(15000, bBreak)), yB = sy(Math.min(36 * avg, cap * y));
-
-        laborLiveSvg.innerHTML =
-          '<line x1="58" y1="174" x2="652" y2="174" stroke="#8C9AB5" stroke-width="1.2"/>' +
-          '<line x1="58" y1="24" x2="58" y2="174" stroke="#8C9AB5" stroke-width="1.2"/>' +
-          '<line x1="' + x30.toFixed(1) + '" y1="24" x2="' + x30.toFixed(1) + '" y2="174" stroke="#B49060" stroke-width="1.1" stroke-dasharray="4 4"/>' +
-          '<polyline points="' + x15.toFixed(1) + ',' + y15.toFixed(1) + ' ' + x30.toFixed(1) + ',' + y30.toFixed(1) + ' ' + x42.toFixed(1) + ',' + y30.toFixed(1) + '" fill="none" stroke="#1854C0" stroke-width="2.2" opacity="0.8"/>' +
-          '<polyline points="' + x15.toFixed(1) + ',' + sy(Math.min(15000 * y, 36 * avg)).toFixed(1) + ' ' + xB.toFixed(1) + ',' + yB.toFixed(1) + ' ' + x42.toFixed(1) + ',' + yB.toFixed(1) + '" fill="none" stroke="#1890B4" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.85"/>' +
-          '<polyline points="' + x15.toFixed(1) + ',' + y15.toFixed(1) + ' ' + x30.toFixed(1) + ',' + y30.toFixed(1) + '" fill="none" stroke="#B92844" stroke-width="2.6"/>' +
-          '<line x1="' + x30.toFixed(1) + '" y1="' + y30.toFixed(1) + '" x2="' + x30.toFixed(1) + '" y2="' + yDrop.toFixed(1) + '" stroke="#B92844" stroke-width="2.2" stroke-dasharray="3 2"/>' +
-          '<line x1="' + x30.toFixed(1) + '" y1="' + yDrop.toFixed(1) + '" x2="' + x42.toFixed(1) + '" y2="' + yDrop.toFixed(1) + '" stroke="#B92844" stroke-width="2.6"/>' +
-          '<circle cx="' + xCur.toFixed(1) + '" cy="' + yFixA.toFixed(1) + '" r="4.5" fill="#1854C0"/>' +
-          '<circle cx="' + xCur.toFixed(1) + '" cy="' + yCur.toFixed(1) + '" r="5.5" fill="#B92844" stroke="#FFFFFF" stroke-width="1.6"/>' +
-          '<text x="' + x30.toFixed(1) + '" y="196" text-anchor="middle" font-size="12.5" fill="#526188">30,000 元（三倍社平）</text>' +
-          '<text x="58" y="196" font-size="12" fill="#526188">1.5 万</text>' +
-          '<text x="648" y="196" text-anchor="end" font-size="12" fill="#526188">4.2 万</text>' +
-          '<text x="50" y="' + (y30 + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#1854C0">' + Math.round(atCap / 10000) + '万</text>' +
-          '<text x="50" y="' + (yDrop + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#B92844">' + Math.round((cap * Math.min(y, 12)) / 10000) + '万</text>';
-      }
-
-      wageRange.addEventListener("input", renderLabor);
-      yearsRange.addEventListener("input", renderLabor);
-      document.querySelectorAll("[data-labor-wage]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          wageRange.value = btn.getAttribute("data-labor-wage");
-          yearsRange.value = btn.getAttribute("data-labor-years");
-          renderLabor();
-        });
-      });
-      renderLabor();
-
-      // Exact integer-fen tax table matching CnLaw/Semantics/IncomeTax.lean
-      var taxBase = 960000;
-      var taxOffsetRange = document.getElementById("taxOffsetRange");
-      var taxBonusOut = document.getElementById("taxBonusOut");
-      var taxStepOut = document.getElementById("taxStepOut");
-      var taxCurVal = document.getElementById("taxCurVal");
-      var taxCurDesc = document.getElementById("taxCurDesc");
-      var taxFixVal = document.getElementById("taxFixVal");
-      var taxFixDesc = document.getElementById("taxFixDesc");
-      var taxVerdict = document.getElementById("taxVerdict");
-
-      function bonusBracket(bonusFen) {
-        if (bonusFen <= 3600000) return { rate: 3, qdMonth: 0 };
-        if (bonusFen <= 14400000) return { rate: 10, qdMonth: 21000 };
-        if (bonusFen <= 30000000) return { rate: 20, qdMonth: 141000 };
-        if (bonusFen <= 42000000) return { rate: 25, qdMonth: 266000 };
-        if (bonusFen <= 66000000) return { rate: 30, qdMonth: 441000 };
-        if (bonusFen <= 96000000) return { rate: 35, qdMonth: 716000 };
-        return { rate: 45, qdMonth: 1516000 };
-      }
-
-      function bonusSeparateNetFen(bonusFen) {
-        var br = bonusBracket(bonusFen);
-        var tax = Math.floor((bonusFen * br.rate) / 100) - br.qdMonth;
-        return { net: bonusFen - tax, tax: tax, rate: br.rate, qd: br.qdMonth };
-      }
-
-      function bonusPatchedNetFen(bonusFen) {
-        var br = bonusBracket(bonusFen);
-        var tax = Math.floor((bonusFen * br.rate) / 100) - br.qdMonth * 12;
-        return { net: bonusFen - tax, tax: tax, rate: br.rate, qd: br.qdMonth * 12 };
-      }
-
-      function renderTax() {
-        var off = Number(taxOffsetRange.value);
-        var bonusYuan = taxBase + off;
-        var bonusFen = bonusYuan * 100;
-        var baseFen = taxBase * 100;
-
-        taxBonusOut.textContent = fmtYuan(bonusYuan, 0);
-        taxStepOut.textContent = (off >= 0 ? "+" : "") + off + " 元";
-
-        var cur = bonusSeparateNetFen(bonusFen);
-        var curBase = bonusSeparateNetFen(baseFen);
-        var fix = bonusPatchedNetFen(bonusFen);
-        var fixBase = bonusPatchedNetFen(baseFen);
-
-        taxCurVal.textContent = fmtYuan(cur.net / 100, 2);
-        taxCurVal.className = "lab-col-value " + (cur.net < curBase.net ? "is-loss" : "");
-        taxCurDesc.textContent =
-          "适用税率 " + cur.rate + "%，仅减 1 个月速算扣除数 " + fmtYuan(cur.qd / 100, 0) +
-          "，实缴个税 " + fmtYuan(cur.tax / 100, 2) + "。";
-
-        taxFixVal.textContent = fmtYuan(fix.net / 100, 2);
-        taxFixDesc.textContent =
-          "适用税率 " + fix.rate + "%，减去 12 个月速算扣除数 " + fmtYuan(fix.qd / 100, 0) +
-          "，实缴个税 " + fmtYuan(fix.tax / 100, 2) + "。";
-
-        if (cur.net < curBase.net) {
-          var diff = (curBase.net - cur.net) / 100;
-          taxVerdict.className = "lab-verdict is-alert";
-          taxVerdict.textContent =
-            "断崖触发：年终奖比 " + fmtYuan(taxBase, 0) + " 多发了 " + off + " 元，现行单独计税税后反而少拿 " +
-            fmtYuan(diff, 2) + "！而在 Lean 证明的年度速算扣除补丁下，税后稳定多拿 " +
-            fmtYuan((fix.net - fixBase.net) / 100, 2) + "。";
-        } else {
-          taxVerdict.className = "lab-verdict is-ok";
-          taxVerdict.textContent =
-            "尚未跨过 " + fmtYuan(taxBase, 0) + " 门槛。点击“多发一元（+1 元）”即可看到瞬间触发的断崖损失！";
-        }
-      }
-
-      document.querySelectorAll("[data-tax-base]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("[data-tax-base]").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          taxBase = Number(btn.getAttribute("data-tax-base"));
-          taxOffsetRange.value = "1";
-          renderTax();
-        });
-      });
-      taxOffsetRange.addEventListener("input", renderTax);
-      document.getElementById("taxAtZero").addEventListener("click", function () { taxOffsetRange.value = "0"; renderTax(); });
-      document.getElementById("taxAtOne").addEventListener("click", function () { taxOffsetRange.value = "1"; renderTax(); });
-      renderTax();
-
-      /* ==============================================================
-         Lab 2: Civil Code Art. 1121(2) Deadlock Explorer
-         ============================================================== */
-      var state = { aOther: false, bOther: false, sameGen: true };
-      var btnA = document.getElementById("toggleA");
-      var btnB = document.getElementById("toggleB");
-      var btnG = document.getElementById("toggleGen");
-      var dlCurVal = document.getElementById("dlCurVal");
-      var dlCurDesc = document.getElementById("dlCurDesc");
-      var dlFixVal = document.getElementById("dlFixVal");
-      var dlFixDesc = document.getElementById("dlFixDesc");
-      var dlVerdict = document.getElementById("dlVerdict");
-
-      function renderDeadlock() {
-        btnA.textContent = "甲有其他继承人：" + (state.aOther ? "有" : "无");
-        btnB.textContent = "乙有其他继承人：" + (state.bOther ? "有" : "无");
-        btnG.textContent = "两人辈份：" + (state.sameGen ? "同辈（如夫妻）" : "不同辈（甲为长辈）");
-        btnA.classList.toggle("is-active", !state.aOther);
-        btnB.classList.toggle("is-active", !state.bOther);
-
-        if (!state.aOther && !state.bOther) {
-          dlCurVal.textContent = "逻辑死锁（甲先死 ∧ 乙先死）";
-          dlCurVal.className = "lab-col-value is-loss";
-          dlCurDesc.textContent =
-            "后句“都有其他继承人”无法适用；机械套用前句“推定没有其他继承人的人先死亡”，会同时推出甲先于乙死亡且乙先于甲死亡，自相矛盾。";
-          dlFixVal.textContent = state.sameGen ? "推定同时死亡，互不继承" : "按辈份推定长辈甲先死亡（或采同时死亡方案）";
-          dlFixDesc.textContent =
-            "修法补丁显式补齐“均没有其他继承人”分支，Lean 4 已穷举全部组合并证明严格无矛盾、无遗漏。";
-          dlVerdict.className = "lab-verdict is-alert";
-          dlVerdict.textContent =
-            "正是这个组合暴露了现行法条的文本盲区（对应 Lean 定理 art1121_both_no_other_heirs_contradiction）。";
-        } else if (!state.aOther && state.bOther) {
-          dlCurVal.textContent = "推定甲先死亡";
-          dlCurVal.className = "lab-col-value is-safe";
-          dlCurDesc.textContent = "甲无其他继承人而乙有，推定甲先死，使甲的遗产转由乙继承后再由乙的其他亲属继承。";
-          dlFixVal.textContent = "推定甲先死亡";
-          dlFixDesc.textContent = "与现行法合理结果完全一致。";
-          dlVerdict.className = "lab-verdict is-ok";
-          dlVerdict.textContent = "此情形现行法与补丁一致。试着把甲、乙都切换成“无其他继承人”看看会发生什么！";
-        } else if (state.aOther && !state.bOther) {
-          dlCurVal.textContent = "推定乙先死亡";
-          dlCurVal.className = "lab-col-value is-safe";
-          dlCurDesc.textContent = "乙无其他继承人而甲有，推定乙先死，避免遗产无人继承。";
-          dlFixVal.textContent = "推定乙先死亡";
-          dlFixDesc.textContent = "与现行法合理结果完全一致。";
-          dlVerdict.className = "lab-verdict is-ok";
-          dlVerdict.textContent = "此情形现行法与补丁一致。试着把甲、乙都切换成“无其他继承人”看看会发生什么！";
-        } else {
-          var res = state.sameGen ? "推定同时死亡，互不继承" : "推定长辈甲先死亡";
-          dlCurVal.textContent = res;
-          dlCurVal.className = "lab-col-value is-safe";
-          dlCurDesc.textContent = "双方均有其他继承人，命中后句规则。";
-          dlFixVal.textContent = res;
-          dlFixDesc.textContent = "与现行法合理结果完全一致。";
-          dlVerdict.className = "lab-verdict is-ok";
-          dlVerdict.textContent = "此情形现行法覆盖完整。试着把甲、乙都切换成“无其他继承人”触发文本漏洞！";
-        }
-      }
-
-      btnA.addEventListener("click", function () { state.aOther = !state.aOther; renderDeadlock(); });
-      btnB.addEventListener("click", function () { state.bOther = !state.bOther; renderDeadlock(); });
-      btnG.addEventListener("click", function () { state.sameGen = !state.sameGen; renderDeadlock(); });
-      renderDeadlock();
-
-      /* ==============================================================
-         Lab 3: Lean Kernel Rejection Simulator
-         ============================================================== */
-      var kStepsEl = document.getElementById("kernelSteps");
-      var kVerdict = document.getElementById("kernelVerdict");
-      var scenarios = {
-        valid: {
-          steps: [
-            ["01", "核对官方语料数字指纹（SHA-256），确认法条原文零篡改", "通过", "is-pass"],
-            ["02", "以最小货币单位“分”定义修法补丁公式：min(w, 3A) × N", "通过", "is-pass"],
-            ["03", "由自然数单调性推导：对任意 w₁ ≤ w₂，必有 min(w₁, 3A) ≤ min(w₂, 3A)", "通过", "is-pass"],
-            ["04", "两边同乘工龄 N，证毕 severancePatchedFen(w₁) ≤ severancePatchedFen(w₂)", "通过", "is-pass"],
-            ["05", "AxiomAudit 审查公理依赖：仅使用标准逻辑公理，零 sorry、零自定义公理", "通过", "is-pass"]
+      var WB_DATA = {
+        formula: {
+          citation: "《中华人民共和国劳动合同法》第四十七条第二款",
+          clauses: [
+            { id: "c1", text: "劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，" },
+            { id: "c2", text: "向其支付经济补偿的标准按职工月平均工资三倍的数额支付，" },
+            { id: "c3", text: "向其支付经济补偿的年限最高不超过十二年。" }
           ],
-          verdict: "内核放行：该结论对无穷多个工资、社平与工龄组合在数学上必然成立，非抽样猜测。",
-          cls: "lab-verdict is-ok"
+          leanLines: [
+            { id: "c0", html: '<span class="lean-cm">-- 全部采用精确整数“分”（Nat），杜绝浮点数舍入误差</span>' },
+            { id: "c1", html: '<span class="lean-kw">def</span> severanceFen (wageFen avgFen halfYears : <span class="lean-ty">Nat</span>) : <span class="lean-ty">Nat</span> :=' },
+            { id: "c1", html: '  <span class="lean-kw">if</span> wageFen &gt; 3 * avgFen <span class="lean-kw">then</span>' },
+            { id: "c2", html: '    <span class="lean-kw">let</span> cappedBase := 3 * avgFen' },
+            { id: "c3", html: '    <span class="lean-kw">let</span> cappedHalfYears := min halfYears 24  <span class="lean-cm">-- 12 年 = 24 个半年</span>' },
+            { id: "c3", html: '    cappedBase * cappedHalfYears / 2' },
+            { id: "c0", html: '  <span class="lean-kw">else</span> wageFen * halfYears / 2' }
+          ],
+          notes: {
+            c1: "<strong>触发门槛精确编码：</strong>汉语里的“高于……三倍”对应严格不等号 <code>wageFen &gt; 3 * avgFen</code>。一分钱之差就会切换分支——这正是形式化能够瞬间锁定 30,000 元与 30,001 元临界断崖的原因。",
+            c2: "<strong>基数封顶：</strong>超过 3 倍社平时，计算基数被压平为 <code>3 * avgFen</code>。单独看这一条，补偿曲线本来只是温和地变成水平线，并不会向下跌落。",
+            c3: "<strong>年限封顶同时触发：</strong>由于 <code>cappedHalfYears := min halfYears 24</code> 只写在 <code>then</code> 分支内，工龄超过 12 年的劳动者一旦月薪跨过三倍门槛，年限上限会与基数上限瞬间叠加，导致函数失去单调性。"
+          }
         },
-        sorry: {
-          steps: [
-            ["01", "核对官方语料数字指纹（SHA-256），确认法条原文零篡改", "通过", "is-pass"],
-            ["02", "声明命题：某条修法草案在所有金额下均无断崖", "通过", "is-pass"],
-            ["03", "编写者遇到边界分支太复杂，偷偷填入占位词 sorry 跳过证明", "当场拦截", "is-reject"],
-            ["04", "AxiomAudit 检测到非法公理 sorryAx，自动化流水线直接红灯失败", "拒绝放行", "is-reject"]
+        logic: {
+          citation: "《中华人民共和国民法典》第一千一百二十一条第二款",
+          clauses: [
+            { id: "c1", text: "相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，" },
+            { id: "c2", text: "推定没有其他继承人的人先死亡。" },
+            { id: "c3", text: "都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。" }
           ],
-          verdict: "拦截成功：在 Lean 4 中，哪怕只跳过了百分之一行推理，整个仓库的自动化核验也会立刻报错，绝不允许“糊弄过关”。",
-          cls: "lab-verdict is-alert"
+          leanLines: [
+            { id: "c1", html: '<span class="lean-cm">-- 用布尔值刻画“甲、乙各自是否存在其他继承人”</span>' },
+            { id: "c2", html: '<span class="lean-kw">def</span> literalPriorFirst (aHasOther bHasOther : <span class="lean-ty">Bool</span>) : <span class="lean-ty">Bool</span> :=' },
+            { id: "c2", html: '  !aHasOther  <span class="lean-cm">-- 字面句：“没有其他继承人的人先死亡”</span>' },
+            { id: "c3", html: '<span class="lean-kw">def</span> coveredBySecondSentence (aHasOther bHasOther : <span class="lean-ty">Bool</span>) : <span class="lean-ty">Bool</span> :=' },
+            { id: "c3", html: '  aHasOther &amp;&amp; bHasOther  <span class="lean-cm">-- 仅覆盖 (true, true)，漏掉 (false, false)</span>' },
+            { id: "c2", html: '<span class="lean-kw">theorem</span> art1121_both_no_other_heirs_contradiction :' },
+            { id: "c2", html: '    literalPriorFirst false false = true ∧ literalPriorFirst false false = true' }
+          ],
+          notes: {
+            c1: "<strong>穷举真值表思维：</strong>两个布尔变量 <code>(aHasOther, bHasOther)</code> 天然共有 4 种组合：<code>(真,真)</code>、<code>(真,假)</code>、<code>(假,真)</code> 与 <code>(假,假)</code>。Lean 的模式匹配会强制检查所有 4 种情况是否都有唯一落点。",
+            c2: "<strong>对称死锁暴露：</strong>当甲、乙双方均无其他继承人即 <code>(false, false)</code> 时，把“推定没有其他继承人的人先死亡”对称套用在甲与乙身上，会同时推出“甲先死”与“乙先死”，在逻辑上互相矛盾。",
+            c3: "<strong>漏项一目了然：</strong>后一句明确以“都有其他继承人”开头，只覆盖了 <code>(true, true)</code>，恰好把 <code>(false, false)</code> 留成了空白。而在三人以上场景中，Lean 进一步证出“相互有继承关系”不具传递性。"
+          }
         },
-        axiom: {
-          steps: [
-            ["01", "核对官方语料数字指纹（SHA-256），确认法条原文零篡改", "通过", "is-pass"],
-            ["02", "编写者私自添加一条自定义假设：axiom assume_no_cliff : True", "当场拦截", "is-reject"],
-            ["03", "全量源码扫描 + 公理白名单检查拒绝任何超出标准数学公理的声明", "拒绝放行", "is-reject"]
+        open: {
+          citation: "《中华人民共和国劳动合同法》第三十九条 / 《民法典》第一千一百二十五条（节选示例）",
+          clauses: [
+            { id: "c1", text: "严重违反用人单位的规章制度的；严重失职，营私舞弊，给用人单位造成重大损害的……" },
+            { id: "c2", text: "对被继承人有其他重大虐待行为，情节严重的……" },
+            { id: "c3", text: "确有悔改表现，被继承人表示宽恕或者事后在遗嘱中将其列为继承人的，该继承人不丧失继承权。" }
           ],
-          verdict: "拦截成功：严禁任何“先假定结论再证明结论”的循环论证。本仓库全部 91 条定理均已通过零自定义公理审计。",
-          cls: "lab-verdict is-alert"
+          leanLines: [
+            { id: "c1", html: '<span class="lean-cm">-- 骨架层诚实标注开放纹理，绝不强行编造量化公式</span>' },
+            { id: "c1", html: '{ articleNo := 39,' },
+            { id: "c1", html: '  isOpenTexture := <span class="lean-kw">true</span>,' },
+            { id: "c2", html: '  openTextureKeywords := ["严重违反", "重大损害", "情节严重"],' },
+            { id: "c3", html: '  discretionNote := "由人民法院结合个案事实与生活常情裁量" }' }
+          ],
+          notes: {
+            c1: "<strong>克制是形式化的底线：</strong>“严重”“重大”属于典型的哈特式开放纹理，无法也不应被写死成固定数字。LEAN-CHINA-LAW 在骨架层显式标出这些关键词，防止机器越界替代司法裁量。",
+            c2: "<strong>284 条中的 85 条：</strong>第一期语料中共有 85 条（29.9%）被系统标记为开放纹理保留区，每一条都在研究报告的法条映射表中公开可查。",
+            c3: "<strong>刚性与弹性协同：</strong>哪怕在包含裁量条款的条文里，依然存在刚性逻辑骨架——例如第 1125 条中“杀害被继承人（绝对丧失）无法被宽恕”与“虐待遗弃（相对丧失）可因宽恕恢复”之间的层级优先关系，依然可以且已被 Lean 严格证明。"
+          }
         }
       };
 
-      function renderKernel(mode) {
-        var sc = scenarios[mode];
-        kStepsEl.innerHTML = sc.steps.map(function (st) {
-          return '<li class="proof-step">' +
-            '<span class="proof-step-idx">' + st[0] + '</span>' +
-            '<span>' + st[1] + '</span>' +
-            '<span class="proof-step-status ' + st[3] + '">' + st[2] + '</span>' +
-            '</li>';
-        }).join("");
-        kVerdict.className = sc.cls;
-        kVerdict.textContent = sc.verdict;
+      function renderWorkbench(key) {
+        var d = WB_DATA[key];
+        var activeId = "c1";
+
+        function draw() {
+          var leftHtml = d.clauses.map(function (c) {
+            var cls = "clause-link" + (c.id === activeId ? " is-active" : "");
+            return '<span class="' + cls + '" data-clause="' + c.id + '">' + c.text + '</span>';
+          }).join("");
+
+          var rightHtml = d.leanLines.map(function (l) {
+            var cls = "lean-line" + (l.id === activeId ? " is-active" : "");
+            return '<span class="' + cls + '">' + l.html + '</span>';
+          }).join("");
+
+          wbBody.innerHTML =
+            '<div>' +
+              '<div class="workbench-col-head">一、国家现行成文法原文（点击短语切换高亮）</div>' +
+              '<div class="statute-manuscript">' + leftHtml +
+                '<span class="statute-citation">出处：' + d.citation + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="workbench-col-head">二、对应的 Lean 4 形式化建模</div>' +
+              '<div class="lean-manuscript">' + rightHtml + '</div>' +
+            '</div>' +
+            '<div class="workbench-explain">' + d.notes[activeId] + '</div>';
+
+          wbBody.querySelectorAll("[data-clause]").forEach(function (el) {
+            el.addEventListener("click", function () {
+              activeId = el.getAttribute("data-clause");
+              draw();
+            });
+          });
+        }
+
+        draw();
       }
 
-      document.querySelectorAll("[data-kmode]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("[data-kmode]").forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          renderKernel(btn.getAttribute("data-kmode"));
+      wbTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          wbTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          renderWorkbench(tab.getAttribute("data-wb"));
         });
       });
-      renderKernel("valid");
+
+      /* ================================================================
+         Exhibit 3: Kernel Audit Gatekeeper
+         ================================================================ */
+      var kernelRows = document.getElementById("kernelRows");
+      var kernelVerdict = document.getElementById("kernelVerdict");
+      var kernelTabs = document.querySelectorAll("[data-kernel]");
+
+      var KERNEL_CASES = {
+        sorry: {
+          verdictCls: "exhibit-verdict is-alert",
+          verdict: "<strong>内核与审计拦截：</strong>在 Lean 中，<code>sorry</code> 相当于“先欠着不证”。哪怕只藏了一处，<code>scripts/verify.py</code> 的源码扫描与 <code>#print axioms</code> 公理审计都会立刻抓出 <code>sorryAx</code> 并令整个流水线失败——绝无浑水摸鱼的可能。",
+          steps: [
+            { idx: "01", text: "校验 6 部官方原文的 SHA-256 指纹，确认法条一字未改", status: "通过", cls: "is-pass" },
+            { idx: "02", text: "扫描全部 Lean 源码是否包含 sorry、admit 或自定义 axiom", status: "拒绝：检出 sorry", cls: "is-reject" },
+            { idx: "03", text: "对未闭环的定理调用 #print axioms 公理核验", status: "拒绝：依赖 sorryAx", cls: "is-reject" },
+            { idx: "04", text: "GitHub Actions 持续集成与网页发布门禁", status: "已阻断", cls: "is-skip", muted: true }
+          ]
+        },
+        "false-claim": {
+          verdictCls: "exhibit-verdict is-alert",
+          verdict: "<strong>为什么大模型幻觉骗不过 Lean：</strong>如果有人（或 AI）对着现行《劳动合同法》第 47 条第 2 款，硬要证明“月薪越高经济补偿绝不降低”，类型检查器会在跨越 3 倍社平线的分支上当场卡死——并清楚暴露剩余未证目标 <code>360,000 ≥ 600,000</code> 是永假命题。",
+          steps: [
+            { idx: "01", text: "校验官方语料哈希与无 sorry 源码规范", status: "通过", cls: "is-pass" },
+            { idx: "02", text: "展开分支一（月薪 ≤ 3 倍社平）：证明线性单调递增", status: "目标闭合", cls: "is-pass" },
+            { idx: "03", text: "展开分支二（跨越 3 倍社平，且工龄 &gt; 12 年）：需证 3A×12 ≥ 3A×N", status: "编译失败：矛盾", cls: "is-reject" },
+            { idx: "04", text: "生成可执行反例：A=10,000、N=20 时，30,001 元净损 240,000 元", status: "锁定漏洞", cls: "is-reject" }
+          ]
+        },
+        "clean-proof": {
+          verdictCls: "exhibit-verdict is-safe",
+          verdict: "<strong>全链路可独立复现的数学担保：</strong>LEAN-CHINA-LAW 第一期全部 91 条公开定理（包括漏洞反例、正面守恒性质与修法草案单调性补丁）均已如此通过零信任审计。任何人克隆仓库运行 <code>python scripts/verify.py</code>，都可在自己电脑上独立重验每一条结论。",
+          steps: [
+            { idx: "01", text: "6 部官方语料 SHA-256 指纹与 284 条骨架编号/90 处引用核验", status: "全部通过", cls: "is-pass" },
+            { idx: "02", text: "零 sorry / 零 admit / 零自定义公理源码审计", status: "全部通过", cls: "is-pass" },
+            { idx: "03", text: "按全部分支完成修法草案全域单调性证明（∀ w₁ ≤ w₂）", status: "内核签章", cls: "is-pass" },
+            { idx: "04", text: "#print axioms 逐一核查全部 91 条公开定理，公理集合 ⊆ {propext, Classical.choice, Quot.sound}", status: "审计干净", cls: "is-pass" }
+          ]
+        }
+      };
+
+      function renderKernel(key) {
+        var c = KERNEL_CASES[key];
+        kernelRows.innerHTML = c.steps.map(function (st) {
+          return '<li class="kernel-row' + (st.muted ? ' is-muted' : '') + '">' +
+            '<span class="kernel-idx">' + st.idx + '</span>' +
+            '<span>' + st.text + '</span>' +
+            '<span class="kernel-status ' + st.cls + '">' + st.status + '</span>' +
+          '</li>';
+        }).join("");
+        kernelVerdict.className = c.verdictCls;
+        kernelVerdict.innerHTML = c.verdict;
+      }
+
+      kernelTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          kernelTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+          renderKernel(tab.getAttribute("data-kernel"));
+        });
+      });
+
+      /* ================================================================
+         Interactive 4-Layer Architecture Accordion
+         ================================================================ */
+      document.querySelectorAll(".arch-item").forEach(function (item) {
+        var btn = item.querySelector(".arch-trigger");
+        var detail = item.querySelector(".arch-detail");
+        if (!btn || !detail) return;
+        btn.addEventListener("click", function () {
+          var isOpen = item.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (isOpen) {
+            detail.removeAttribute("hidden");
+          } else {
+            detail.setAttribute("hidden", "");
+          }
+        });
+      });
+
+      renderPvt("sample50");
+      renderWorkbench("formula");
+      renderKernel("sorry");
     })();
   </script>
 </body>

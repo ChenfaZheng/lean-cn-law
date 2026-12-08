@@ -1,6 +1,6 @@
-# Contributing to `lean-cn-law`
+# Contributing to LEAN-CHINA-LAW
 
-We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practitioners, engineers, and readers interested in public computational law to help build `lean-cn-law`.
+We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practitioners, engineers, and readers interested in public computational law to help build LEAN-CHINA-LAW.
 
 ---
 
