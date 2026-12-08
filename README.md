@@ -55,7 +55,7 @@
 - **推荐下一部纳入核验的法律**：通过[「新增法规提名模板」](.github/ISSUE_TEMPLATE/new-statute.md)提名下一批法规。
 
 ### 方式二：借助 AI 助手参与补充
-把下方括号里的内容换成您的想法，直接发给您的 AI 助手（如 Antigravity、Claude Code、Cursor 等）即可：
+把下方括号里的内容换成您的想法，直接发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek Harness、Claude Code 等）即可：
 
 ```text
 请帮我向开源项目 https://github.com/YinkaiYu/lean-cn-law 贡献以下内容：【填写想补充的法律法规、漏洞线索或修改意见】。请先拉取仓库并阅读其中的 AGENTS.md，按规范完成修改、核验并帮我提交贡献（PR）。

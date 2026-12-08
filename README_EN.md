@@ -29,7 +29,7 @@ Using pure formal theorem proving (Lean 4) across verbatim statutory texts sourc
 Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
 
 1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](.github/ISSUE_TEMPLATE/legal-loophole.md), [Legal Review Template](.github/ISSUE_TEMPLATE/legal-review.md), or [New Statute Proposal Template](.github/ISSUE_TEMPLATE/new-statute.md).
-2. **Contribute via an AI Assistant**: Replace the bracketed note below and send it to your AI assistant (e.g., Antigravity, Claude Code, Cursor, Codex):
+2. **Contribute via an AI Assistant**: Replace the bracketed note below and send it to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Cursor):
 
 ```text
 Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, loophole example, or review fix]. Please clone the repository, read its AGENTS.md first, follow its workflow and checks, and prepare a PR.
