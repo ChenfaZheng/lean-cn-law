@@ -61,6 +61,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--bg);
   color: var(--ink-body);
@@ -72,6 +73,37 @@ body {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   transition: background-color 0.38s var(--ease-silk), color 0.38s var(--ease-silk);
+}
+
+/* Delicate Neuvillette standing silhouette watermark on wide desktop margins */
+body::after {
+  content: "";
+  position: fixed;
+  right: 16px;
+  bottom: 0;
+  width: 210px;
+  height: 326px;
+  background: url("../figures/neuvillette-silhouette-light.png") right bottom / contain no-repeat;
+  opacity: 0.055;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.45s var(--ease-silk);
+}
+
+[data-theme="ousia"] body::after {
+  background-image: url("../figures/neuvillette-silhouette-dark.png");
+  opacity: 0.085;
+}
+
+main, .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1280px) {
+  body::after {
+    display: none;
+  }
 }
 
 /* Reading progress hairline (Neuvillette cobalt -> Hydro cyan -> court gold) */
@@ -319,15 +351,20 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-[data-theme="ousia"] .portal-hero::before {
+.portal-hero::before {
   content: "";
   position: absolute;
   inset: 0 -28px 0 -28px;
   background: url("../figures/neuvillette-crest.png") right center / cover no-repeat;
-  opacity: 0.16;
+  opacity: 0.075;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 75% 50%, #000 10%, transparent 78%);
-  mask-image: radial-gradient(ellipse 80% 90% at 75% 50%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 78% 50%, #000 8%, transparent 74%);
+  mask-image: radial-gradient(ellipse 78% 88% at 78% 50%, #000 8%, transparent 74%);
+  transition: opacity 0.45s var(--ease-silk);
+}
+
+[data-theme="ousia"] .portal-hero::before {
+  opacity: 0.22;
 }
 
 .portal-hero > * {
@@ -914,6 +951,15 @@ body {
 .site-footer {
   border-top: 1px solid var(--border);
   margin-top: 40px;
+}
+
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: url("../figures/neuvillette-crest.png") center / cover no-repeat;
+  opacity: 0.72;
 }
 
 .footer-inner {

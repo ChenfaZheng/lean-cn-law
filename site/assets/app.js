@@ -186,11 +186,27 @@
     var footer = document.querySelector(".site-footer");
     if (epigraphBtn && footer) {
       var epigraphText = epigraphBtn.querySelector(".epigraph-text");
-      var lines = [
-        "水之流转，法之衡平。",
-        "裁量归于人心，尺规归于明证。",
-        "公正如清泉，必经澄滤而后见底。",
-        "漫长幕帷之下，唯有确凿之理不移。"
+      var scenes = [
+        {
+          quote: "水之流转，法之衡平。",
+          img: "figures/easter-egg-desk.jpg",
+          alt: "审阅案卷插画"
+        },
+        {
+          quote: "裁量归于人心，尺规归于明证。",
+          img: "figures/easter-egg-reading.jpg",
+          alt: "静读典籍插画"
+        },
+        {
+          quote: "公正如清泉，必经澄滤而后见底。",
+          img: "figures/easter-egg-opera.jpg",
+          alt: "月夜歌剧院插画"
+        },
+        {
+          quote: "漫长幕帷之下，唯有确凿之理不移。",
+          img: "figures/easter-egg-desk.jpg",
+          alt: "审阅案卷插画"
+        }
       ];
       var idx = 0;
       var rootPrefix = epigraphBtn.getAttribute("data-root") || "";
@@ -200,10 +216,10 @@
       drawer.setAttribute("aria-hidden", "true");
       drawer.innerHTML =
         '<div class="fontaine-panel">' +
-        '  <img class="fontaine-art" src="' + rootPrefix + 'figures/easter-egg-reading.jpg" alt="审阅典籍插画" loading="lazy">' +
+        '  <img class="fontaine-art" id="fontaineArt" src="' + rootPrefix + scenes[0].img + '" alt="' + scenes[0].alt + '" loading="lazy">' +
         '  <div>' +
         '    <div class="fontaine-crest-strip" aria-hidden="true"></div>' +
-        '    <p class="fontaine-quote" id="fontaineQuote">“水之流转，法之衡平。”</p>' +
+        '    <p class="fontaine-quote" id="fontaineQuote">“' + scenes[0].quote + '”</p>' +
         '    <div class="fontaine-swatches">' +
         '      <span class="swatch-chip"><i class="swatch-dot" style="background:#181830"></i>礼服午夜蓝 #181830</span>' +
         '      <span class="swatch-chip"><i class="swatch-dot" style="background:#1854C0"></i>涌流宝蓝 #1854C0</span>' +
@@ -211,29 +227,35 @@
         '      <span class="swatch-chip"><i class="swatch-dot" style="background:#B49060"></i>审判庭鎏金 #B49060</span>' +
         '      <span class="swatch-chip"><i class="swatch-dot" style="background:#8A6B9E"></i>紫罗兰眸 #8A6B9E</span>' +
         '    </div>' +
-        '    <p class="fontaine-credit">全站配色取样自那维莱特官方立绘与名片「涌流」；页眉「芒 / 荒」昼夜切换与本彩蛋致敬《原神》那维莱特与芙宁娜（非商业致敬展示）。再次点击题记可切换格言。</p>' +
+        '    <p class="fontaine-credit">全站配色、右侧立绘剪影水印与页脚水纹花带取材自那维莱特官方素材；页眉「芒 / 荒」昼夜切换与本彩蛋致敬《原神》那维莱特与芙宁娜（非商业致敬展示）。再次点击题记可切换画片与格言。</p>' +
         '  </div>' +
         '</div>';
       footer.appendChild(drawer);
 
       var quoteEl = drawer.querySelector("#fontaineQuote");
+      var artEl = drawer.querySelector("#fontaineArt");
       epigraphBtn.addEventListener("click", function () {
         var wasOpen = drawer.classList.contains("is-open");
         if (!wasOpen) {
           drawer.classList.add("is-open");
           drawer.setAttribute("aria-hidden", "false");
         } else {
-          idx = (idx + 1) % lines.length;
+          idx = (idx + 1) % scenes.length;
         }
+        var sc = scenes[idx];
         epigraphBtn.classList.add("is-rippling");
         if (epigraphText) epigraphText.classList.add("is-fading");
         window.setTimeout(function () {
           if (epigraphText) {
-            epigraphText.textContent = lines[idx];
+            epigraphText.textContent = sc.quote;
             epigraphText.classList.remove("is-fading");
           }
           if (quoteEl) {
-            quoteEl.textContent = "“" + lines[idx] + "”";
+            quoteEl.textContent = "“" + sc.quote + "”";
+          }
+          if (artEl) {
+            artEl.src = rootPrefix + sc.img;
+            artEl.alt = sc.alt;
           }
         }, 200);
         window.setTimeout(function () {
