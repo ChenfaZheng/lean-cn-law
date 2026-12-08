@@ -1,11 +1,11 @@
-# lean-cn-law: Formal Verification and Legislative Analysis of PRC Law
+<h1><img src="site/assets/logo.svg" width="32" height="32" align="absmiddle" alt="lean-cn-law logo">&nbsp;lean-cn-law: Formal Verification and Legislative Analysis of PRC Law</h1>
 
-[**Illustrated Online Report (ZH)**](https://www.yykspace.com/lean-cn-law) · [**简体中文**](README.md) · [**Public Findings Whitepaper (ZH)**](docs/findings-for-public.md) · [**Legislative Amendment Proposals (ZH)**](docs/amendment-proposals.md) · [**Legal Mapping**](docs/legal-mapping.md) · [**Multi-Round Audit Log**](docs/audit-log.md)
+[**Online Portal (ZH)**](https://www.yykspace.com/lean-cn-law/) | [**Phase-1 Report**](https://www.yykspace.com/lean-cn-law/reports/phase-1.html) | [**Public Whitepaper**](https://www.yykspace.com/lean-cn-law/docs/findings.html) | [**Amendment Proposals**](https://www.yykspace.com/lean-cn-law/docs/amendments.html) | [**简体中文**](README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1E3A5F.svg)](lean-toolchain)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-14234B.svg)](lean-toolchain)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1E63E9.svg)](LICENSE)
 
 `lean-cn-law` is a long-term open initiative to build machine-verified logical and mathematical models across the PRC legal system—spanning statutes, administrative regulations, and judicial interpretations—to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 

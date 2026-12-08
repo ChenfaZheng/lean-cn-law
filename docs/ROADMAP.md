@@ -4,7 +4,7 @@
 
 ---
 
-## v0.1（第一期试点 · 已完成）：三部民生法领域闭环跑通
+## v0.1（第一期试点，已完成）：三部民生法领域闭环跑通
 
 - [x] **双格式解析引擎**：同时兼容 `LawRefBook/Laws`（单文件 Markdown）与 `lexifina/china-law`（逐条目录 `第001条.md`）。
 - [x] **内核层（`CnLaw/Kernel/`）**：实现中国《立法法》规范位阶 `NormLevel`、Hart 开放纹理标记 `OpenTextureTag`、条文与 O(1) 引用核验 `Loc`/`Ref`、五类缺陷字典 `Fault` 与霍菲尔德规范账本 `Norm`。

@@ -31,11 +31,12 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 双格式解析器（支持 LawRefBook 单文件 & lexifina/china-law 逐条目录）
 │   ├── build_skeleton.py   # 生成 Lean 骨架、证明、reports/ 与 results/（含 --check）
+│   ├── build_site.py       # 将面向公众的 Markdown 文档渲染为 site/docs/*.html（含 --check）
 │   └── verify.py           # 一键全量校验脚本
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
 ├── docs/                   # 面向公众与法学界的白皮书、修法草案对照表、审计日志、架构与路线图
-├── site/                   # 面向广泛公众与非技术读者的图文在线技术报告（GitHub Pages: index.html + figures/*.svg）
+├── site/                   # 在线阅读门户（index.html）、专题报告（reports/）、在线文档（docs/）、设计系统（assets/）与图表（figures/）
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
@@ -78,4 +79,4 @@ python scripts/verify.py
 2. **生成骨架**：在 `scripts/build_skeleton.py` 的 `MODULE_NAMES` 添加映射并运行 `python scripts/build_skeleton.py`，自动完成条号连续性、括号配对、开放纹理统计及交叉引用证明。
 3. **语义精装（如适用）**：在 `CnLaw/Semantics/<LawName>.lean` 中编写可计算模型、性质定理、发现的漏洞定理以及**经证明消除漏洞的修法草案补丁定理**；用“分（1元=100分）”或自包含 `Frac` 保证 `omega` / `decide` 精确无舍入误差。
 4. **注册报表与入口**：将该模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若发现了可证明的漏洞，将其加入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 后重跑生成器。
-5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `site/index.html`（面向大众的在线图文报告；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，勿填入调试命令），最后运行 `python scripts/verify.py`。
+5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `site/reports/`（并运行 `python scripts/build_site.py` 同步 `site/docs/*.html`；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，勿填入调试命令），最后运行 `python scripts/verify.py` 与 `python scripts/build_site.py --check`。
