@@ -1,0 +1,16 @@
+lean-cn-law
+Statutory Text Notice / 官方规范性文本版权说明
+
+The Lean 4 formalizations, Python scripts, structured fault tables, and
+documentation in this repository are licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+The verbatim texts of PRC laws, administrative regulations, and judicial
+interpretations under `corpus/` are official legislative, administrative,
+and judicial documents sourced from the National Laws and Regulations
+Database (`flk.npc.gov.cn` via `LawRefBook/Laws`). Under Article 5(1) of
+the Copyright Law of the People's Republic of China
+(《中华人民共和国著作权法》第五条第（一）项), laws, regulations,
+resolutions, decisions, and orders of state organs, as well as other
+documents of a legislative, administrative, or judicial nature, are in the
+public domain and not subject to copyright.

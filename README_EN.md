@@ -13,17 +13,17 @@
 
 ## Scope in v0.1
 
-Across 6 authoritative statutory and interpretive texts (**284 articles, 414 paragraphs, 199 items**), the kernel-verified skeleton + semantic engines establish:
+Across 6 authoritative statutory and interpretive texts (**284 articles, 410 paragraphs, 199 items**), the kernel-verified skeleton + semantic engines establish:
 
 1. **Structural & Citation Integrity (`CnLaw/Generated/SkeletonProofs.lean`)**:
    - Contiguous article numbering and uniqueness across all 6 texts;
-   - Kernel-checked validity (`all_resolved_refs_sound`) of all **94** in-corpus internal and cross-statute citations (plus explicit separation of 1 out-of-scope reference to Civil Code Art. 48);
+   - Kernel-checked validity (`all_resolved_refs_sound`) of all **90** unique in-corpus internal and cross-statute citations (plus explicit separation of 1 out-of-scope reference to Civil Code Art. 48);
    - Strict normative hierarchy consistency under the PRC Legislation Law (`NormLevel.outranks`);
    - Automated flagging of Hartian **open-texture** discretion in **85 / 284 (29.9%)** articles (`OpenTextureTag`) so discretionary standards are never falsely binarized.
 
 2. **Proved Defects, Edge-Case Cliffs & Verified Legislative Patches (`CnLaw/Semantics/`)**:
    - **Labor Contract Law (`LaborContract.lean`)**: Proves the Art. 47(2) dual-cap non-monotonicity cliff (`severance_non_monotone_cliff`: at 20 years tenure & 10,000 RMB avg wage, earning **30,001 RMB** cuts statutory severance from **600,000 RMB** to **360,000 RMB**—a 240,000 RMB drop, or 480,000 RMB for unlawful termination 2N), the Art. 19 35-vs-36-month probation jump, Art. 40 vs. Implementing Reg. Art. 20 wage-base divergence, and Art. 14(2)(iii) Beijing/Shanghai split—together with a patched model proved globally monotone (`severance_patched_monotone_wage`).
-   - **Individual Income Tax Law & Year-End Bonus Policy (`IncomeTax.lean`)**: Proves exact equivalence between the 7-bracket quick-deduction formula and progressive bracket summation (`comprehensive_quick_eq_bracket_sum`) with global strict monotonicity (`comprehensive_net_strictly_monotone_yuan`), then proves all **6 bonus cliffs** at 36k / 144k / 300k / 420k / 660k / 960k RMB (`bonus_all_six_cliffs`, up to **-87,999.45 RMB** for +1 RMB gross) plus the low-income "negative base trap" (`separate_tax_negative_base_trap`), and proves the 12x-deduction patch eliminates all 6 cliffs (`bonus_patched_strictly_monotone_yuan`).
+   - **Individual Income Tax Law & Year-End Bonus Policy (`IncomeTax.lean`)**: Proves exact equivalence between the 7-bracket quick-deduction formula and progressive bracket summation (`comprehensive_quick_eq_bracket_sum`) with global strict monotonicity (`comprehensive_net_strictly_monotone_yuan`), then proves all **6 bonus cliffs** at 36k / 144k / 300k / 420k / 660k / 960k RMB (`bonus_all_six_cliffs`, up to **-87,999.45 RMB** for +1 RMB gross) plus the low-income "negative base trap" (`separate_tax_negative_base_trap`, `combined_zero_when_total_le_deduction`), and proves the 12x-deduction patch eliminates all 6 cliffs (`bonus_patched_strictly_monotone_yuan`) while `optimalBonusChoice_spec` guarantees minimum tax selection.
    - **Civil Code Book VI: Succession & SPC Interpretation I (`Succession.lean`)**: Proves universal **1/1 estate share conservation** (`statutory_shares_conserved`) across arbitrary recursive lineal subrogation trees, Art. 1129 widowed in-laws, Art. 1155 fetus reserves, and Art. 1160 escheat; proves the Art. 1121(2) mutual-predecease contradiction when neither party has other heirs (`art1121_both_no_other_heirs_contradiction`), kinship non-transitivity, and the Art. 1142(3) same-day will tie (`art1142_same_day_wills_no_unique_latest`), together with verified asymmetric/deterministic legislative patches.
 
 ---

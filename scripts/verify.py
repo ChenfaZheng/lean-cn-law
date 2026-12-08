@@ -2,15 +2,20 @@
 """Unified end-to-end verification script for lean-cn-law.
 
 Runs:
-1. Skeleton & results/ synchronization check (`build_skeleton.py --check`)
-2. Full Lean 4.36.0 build (`lake build`)
-3. Executable audit run (`lake exe cnlaw-audit`)
-4. Source scan for zero `sorry` / `admit` / custom `axiom ` declarations
-5. Kernel axiom audit (`lake env lean CnLaw/AxiomAudit.lean`) asserting no `sorryAx`
+1. Corpus SHA-256 checksum verification against `corpus/manifest.json`
+2. Skeleton & results/ synchronization check (`build_skeleton.py --check`)
+3. Balanced lexer scan for zero `sorry` / `admit` / custom `axiom` declarations
+4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
+   appears in `CnLaw/AxiomAudit.lean`
+5. Full Lean 4.36.0 build (`lake build`)
+6. Executable audit run (`lake exe cnlaw-audit`)
+7. Kernel axiom audit (`lake env lean CnLaw/AxiomAudit.lean`) asserting no `sorryAx` or errors
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import pathlib
 import re
@@ -18,6 +23,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 
 
 def run_cmd(cmd: list[str], cwd: pathlib.Path = ROOT) -> str:
@@ -46,31 +52,183 @@ def lean_cmd(inner: str) -> list[str]:
             "-lc",
             f'export PATH="$HOME/.elan/bin:$PATH"; cd "{wsl_root}" && {inner}',
         ]
-    return ["bash", "-lc", inner]
+    return ["bash", "-lc", f'export PATH="$HOME/.elan/bin:$PATH"; {inner}']
 
 
-def check_no_sorry_or_custom_axiom() -> None:
+def strip_lean_comments_and_strings(text: str) -> str:
+    """Remove nested Lean block comments `/- ... -/`, `--` line comments, and string literals."""
+    out: list[str] = []
+    n = len(text)
+    i = 0
+    block_depth = 0
+    in_line_comment = False
+    in_string = False
+
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+
+        if in_line_comment:
+            if ch == "\n":
+                in_line_comment = False
+                out.append("\n")
+            i += 1
+            continue
+
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+
+        if in_string:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+            elif ch == '"':
+                in_string = False
+                out.append('"')
+                i += 1
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+            continue
+
+        if ch == "-" and nxt == "-":
+            in_line_comment = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            i += 2
+            continue
+        if ch == '"':
+            in_string = True
+            out.append('"')
+            i += 1
+            continue
+
+        out.append(ch)
+        i += 1
+
+    return "".join(out)
+
+
+def verify_corpus_checksums() -> None:
+    manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    corpora = manifest.get("corpora", [])
+    for c in corpora:
+        p = ROOT / c["local_file"]
+        if not p.exists():
+            raise RuntimeError(f"Missing corpus file: {c['local_file']}")
+        actual = hashlib.sha256(p.read_bytes()).hexdigest()
+        expected = c.get("sha256", "")
+        if actual != expected:
+            raise RuntimeError(
+                f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
+            )
+    print(f"Verified SHA-256 checksums for {len(corpora)} corpus files.")
+
+
+def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
+    stripped = strip_lean_comments_and_strings(lean_file.read_text(encoding="utf-8"))
+    ns_stack: list[str] = []
+    public_thms: list[str] = []
+
+    ns_re = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.']+)\s*$")
+    end_re = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.']+))?\s*$")
+    thm_re = re.compile(
+        r"^\s*(?:(?:protected|noncomputable|unsafe|partial)\s+|@\[[^\]]*\]\s+)*(?:theorem)\s+([A-Za-z0-9_.']+)"
+    )
+    priv_thm_re = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s+)*private\s+(?:(?:protected|noncomputable)\s+)*theorem\s+"
+    )
+
+    for line in stripped.splitlines():
+        m_ns = ns_re.match(line)
+        if m_ns:
+            ns_stack.append(m_ns.group(1))
+            continue
+        m_end = end_re.match(line)
+        if m_end:
+            end_name = m_end.group(1)
+            if end_name and ns_stack and ns_stack[-1] == end_name:
+                ns_stack.pop()
+            continue
+        if priv_thm_re.match(line):
+            continue
+        m_thm = thm_re.match(line)
+        if m_thm:
+            name = m_thm.group(1)
+            prefix = ".".join(ns_stack)
+            full_name = f"{prefix}.{name}" if prefix else name
+            public_thms.append(full_name)
+
+    return public_thms
+
+
+def check_no_sorry_or_custom_axiom() -> list[str]:
     lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
     bad_hits: list[str] = []
+    all_public_theorems: list[str] = []
     sorry_pat = re.compile(r"\b(sorry|admit)\b")
-    axiom_pat = re.compile(r"^\s*axiom\s+", re.MULTILINE)
+    axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
+
     for f in lean_files:
-        text = f.read_text(encoding="utf-8")
-        # Strip line comments and block comments before scanning
-        no_block = re.sub(r"/-.*?-/", "", text, flags=re.DOTALL)
-        no_comments = re.sub(r"--.*$", "", no_block, flags=re.MULTILINE)
-        if sorry_pat.search(no_comments):
+        raw = f.read_text(encoding="utf-8")
+        cleaned = strip_lean_comments_and_strings(raw)
+        if sorry_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains sorry/admit")
-        if axiom_pat.search(no_comments):
+        if axiom_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains custom axiom declaration")
+        if f != ROOT / "CnLaw" / "AxiomAudit.lean":
+            all_public_theorems.extend(collect_public_theorems(f))
+
     if bad_hits:
         raise RuntimeError("Forbidden proof placeholders found:\n  " + "\n  ".join(bad_hits))
     print(f"Verified {len(lean_files)} Lean files: 0 sorry/admit, 0 custom axiom declarations.")
+    return all_public_theorems
+
+
+def verify_axiom_audit_and_fault_decls(public_theorems: list[str]) -> None:
+    audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
+    audited = set(re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE))
+
+    missing_audit = [thm for thm in public_theorems if thm not in audited]
+    if missing_audit:
+        raise RuntimeError(
+            "Public theorems missing from CnLaw/AxiomAudit.lean:\n  " + "\n  ".join(missing_audit)
+        )
+
+    from build_skeleton import SEMANTIC_FAULTS  # noqa: E402
+
+    thm_set = set(public_theorems)
+    missing_fault_decls = [
+        f["lean_decl"] for f in SEMANTIC_FAULTS if f["lean_decl"] not in thm_set
+    ]
+    if missing_fault_decls:
+        raise RuntimeError(
+            "SEMANTIC_FAULTS declarations missing from Lean sources:\n  "
+            + "\n  ".join(missing_fault_decls)
+        )
+    print(
+        f"Verified AxiomAudit.lean coverage ({len(public_theorems)} public theorems) "
+        f"and {len(SEMANTIC_FAULTS)} SEMANTIC_FAULTS declarations."
+    )
 
 
 def main() -> int:
+    verify_corpus_checksums()
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
-    check_no_sorry_or_custom_axiom()
+    public_theorems = check_no_sorry_or_custom_axiom()
+    verify_axiom_audit_and_fault_decls(public_theorems)
     run_cmd(lean_cmd("lake build"))
     run_cmd(lean_cmd("lake exe cnlaw-audit"))
     audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"))

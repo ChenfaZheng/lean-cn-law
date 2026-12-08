@@ -13,7 +13,8 @@ private def formatFen (fen : Nat) : String :=
   s!"{yuan}.{centStr} 元"
 
 private def formatFrac (f : Frac) : String :=
-  s!"{f.num}/{f.den}"
+  let g := Nat.gcd f.num f.den
+  if g == 0 then s!"{f.num}/{f.den}" else s!"{f.num / g}/{f.den / g}"
 
 def main : IO Unit := do
   IO.println "======================================================================"

@@ -267,7 +267,7 @@ def sec_26 : Sec :=
     articleNo := 26
     status := Status.inForce
     subs := [("1", Status.inForce), ("2", Status.inForce)]
-    openTexture := [OpenTextureTag.indeterminateStandard, OpenTextureTag.severityThreshold]
+    openTexture := [OpenTextureTag.severityThreshold]
     sourceFile := "corpus/labor_contract_law_impl.md"
     lineNo := 121 }
 

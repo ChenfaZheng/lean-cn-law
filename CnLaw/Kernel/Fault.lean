@@ -59,6 +59,8 @@ inductive FaultKind where
   | skippedDesignation    -- 条号跳号/缺失
   | unbalancedParens      -- 括号或书名号未闭合
   | nonMonotoneCliff      -- 非单调悬崖（税前/工龄增加反而净得减少）
+  | stepJump              -- 阶梯跳变/阈值突变（如试用期上限随合同期跃升）
+  | optionTrap            -- 计税/申报方式选择误区（如低薪单独计税浪费扣除额）
   | ambiguityOrGap        -- 文本空白或未覆盖情形
   | asymmetricDefault     -- 相似行为的默认推定不对称
   | partialOrderDeadlock  -- 偏序缺失或无唯一最大值
@@ -76,6 +78,8 @@ def toSlug : FaultKind → String
   | .skippedDesignation => "skipped-designation"
   | .unbalancedParens => "unbalanced-parens"
   | .nonMonotoneCliff => "non-monotone-cliff"
+  | .stepJump => "step-jump"
+  | .optionTrap => "option-trap"
   | .ambiguityOrGap => "ambiguity-or-gap"
   | .asymmetricDefault => "asymmetric-default"
   | .partialOrderDeadlock => "partial-order-deadlock"
@@ -87,7 +91,7 @@ end FaultKind
 /-- 面向中国法学界与实务界的缺陷性质甄别，防止将“有意留白”误判为“立法漏洞”。 -/
 inductive LegalTaxonomy where
   | legislativeDefect  -- 真·立法技术瑕疵/计算断点
-  | interpretiveGap    -- 有待司法解释填补的规范空白
+  | interpretiveGap    -- 有待司法解释、行政解释或征管细则填补的规范空白
   | constructiveLeave  -- 有意留白/价值衡平空间
   deriving DecidableEq, Repr, Inhabited
 

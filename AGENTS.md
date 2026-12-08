@@ -12,7 +12,7 @@
 4. **保持骨架与报表百分百同步**：修改 `corpus/` 或 `scripts/build_skeleton.py` 后，必须重新运行 `python scripts/build_skeleton.py` 并通过 `--check` 检查，确保 `CnLaw/Generated/`、`reports/skeleton_audit.json` 与 `results/` 完全一致。
 5. **诚实区分三类现象**：不得将立法者“有意留白”（如“合理期限”“情节严重”）误报为逻辑漏洞；必须在 `results/` 与文档中严格标明：
    - `legislativeDefect`：立法技术瑕疵 / 非单调断崖 / 条文盲区
-   - `interpretiveGap`：有待司法解释填补的规范空白或口径分裂
+   - `interpretiveGap`：有待司法解释、行政解释或征管细则填补的规范空白或口径分裂
    - `constructiveLeave`：有意留白 / 阶梯阈值的制度性设计
 
 ---
@@ -36,6 +36,11 @@ lean-cn-law/
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
 ├── docs/                   # 面向公众、法学界与立法的白皮书、修法草案对照表、架构与路线图
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
+├── LICENSE                 # Apache License 2.0
+├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
+├── .gitattributes          # 统一 LF 换行（防止 Windows CRLF 破坏 --check 与 lean-toolchain）
+├── lakefile.toml           # Lake 构建清单（纯 Lean 4，无外部包依赖）
+├── lake-manifest.json      # 锁定零外部包依赖清单
 └── .github/                # CI 工作流与双轨 Issue/PR 模板
 ```
 
@@ -56,11 +61,13 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` 会依次执行：
-1. `build_skeleton.py --check`（校验生成代码与 `results/` 同步）；
-2. 全量源码扫描（确认 0 `sorry` / `admit` / 自定义 `axiom`）；
-3. `lake build`（全项目编译）；
-4. `lake exe cnlaw-audit`（运行实务算例演示与结构核验输出）；
-5. `lake env lean CnLaw/AxiomAudit.lean`（断言无 `sorryAx`）。
+1. 语料 SHA-256 完整性核验（对比 `corpus/manifest.json`）；
+2. `build_skeleton.py --check`（校验生成代码与 `results/` 同步）；
+3. 平衡词法注释剥离后的全量源码扫描（确认 0 `sorry` / `admit` / 自定义 `axiom`）；
+4. 核对所有公开 `theorem` 与 `SEMANTIC_FAULTS` 声明均已在 `CnLaw/AxiomAudit.lean` 中完成注册审计；
+5. `lake build`（全项目编译）；
+6. `lake exe cnlaw-audit`（运行实务算例演示与结构核验输出）；
+7. `lake env lean CnLaw/AxiomAudit.lean`（断言无 `sorryAx` 与错误）。
 
 ---
 

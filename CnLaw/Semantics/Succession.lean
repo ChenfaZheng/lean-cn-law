@@ -14,7 +14,7 @@
    - **代位继承守恒定理**（`subrogation_per_stirpes_conserved`）：先死亡子女的所有直系代位继承人实得份额之和，恒等于被代位人原本应得的一份；
 3. **经 Lean 4 证明的立法隐患与修法/司法解释补丁**：
    - **第1121条第2款“同时死亡推定”盲区与逻辑矛盾**（`art1121_both_no_other_heirs_contradiction` & `art1121_kinship_not_transitive`）及补丁定理（`art1121_patched_asymmetric`）；
-   - **第1142条第3款“同日多份抵触遗嘱”无唯一最大值死锁**（`art1142_same_day_wills_no_unique_latest`）及补丁定理（`art1142_patched_deterministic`）；
+   - **第1142条第3款“同日多份抵触遗嘱”无唯一最大值死锁**（`art1142_same_day_wills_no_unique_latest`）及补丁定理（`art1142_patched_strict_later_wins`、`art1142_patched_same_day_conflict_symmetric`）；
    - **第1124条沉默推定不对称**（`art1124_silence_asymmetry`）；
    - **第1128条代位继承递归深度不对称**（`art1128_subrogation_depth_asymmetry`）。
 -/
@@ -248,10 +248,11 @@ theorem relative_forgiven_restores :
 /-! ### 3. 法定继承与代位继承引擎（第1127–1130、1155、1160条） -/
 
 /--
-直系卑亲属节点（支持第1128条第1款任意代际深度的直系代位继承）：
-- `aliveAndEligible = true`：本人直接继受本支份额；
-- `false`（先于被继承人死亡或丧失/放弃继承权且符合《继承编解释一》第14条）：
-  由其直系晚辈血亲递归代位继承。
+直系卑亲属节点（支持《民法典》第1128条第1款及《继承编解释（一）》第14条任意代际深度的直系代位继承）：
+- `aliveAndEligible = true`：本人未先亡且有继承权，直接继受本支份额；
+- `false`：仅用于建模**先于被继承人死亡**（且未丧失继承权）的子女，由其直系晚辈血亲递归代位继承。
+  注：依据《继承编解释（一）》第17条，继承人丧失继承权的，其晚辈直系血亲**不得代位继承**；
+  放弃继承权亦因继承人未先亡而不适用代位。上述情形应在构建 `FamilyCase.children` 时直接剔除（或令 `children := []`）。
 -/
 inductive LinealDescendant where
   | mk (personId : String) (aliveAndEligible : Bool) (children : List LinealDescendant)
@@ -621,7 +622,22 @@ theorem second_order_zero_when_first_order_present (fam : FamilyCase)
     simp only [List.length_append] at hn
     omega
 
-/-- **代位继承守恒定理**（第1128条第1款）：被继承人甲（配偶+两子），其中次子先亡但留下两个孙辈代位，孙辈共分 1/3（每人 1/6）。 -/
+/-- **全称代位守恒推论**（第1128条第1款）：任意先亡子女分支的全体直系代位继承人实得份额之和，恒等于该分支应得份额 `branchShare`。 -/
+theorem subrogation_branch_sum_eq_share (branchShare : Frac) (d : LinealDescendant)
+    (hd : d.hasEffectiveLeaf = true) :
+    Frac.eqv (Frac.sum ((distributeLineal branchShare d).map Prod.snd)) branchShare := by
+  unfold distributeLineal
+  have hmap : ((distributeLinealWeights d).map (fun (k, w) => (k, branchShare.mul w))).map Prod.snd =
+      ((distributeLinealWeights d).map Prod.snd).map (fun w => branchShare.mul w) := by
+    induction (distributeLinealWeights d) with
+    | nil => rfl
+    | cons p ps ih => simp [ih]
+  rw [hmap]
+  have h1 := Frac.eqv_symm (Frac.mul_sum branchShare ((distributeLinealWeights d).map Prod.snd))
+  have h2 := Frac.mul_eqv_mul (Frac.eqv_refl branchShare) (distributeLinealWeights_conserved d hd)
+  exact Frac.eqv_trans h1 (Frac.eqv_trans h2 (Frac.mul_one_right branchShare))
+
+/-- **代位继承守恒定理**（第1128条第1款）：被继承人甲（配偶+两子），其中次子先亡但留下两个孙辈代位，配偶得 1/3、长子得 1/3、孙辈各得 1/6（共分 1/3）。 -/
 theorem subrogation_per_stirpes_conserved :
     let fam : FamilyCase :=
       { spouseId := some "配偶"
@@ -636,12 +652,20 @@ theorem subrogation_per_stirpes_conserved :
         siblings := []
         grandparentIds := [] }
     let out := statutoryDistribute fam
+    let oneThird : Frac := ⟨1, 3, by decide⟩
+    let oneSixth : Frac := ⟨1, 6, by decide⟩
     out.firstOrderShares.length = 4 ∧
+    (match out.firstOrderShares with
+     | [("配偶", s0), ("长子", s1), ("孙甲", s2), ("孙乙", s3)] =>
+         Frac.eqv s0 oneThird ∧ Frac.eqv s1 oneThird ∧
+         Frac.eqv s2 oneSixth ∧ Frac.eqv s3 oneSixth ∧
+         Frac.eqv (s2.add s3) oneThird
+     | _ => False) ∧
     Frac.eqv (Frac.sum (out.firstOrderShares.map Prod.snd)) Frac.one := by
   simp [statutoryDistribute, directBranchPersons, countEffective, fetusSlot, fetusReserveShare,
         LinealDescendant.hasEffectiveLeaf, distributeLinealList,
         distributeLinealListWeights, distributeLinealWeights,
-        Frac.divNat, Frac.mul, Frac.one, Frac.zero, Frac.eqv]
+        Frac.divNat, Frac.mul, Frac.add, Frac.one, Frac.zero, Frac.eqv]
   decide
 
 /-! ### 4. 经 Lean 4 证明的《民法典》继承编逻辑隐患与修法补丁 -/
@@ -797,7 +821,8 @@ theorem art1142_patched_same_day_conflict_symmetric (w₁ w₂ : FormalWill)
 
 /--
 **制度特征三（《民法典》第1124条第1款 vs 第2款“沉默推定不对称”）**：
-面对 60 日无书面表示，继承人视为接受继承，受遗赠人则视为放弃受遗赠。
+- 第1124条第1款（及《继承编解释（一）》第35条）：继承人在遗产处理（分割）前未以书面形式作出放弃表示的，视为**接受继承**（无60日限制）；
+- 第1124条第2款：受遗赠人在知道受遗赠后**六十日内**未作出接受或者放弃受遗赠表示的，视为**放弃受遗赠**。
 -/
 inductive RoleInSuccession where
   | heir
@@ -809,12 +834,12 @@ inductive AcceptanceResult where
   | renounced
   deriving DecidableEq, Repr
 
-def silenceOutcomeAfter60Days : RoleInSuccession → AcceptanceResult
+def silenceOutcomeAfterDeadline : RoleInSuccession → AcceptanceResult
   | .heir => .accepted
   | .legatee => .renounced
 
 theorem art1124_silence_asymmetry :
-    silenceOutcomeAfter60Days .heir ≠ silenceOutcomeAfter60Days .legatee := by
+    silenceOutcomeAfterDeadline .heir ≠ silenceOutcomeAfterDeadline .legatee := by
   decide
 
 /--

@@ -82,12 +82,14 @@ def parse_cn_numeral(s: str) -> Optional[int]:
 
 ARTICLE_RE = re.compile(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条(?:\s+(.*))?$")
 ITEM_RE = re.compile(r"^（[一二三四五六七八九十百零]+）")
+SUBITEM_RE = re.compile(r"^\d+[．.]")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
-APPENDIX_STOP_RE = re.compile(r"^个人所得税税率表[一二]")
+APPENDIX_STOP_RE = re.compile(r"^(?:个人所得税税率表[一二]|附表|附件|附录)")
+NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 
 
 OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [
-    ("indeterminateStandard", ["其他情形", "其他人员", "其他原因", "其他合法", "重大误解", "客观情况发生重大变化", "严重失职", "难以确定"]),
+    ("indeterminateStandard", ["其他情形", "其他人员", "其他原因", "其他合法", "重大误解", "客观情况发生重大变化", "难以确定"]),
     ("discretionaryMay", ["可以", "酌情", "视情况"]),
     ("fairnessOrGoodFaith", ["诚实信用", "公平", "显失公平", "应当遵循合法、公平"]),
     ("severityThreshold", ["情节严重", "情节恶劣", "明显不当", "重大损害", "严重违反", "严重影响", "严重失职", "虐待", "遗弃"]),
@@ -140,7 +142,16 @@ class ExtractedRef:
 def detect_open_texture(text: str) -> List[str]:
     tags: List[str] = []
     for tag, keywords in OPEN_TEXTURE_RULES:
-        if any(kw in text for kw in keywords):
+        matched = False
+        for kw in keywords:
+            if kw == "相当":
+                if NOT_XIANGDANG_YU_RE.search(text):
+                    matched = True
+                    break
+            elif kw in text:
+                matched = True
+                break
+        if matched:
             tags.append(tag)
     return tags
 
@@ -208,6 +219,14 @@ def parse_single_markdown(
                 cur_art.paragraphs.append(cur_para)
             else:
                 cur_para.items.append(stripped)
+        elif SUBITEM_RE.match(stripped):
+            if cur_para is None:
+                cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
+                cur_art.paragraphs.append(cur_para)
+            elif cur_para.items:
+                cur_para.items[-1] += "\n" + stripped
+            else:
+                cur_para.text += "\n" + stripped
         else:
             next_para_no = len(cur_art.paragraphs) + 1
             cur_para = Paragraph(para_no=next_para_no, text=stripped, line_no=line_no)
@@ -223,41 +242,91 @@ def parse_single_markdown(
 def parse_china_law_dir(
     law_id: str,
     dir_path: pathlib.Path,
+    rel_root: Optional[pathlib.Path] = None,
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
+    candidates: List[Tuple[int, str, pathlib.Path]] = []
+    for art_file in dir_path.glob("第*条.md"):
+        stem_m = re.match(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条$", art_file.stem)
+        stem_no = parse_cn_numeral(stem_m.group(1)) if stem_m else None
+        candidates.append((stem_no if stem_no is not None else 10**9, art_file.name, art_file))
+    candidates.sort(key=lambda item: (item[0], item[1]))
+
     articles: List[Article] = []
-    for art_file in sorted(dir_path.glob("第*条.md")):
+    for _, _, art_file in candidates:
         raw = art_file.read_text(encoding="utf-8")
-        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
-        if not lines:
-            continue
-        title = lines[0].lstrip("#").strip()
-        m = re.match(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条", title)
-        if not m:
-            continue
-        art_no = parse_cn_numeral(m.group(1))
-        if art_no is None:
-            continue
+        lines = raw.splitlines()
+        start_idx = 0
+        for idx, ln in enumerate(lines):
+            if "<!-- INFO END -->" in ln:
+                start_idx = idx + 1
+                break
+
+        art_no: Optional[int] = None
+        header_raw = ""
+        header_line_no = 1
         paras: List[Paragraph] = []
         cur_para: Optional[Paragraph] = None
-        for i, ln in enumerate(lines[1:], start=2):
-            if ITEM_RE.match(ln):
+
+        for idx in range(start_idx, len(lines)):
+            line_no = idx + 1
+            stripped = lines[idx].strip()
+            if not stripped:
+                continue
+            if APPENDIX_STOP_RE.match(stripped):
+                break
+            if art_no is None:
+                title = stripped.lstrip("#").strip()
+                m = ARTICLE_RE.match(title)
+                if not m:
+                    continue
+                art_no = parse_cn_numeral(m.group(1))
+                if art_no is None:
+                    continue
+                header_raw = f"第{m.group(1)}条"
+                header_line_no = line_no
+                first_body = (m.group(2) or "").strip()
+                if first_body:
+                    cur_para = Paragraph(para_no=1, text=first_body, line_no=line_no)
+                    paras.append(cur_para)
+                continue
+
+            if HEADING_RE.match(stripped):
+                continue
+
+            if ITEM_RE.match(stripped):
                 if cur_para is None:
-                    cur_para = Paragraph(para_no=1, text=ln, line_no=i)
+                    cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
                     paras.append(cur_para)
                 else:
-                    cur_para.items.append(ln)
+                    cur_para.items.append(stripped)
+            elif SUBITEM_RE.match(stripped):
+                if cur_para is None:
+                    cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
+                    paras.append(cur_para)
+                elif cur_para.items:
+                    cur_para.items[-1] += "\n" + stripped
+                else:
+                    cur_para.text += "\n" + stripped
             else:
-                cur_para = Paragraph(para_no=len(paras) + 1, text=ln, line_no=i)
+                cur_para = Paragraph(para_no=len(paras) + 1, text=stripped, line_no=line_no)
                 paras.append(cur_para)
+
+        if art_no is None:
+            continue
+        rel_path = (
+            art_file.relative_to(rel_root).as_posix()
+            if rel_root is not None and art_file.is_relative_to(rel_root)
+            else art_file.as_posix()
+        )
         art = Article(
             law_id=law_id,
             article_no=art_no,
-            header_raw=title,
+            header_raw=header_raw,
             paragraphs=paras,
             open_texture=[],
-            source_file=str(art_file),
-            line_no=1,
+            source_file=rel_path,
+            line_no=header_line_no,
         )
         art.open_texture = detect_open_texture(art.full_text)
         articles.append(art)
@@ -296,8 +365,25 @@ def extract_refs_for_corpus(
 ) -> List[ExtractedRef]:
     """Extract and resolve internal and cross-statute citations across all loaded corpora."""
     refs: List[ExtractedRef] = []
+    seen_edges: set[tuple[str, int, int, str, int, Optional[int], bool]] = set()
+
+    def append_ref(ref: ExtractedRef) -> None:
+        key = (
+            ref.source_law_id,
+            ref.source_article,
+            ref.source_para,
+            ref.target_law_id,
+            ref.target_article,
+            ref.target_para,
+            ref.is_external,
+        )
+        if key in seen_edges:
+            return
+        seen_edges.add(key)
+        refs.append(ref)
 
     for law_id, art_map in statute_articles.items():
+        expected_self_kw = SELF_SCOPE_MAP.get(law_id)
         for art_no, art in sorted(art_map.items()):
             for para in art.paragraphs:
                 para_text = "\n".join([para.text] + para.items)
@@ -305,8 +391,11 @@ def extract_refs_for_corpus(
                 # 1. Explicit statute/self-law article chains: e.g. 本法第三十九条和第四十条 / 民法典第一千一百三十条
                 for m in CLAUSE_GROUP_RE.finditer(para_text):
                     statute_kw = m.group("statute")
+                    scope_mismatch = False
                     if statute_kw in ("本法", "本条例", "本编", "本解释"):
                         target_law = law_id
+                        if expected_self_kw is not None and statute_kw != expected_self_kw:
+                            scope_mismatch = True
                     else:
                         target_law = CROSS_STATUTE_PREFIXES[statute_kw]
 
@@ -317,16 +406,21 @@ def extract_refs_for_corpus(
                         if t_art is None:
                             continue
 
-                        # Civil Code corpus here is Book VI (arts. 1119-1163); e.g. 民法典第四十八条 is external
+                        # Civil Code corpus here is Book VI (arts. 1119-1163); e.g. 民法典第四十八条 is external (valid range 1..1260)
                         is_ext = (
                             target_law == "civil_code_succession"
                             and t_art not in art_map
+                            and 1 <= t_art <= 1260
                             and (t_art < 1119 or t_art > 1163)
                         )
                         target_map = statute_articles.get(target_law, {})
-                        resolved = True
-                        note = ""
-                        if not is_ext:
+                        resolved = not scope_mismatch
+                        note = (
+                            f"Self-reference keyword mismatch: {law_id} used {statute_kw}"
+                            if scope_mismatch
+                            else ""
+                        )
+                        if resolved and not is_ext:
                             if t_art not in target_map:
                                 resolved = False
                                 note = f"Target article {target_law}#{t_art} not found"
@@ -336,7 +430,7 @@ def extract_refs_for_corpus(
                                 resolved = False
                                 note = f"Target paragraph {target_law}#{t_art}p{t_para} not found"
 
-                        refs.append(
+                        append_ref(
                             ExtractedRef(
                                 source_law_id=law_id,
                                 source_article=art_no,
@@ -357,7 +451,7 @@ def extract_refs_for_corpus(
                     if t_para is None:
                         continue
                     resolved = any(p.para_no == t_para for p in art.paragraphs)
-                    refs.append(
+                    append_ref(
                         ExtractedRef(
                             source_law_id=law_id,
                             source_article=art_no,
@@ -376,7 +470,7 @@ def extract_refs_for_corpus(
                 for m in PREV_PARA_RE.finditer(para_text):
                     target_p = para.para_no - 1
                     resolved = target_p >= 1 and any(p.para_no == target_p for p in art.paragraphs)
-                    refs.append(
+                    append_ref(
                         ExtractedRef(
                             source_law_id=law_id,
                             source_article=art_no,
@@ -395,7 +489,7 @@ def extract_refs_for_corpus(
                 for m in PREV_ART_RE.finditer(para_text):
                     t_art = art_no - 1
                     resolved = t_art in art_map
-                    refs.append(
+                    append_ref(
                         ExtractedRef(
                             source_law_id=law_id,
                             source_article=art_no,

@@ -14,7 +14,7 @@
         "fairnessOrGoodFaith": 1,
         "reasonableScope": 5,
         "discretionaryMay": 24,
-        "indeterminateStandard": 6,
+        "indeterminateStandard": 5,
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
@@ -31,7 +31,7 @@
       "open_texture_breakdown": {
         "discretionaryMay": 3,
         "fairnessOrGoodFaith": 1,
-        "indeterminateStandard": 3,
+        "indeterminateStandard": 2,
         "reasonableScope": 1,
         "severityThreshold": 3
       },
@@ -59,7 +59,7 @@
       "norm_level": "adminRegulation",
       "china_law_path": "行政法规/中华人民共和国个人所得税法实施条例",
       "articles": 36,
-      "paragraphs": 56,
+      "paragraphs": 52,
       "items": 26,
       "open_texture_articles": 9,
       "open_texture_breakdown": {
@@ -107,10 +107,10 @@
   "totals": {
     "corpora_count": 6,
     "articles": 284,
-    "paragraphs": 414,
+    "paragraphs": 410,
     "items": 199,
     "open_texture_articles": 85,
-    "in_scope_resolved_refs": 94,
+    "in_scope_resolved_refs": 90,
     "external_refs": 1,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
@@ -122,5 +122,7 @@
       "target": "civil_code_succession#art48",
       "words": "民法典第四十八条"
     }
-  ]
+  ],
+  "parenthesis_issue_details": [],
+  "numbering_issue_details": []
 }

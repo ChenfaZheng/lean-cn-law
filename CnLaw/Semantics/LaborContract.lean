@@ -70,8 +70,8 @@ structure Tenure where
 使用“半月”为单位可以精确避免 `0.5` 带来的小数舍入：
 - 每满 1 年 = 2 个半月；
 - 余数 6 个月以上不满 1 年按 1 年计算（+2 个半月）；
-- 余数不满 6 个月且大于 0 个月（或 0 年 0 月但已实际用工）支付半个月工资（+1 个半月）；
-- 若工龄完全为 0 年 0 月（未用工），记为 0。
+- 余数不满 6 个月且大于 0 个月支付半个月工资（+1 个半月）；
+- 若工龄为 0 年 0 月，按整月口径记为 0（注：实际用工不满 1 个月的零工情形在实务上亦计半个月，此处 `Tenure` 建模针对 `≥ 1` 整月或未用工 `0`）。
 -/
 def countedHalfMonths (t : Tenure) : Nat :=
   if t.fullYears == 0 && t.extraMonths == 0 then 0
@@ -183,7 +183,7 @@ theorem severance_patched_monotone_tenure (t₁ t₂ : Tenure) (w avg : Nat)
 /--
 **口径分裂（代通知金 vs 经济补偿金）**：
 - 《劳动合同法实施条例》第20条：代通知金按“该劳动者**上一个月**的工资标准确定”；
-- 《劳动合同法》第47条第3款：经济补偿月工资按“解除或终止前**十二个月的平均工资**”确定。
+- 《劳动合同法》第47条第3款：经济补偿月工资按“解除或者终止前**十二个月的平均工资**”确定。
 当绩效/年终奖波动或临近离职前调薪时，二者在同一法律事实下产出截然不同的支付基数。
 -/
 def noticePayFen (lastMonthWageFen : Nat) : Nat := lastMonthWageFen
@@ -195,6 +195,14 @@ theorem notice_pay_base_divergence :
     let prev11Total := 11 * 1_600_000  -- 前11个月含奖金均薪 16,000 元
     noticePayFen lastMonth < avg12MonthWageFen (prev11Total + lastMonth) := by
   decide
+
+/-- 《实施条例》第20条修法建议补丁：将代通知金基数统一锚定至第47条第3款前十二个月平均工资。 -/
+def noticePayPatchedFen (last12MonthsTotalFen : Nat) : Nat :=
+  avg12MonthWageFen last12MonthsTotalFen
+
+theorem notice_pay_patched_eq_severance_base (last12MonthsTotalFen : Nat) :
+    noticePayPatchedFen last12MonthsTotalFen = avg12MonthWageFen last12MonthsTotalFen :=
+  rfl
 
 /--
 **司法解释待填补空白（《劳动合同法》第14条第2款第(三)项）**：

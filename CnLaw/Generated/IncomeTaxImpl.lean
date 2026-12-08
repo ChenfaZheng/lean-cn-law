@@ -4,7 +4,7 @@ import CnLaw.Kernel.Basic
 # CnLaw.Generated.IncomeTaxImpl — 中华人民共和国个人所得税法实施条例（自动生成结构骨架）
 
 来源：`corpus/income_tax_impl.md`（对照 `lexifina/china-law`: `行政法规/中华人民共和国个人所得税法实施条例`）
-共 36 条，56 款，26 项。
+共 36 条，52 款，26 项。
 请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
 -/
 
@@ -66,7 +66,7 @@ def sec_6 : Sec :=
     lawId := "income_tax_impl"
     articleNo := 6
     status := Status.inForce
-    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce), ("4", Status.inForce), ("5", Status.inForce), ("6", Status.inForce)]
+    subs := [("1", Status.inForce), ("2", Status.inForce)]
     openTexture := []
     sourceFile := "corpus/income_tax_impl.md"
     lineNo := 37 }

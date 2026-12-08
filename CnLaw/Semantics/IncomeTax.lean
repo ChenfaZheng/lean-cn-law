@@ -27,7 +27,7 @@ structure ComprehensiveGross where
   franchiseFen : Nat    -- 特许权使用费所得（80%）
   deriving DecidableEq, Repr
 
-/-- 《个人所得税法》第六条第（二）款/第二款规定之综合所得“收入额”折算（单位：分）。 -/
+/-- 《个人所得税法》第六条第二款规定之综合所得“收入额”折算（单位：分）。 -/
 def comprehensiveIncomeAmountFen (g : ComprehensiveGross) : Nat :=
   let laborAmt := (g.laborServiceFen * 80) / 100
   let royaltyAmt := (((g.royaltyFen * 80) / 100) * 70) / 100
@@ -85,7 +85,7 @@ def specialAdditionalTotalFen (d : SpecialAdditionalDeductions) : Nat :=
   let elderly := min d.elderlyMonths 12 * min d.elderlyMonthlyFen 300_000
   infant + child + degree + cert + medical + loan + rent + elderly
 
-/-- 《个人所得税法》第六条第（一）项：全年应纳税所得额（单位：分，最低为 0）。 -/
+/-- 《个人所得税法》第六条第一款第（一）项：全年应纳税所得额（单位：分，最低为 0）。 -/
 def comprehensiveTaxableIncomeFen
     (gross : ComprehensiveGross)
     (socialInsuranceFen : Nat)
@@ -639,6 +639,26 @@ def optimalBonusChoice (regularIncomeFen totalDeductionFen bonusFen : Nat) : Bon
   if totalTaxCombinedFen regularIncomeFen totalDeductionFen bonusFen <
      totalTaxSeparateFen regularIncomeFen totalDeductionFen bonusFen
   then .combined else .separate
+
+/-- 证明：`optimalBonusChoice` 恒选择合并计税与单独计税中的税额较低者（即严格实现 `min`）。 -/
+theorem optimalBonusChoice_spec (r d b : Nat) :
+    (match optimalBonusChoice r d b with
+     | .combined => totalTaxCombinedFen r d b
+     | .separate => totalTaxSeparateFen r d b) =
+    min (totalTaxCombinedFen r d b) (totalTaxSeparateFen r d b) := by
+  unfold optimalBonusChoice
+  by_cases hlt : totalTaxCombinedFen r d b < totalTaxSeparateFen r d b
+  · simp only [hlt, ↓reduceIte]
+    exact (Nat.min_eq_left (Nat.le_of_lt hlt)).symm
+  · simp only [hlt, ↓reduceIte]
+    exact (Nat.min_eq_right (Nat.le_of_not_gt hlt)).symm
+
+/-- 全称定理：只要平时收入与年终奖之和不超过全年扣除总额，合并计税应纳税额恒为 0（绝不劣于单独计税）。 -/
+theorem combined_zero_when_total_le_deduction (r d b : Nat) (hle : r + b ≤ d) :
+    totalTaxCombinedFen r d b = 0 ∧
+    totalTaxCombinedFen r d b ≤ totalTaxSeparateFen r d b := by
+  have hsub : (r + b) - d = 0 := Nat.sub_eq_zero_of_le hle
+  simp [totalTaxCombinedFen, comprehensiveTaxQuickFen, hsub]
 
 /--
 **低薪“负税基陷阱”具体算例与证明**：

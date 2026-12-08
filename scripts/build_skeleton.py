@@ -23,6 +23,7 @@ from parsers import (  # noqa: E402
     ExtractedRef,
     check_parentheses_balance,
     extract_refs_for_corpus,
+    parse_china_law_dir,
     parse_single_markdown,
 )
 
@@ -59,7 +60,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
     {
         "seed": "labor-19-probation-cliff",
         "family": "logic",
-        "kind": "non-monotone-cliff",
+        "kind": "step-jump",
         "basis": "proved",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《劳动合同法》第十九条第一款",
@@ -82,8 +83,8 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "provision_id": "/cn/law/labor_contract_law/art14/p2",
         "words": "连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。",
         "target_citation": "《劳动合同法》第四十四条第（一）项",
-        "explanation_zh": "“续订劳动合同的”究竟赋予劳动者单方强制续签无固定期限合同的权利（北京等多数地区口径），还是仅指用人单位也同意续订时方能适用（上海口径），长期引发全国同案不同判。",
-        "explanation_en": "Ambiguous statutory antecedent 'upon renewal' causes longstanding judicial divergence between unilateral employee entitlement (Beijing) and mutual renewal consent (Shanghai).",
+        "explanation_zh": "“续订劳动合同的”究竟赋予劳动者单方强制续签无固定期限合同的权利（北京等多数高院口径），还是仅指用人单位也同意续订时方能适用（上海传统口径；注：最高法2025年《劳动争议司法解释（二）》已规制连续订立二次的变相规避），长期引发全国同案不同判。",
+        "explanation_en": "Ambiguous statutory antecedent 'upon renewal' caused longstanding judicial divergence between unilateral employee entitlement (Beijing) and mutual renewal consent (traditional Shanghai practice, further addressed by SPC 2025 Interpretation II).",
         "lean_decl": "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
         "lean_file": "CnLaw/Semantics/LaborContract.lean",
         "featured": True,
@@ -111,11 +112,11 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "basis": "proved",
         "taxonomy": "legislativeDefect",
         "citation_zh": "财政部 税务总局公告2023年第30号 / 财税〔2018〕164号（衔接《个人所得税法》第三条）",
-        "provision_id": "/cn/law/income_tax_law/art3/p1",
-        "words": "居民个人取得全年一次性奖金，符合《国家税务总局关于调整个人取得全年一次性奖金等计算征收个人所得税方法问题的通知》规定的，在2027年12月31日前，不并入当年综合所得，以全年一次性奖金收入除以12个月得到的数额，按照按月换算后的综合所得税率表，确定适用税率和速算扣除数，单独计算纳税。",
-        "target_citation": "《个人所得税法》个人所得税税率表一",
-        "explanation_zh": "年终奖单独计税时“用除以12后的月商数查税率，却只扣1个月的速算扣除数”，在3.6万、14.4万、30万、42万、66万、96万元六个跳档点形成税后所得倒挂（例如多发1元年终奖反亏2,309.10元至85,249.45元）。",
-        "explanation_en": "Dividing the annual bonus by 12 to pick the marginal rate while subtracting only 1x monthly quick deduction creates 6 severe tax cliffs where +1 RMB gross bonus reduces net pay by up to 85,249.45 RMB.",
+        "provision_id": "/cn/norm/mof_sta_2023_30/art1",
+        "words": "一、居民个人取得全年一次性奖金，符合《国家税务总局关于调整个人取得全年一次性奖金等计算征收个人所得税方法问题的通知》（国税发〔2005〕9号）规定的，不并入当年综合所得，以全年一次性奖金收入除以12个月得到的数额，按照本公告所附按月换算后的综合所得税率表，确定适用税率和速算扣除数，单独计算纳税。计算公式为：应纳税额＝全年一次性奖金收入×适用税率－速算扣除数……三、本公告执行至2027年12月31日。",
+        "target_citation": "《个人所得税法》第三条第一款第（一）项及个人所得税税率表一",
+        "explanation_zh": "年终奖单独计税时“用除以12后的月商数查税率，却只扣1个月的速算扣除数”，在3.6万、14.4万、30万、42万、66万、96万元六个跳档点形成税后所得倒挂（例如多发1元年终奖反亏2,309.10元至87,999.45元）。",
+        "explanation_en": "Dividing the annual bonus by 12 to pick the marginal rate while subtracting only 1x monthly quick deduction creates 6 severe tax cliffs where +1 RMB gross bonus reduces net pay by up to 87,999.45 RMB.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.bonus_all_six_cliffs",
         "lean_file": "CnLaw/Semantics/IncomeTax.lean",
         "featured": True,
@@ -123,15 +124,15 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
     {
         "seed": "tax-bonus-negative-base-trap",
         "family": "logic",
-        "kind": "non-monotone-cliff",
+        "kind": "option-trap",
         "basis": "proved",
         "taxonomy": "interpretiveGap",
-        "citation_zh": "《个人所得税法》第六条第一款第（一）项与年终奖单独计税规则",
+        "citation_zh": "《个人所得税法》第六条第一款第（一）项与财政部 税务总局公告2023年第30号第二条",
         "provision_id": "/cn/law/income_tax_law/art6/p1",
         "words": "居民个人的综合所得，以每一纳税年度的收入额减除费用六万元以及专项扣除、专项附加扣除和依法确定的其他扣除后的余额，为应纳税所得额。",
-        "target_citation": "《个人所得税法》第三条第（一）项",
-        "explanation_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，选择“年终奖单独计税”会导致未能用足的基本扣除与专项附加扣除白白浪费，实缴税额反而严格高于合并计税。",
-        "explanation_en": "When regular comprehensive income is below personal/special deductions, separate bonus taxation wastes unused deductions and strictly increases total tax compared to combined filing.",
+        "target_citation": "《个人所得税法》第三条第一款第（一）项",
+        "explanation_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，若申报未自动对比“合并/单独”而盲目选用“年终奖单独计税”，会导致未用足的扣除额白白浪费、实缴税额反而严格高于合并计税，亟待征管细则与汇算申报系统明确默认自动择优。",
+        "explanation_en": "When regular comprehensive income is below personal and special deductions, selecting separate bonus taxation without automated filing comparison wastes unused deductions and strictly increases total tax compared to combined filing.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap",
         "lean_file": "CnLaw/Semantics/IncomeTax.lean",
         "featured": False,
@@ -411,7 +412,7 @@ def build_fault_rows(mechanical_faults: List[Dict[str, Any]]) -> List[Dict[str, 
                 "explanation_en": item["explanation_en"],
                 "lean_decl": item["lean_decl"],
                 "lean_file": item["lean_file"],
-                "featured": "true" if item.get("featured", False) else "false",
+                "featured": bool(item.get("featured", False)),
             }
         )
     return rows
@@ -422,7 +423,11 @@ def render_csv(rows: List[Dict[str, Any]], fieldnames: List[str]) -> str:
     writer = csv.DictWriter(buf, fieldnames=fieldnames, lineterminator="\n")
     writer.writeheader()
     for row in rows:
-        writer.writerow(row)
+        formatted = {
+            k: ("true" if v else "false") if isinstance(v, bool) else v
+            for k, v in row.items()
+        }
+        writer.writerow(formatted)
     return buf.getvalue()
 
 
@@ -431,22 +436,29 @@ def render_results_schema() -> str:
 
 本目录的 CSV / JSONL / JSON 表格由 `scripts/build_skeleton.py` 自动生成并经 `--check` 校验同步。
 
-| 列名 | 含义 |
-|---|---|
-| `id` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
-| `family` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
-| `kind` | 缺陷细分类型（如 `non-monotone-cliff`、`ambiguity-or-gap`、`judicial-split` 等） |
-| `basis` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
-| `taxonomy` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释待填补空白）、`constructiveLeave`（有意留白） |
-| `citation_zh` | 中文法定条文引用（如《劳动合同法》第四十七条第二款） |
-| `provision_id` | 规范化条文路径（如 `/cn/law/labor_contract_law/art47/p2`） |
-| `words` | 所依据的官方条文原文摘录 |
-| `target_citation` | 关联条文引用（若无则为空） |
-| `explanation_zh` | 面向中国法律界与公众的一句话问题说明 |
-| `explanation_en` | 英文简要说明 |
-| `lean_decl` | 对应的 Lean 4 定理声明全名 |
-| `lean_file` | 对应的 Lean 4 源码路径 |
-| `featured` | 是否为重点展示案例（`true` / `false`） |
+## 1. `faults.csv` / `faults.json` / `faults.jsonl` 与 `by-family/*.csv`
+
+| 列名 | 类型（JSON） | 含义 |
+|---|---|---|
+| `id` | `string` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
+| `family` | `string` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
+| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
+| `basis` | `string` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
+| `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白） |
+| `citation_zh` | `string` | 中文法定条文/政策引用（如《劳动合同法》第四十七条第二款） |
+| `provision_id` | `string` | 规范化条文路径（如 `/cn/law/labor_contract_law/art47/p2` 或 `/cn/norm/...`） |
+| `words` | `string` | 所依据的官方条文原文摘录 |
+| `target_citation` | `string` | 关联条文引用（若无则为空） |
+| `explanation_zh` | `string` | 面向中国法律界与公众的一句话问题说明 |
+| `explanation_en` | `string` | 英文简要说明 |
+| `lean_decl` | `string` | 对应的 Lean 4 定理声明全名 |
+| `lean_file` | `string` | 对应的 Lean 4 源码路径 |
+| `featured` | `boolean`（CSV 中为 `"true"`/`"false"`） | 是否为重点展示案例 |
+
+## 2. `summary.csv` 与 `summary.json`
+
+- `summary.csv`：按 `(family, kind, basis)` 分组统计的缺陷计数表，含 `family`、`kind`、`basis`、`count` 四列。
+- `summary.json`：全量聚合摘要对象，含整数字段 `total_faults`、`proved`、`mechanical`、`reading`，`by_taxonomy`（含 `legislativeDefect`、`interpretiveGap`、`constructiveLeave` 整数计数），以及 `breakdown`（与 `summary.csv` 对应的分组对象数组，`count` 为整数）。
 """
 
 
@@ -463,8 +475,21 @@ def main() -> int:
     paren_issues_all: List[Dict[str, str]] = []
     numbering_issues_all: List[Dict[str, str]] = []
 
+    norm_level_by_id = {c["id"]: c["norm_level"] for c in corpora}
+    level_path_prefix = {
+        "nationalLaw": "law",
+        "adminRegulation": "reg",
+        "judicialInterpretation": "interp",
+        "departmentalRule": "rule",
+        "localRegulation": "local",
+        "normativeDocument": "norm",
+    }
+
     for c in corpora:
-        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        if c.get("format", "single_md") == "per_article_dir":
+            arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
+        else:
+            arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
         statutes[c["id"]] = {a.article_no: a for a in arts}
 
         p_issues = check_parentheses_balance(arts)
@@ -504,6 +529,7 @@ def main() -> int:
 
     mechanical_faults: List[Dict[str, Any]] = []
     for ur in unresolved_refs:
+        src_prefix = level_path_prefix.get(norm_level_by_id.get(ur.source_law_id, ""), "law")
         mechanical_faults.append(
             {
                 "seed": f"ref-{ur.source_law_id}-{ur.source_article}-{ur.source_para}-{ur.target_law_id}-{ur.target_article}",
@@ -512,12 +538,12 @@ def main() -> int:
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
                 "citation_zh": f"{ur.source_law_id}第{ur.source_article}条第{ur.source_para}款",
-                "provision_id": f"/cn/law/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
+                "provision_id": f"/cn/{src_prefix}/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
                 "words": ur.words,
                 "target_citation": f"{ur.target_law_id}第{ur.target_article}条",
                 "explanation_zh": ur.resolution_note,
                 "explanation_en": ur.resolution_note,
-                "lean_decl": "CnLaw.Generated.SkeletonProofs",
+                "lean_decl": "CnLaw.Generated.SkeletonProofs.all_resolved_refs_sound",
                 "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
                 "featured": False,
             }
@@ -556,6 +582,8 @@ def main() -> int:
             }
             for r in external_refs
         ],
+        "parenthesis_issue_details": paren_issues_all,
+        "numbering_issue_details": numbering_issues_all,
     }
     outputs[ROOT / "reports" / "skeleton_audit.json"] = json.dumps(
         audit_report, ensure_ascii=False, indent=2
@@ -595,7 +623,7 @@ def main() -> int:
         summary_counts[key] = summary_counts.get(key, 0) + 1
 
     summary_rows = [
-        {"family": k[0], "kind": k[1], "basis": k[2], "count": str(v)}
+        {"family": k[0], "kind": k[1], "basis": k[2], "count": v}
         for k, v in sorted(summary_counts.items())
     ]
     outputs[ROOT / "results" / "summary.csv"] = render_csv(

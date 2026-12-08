@@ -28,7 +28,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .lake/build
-          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'CnLaw/**/*.lean', 'CnLaw.lean', 'Main.lean') }}
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'CnLaw/**/*.lean', 'CnLaw.lean', 'Main.lean') }}
           restore-keys: |
             lake-${{ runner.os }}-
 

@@ -9,20 +9,23 @@ import CnLaw.Kernel.Basic
 
 namespace CnLaw
 
-/-- 检查条文序号是否严格单调递增（无重复、无乱序）。 -/
-def articlesStrictlyIncreasing : List Sec → Bool
-  | [] => true
-  | [_] => true
-  | a :: b :: rest => (a.articleNo < b.articleNo) && articlesStrictlyIncreasing (b :: rest)
+/-- 检查条文序号是否严格单调递增（无重复、无乱序，且非空）。 -/
+def articlesStrictlyIncreasing (secs : List Sec) : Bool :=
+  !secs.isEmpty && go secs
+where
+  go : List Sec → Bool
+    | [] => true
+    | [_] => true
+    | a :: b :: rest => (a.articleNo < b.articleNo) && go (b :: rest)
 
 /-- 检查条文序号是否从 `expectedStart` 起逐条连续（无跳号）。 -/
 def articlesContiguousFrom (expected : Nat) : List Sec → Bool
   | [] => true
   | s :: rest => (s.articleNo == expected) && articlesContiguousFrom (expected + 1) rest
 
-/-- 校验一部法律的条文编号既连续又严格递增。 -/
+/-- 校验一部法律非空且条文编号既连续又严格递增。 -/
 def statuteNumberingOk (st : Statute) : Bool :=
-  articlesContiguousFrom st.expectedStartArticle st.sections
+  !st.sections.isEmpty && articlesContiguousFrom st.expectedStartArticle st.sections
 
 /-- 批量校验交叉引用列表中每一条引用均指向真实且现行有效的条/款。 -/
 def allRefsOk (refs : List Ref) : Bool :=
