@@ -218,7 +218,7 @@ theorem mode_priority_agreement (w : Bool) :
 inductive DisqualifyReason where
   | murderDeceased         -- (一) 故意杀害被继承人（绝对丧失）
   | murderCoHeirForEstate  -- (二) 为争夺遗产杀害其他继承人（绝对丧失）
-  | abandonOrSevereAbuse   -- (三) 遗弃或虐待情节严重（可宽恕）
+  | abandonOrSevereAbuse   -- (三) 遗弃被继承人，或者虐待被继承人情节严重（可宽恕）
   | forgeOrDestroyWill     -- (四) 伪造、篡改、隐匿或者销毁遗嘱情节严重（可宽恕）
   | coerceOrPreventWill    -- (五) 以欺诈、胁迫迫使或妨碍立改撤遗嘱情节严重（可宽恕）
   deriving DecidableEq, Repr
@@ -735,7 +735,7 @@ def resolveDeathOrderPatched (a b : DisasterPerson) : DeathOrder :=
   else if b.generation < a.generation then .secondDiesEarlier
   else .simultaneous
 
-/-- **补丁定理**：完善后的第1121条第2款对任意两人均满足严格反对称性且全覆盖，不再出现逻辑互锁。 -/
+/-- **补丁定理**：完善后的第1121条第2款成对裁决函数对任意两人均严格满足非对称性（不可互推先死），且对全部 4 种布尔组合均给出确定性全覆盖裁决。 -/
 theorem art1121_patched_asymmetric (a b : DisasterPerson) :
     ¬ (resolveDeathOrderPatched a b = .firstDiesEarlier ∧
        resolveDeathOrderPatched b a = .firstDiesEarlier) := by

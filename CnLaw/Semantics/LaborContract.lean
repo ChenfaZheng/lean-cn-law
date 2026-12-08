@@ -67,17 +67,20 @@ structure Tenure where
 
 /--
 将工作年限折算为经济补偿金“半月数”（《劳动合同法》第47条第1款）。
-使用“半月”为单位可以精确避免 `0.5` 带来的小数舍入：
+使用“半月”为单位可以精确避免 `0.5` 带来的小数舍入，并将 `extraMonths ≥ 12` 规范换算为 `totalMonths = fullYears * 12 + extraMonths`：
 - 每满 1 年 = 2 个半月；
 - 余数 6 个月以上不满 1 年按 1 年计算（+2 个半月）；
 - 余数不满 6 个月且大于 0 个月支付半个月工资（+1 个半月）；
-- 若工龄为 0 年 0 月，按整月口径记为 0（注：实际用工不满 1 个月的零工情形在实务上亦计半个月，此处 `Tenure` 建模针对 `≥ 1` 整月或未用工 `0`）。
+- 若总月数为 0，按整月口径记为 0（注：实际用工不满 1 个月的零工情形在实务上亦计半个月，此处 `Tenure` 建模针对 `≥ 1` 整月或未用工 `0`）。
 -/
 def countedHalfMonths (t : Tenure) : Nat :=
-  if t.fullYears == 0 && t.extraMonths == 0 then 0
-  else if t.extraMonths == 0 then t.fullYears * 2
-  else if t.extraMonths ≥ 6 then (t.fullYears + 1) * 2
-  else t.fullYears * 2 + 1
+  let totalMonths := t.fullYears * 12 + t.extraMonths
+  let yrs := totalMonths / 12
+  let rem := totalMonths % 12
+  if totalMonths == 0 then 0
+  else if rem == 0 then yrs * 2
+  else if rem ≥ 6 then (yrs + 1) * 2
+  else yrs * 2 + 1
 
 /--
 现行《劳动合同法》第47条第1款、第2款经济补偿金计算函数（单位：分）。
@@ -181,6 +184,27 @@ theorem severance_patched_monotone_tenure (t₁ t₂ : Tenure) (w avg : Nat)
   exact Nat.div_le_div_right (Nat.mul_le_mul_right _ ht)
 
 /--
+**修法备选方案 B（保留 36 倍社平总额上限，消除跨越 3 倍线骤降断崖）**：
+若立法政策仍希望控制高薪长期员工总封顶成本，应直接设置统一的总额上限 `12 × (3 * avg) = 36 * avg`，
+而非仅在 `wage > 3 * avg` 时突然截断年限。该方案同样满足对工资与工龄的全局单调性。
+-/
+def severancePatchedTotalCapFen (t : Tenure) (wageFen localAvgWageFen : Nat) : Nat :=
+  min (severancePatchedFen t wageFen localAvgWageFen) (36 * localAvgWageFen)
+
+theorem severance_total_cap_monotone_wage (t : Tenure) (avg w₁ w₂ : Nat) (hw : w₁ ≤ w₂) :
+    severancePatchedTotalCapFen t w₁ avg ≤ severancePatchedTotalCapFen t w₂ avg := by
+  unfold severancePatchedTotalCapFen
+  have h1 := severance_patched_monotone_wage t avg w₁ w₂ hw
+  omega
+
+theorem severance_total_cap_monotone_tenure (t₁ t₂ : Tenure) (w avg : Nat)
+    (ht : countedHalfMonths t₁ ≤ countedHalfMonths t₂) :
+    severancePatchedTotalCapFen t₁ w avg ≤ severancePatchedTotalCapFen t₂ w avg := by
+  unfold severancePatchedTotalCapFen
+  have h1 := severance_patched_monotone_tenure t₁ t₂ w avg ht
+  omega
+
+/--
 **口径分裂（代通知金 vs 经济补偿金）**：
 - 《劳动合同法实施条例》第20条：代通知金按“该劳动者**上一个月**的工资标准确定”；
 - 《劳动合同法》第47条第3款：经济补偿月工资按“解除或者终止前**十二个月的平均工资**”确定。
@@ -207,7 +231,7 @@ theorem notice_pay_patched_eq_severance_base (last12MonthsTotalFen : Nat) :
 /--
 **司法解释待填补空白（《劳动合同法》第14条第2款第(三)项）**：
 “连续订立二次固定期限劳动合同……续订劳动合同的”：
-- `employeeUnilateral`（北京等多数高院口径）：只要劳动者没有第39条、第40条第1/2项过错并提出续订，用人单位必须订立无固定期限合同；
+- `employeeUnilateral`（北京等多数高院口径）：只要劳动者没有第39条过错及第40条第1/2项非过错解除情形并提出续订，用人单位必须订立无固定期限合同；
 - `mutualConsentOnly`（上海传统口径）：需用人单位亦同意续订，方产生订立无固定期限合同义务；否则用人单位可依据第44条第(一)项到期终止。
 -/
 inductive Art14SecondTermInterpretation where
@@ -217,14 +241,14 @@ inductive Art14SecondTermInterpretation where
 
 structure SecondTermCase where
   consecutiveFixedContracts : Nat
-  noArt39Or40Fault : Bool
+  noArt39Or40Exclusion : Bool  -- 第39条（过失性辞退）及第40条第1/2项（医疗期满/不能胜任等无过失性辞退）排除情形均不存在
   employeeRequestsRenewal : Bool
   employerConsentsRenewal : Bool
   deriving DecidableEq, Repr
 
 def mustSignOpenEnded (interp : Art14SecondTermInterpretation) (c : SecondTermCase) : Bool :=
   c.consecutiveFixedContracts ≥ 2 &&
-  c.noArt39Or40Fault &&
+  c.noArt39Or40Exclusion &&
   c.employeeRequestsRenewal &&
   match interp with
   | .employeeUnilateral => true
@@ -234,7 +258,7 @@ def mustSignOpenEnded (interp : Art14SecondTermInterpretation) (c : SecondTermCa
 theorem art14_interpretation_divergence :
     let caseFact : SecondTermCase :=
       { consecutiveFixedContracts := 2
-        noArt39Or40Fault := true
+        noArt39Or40Exclusion := true
         employeeRequestsRenewal := true
         employerConsentsRenewal := false }
     mustSignOpenEnded .employeeUnilateral caseFact = true ∧

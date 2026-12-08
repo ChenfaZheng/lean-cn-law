@@ -82,9 +82,9 @@ def parse_cn_numeral(s: str) -> Optional[int]:
 
 ARTICLE_RE = re.compile(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条(?:\s+(.*))?$")
 ITEM_RE = re.compile(r"^（[一二三四五六七八九十百零]+）")
-SUBITEM_RE = re.compile(r"^\d+[．.]")
+SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
-APPENDIX_STOP_RE = re.compile(r"^(?:个人所得税税率表[一二]|附表|附件|附录)")
+APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 
 
@@ -181,10 +181,8 @@ def parse_single_markdown(
             continue
         if APPENDIX_STOP_RE.match(stripped):
             break
-        if HEADING_RE.match(stripped):
-            continue
-
-        m = ARTICLE_RE.match(stripped)
+        heading_stripped = stripped.lstrip("#").strip() if HEADING_RE.match(stripped) else stripped
+        m = ARTICLE_RE.match(heading_stripped)
         if m:
             art_no = parse_cn_numeral(m.group(1))
             if art_no is None:
@@ -208,6 +206,9 @@ def parse_single_markdown(
                 source_file=rel_source,
                 line_no=line_no,
             )
+            continue
+
+        if HEADING_RE.match(stripped):
             continue
 
         if cur_art is None:
@@ -350,14 +351,20 @@ CROSS_STATUTE_PREFIXES = {
 }
 
 CLAUSE_GROUP_RE = re.compile(
-    r"(?P<prefix>中华人民共和国)?(?P<statute>本法|本条例|本编|本解释|劳动合同法|个人所得税法|民法典)"
-    r"(?P<body1>第[零〇一二三四五六七八九十百千万两]+条(?:第[零〇一二三四五六七八九十]+款)?)"
-    r"(?P<tail>(?:(?:、|和|或者|以及)第[零〇一二三四五六七八九十百千万两]+条(?:第[零〇一二三四五六七八九十]+款)?)*)"
+    r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|劳动合同法|个人所得税法|民法典)》?"
+    r"(?P<body1>第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?)"
+    r"(?P<tail>(?:(?:、|和|或者|以及)(?:第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?|第[零〇一二三四五六七八九十]+款))*)"
 )
-SINGLE_ART_PARA_RE = re.compile(r"第([零〇一二三四五六七八九十百千万两]+)条(?:第([零〇一二三四五六七八九十]+)款)?")
-THIS_ART_PARA_RE = re.compile(r"本条第([零〇一二三四五六七八九十]+)款")
+CHAIN_TOKEN_RE = re.compile(
+    r"第([零〇一二三四五六七八九十百千万两]+)条(?:至第([零〇一二三四五六七八九十百千万两]+)条)?(?:第([零〇一二三四五六七八九十]+)款)?"
+    r"|第([零〇一二三四五六七八九十]+)款"
+)
+THIS_ART_PARA_RE = re.compile(
+    r"本条(第[零〇一二三四五六七八九十]+款(?:(?:、|和|或者|以及)第[零〇一二三四五六七八九十]+款)*)"
+)
+PARA_ONLY_RE = re.compile(r"第([零〇一二三四五六七八九十]+)款")
 PREV_PARA_RE = re.compile(r"前款")
-PREV_ART_RE = re.compile(r"前条")
+PREV_ART_RE = re.compile(r"前条(?:第([零〇一二三四五六七八九十]+)款)?")
 
 
 def extract_refs_for_corpus(
@@ -388,7 +395,7 @@ def extract_refs_for_corpus(
             for para in art.paragraphs:
                 para_text = "\n".join([para.text] + para.items)
 
-                # 1. Explicit statute/self-law article chains: e.g. 本法第三十九条和第四十条 / 民法典第一千一百三十条
+                # 1. Explicit statute/self-law article & paragraph chains
                 for m in CLAUSE_GROUP_RE.finditer(para_text):
                     statute_kw = m.group("statute")
                     scope_mismatch = False
@@ -399,21 +406,37 @@ def extract_refs_for_corpus(
                     else:
                         target_law = CROSS_STATUTE_PREFIXES[statute_kw]
 
+                    target_map = statute_articles.get(target_law, {})
                     chain_text = m.group("body1") + m.group("tail")
-                    for sm in SINGLE_ART_PARA_RE.finditer(chain_text):
-                        t_art = parse_cn_numeral(sm.group(1))
-                        t_para = parse_cn_numeral(sm.group(2)) if sm.group(2) else None
-                        if t_art is None:
-                            continue
+                    last_art: Optional[int] = None
+                    targets: List[Tuple[int, Optional[int]]] = []
+                    for sm in CHAIN_TOKEN_RE.finditer(chain_text):
+                        if sm.group(1) is not None:
+                            start_art = parse_cn_numeral(sm.group(1))
+                            end_art = parse_cn_numeral(sm.group(2)) if sm.group(2) else None
+                            t_para = parse_cn_numeral(sm.group(3)) if sm.group(3) else None
+                            if start_art is None:
+                                continue
+                            if end_art is not None and end_art >= start_art:
+                                for a in range(start_art, end_art + 1):
+                                    targets.append((a, None))
+                                last_art = end_art
+                            else:
+                                targets.append((start_art, t_para))
+                                last_art = start_art
+                        elif sm.group(4) is not None and last_art is not None:
+                            t_para = parse_cn_numeral(sm.group(4))
+                            if t_para is not None:
+                                targets.append((last_art, t_para))
 
+                    for t_art, t_para in targets:
                         # Civil Code corpus here is Book VI (arts. 1119-1163); e.g. 民法典第四十八条 is external (valid range 1..1260)
                         is_ext = (
                             target_law == "civil_code_succession"
-                            and t_art not in art_map
+                            and t_art not in target_map
                             and 1 <= t_art <= 1260
                             and (t_art < 1119 or t_art > 1163)
                         )
-                        target_map = statute_articles.get(target_law, {})
                         resolved = not scope_mismatch
                         note = (
                             f"Self-reference keyword mismatch: {law_id} used {statute_kw}"
@@ -445,26 +468,27 @@ def extract_refs_for_corpus(
                             )
                         )
 
-                # 2. "本条第X款"
+                # 2. "本条第X款" (including chained "本条第一款、第二款")
                 for m in THIS_ART_PARA_RE.finditer(para_text):
-                    t_para = parse_cn_numeral(m.group(1))
-                    if t_para is None:
-                        continue
-                    resolved = any(p.para_no == t_para for p in art.paragraphs)
-                    append_ref(
-                        ExtractedRef(
-                            source_law_id=law_id,
-                            source_article=art_no,
-                            source_para=para.para_no,
-                            target_law_id=law_id,
-                            target_article=art_no,
-                            target_para=t_para,
-                            words=m.group(0),
-                            is_external=False,
-                            resolved=resolved,
-                            resolution_note="" if resolved else f"Missing paragraph {t_para} in {law_id}#{art_no}",
+                    for pm in PARA_ONLY_RE.finditer(m.group(1)):
+                        t_para = parse_cn_numeral(pm.group(1))
+                        if t_para is None:
+                            continue
+                        resolved = any(p.para_no == t_para for p in art.paragraphs)
+                        append_ref(
+                            ExtractedRef(
+                                source_law_id=law_id,
+                                source_article=art_no,
+                                source_para=para.para_no,
+                                target_law_id=law_id,
+                                target_article=art_no,
+                                target_para=t_para,
+                                words=m.group(0),
+                                is_external=False,
+                                resolved=resolved,
+                                resolution_note="" if resolved else f"Missing paragraph {t_para} in {law_id}#{art_no}",
+                            )
                         )
-                    )
 
                 # 3. "前款"
                 for m in PREV_PARA_RE.finditer(para_text):
@@ -485,10 +509,19 @@ def extract_refs_for_corpus(
                         )
                     )
 
-                # 4. "前条"
+                # 4. "前条" (optionally "前条第X款")
                 for m in PREV_ART_RE.finditer(para_text):
                     t_art = art_no - 1
-                    resolved = t_art in art_map
+                    t_para = parse_cn_numeral(m.group(1)) if m.group(1) else None
+                    if t_art not in art_map:
+                        resolved = False
+                        note = f"前条 target {t_art} missing in {law_id}"
+                    elif t_para is not None and not any(p.para_no == t_para for p in art_map[t_art].paragraphs):
+                        resolved = False
+                        note = f"前条 target paragraph {law_id}#{t_art}p{t_para} not found"
+                    else:
+                        resolved = True
+                        note = ""
                     append_ref(
                         ExtractedRef(
                             source_law_id=law_id,
@@ -496,11 +529,11 @@ def extract_refs_for_corpus(
                             source_para=para.para_no,
                             target_law_id=law_id,
                             target_article=t_art,
-                            target_para=None,
+                            target_para=t_para,
                             words=m.group(0),
                             is_external=False,
                             resolved=resolved,
-                            resolution_note="" if resolved else f"前条 target {t_art} missing in {law_id}",
+                            resolution_note=note,
                         )
                     )
 

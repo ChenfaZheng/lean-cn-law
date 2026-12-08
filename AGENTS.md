@@ -13,7 +13,7 @@
 5. **诚实区分三类现象**：不得将立法者“有意留白”（如“合理期限”“情节严重”）误报为逻辑漏洞；必须在 `results/` 与文档中严格标明：
    - `legislativeDefect`：立法技术瑕疵 / 非单调断崖 / 条文盲区
    - `interpretiveGap`：有待司法解释、行政解释或征管细则填补的规范空白或口径分裂
-   - `constructiveLeave`：有意留白 / 阶梯阈值的制度性设计
+   - `constructiveLeave`：有意留白 / 制度性阶梯与不对称设计
 
 ---
 
@@ -34,7 +34,7 @@ lean-cn-law/
 │   └── verify.py           # 一键全量校验脚本
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
-├── docs/                   # 面向公众、法学界与立法的白皮书、修法草案对照表、架构与路线图
+├── docs/                   # 面向公众、法学界与立法的白皮书、修法草案对照表、审计日志、架构与路线图
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
@@ -67,7 +67,7 @@ python scripts/verify.py
 4. 核对所有公开 `theorem` 与 `SEMANTIC_FAULTS` 声明均已在 `CnLaw/AxiomAudit.lean` 中完成注册审计；
 5. `lake build`（全项目编译）；
 6. `lake exe cnlaw-audit`（运行实务算例演示与结构核验输出）；
-7. `lake env lean CnLaw/AxiomAudit.lean`（断言无 `sorryAx` 与错误）。
+7. `lake env lean CnLaw/AxiomAudit.lean`（断言仅依赖 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx` 与 `Lean.ofReduceBool`）。
 
 ---
 

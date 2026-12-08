@@ -114,7 +114,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "citation_zh": "财政部 税务总局公告2023年第30号 / 财税〔2018〕164号（衔接《个人所得税法》第三条）",
         "provision_id": "/cn/norm/mof_sta_2023_30/art1",
         "words": "一、居民个人取得全年一次性奖金，符合《国家税务总局关于调整个人取得全年一次性奖金等计算征收个人所得税方法问题的通知》（国税发〔2005〕9号）规定的，不并入当年综合所得，以全年一次性奖金收入除以12个月得到的数额，按照本公告所附按月换算后的综合所得税率表，确定适用税率和速算扣除数，单独计算纳税。计算公式为：应纳税额＝全年一次性奖金收入×适用税率－速算扣除数……三、本公告执行至2027年12月31日。",
-        "target_citation": "《个人所得税法》第三条第一款第（一）项及个人所得税税率表一",
+        "target_citation": "《个人所得税法》第三条第（一）项及个人所得税税率表一",
         "explanation_zh": "年终奖单独计税时“用除以12后的月商数查税率，却只扣1个月的速算扣除数”，在3.6万、14.4万、30万、42万、66万、96万元六个跳档点形成税后所得倒挂（例如多发1元年终奖反亏2,309.10元至87,999.45元）。",
         "explanation_en": "Dividing the annual bonus by 12 to pick the marginal rate while subtracting only 1x monthly quick deduction creates 6 severe tax cliffs where +1 RMB gross bonus reduces net pay by up to 87,999.45 RMB.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.bonus_all_six_cliffs",
@@ -130,7 +130,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "citation_zh": "《个人所得税法》第六条第一款第（一）项与财政部 税务总局公告2023年第30号第二条",
         "provision_id": "/cn/law/income_tax_law/art6/p1",
         "words": "居民个人的综合所得，以每一纳税年度的收入额减除费用六万元以及专项扣除、专项附加扣除和依法确定的其他扣除后的余额，为应纳税所得额。",
-        "target_citation": "《个人所得税法》第三条第一款第（一）项",
+        "target_citation": "《个人所得税法》第三条第（一）项",
         "explanation_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，若申报未自动对比“合并/单独”而盲目选用“年终奖单独计税”，会导致未用足的扣除额白白浪费、实缴税额反而严格高于合并计税，亟待征管细则与汇算申报系统明确默认自动择优。",
         "explanation_en": "When regular comprehensive income is below personal and special deductions, selecting separate bonus taxation without automated filing comparison wastes unused deductions and strictly increases total tax compared to combined filing.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap",
@@ -195,7 +195,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "provision_id": "/cn/law/civil_code_succession/art1124",
         "words": "继承开始后，继承人放弃继承的，应当在遗产处理前，以书面形式作出放弃继承的表示；没有表示的，视为接受继承。受遗赠人应当在知道受遗赠后六十日内，作出接受或者放弃受遗赠的表示；到期没有表示的，视为放弃受遗赠。",
         "target_citation": "《民法典》第一千一百二十三条",
-        "explanation_zh": "同为“沉默（未作书面表示）”，法定/遗嘱继承人推定为“接受继承”，而受遗赠人超过60日（且法条未明确是否允许法定继承人以外之人因客观障碍顺延）则推定为“放弃受遗赠”，属于立法者刻意设计的不对称缺省规则，在实务中极易导致受遗赠人因不了解60日除斥期间而丧失权益。",
+        "explanation_zh": "同为“沉默（继承人遗产处理前未作书面放弃表示 vs 受遗赠人知道受遗赠后60日内未作表示）”，前者推定为“接受继承”，而后者推定为“放弃受遗赠”，属于立法者刻意设计的不对称缺省规则；在实务中极易导致受遗赠人因不了解60日除斥期间而丧失权益。",
         "explanation_en": "Identical silence triggers opposite statutory defaults: acceptance for heirs (Art. 1124(1)) versus renunciation after 60 days for legatees (Art. 1124(2)).",
         "lean_decl": "CnLaw.Semantics.Succession.art1124_silence_asymmetry",
         "lean_file": "CnLaw/Semantics/Succession.lean",
@@ -267,8 +267,11 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     ]
 
     sec_names: List[str] = []
+    seen_art_nos: Dict[int, int] = {}
     for art in articles:
-        sname = f"sec_{art.article_no}"
+        occ = seen_art_nos.get(art.article_no, 0)
+        seen_art_nos[art.article_no] = occ + 1
+        sname = f"sec_{art.article_no}" if occ == 0 else f"sec_{art.article_no}_dup{occ}"
         sec_names.append(sname)
         subs_str = ", ".join(f'("{p.para_no}", Status.inForce)' for p in art.paragraphs)
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
@@ -444,7 +447,7 @@ def render_results_schema() -> str:
 | `family` | `string` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
 | `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
 | `basis` | `string` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
-| `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白） |
+| `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白 / 制度性阶梯与不对称设计） |
 | `citation_zh` | `string` | 中文法定条文/政策引用（如《劳动合同法》第四十七条第二款） |
 | `provision_id` | `string` | 规范化条文路径（如 `/cn/law/labor_contract_law/art47/p2` 或 `/cn/norm/...`） |
 | `words` | `string` | 所依据的官方条文原文摘录 |
@@ -471,6 +474,7 @@ def main() -> int:
     corpora: List[Dict[str, Any]] = manifest["corpora"]
 
     statutes: Dict[str, Dict[int, Article]] = {}
+    parsed_articles: Dict[str, List[Article]] = {}
     corpus_stats: List[Dict[str, Any]] = []
     paren_issues_all: List[Dict[str, str]] = []
     numbering_issues_all: List[Dict[str, str]] = []
@@ -490,6 +494,7 @@ def main() -> int:
             arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
         else:
             arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        parsed_articles[c["id"]] = arts
         statutes[c["id"]] = {a.article_no: a for a in arts}
 
         p_issues = check_parentheses_balance(arts)
@@ -532,7 +537,7 @@ def main() -> int:
         src_prefix = level_path_prefix.get(norm_level_by_id.get(ur.source_law_id, ""), "law")
         mechanical_faults.append(
             {
-                "seed": f"ref-{ur.source_law_id}-{ur.source_article}-{ur.source_para}-{ur.target_law_id}-{ur.target_article}",
+                "seed": f"ref-{ur.source_law_id}-{ur.source_article}-{ur.source_para}-{ur.target_law_id}-{ur.target_article}-{ur.target_para or 0}",
                 "family": "reference",
                 "kind": "dangling-ref",
                 "basis": "mechanical",
@@ -543,7 +548,49 @@ def main() -> int:
                 "target_citation": f"{ur.target_law_id}第{ur.target_article}条",
                 "explanation_zh": ur.resolution_note,
                 "explanation_en": ur.resolution_note,
-                "lean_decl": "CnLaw.Generated.SkeletonProofs.all_resolved_refs_sound",
+                "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
+                "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
+                "featured": False,
+            }
+        )
+    for ni in numbering_issues_all:
+        lid = ni["law_id"]
+        src_prefix = level_path_prefix.get(norm_level_by_id.get(lid, ""), "law")
+        mechanical_faults.append(
+            {
+                "seed": f"num-{lid}-{ni['expected']}-{ni['actual']}",
+                "family": "numbering",
+                "kind": "skipped-designation",
+                "basis": "mechanical",
+                "taxonomy": "legislativeDefect",
+                "citation_zh": f"{lid}第{ni['actual']}条",
+                "provision_id": f"/cn/{src_prefix}/{lid}/art{ni['actual']}",
+                "words": f"预期第{ni['expected']}条，实为第{ni['actual']}条",
+                "target_citation": "",
+                "explanation_zh": f"{lid}条文编号不连续（预期第{ni['expected']}条，实际第{ni['actual']}条）。",
+                "explanation_en": f"Article numbering discontinuity in {lid}: expected {ni['expected']}, found {ni['actual']}.",
+                "lean_decl": f"CnLaw.Generated.{lid}_numbering_ok",
+                "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
+                "featured": False,
+            }
+        )
+    for pi in paren_issues_all:
+        lid = pi["law_id"]
+        src_prefix = level_path_prefix.get(norm_level_by_id.get(lid, ""), "law")
+        mechanical_faults.append(
+            {
+                "seed": f"paren-{lid}-{pi['article']}-{pi['pair']}",
+                "family": "wording",
+                "kind": "unbalanced-parens",
+                "basis": "mechanical",
+                "taxonomy": "legislativeDefect",
+                "citation_zh": f"{lid}第{pi['article']}条",
+                "provision_id": f"/cn/{src_prefix}/{lid}/art{pi['article']}",
+                "words": f"{pi['pair']} ({pi['counts']})",
+                "target_citation": "",
+                "explanation_zh": f"{lid}第{pi['article']}条存在未闭合括号/书名号 {pi['pair']}（数量比 {pi['counts']}）。",
+                "explanation_en": f"Unbalanced delimiter {pi['pair']} in {lid} article {pi['article']} ({pi['counts']}).",
+                "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
                 "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
                 "featured": False,
             }
@@ -552,8 +599,7 @@ def main() -> int:
     outputs: Dict[pathlib.Path, str] = {}
     for c in corpora:
         mod = MODULE_NAMES[c["id"]]
-        arts = [statutes[c["id"]][k] for k in sorted(statutes[c["id"]].keys())]
-        outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, arts)
+        outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
         corpora, statutes, in_scope_resolved

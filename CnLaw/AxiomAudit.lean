@@ -44,6 +44,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.severance_cliff_concrete_20y
 #print axioms CnLaw.Semantics.LaborContract.severance_patched_monotone_wage
 #print axioms CnLaw.Semantics.LaborContract.severance_patched_monotone_tenure
+#print axioms CnLaw.Semantics.LaborContract.severance_total_cap_monotone_wage
+#print axioms CnLaw.Semantics.LaborContract.severance_total_cap_monotone_tenure
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_base_divergence
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_patched_eq_severance_base
 #print axioms CnLaw.Semantics.LaborContract.art14_interpretation_divergence

@@ -19,7 +19,7 @@
 
 namespace CnLaw.Semantics.IncomeTax
 
-/-- 综合所得四大类收入（单位：分，对应《个人所得税法》第二条第1-4项）。 -/
+/-- 综合所得四大类收入（单位：分，对应《个人所得税法》第二条第一款第（一）至（四）项）。 -/
 structure ComprehensiveGross where
   salaryFen : Nat       -- 工资、薪金所得（100%）
   laborServiceFen : Nat -- 劳务报酬所得（80%）
@@ -73,7 +73,7 @@ def SpecialAdditionalDeductions.valid (d : SpecialAdditionalDeductions) : Bool :
   d.elderlyMonthlyFen ≤ 300_000 &&
   !(d.housingLoanMonths > 0 && d.rentMonths > 0 && d.rentTier != .none)
 
-/-- 计算年度专项附加扣除总额（单位：分）。 -/
+/-- 计算年度专项附加扣除总额（单位：分；调用方需确保输入已满足 `d.valid = true`，即房贷与房租不重复申报）。 -/
 def specialAdditionalTotalFen (d : SpecialAdditionalDeductions) : Nat :=
   let infant := d.infantCareCount * 12 * 200_000
   let child := d.childEduCount * 12 * 200_000

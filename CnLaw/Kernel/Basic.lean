@@ -11,7 +11,7 @@
 
 namespace CnLaw
 
-/-- 中国法律体系规范层级（依据《中华人民共和国立法法》第五章）。数值越小效力位阶越高。 -/
+/-- 中国法律体系规范层级（主要依据《中华人民共和国立法法》第五章及第一百一十九条等规范位阶规则）。数值越小效力位阶越高。 -/
 inductive NormLevel where
   | constitution            -- 宪法（rank 0）
   | nationalLaw             -- 法律（全国人大及其常委会，rank 1）

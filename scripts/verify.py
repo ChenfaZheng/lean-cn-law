@@ -139,10 +139,12 @@ def verify_corpus_checksums() -> None:
 
 def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
     stripped = strip_lean_comments_and_strings(lean_file.read_text(encoding="utf-8"))
-    ns_stack: list[str] = []
+    block_stack: list[tuple[str, str]] = []
     public_thms: list[str] = []
 
     ns_re = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.']+)\s*$")
+    sec_re = re.compile(r"^\s*section(?:\s+([A-Za-z0-9_.']+))?\s*$")
+    mutual_re = re.compile(r"^\s*mutual\s*$")
     end_re = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.']+))?\s*$")
     thm_re = re.compile(
         r"^\s*(?:(?:protected|noncomputable|unsafe|partial)\s+|@\[[^\]]*\]\s+)*(?:theorem)\s+([A-Za-z0-9_.']+)"
@@ -154,30 +156,45 @@ def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
     for line in stripped.splitlines():
         m_ns = ns_re.match(line)
         if m_ns:
-            ns_stack.append(m_ns.group(1))
+            block_stack.append(("ns", m_ns.group(1)))
+            continue
+        m_sec = sec_re.match(line)
+        if m_sec:
+            block_stack.append(("sec", m_sec.group(1) or ""))
+            continue
+        if mutual_re.match(line):
+            block_stack.append(("mutual", ""))
             continue
         m_end = end_re.match(line)
         if m_end:
             end_name = m_end.group(1)
-            if end_name and ns_stack and ns_stack[-1] == end_name:
-                ns_stack.pop()
+            if block_stack:
+                if end_name is None:
+                    block_stack.pop()
+                else:
+                    for idx in range(len(block_stack) - 1, -1, -1):
+                        _, bname = block_stack[idx]
+                        if bname == end_name or (bname and bname.endswith("." + end_name)):
+                            del block_stack[idx:]
+                            break
             continue
         if priv_thm_re.match(line):
             continue
         m_thm = thm_re.match(line)
         if m_thm:
             name = m_thm.group(1)
-            prefix = ".".join(ns_stack)
+            prefix = ".".join(bname for bkind, bname in block_stack if bkind == "ns" and bname)
             full_name = f"{prefix}.{name}" if prefix else name
             public_thms.append(full_name)
 
     return public_thms
 
 
-def check_no_sorry_or_custom_axiom() -> list[str]:
+def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
     lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
     bad_hits: list[str] = []
     all_public_theorems: list[str] = []
+    file_to_theorems: dict[str, set[str]] = {}
     sorry_pat = re.compile(r"\b(sorry|admit)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
 
@@ -189,15 +206,20 @@ def check_no_sorry_or_custom_axiom() -> list[str]:
         if axiom_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains custom axiom declaration")
         if f != ROOT / "CnLaw" / "AxiomAudit.lean":
-            all_public_theorems.extend(collect_public_theorems(f))
+            thms = collect_public_theorems(f)
+            all_public_theorems.extend(thms)
+            file_to_theorems[f.relative_to(ROOT).as_posix()] = set(thms)
 
     if bad_hits:
         raise RuntimeError("Forbidden proof placeholders found:\n  " + "\n  ".join(bad_hits))
     print(f"Verified {len(lean_files)} Lean files: 0 sorry/admit, 0 custom axiom declarations.")
-    return all_public_theorems
+    return all_public_theorems, file_to_theorems
 
 
-def verify_axiom_audit_and_fault_decls(public_theorems: list[str]) -> None:
+def verify_axiom_audit_and_fault_decls(
+    public_theorems: list[str],
+    file_to_theorems: dict[str, set[str]],
+) -> None:
     audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
     audited = set(re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE))
 
@@ -209,13 +231,15 @@ def verify_axiom_audit_and_fault_decls(public_theorems: list[str]) -> None:
 
     from build_skeleton import SEMANTIC_FAULTS  # noqa: E402
 
-    thm_set = set(public_theorems)
-    missing_fault_decls = [
-        f["lean_decl"] for f in SEMANTIC_FAULTS if f["lean_decl"] not in thm_set
-    ]
+    missing_fault_decls = []
+    for f in SEMANTIC_FAULTS:
+        decl = f["lean_decl"]
+        lfile = f["lean_file"]
+        if lfile not in file_to_theorems or decl not in file_to_theorems[lfile]:
+            missing_fault_decls.append(f"{decl} (expected in {lfile})")
     if missing_fault_decls:
         raise RuntimeError(
-            "SEMANTIC_FAULTS declarations missing from Lean sources:\n  "
+            "SEMANTIC_FAULTS declarations missing from declared Lean files:\n  "
             + "\n  ".join(missing_fault_decls)
         )
     print(
@@ -224,11 +248,21 @@ def verify_axiom_audit_and_fault_decls(public_theorems: list[str]) -> None:
     )
 
 
+def verify_axiom_output_allowlist(audit_out: str) -> None:
+    allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+    # Collapse multi-line "depends on axioms: [...]" blocks from Lean output
+    for match in re.finditer(r"depends on axioms:\s*\[([^\]]*)\]", audit_out, flags=re.DOTALL):
+        items = [x.strip() for x in match.group(1).split(",") if x.strip()]
+        disallowed = [x for x in items if x not in allowed_axioms]
+        if disallowed:
+            raise RuntimeError(f"Disallowed axioms detected: {disallowed}")
+
+
 def main() -> int:
     verify_corpus_checksums()
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
-    public_theorems = check_no_sorry_or_custom_axiom()
-    verify_axiom_audit_and_fault_decls(public_theorems)
+    public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
+    verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))
     run_cmd(lean_cmd("lake exe cnlaw-audit"))
     audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"))
@@ -236,6 +270,7 @@ def main() -> int:
         raise RuntimeError("Axiom audit detected sorryAx!")
     if "error:" in audit_out:
         raise RuntimeError("Axiom audit reported errors!")
+    verify_axiom_output_allowlist(audit_out)
     print("\nALL VERIFICATION CHECKS PASSED SUCCESSFULLY.")
     return 0
 
