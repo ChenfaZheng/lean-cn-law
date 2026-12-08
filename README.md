@@ -41,7 +41,7 @@
 
 - **在线阅读门户**：[**https://www.yykspace.com/lean-cn-law/**](https://www.yykspace.com/lean-cn-law/)（汇总各期公众报告、研究报告与项目资料，支持电脑与手机在线阅读）
 - **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例）：
-  - [第一期公众报告：《多赚 1 元反亏数万，病危同日两份遗嘱怎么算：三部民生法律的数学检视》](https://www.yykspace.com/lean-cn-law/public/phase-1.html)
+  - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://www.yykspace.com/lean-cn-law/public/phase-1.html)
 - **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
   - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://www.yykspace.com/lean-cn-law/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
 - **项目演进与复核资料**：
