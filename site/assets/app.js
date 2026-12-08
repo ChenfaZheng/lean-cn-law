@@ -1,25 +1,32 @@
-/* lean-cn-law Editorial Interactions
+/* lean-cn-law Bilingual Editorial Interactions (ZH / EN)
    - Reading progress hairline
    - Scroll-driven morphing wordmark: LEAN-CHINA-LAW <-> LEAN-CN-LAW
    - Pneuma (芒) / Ousia (荒) light/dark reading theme toggle (desktop + mobile)
-   - Mobile navigation drawer & collapsible mobile article TOC
+   - Mobile navigation drawer (with 1-tap EN/中文 switcher) & collapsible mobile article TOC
    - Active section highlight in sticky TOC
-   - Quiet Fontaine Easter Egg drawer (Neuvillette & Furina tribute) */
+   - Quiet Fontaine Easter Egg drawer (3-scene Neuvillette & Furina tribute) */
 
 (function () {
   var root = document.documentElement;
   var THEME_KEY = "lean-cn-law-arkhe";
+  var isEn = (root.lang || "").toLowerCase().indexOf("en") === 0;
 
   function syncThemeButtons(mode) {
     var btns = document.querySelectorAll(".theme-toggle");
     Array.prototype.forEach.call(btns, function (btn) {
       var label = btn.querySelector(".arkhe-label");
       if (label) {
-        label.textContent = mode === "ousia" ? "荒" : "芒";
+        if (isEn) {
+          label.textContent = mode === "ousia" ? "Ousia" : "Pneuma";
+        } else {
+          label.textContent = mode === "ousia" ? "荒" : "芒";
+        }
       }
       btn.setAttribute(
         "aria-label",
-        mode === "ousia" ? "切换为日间浅色阅读（芒）" : "切换为夜间深蓝阅读（荒）"
+        isEn
+          ? (mode === "ousia" ? "Switch to light mode (Pneuma)" : "Switch to dark mode (Ousia)")
+          : (mode === "ousia" ? "切换为日间浅色阅读（芒）" : "切换为夜间深蓝阅读（荒）")
       );
     });
   }
@@ -55,21 +62,27 @@
     var headerInner = header ? header.querySelector(".header-inner") : null;
     var desktopNav = header ? header.querySelector(".header-nav") : null;
 
-    // Build mobile header controls (theme toggle + minimal 2-line menu drawer)
+    // Build mobile header controls (1-tap language switch + theme toggle + 2-line menu drawer)
     if (header && headerInner && desktopNav) {
       var controls = document.createElement("div");
       controls.className = "header-mobile-controls";
 
+      var desktopLang = desktopNav.querySelector(".lang-switch");
+      if (desktopLang) {
+        controls.appendChild(desktopLang.cloneNode(true));
+      }
+
       var mobileThemeBtn = document.createElement("button");
       mobileThemeBtn.className = "theme-toggle";
       mobileThemeBtn.type = "button";
-      mobileThemeBtn.innerHTML = '<span class="arkhe-dot"></span><span class="arkhe-label">芒</span>';
+      mobileThemeBtn.innerHTML =
+        '<span class="arkhe-dot"></span><span class="arkhe-label">' + (isEn ? "Pneuma" : "芒") + "</span>";
       mobileThemeBtn.addEventListener("click", toggleTheme);
 
       var menuBtn = document.createElement("button");
       menuBtn.className = "menu-toggle";
       menuBtn.type = "button";
-      menuBtn.setAttribute("aria-label", "展开导航菜单");
+      menuBtn.setAttribute("aria-label", isEn ? "Open navigation menu" : "展开导航菜单");
       menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.innerHTML = "<span></span><span></span>";
 
@@ -79,10 +92,10 @@
 
       var drawer = document.createElement("nav");
       drawer.className = "mobile-nav-drawer";
-      drawer.setAttribute("aria-label", "移动端导航");
+      drawer.setAttribute("aria-label", isEn ? "Mobile navigation" : "移动端导航");
       var drawerInner = document.createElement("div");
       drawerInner.className = "mobile-nav-inner";
-      Array.prototype.forEach.call(desktopNav.querySelectorAll("a"), function (a) {
+      Array.prototype.forEach.call(desktopNav.querySelectorAll("a:not(.lang-switch)"), function (a) {
         var clone = a.cloneNode(true);
         clone.addEventListener("click", function () {
           header.classList.remove("is-menu-open");
@@ -99,21 +112,20 @@
       });
     }
 
-    // Bind desktop theme toggle and sync labels
     var desktopToggle = document.getElementById("themeToggle");
     if (desktopToggle) {
       desktopToggle.addEventListener("click", toggleTheme);
     }
     applyTheme(currentMode);
 
-    // Build collapsible mobile TOC right below article header (visible <= 1024px)
+    // Collapsible mobile TOC right below article header (visible <= 1024px)
     var asideToc = document.querySelector(".article-toc .toc-list");
     var articleHeader = document.querySelector(".article-body .article-header");
     if (asideToc && articleHeader && asideToc.children.length > 0) {
       var details = document.createElement("details");
       details.className = "mobile-toc";
       var summary = document.createElement("summary");
-      summary.textContent = "本文目录";
+      summary.textContent = isEn ? "Contents" : "本文目录";
       var ul = asideToc.cloneNode(true);
       ul.removeAttribute("class");
       Array.prototype.forEach.call(ul.querySelectorAll("a"), function (a) {
@@ -181,35 +193,40 @@
       });
     }
 
-    // Interactive Fontaine Easter Egg (footer star crest reveals Neuvillette & Furina tribute drawer)
+    // Interactive Fontaine Easter Egg (localized ZH / EN)
     var epigraphBtn = document.getElementById("epigraphTrigger");
     var footer = document.querySelector(".site-footer");
     if (epigraphBtn && footer) {
       var epigraphText = epigraphBtn.querySelector(".epigraph-text");
-      var scenes = [
-        {
-          quote: "水之流转，法之衡平。",
-          img: "figures/easter-egg-desk.jpg",
-          alt: "审阅案卷插画"
-        },
-        {
-          quote: "裁量归于人心，尺规归于明证。",
-          img: "figures/easter-egg-reading.jpg",
-          alt: "静读典籍插画"
-        },
-        {
-          quote: "公正如清泉，必经澄滤而后见底。",
-          img: "figures/easter-egg-opera.jpg",
-          alt: "月夜歌剧院插画"
-        },
-        {
-          quote: "漫长幕帷之下，唯有确凿之理不移。",
-          img: "figures/easter-egg-desk.jpg",
-          alt: "审阅案卷插画"
-        }
-      ];
+      var scenes = isEn
+        ? [
+            { quote: "As water flows, so justice holds its balance.", img: "figures/easter-egg-desk.jpg", alt: "Reviewing legal gazette at desk" },
+            { quote: "Discretion belongs to human conscience; precision belongs to proof.", img: "figures/easter-egg-reading.jpg", alt: "Reading legal volume in library" },
+            { quote: "Justice, like spring water, grows clear only after thorough filtration.", img: "figures/easter-egg-opera.jpg", alt: "Moonlit courthouse and fountain" },
+            { quote: "Beneath the longest curtain, only verified reason endures unshaken.", img: "figures/easter-egg-desk.jpg", alt: "Reviewing legal gazette at desk" }
+          ]
+        : [
+            { quote: "水之流转，法之衡平。", img: "figures/easter-egg-desk.jpg", alt: "审阅案卷插画" },
+            { quote: "裁量归于人心，尺规归于明证。", img: "figures/easter-egg-reading.jpg", alt: "静读典籍插画" },
+            { quote: "公正如清泉，必经澄滤而后见底。", img: "figures/easter-egg-opera.jpg", alt: "月夜歌剧院插画" },
+            { quote: "漫长幕帷之下，唯有确凿之理不移。", img: "figures/easter-egg-desk.jpg", alt: "审阅案卷插画" }
+          ];
       var idx = 0;
       var rootPrefix = epigraphBtn.getAttribute("data-root") || "";
+      var swatchesHtml = isEn
+        ? '<span class="swatch-chip"><i class="swatch-dot" style="background:#181830"></i>Indigo Robe #181830</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#1854C0"></i>Hydro Cobalt #1854C0</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#24B4CC"></i>Tidal Cyan #24B4CC</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#B49060"></i>Court Gold #B49060</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#8A6B9E"></i>Amethyst #8A6B9E</span>'
+        : '<span class="swatch-chip"><i class="swatch-dot" style="background:#181830"></i>礼服午夜蓝 #181830</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#1854C0"></i>涌流宝蓝 #1854C0</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#24B4CC"></i>潮音青 #24B4CC</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#B49060"></i>审判庭鎏金 #B49060</span>' +
+          '<span class="swatch-chip"><i class="swatch-dot" style="background:#8A6B9E"></i>紫罗兰眸 #8A6B9E</span>';
+      var creditText = isEn
+        ? "Palette, margin silhouette watermark, and Hydro crest ribbon sampled from official Neuvillette artwork; the Pneuma/Ousia theme toggle and this drawer pay non-commercial tribute to Neuvillette & Furina (Genshin Impact). Click the epigraph again to cycle scenes."
+        : "全站配色、右侧立绘剪影水印与页脚水纹花带取材自那维莱特官方素材；页眉「芒 / 荒」昼夜切换与本彩蛋致敬《原神》那维莱特与芙宁娜（非商业致敬展示）。再次点击题记可切换画片与格言。";
 
       var drawer = document.createElement("div");
       drawer.className = "fontaine-drawer";
@@ -219,15 +236,9 @@
         '  <img class="fontaine-art" id="fontaineArt" src="' + rootPrefix + scenes[0].img + '" alt="' + scenes[0].alt + '" loading="lazy">' +
         '  <div>' +
         '    <div class="fontaine-crest-strip" aria-hidden="true"></div>' +
-        '    <p class="fontaine-quote" id="fontaineQuote">“' + scenes[0].quote + '”</p>' +
-        '    <div class="fontaine-swatches">' +
-        '      <span class="swatch-chip"><i class="swatch-dot" style="background:#181830"></i>礼服午夜蓝 #181830</span>' +
-        '      <span class="swatch-chip"><i class="swatch-dot" style="background:#1854C0"></i>涌流宝蓝 #1854C0</span>' +
-        '      <span class="swatch-chip"><i class="swatch-dot" style="background:#24B4CC"></i>潮音青 #24B4CC</span>' +
-        '      <span class="swatch-chip"><i class="swatch-dot" style="background:#B49060"></i>审判庭鎏金 #B49060</span>' +
-        '      <span class="swatch-chip"><i class="swatch-dot" style="background:#8A6B9E"></i>紫罗兰眸 #8A6B9E</span>' +
-        '    </div>' +
-        '    <p class="fontaine-credit">全站配色、右侧立绘剪影水印与页脚水纹花带取材自那维莱特官方素材；页眉「芒 / 荒」昼夜切换与本彩蛋致敬《原神》那维莱特与芙宁娜（非商业致敬展示）。再次点击题记可切换画片与格言。</p>' +
+        '    <p class="fontaine-quote" id="fontaineQuote">' + (isEn ? '"' + scenes[0].quote + '"' : "“" + scenes[0].quote + "”") + '</p>' +
+        '    <div class="fontaine-swatches">' + swatchesHtml + '</div>' +
+        '    <p class="fontaine-credit">' + creditText + '</p>' +
         '  </div>' +
         '</div>';
       footer.appendChild(drawer);
@@ -251,7 +262,7 @@
             epigraphText.classList.remove("is-fading");
           }
           if (quoteEl) {
-            quoteEl.textContent = "“" + sc.quote + "”";
+            quoteEl.textContent = isEn ? '"' + sc.quote + '"' : "“" + sc.quote + "”";
           }
           if (artEl) {
             artEl.src = rootPrefix + sc.img;

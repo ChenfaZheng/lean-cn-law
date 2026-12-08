@@ -254,7 +254,7 @@ main, .site-footer {
 .header-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
 }
 
 .header-nav a {
@@ -289,6 +289,31 @@ main, .site-footer {
 .header-nav a:hover::after,
 .header-nav a[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* Language switch link (EN <-> 中文) */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px !important;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 13.5px !important;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.25s var(--ease-silk), color 0.25s var(--ease-silk), background-color 0.25s var(--ease-silk);
+}
+
+.lang-switch::after {
+  display: none !important;
+}
+
+.lang-switch:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+  background: var(--bg-subtle);
 }
 
 /* Subtle Pneuma / Ousia (芒 / 荒) Theme Toggle */
@@ -945,6 +970,225 @@ main, .site-footer {
 }
 
 /* ==========================================================================
+   Editorial Interactive Demonstrations (Pure Hairline, Zero Card Soup)
+   ========================================================================== */
+
+.lab-section {
+  margin: 28px 0 36px;
+  padding: 24px 0 26px;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.lab-tab {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 8px 0 11px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease-silk), border-color 0.25s var(--ease-silk);
+}
+
+.lab-tab:hover {
+  color: var(--ink);
+}
+
+.lab-tab[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.lab-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 32px;
+  margin-bottom: 22px;
+}
+
+.lab-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.lab-field output {
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 24px;
+}
+
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 22px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.lab-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  min-height: 36px;
+  transition: border-color 0.2s var(--ease-silk), color 0.2s var(--ease-silk), background-color 0.2s var(--ease-silk);
+}
+
+.lab-btn:hover,
+.lab-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lab-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 36px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-col-label {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.lab-col-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.lab-col-value.is-loss { color: var(--crimson); }
+.lab-col-value.is-safe { color: var(--teal); }
+
+.lab-col-detail {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.lab-verdict {
+  margin: 16px 0 0;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.lab-verdict.is-alert {
+  color: var(--crimson);
+}
+
+.lab-verdict.is-ok {
+  color: var(--teal);
+}
+
+.lab-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+}
+
+/* Proof Kernel Interactive Step-Through */
+.proof-steps {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.proof-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 88px;
+  gap: 14px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15.5px;
+  transition: opacity 0.28s var(--ease-silk);
+}
+
+.proof-step.is-muted {
+  opacity: 0.36;
+}
+
+.proof-step-idx {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.proof-step-status {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.proof-step-status.is-pass { color: var(--teal); }
+.proof-step-status.is-reject { color: var(--crimson); }
+
+@media (max-width: 768px) {
+  .lab-controls,
+  .lab-readout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .lab-col-value {
+    font-size: 21px;
+  }
+
+  .proof-step {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+
+  .proof-step-status {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
    Site Footer & Subtle Fontaine Easter Egg
    ========================================================================== */
 
@@ -1501,6 +1745,23 @@ main, .site-footer {
     max-width: 0;
     opacity: 0;
   }
+}
+
+/* Clean English serif reading rhythm */
+html[lang="en"] body {
+  font-family: "Georgia", "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 17px;
+  line-height: 1.78;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .section-title,
+html[lang="en"] .entry-title,
+html[lang="en"] .doc-item-title {
+  font-family: "Cormorant Garamond", "Georgia", "Noto Serif SC", serif;
+  letter-spacing: 0.005em;
 }
 
 @media (prefers-reduced-motion: reduce) {
