@@ -788,7 +788,7 @@ theorem art1142_same_day_wills_no_unique_latest :
     w₁.beneficiary ≠ w₂.beneficiary := by
   decide
 
-/-- 补丁：增设精确时间/公证优先/兜底失效转法定继承的确定性裁决函数。 -/
+/-- 补丁：日期偏序裁决与同日内容冲突转按《民法典》第1154条法定继承兜底的对称裁决函数（不赋予公证遗嘱优先权）。 -/
 inductive WillResolution where
   | singleWinner (w : FormalWill)
   | conflictFallbackStatutory
