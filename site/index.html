@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用数学给法律做一次体检——中国法律体系形式化核验计划 · 第一期专题报告</title>
+  <meta name="description" content="lean-cn-law 致力于构建覆盖中国完整法律体系的形式化核验基础设施。本篇为第一期阶段性专题报告，用数学证明检验了《劳动合同法》《个人所得税法》《民法典》继承编共 284 条现行条文，找出多赚 1 元反亏数万的算术断崖、文本空白与修法思路。">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/">
+  <style>
+    :root {
+      --paper: #FAF9F5;
+      --card: #FFFFFF;
+      --ink: #1D2129;
+      --ink-soft: #4A515E;
+      --ink-muted: #6C7483;
+      --border: #E5E0D5;
+      --navy: #1E3A5F;
+      --crimson: #A63232;
+      --crimson-bg: #FDF5F5;
+      --forest: #2D6A4F;
+      --forest-bg: #F3F8F5;
+      --amber: #92400E;
+      --amber-bg: #FEF9EE;
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--crimson));
+      z-index: 100;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 14px;
+      white-space: nowrap;
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--navy); }
+
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 20px 36px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.3;
+      font-weight: 700;
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 18.5px;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      margin: 0 0 32px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .metric-num {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 20px 72px;
+    }
+
+    section {
+      margin-top: 52px;
+      scroll-margin-top: 70px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      line-height: 1.4;
+      color: var(--ink);
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 34px 0 12px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+    .tag-defect { background: var(--crimson-bg); color: var(--crimson); border: 1px solid #EBCACA; }
+    .tag-gap { background: var(--amber-bg); color: var(--amber); border: 1px solid #F3DFB4; }
+    .tag-leave { background: #F1F5F9; color: var(--navy); border: 1px solid #D5DEE8; }
+    .tag-good { background: var(--forest-bg); color: var(--forest); border: 1px solid #CBE2D4; }
+
+    blockquote {
+      margin: 18px 0 22px;
+      padding: 14px 18px;
+      background: var(--card);
+      border-left: 3.5px solid var(--navy);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      color: #2A303B;
+      font-size: 16.5px;
+      line-height: 1.8;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .story-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 20px 0 24px;
+    }
+
+    .story-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0 4px;
+    }
+
+    .compare-item {
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+    }
+    .compare-item.bad { background: var(--crimson-bg); border-color: #EBCACA; }
+    .compare-item.good { background: var(--forest-bg); border-color: #CBE2D4; }
+
+    .compare-head {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .compare-item.bad .compare-head { color: var(--crimson); }
+    .compare-item.good .compare-head { color: var(--forest); }
+
+    .compare-val {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .callout {
+      background: var(--forest-bg);
+      border: 1px solid #CBE2D4;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 20px 0 24px;
+    }
+    .callout strong { color: var(--forest); }
+
+    .figure-wrap {
+      max-width: 860px;
+      margin: 26px auto;
+    }
+    .figure-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .figure-caption {
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 20px 0 26px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #F4F2EC;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.loss { color: var(--crimson); font-weight: 700; }
+
+    .three-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 26px;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pillar p {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      border-top: 1px solid var(--border);
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+    }
+
+    footer a {
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid #C8D2DE;
+    }
+    footer a:hover { border-bottom-color: var(--navy); }
+
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      .hero { padding: 36px 18px 24px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid { grid-template-columns: 1fr; }
+      .three-pillars { grid-template-columns: 1fr; }
+      .story-box { padding: 16px; }
+      th, td { padding: 10px 10px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">中国法律形式化体检报告</a>
+      <nav class="nav-links" aria-label="章节导航">
+        <a href="#method">体检方法</a>
+        <a href="#labor">劳动合同法</a>
+        <a href="#tax">个人所得税</a>
+        <a href="#succession">民法典继承编</a>
+        <a href="#rigor">如何保真</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="eyebrow">中国法律体系形式化核验计划（lean-cn-law）· 第一期阶段性专题报告</div>
+      <h1>用数学给法律做一次体检</h1>
+      <p class="lead">
+        写软件时，编译器能在程序上线前拦住算术溢出和逻辑死循环；但现行法律一旦生效，条文里的隐藏盲区往往要等普通人在劳动仲裁、年度汇算或遗产官司里“踩中边界”才会暴露。<br><br>
+        <strong>lean-cn-law</strong> 致力于长期构建<strong>覆盖中国完整法律体系</strong>的计算机数学核验基础设施，让修法草案和司法解释能在生效前先做一次“数学压力测试”。作为第一期试点成果，本报告先把国家官方发布的<strong>《劳动合同法》《个人所得税法》《民法典》继承编及配套行政法规、司法解释（共 6 部文本、284 条）</strong>逐字编进数学证明系统，不作主观猜测，只回答两个朴素问题：<strong>哪些地方算得对，哪些临界点会出现反直觉的漏洞？</strong>
+      </p>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-num">6 部</div>
+          <div class="metric-label">官方现行法规与解释</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">284 条</div>
+          <div class="metric-label">全文校验无缺号重号</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">90 处</div>
+          <div class="metric-label">法条互引核验全部有效</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">11 项</div>
+          <div class="metric-label">经数学证明的重点发现</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Chapter 1 -->
+      <section id="method">
+        <h2>一、先说清楚：给法律做“数学体检”能干什么，不能干什么？</h2>
+        <p>
+          法律不是冰冷的加减法。一条法规里常常包含两种截然不同的内容：一种是<strong>刚性的数字和先后顺序</strong>——比如工资按 80% 算还是按 3 倍社平工资封顶、税率按 10% 还是 20% 跳档、谁在第一顺序继承；另一种则是刻意留给法官和生活情理的<strong>“留白空间”</strong>——比如条文里写的“合理期限”“情节严重”“显失公平”。
+        </p>
+        <p>
+          如果强行让计算机去决定“什么叫情节严重”，那是对司法判断的曲解。因此，我们在检验全部 284 条法律、410 款规定时，先把 <strong>85 条</strong>包含“合理”“情节严重”“可以酌情”等字样的条文专门标记为<strong>需要人工判断的弹性条款</strong>，不去代替法官做裁量；只针对条文中白纸黑字写死的公式、门槛与先后规则展开穷举核验。
+        </p>
+
+        <div class="figure-wrap">
+          <img src="figures/how-it-works.svg" alt="法律条文数学体检的四个步骤：读取国家原文、精确算式建模、穷举边界漏洞、修法草案再验证">
+          <div class="figure-caption">图 1：从国家法律法规数据库原文到“发现漏洞—验证修法草案”的四步闭环</div>
+        </div>
+
+        <p>
+          同样重要的，是避免把立法者有意设计的制度误称为“漏洞”。我们将核验出的 11 项重要现象诚实分为三类：
+        </p>
+
+        <div class="three-pillars">
+          <div class="pillar">
+            <div class="pillar-num" style="color: var(--crimson);">5 项真瑕疵</div>
+            <p>条文公式或文义连接本身存在算术断崖或逻辑自相矛盾，无论谁看都属于立法技术层面的硬伤。</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num" style="color: var(--amber);">3 项待补空白</div>
+            <p>核心字眼在当年立法时留有歧义或未配操作细则，导致各地法院判决不同，或普通人极易误选多交钱。</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num" style="color: var(--navy);">3 项有意设计</div>
+            <p>立法者为了防滥用或区分保护对象刻意设下的门槛与不同期限，虽不算漏洞，但公众最容易在实务里踩坑。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section id="labor">
+        <h2>二、职场与薪资：《劳动合同法》里的四道边界关口</h2>
+
+        <h3><span class="tag tag-defect">立法技术瑕疵</span>1. 工作 20 年，月薪多赚 1 元，补偿金反亏 24 万</h3>
+        <blockquote>
+          “劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。”
+          <cite>——《中华人民共和国劳动合同法》第四十七条第二款</cite>
+        </blockquote>
+        <p>
+          一般人读到这句话，容易以为“高薪员工只是基数封顶、最多算 12 年”。但把公式写进计算机后立刻警报大作：这里同时设了“工资超过 3 倍社平”和“工龄最多算 12 年”两个封顶，偏偏<strong>两个封顶在同一个临界点同时突然开启</strong>。
+        </p>
+
+        <div class="story-box">
+          <div class="story-title">例子：老张的 20 年工龄账本</div>
+          <p style="margin-bottom: 10px;">
+            假设老张在 2008 年后入职某公司并干满 20 年，当地上年度职工月平均工资（简称“社平工资”）为 10,000 元，3 倍封顶线就是 <strong>30,000 元/月</strong>。公司因客观情况变化协商或依法解除合同：
+          </p>
+          <div class="compare-grid">
+            <div class="compare-item good">
+              <div class="compare-head">情形 A：老张月薪恰好 30,000 元</div>
+              <div class="compare-val">600,000 元</div>
+              <p style="margin: 6px 0 0; font-size: 14px; color: var(--ink-soft);">没有超过 3 倍线，不受 12 年封顶限制，按实发拿满 20 个月。<br>若公司属于违法辞退（双倍赔偿），赔 <strong>120 万元</strong>。</p>
+            </div>
+            <div class="compare-item bad">
+              <div class="compare-head">情形 B：老张月薪多 1 元，达到 30,001 元</div>
+              <div class="compare-val">360,000 元</div>
+              <p style="margin: 6px 0 0; font-size: 14px; color: var(--ink-soft);">刚超过 3 倍线，基数按 3 万元算且年限瞬间砍成 12 年（12 × 3万）。<br>若公司违法辞退，双倍赔偿骤降至 <strong>72 万元</strong>。</p>
+            </div>
+          </div>
+          <p style="margin: 14px 0 0; font-size: 15.5px;">
+            <strong>结果对比</strong>：老张一个月多赚 1 元（哪怕只多 1 分钱），合法补偿立减 <strong>24 万元</strong>，违法赔偿金立减 <strong>48 万元</strong>。我们在数学证明器里验证：只要当地平均工资大于 0、工龄超过 12 年，这个倒挂断崖对<strong>所有</strong>城市和薪资必然发生。
+          </p>
+        </div>
+
+        <div class="figure-wrap">
+          <img src="figures/labor-severance-cliff.svg" alt="第47条第2款现行法断崖曲线与两种平滑修法方案对比">
+          <div class="figure-caption">图 2：现行法在 3 倍社平工资处剧烈下跌（红线），两种修法方案均已证明彻底消除倒挂</div>
+        </div>
+
+        <div class="callout">
+          <strong>如何修补更合理？两种通过数学检验的方案对比：</strong><br>
+          · <strong>方案 A（解除 12 年限制，偏重长工龄保护）</strong>：保留“按 3 倍社平封顶”，删掉高薪群体 12 年年限限制，曲线平稳封顶在 60 万元。<br>
+          · <strong>方案 B（保留控费上限，但不与薪资门槛挂钩）</strong>：如果立法者仍希望控制企业最高赔付额，应改为“任何人经济补偿总额不超过 12 倍的三倍社平工资（即 36 万元统一上限）”，同样不再出现“多赚 1 元反亏钱”的荒诞现象（只是对 20 年工龄、月薪 1.8 万–3 万元的中高薪员工亦适用 36 万封顶）。
+        </div>
+
+        <h3><span class="tag tag-gap">司法口径长期分裂</span>2. 连签两次固定期限合同到期，单位还能不续签吗？</h3>
+        <p>
+          依据《劳动合同法》第十四条第二款第（三）项，员工没有过错或无过失解除事由、“连续订立二次固定期限劳动合同……续订劳动合同的”，应当签无固定期限劳动合同。就因为末尾这半句“<strong>续订劳动合同的</strong>”主语是谁没有写透，全国法院长期分成两派：以北京等多数地区为代表的观点认为，只要员工提出续订，单位就必须签（这也符合国务院《实施条例》第十一条精神）；而上海传统裁判口径曾长期认为，前提是单位也同意续订，否则合同到期就能终止。尽管最高法 2025 年施行的《劳动争议司法解释（二）》进一步堵住了企业通过换壳、强迫改签规避“连续二次”的做法，法律文本自身的这一句仍待修法明确写成单一无歧义表述。
+        </p>
+
+        <h3><span class="tag tag-defect">口径前后冲突</span>3. “代通知金”看上月工资，经济补偿看“十二个月均薪”</h3>
+        <p>
+          按《劳动合同法》第四十条，企业提前 30 天通知或额外支付一个月工资（俗称“代通知金”）可以解除部分无过失员工。可《实施条例》第二十条写明代通知金按“<strong>上一个月</strong>工资标准”算，而第四十七条经济补偿按“前<strong>十二个月平均工资</strong>”算。若员工一年底薪 8 千、年终奖和季度绩效占大头（全年均薪 1.6 万），在未发奖金的月份被解除，代通知金瞬间缩水一半，甚至可能诱发解除前刻意压低当月绩效的道德风险。当然，修法时也需权衡例外场景：如果员工因大病医疗期满（第四十条第一项）解除，前几个月甚至前一年拿的都是病假工资，简单改成 12 个月均薪反而会伤害员工，更稳妥的做法是统一引致平均工资与最低工资保底条款，并对非本人原因低薪月份设置保护底线。
+        </p>
+
+        <h3><span class="tag tag-leave">制度阶梯设计</span>4. 35 个月 vs 36 个月：差一个月，试用期上限翻三倍</h3>
+        <p>
+          《劳动合同法》第十九条规定：合同期满 1 年不满 3 年，试用期最长 2 个月；满 3 年以上，最长 6 个月。合同期从 <strong>35 个月</strong>变成 <strong>36 个月</strong>，试用期上限瞬间从 2 个月跳涨到 6 个月，这也是现实里大量只打算用一两年的岗位却一律签“三年期合同”的原因。值得一提的是，早在 2008 年，《实施条例》曾做过一次成功的“文字补漏”：《劳动合同法》第二十条把“最低档工资或者约定工资的 80%”写得有歧义，国务院随即在《实施条例》第十五条把两个“80%”拆开写明，避免压低试用期工资。这也证明了行政法规完全可以充当法条的精细补丁层。
+        </p>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section id="tax">
+        <h2>三、钱包与年终奖：综合所得税表无漏洞，但年终奖有六个“多发反亏”深坑</h2>
+
+        <p>
+          我们先用数学证明了一件令人安心的好消息：现行《个人所得税法》附带的<strong>综合所得 7 级超额累进税率表（分段计税，只有超出门槛的那部分才按更高税率算）本身设计完全严密、没有任何悬崖</strong>。只要把钱正常算作综合所得，税前每多赚 1 元，税后实得金额必定严格增加。
+        </p>
+        <p>
+          真正的麻烦出在单独计税的<strong>全年一次性奖金优惠规则</strong>上（现行财税文件延续执行至 <strong>2027 年 12 月 31 日</strong>，每位居民纳税人每年只限用一次）。
+        </p>
+
+        <h3><span class="tag tag-defect">立法技术瑕疵</span>5. 多发 1 元年终奖，到手最多反亏 8.8 万元</h3>
+        <p>
+          单独计税的算法是：把整笔年终奖<strong>除以 12</strong>，拿商数对照月度税率表找出适用税率和“月速算扣除数”，然后算总税额：<strong>奖金 × 税率 － 1 个月的速算扣除数</strong>。当初政策不愿直接乘以 12 个月扣除数，是担心员工的月薪已经享过一次低税率级距、年终奖再完整享一遍会减税太多。但在数学上，<strong>分子按全年、查表除 12、扣除却只减 1 个月</strong>，会让速算扣除数彻底失去“阶梯平滑抵消”的作用——一旦多发 1 元撞破六个临界点，整笔年终奖都会按高一档税率从头多缴一截！
+        </p>
+
+        <div class="figure-wrap">
+          <img src="figures/tax-bonus-cliffs.svg" alt="年终奖单独计税六大临界点税后损失图">
+          <div class="figure-caption">图 3：年终奖多发 1 元跨越六个临界点时的实测税后净损失（单位：元）</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>年终奖跨越门槛（仅多发 1 元）</th>
+                <th class="num">跨槛前税后到手</th>
+                <th class="num">跨槛后税后到手</th>
+                <th class="num">多发 1 元反亏</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>36,000 元 → 36,001 元（税率 3% 跳 10%）</td>
+                <td class="num">34,920.00 元</td>
+                <td class="num">32,610.90 元</td>
+                <td class="num loss">-2,309.10 元</td>
+              </tr>
+              <tr>
+                <td>144,000 元 → 144,001 元（税率 10% 跳 20%）</td>
+                <td class="num">129,810.00 元</td>
+                <td class="num">116,610.80 元</td>
+                <td class="num loss">-13,199.20 元</td>
+              </tr>
+              <tr>
+                <td>300,000 元 → 300,001 元（税率 20% 跳 25%）</td>
+                <td class="num">241,410.00 元</td>
+                <td class="num">227,660.75 元</td>
+                <td class="num loss">-13,749.25 元</td>
+              </tr>
+              <tr>
+                <td>420,000 元 → 420,001 元（税率 25% 跳 30%）</td>
+                <td class="num">317,660.00 元</td>
+                <td class="num">298,410.70 元</td>
+                <td class="num loss">-19,249.30 元</td>
+              </tr>
+              <tr>
+                <td>660,000 元 → 660,001 元（税率 30% 跳 35%）</td>
+                <td class="num">466,410.00 元</td>
+                <td class="num">436,160.65 元</td>
+                <td class="num loss">-30,249.35 元</td>
+              </tr>
+              <tr>
+                <td>960,000 元 → 960,001 元（税率 35% 跳 45%）</td>
+                <td class="num">631,160.00 元</td>
+                <td class="num">543,160.55 元</td>
+                <td class="num loss">-87,999.45 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>2027 年政策到期后的两条修法路径对比（均在数学上严格消除全部 6 个断崖）：</strong><br>
+          · <strong>路径一（如期并入综合所得）</strong>：不再拆开计税，最符合按实际总收入能力缴税与税负公平，且我们已证明综合所得表完全无断崖；但会让部分靠月薪加年终奖过线的工薪家庭整体税负上升。<br>
+          · <strong>路径二（若继续保留单独优惠，则改用年度速算扣除数）</strong>：即直接按年度税率表扣除 12 倍月度速算扣除数，数学上同样立刻消灭全部 6 个深坑（只不过高额奖金人群会比现行公式额外少交不少税，例如 96 万年终奖少交 78,760 元，需要与财政再分配目标平衡）。
+        </div>
+
+        <h3><span class="tag tag-gap">申报提醒与细则空白</span>6. 中低收入群体的选法误区：原本 0 元交税，选错多掏 900 元</h3>
+        <div class="story-box">
+          <div class="story-title">例子：小李为什么白白交了 900 元税？</div>
+          <p style="margin-bottom: 10px;">
+            依据《个人所得税法》第六条，居民每年有 <strong>6 万元</strong>基本减除费用，再加上专项扣除和专项附加扣除（2023 年国务院提高标准后，一个孩子的子女教育扣除为 2,000 元/月，即 24,000 元/年）。假设小李全年工资只有 <strong>50,000 元</strong>（未达免税额度，为简化算例暂不计社保个人部分，扣除额合计 84,000 元），年底另外拿到 <strong>30,000 元</strong>年终奖：
+          </p>
+          <div class="compare-grid">
+            <div class="compare-item bad">
+              <div class="compare-head">选“年终奖单独计税”</div>
+              <div class="compare-val">交税 900.00 元</div>
+              <p style="margin: 6px 0 0; font-size: 14px; color: var(--ink-soft);">平时工资没用完的 34,000 元免税额度白白浪费，3 万年终奖独立按 3% 扣税。</p>
+            </div>
+            <div class="compare-item good">
+              <div class="compare-head">选“并入综合所得”</div>
+              <div class="compare-val">交税 0.00 元</div>
+              <p style="margin: 6px 0 0; font-size: 14px; color: var(--ink-soft);">5 万 + 3 万 = 8 万元，仍低于 8.4 万扣除总额，合法一分钱不用交。</p>
+            </div>
+          </div>
+          <p style="margin: 14px 0 0; font-size: 15.5px;">
+            我们在证明器中进一步证出一条通用规律：只要“平时工资 + 年终奖 ≤ 全年总扣除额”，合并计税税额<strong>永远是 0</strong>。因此税务总局在年度汇算清缴操作规则中，最实用的一步是在保留纳税人依法自行确认权的前提下（涉及大额公益捐赠或境外抵免时合并与否会影响限额比例），让申报系统默认试算并预填较低税额、醒目提醒确认。
+          </p>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section id="succession">
+        <h2>四、家庭与身后事：《民法典》继承编的分账守恒与三处意外死结</h2>
+
+        <p>
+          先看一个充满美感的设计：如果大家庭里有人先去世、留下孙辈甚至曾孙辈代位继承，再叠加未出生的胎儿预留份、尽了主要赡养义务的丧偶儿媳或女婿，按《民法典》第一千一百三十条第一款一般均等分配原则往下分账，会不会分到最后多出一点或少掉一点？我们在计算机中构建了一整套无误差分数的“无限深家谱分账模型”，<strong>严格证明了无论家庭结构有几代人、有多少孩子，全部份额与胎儿预留、国家集体归属之和恒等于 100%（1/1），绝不会分多也不会分漏。</strong>（注：本模型验证的是法条规定的均等分配基准，法院在个案中根据生活困难、照料程度所作的酌情增减属于人类裁量范畴。）
+        </p>
+
+        <div class="figure-wrap">
+          <img src="figures/succession-trees.svg" alt="民法典继承编代位继承守恒树与第1121条第2款死锁示意图">
+          <div class="figure-caption">图 4：左图验证“先亡子女的晚辈分完本支一份，总数恒等于 1/1”；右图揭示第 1121 条第 2 款的死锁与三人非传递难题</div>
+        </div>
+
+        <h3><span class="tag tag-defect">立法技术瑕疵</span>7. 孤寡夫妻同一场车祸遇难：前句后句夹缝里的逻辑死锁</h3>
+        <blockquote>
+          “相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”
+          <cite>——《中华人民共和国民法典》第一千一百二十一条第二款</cite>
+        </blockquote>
+        <p>
+          法律之所以这样写，初衷是尽量让遗产留在亲人手里（免得因为先后顺序反过来，导致遗产无人继承而收归国家或集体）。可仔细拆解句式就会发现：前一句只写了“推定没有其他继承人的人先死亡”，没有限定“另一方必须有其他继承人”；后一句紧接着写“<strong>都有</strong>其他继承人……”，结果直接漏掉了<strong>“双方均没有其他继承人”</strong>（比如一对膝下无子、父母早已过世的孤寡老人）！
+        </p>
+        <p>
+          遇到这种情况，后一句涵盖不了；如果机械照搬前一句，就会对夫妻双方同时成立“推定丈夫比妻子先死”和“推定妻子比丈夫先死”的逻辑悖论。修法时不仅需要把“一方无、另一方有”改写成可涵盖三人及以上的多人表述（其中部分人没有其他继承人、部分人有其他继承人的……），法学界对于“都没其他继承人时究竟按辈份长幼还是干脆推定同时死亡”也各有精妙考量，我们在对照表中已并列对比。
+        </p>
+
+        <h3><span class="tag tag-gap">三人以上规则空白</span>8. 三人遇难时，“相互有继承关系”不会自动传递</h3>
+        <p>
+          假设丈夫、妻子与岳母三人同车遇难、死亡时间难分前后。在《民法典》下，丈夫和妻子互相是第一顺序继承人，妻子和岳母互相是第一顺序继承人；但丈夫与岳母之间一般并没有直接相互法定继承关系（第 1129 条只赋予以先丧偶且尽主要赡养义务为前提的<strong>单向</strong>继承权）。“互相能继承”在数学上不具备传递性，三人以上事故里局部推定怎么拼成全局死亡先后顺序、互不打架，尚待司法解释给出明确规则。
+        </p>
+
+        <h3><span class="tag tag-defect">立法技术瑕疵</span>9. 病危同一天写下两份相反遗嘱：只有“年、月、日”怎么找“最后一份”？</h3>
+        <p>
+          《民法典》第一千一百四十二条第三款正式取消了过去“公证遗嘱效力最高”的老规矩，改为一律“<strong>以最后的遗嘱为准</strong>”。但第一千一百三十四至一千一百三十七条对自书、代书、打印、录音录像等遗嘱的落款要求，仅仅规定写明“<strong>年、月、日</strong>”，不要求精确到几点几分。如果一位老人在同一天上午和下午分别写了内容冲突的两份遗嘱、形式要件全都合法、又没有可靠的先后时间证据，裁判就会陷入“找不到唯一最后一份”的死结。
+        </p>
+        <p>
+          <strong>一条必须守住的法治红线</strong>：破解同日冲突时，<strong>绝对不能写成“公证遗嘱或者带时间戳的遗嘱一律优先于不写小时分钟的自书遗嘱”</strong>——否则就会在同日遗嘱里变相复活已被《民法典》废除的“公证遗嘱特权”。更审慎的司法解释路径，是穷尽全部时序证据后确实仍无法判断先后的，认定相抵触部分无法确立最终遗嘱意愿、按法定继承处理，合法无抵触部分继续有效，并且不能让之前已经被合法撤回的旧遗嘱“死而复生”。
+        </p>
+
+        <h3><span class="tag tag-leave">极易踩坑的不对称设计</span>10 &amp; 11. “不说话”截然相反的后果，以及旁系代位只到侄甥</h3>
+        <p>
+          最后两项属于立法者刻意为之的制度区分，但普通家庭极其容易踩中盲区：
+        </p>
+        <p>
+          <strong>第一，第 1124 条下的“沉默相反后果”</strong>：法定或遗嘱继承人在遗产处理前没写书面放弃声明，就算<strong>默认接受</strong>；但如果是<strong>法定继承人以外的人</strong>受遗赠——比如悉心照料的保姆、未婚伴侣或老友——法律要求他在<strong>知道受遗赠后 60 天内</strong>明确表态接受或放弃，过期不说话就算<strong>自动放弃</strong>！而且依《民法典》第 199 条，这 60 天属于不可中止、不可延长的固定期限（法律上称“除斥期间”）。现实里许多受遗赠人误以为“等办继承手续时自然有我一份”，或者同住继承人兼任遗产管理人故意拖过两个月，白白丧失受遗赠权益。
+        </p>
+        <p>
+          <strong>第二，第 1128 条的“代位深度不对称”</strong>：子女先去世，可以由孙子、曾孙一直往下无限代位继承；而第二顺序里兄弟姐妹先去世，法律只允许其子女（即逝者的亲侄子、亲外甥）代位，一旦到了侄孙、外甥孙辈就会在第一代处严格截断。
+        </p>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section id="rigor">
+        <h2>五、我们如何确保每一条结论严谨可信？</h2>
+        <p>
+          与常见的法律科普随笔不同，这份报告里的每一处对比与反例都不是人工凑数得出的，背后依托了三道硬核保障：
+        </p>
+        <p>
+          <strong>1. 原文零篡改校验</strong>：全部 6 部法规、条例与司法解释文本均直接取自国家法律法规数据库权威公开汇编，每次核验前都会自动比对文件数字指纹，防止在梳理分析中漏字、错字或断章取义（例如《民法典》原文中的“辈份”均原字保留）。<br>
+          <strong>2. 计算机数学证明器严格通关</strong>：全部 91 条核心结论都采用名为 Lean 4 的计算机数学证明助手完成严格推导，它像一位极度挑剔的数学审稿人，不允许跳过任何一步推理，也不允许自行引入未经证明的前提；所有货币分角和家谱分数都采用精确整数与分数表达，从根源上消灭小数点误差。<br>
+          <strong>3. 多视角独立交叉核验</strong>：发布前，我们从<strong>法条原文忠实度</strong>、<strong>数学与程序严谨性</strong>、<strong>立法技术规范与公共可读性</strong>三个独立维度完成了四轮交叉复核，逐一修正了遗嘱效力表述、除斥期间边界、多人遇难措辞及图表精度等细节，确保法条、算式与文字结论完全一致。
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      <strong>开源与研究声明</strong>：本项目以公共法律学术研究、立法质量辅助评估与技术科普为目的，不构成任何具体案件的法律意见或税务筹划建议。全部计算机数学验证源码、逐字原文语料、结构化数据表与完整《修法与司法解释建议草案对照表》，均已在 GitHub 开源公开。
+    </p>
+    <p>
+      <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">查看 GitHub 开源仓库（YinkaiYu/lean-cn-law）</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/amendment-proposals.md" target="_blank" rel="noopener">阅读修法与司法解释建议草案全文</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var bar = document.getElementById("progressBar");
+      function update() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update, { passive: true });
+      update();
+    })();
+  </script>
+</body>
+</html>

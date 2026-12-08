@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" role="img" aria-label="年终奖单独计税六大临界点断崖损失柱状图">
+  <rect width="860" height="420" rx="10" fill="#FFFFFF" stroke="#E2DED5" stroke-width="1.2"/>
+  <text x="430" y="36" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="18" font-weight="700" fill="#1D2129">年终奖“多发 1 元、税后反亏”的六大临界点实测损失</text>
+  <text x="430" y="59" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#5A6270">用“奖金 ÷ 12”查税率却只减 1 个月速算扣除数，导致每个跳档点全额跳率追溯</text>
+
+  <!-- Baseline y=330, top=110 (max loss 88k -> height 220px, scale ~2.5px per 1000 yuan) -->
+  <line x1="85" y1="330" x2="795" y2="330" stroke="#94A3B8" stroke-width="1.4"/>
+  <line x1="85" y1="280" x2="795" y2="280" stroke="#ECE8DF" stroke-width="1"/>
+  <line x1="85" y1="230" x2="795" y2="230" stroke="#ECE8DF" stroke-width="1"/>
+  <line x1="85" y1="180" x2="795" y2="180" stroke="#ECE8DF" stroke-width="1"/>
+  <line x1="85" y1="130" x2="795" y2="130" stroke="#ECE8DF" stroke-width="1"/>
+
+  <text x="75" y="334" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">0 元</text>
+  <text x="75" y="284" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">-2 万</text>
+  <text x="75" y="234" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">-4 万</text>
+  <text x="75" y="184" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">-6 万</text>
+  <text x="75" y="134" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">-8 万</text>
+
+  <!-- Bars: loss_k * 2.5 -->
+  <!-- 1: 2309.10 -> h=8 -->
+  <rect x="115" y="322" width="76" height="8" rx="3" fill="#B94A48"/>
+  <text x="153" y="313" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#A63232">-2,309.10</text>
+  <text x="153" y="352" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1D2129">3.6 万</text>
+  <text x="153" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A6270">3% → 10%</text>
+
+  <!-- 2: 13199.20 -> h=33 -->
+  <rect x="228" y="297" width="76" height="33" rx="3" fill="#B94A48"/>
+  <text x="266" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#A63232">-13,199.20</text>
+  <text x="266" y="352" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1D2129">14.4 万</text>
+  <text x="266" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A6270">10% → 20%</text>
+
+  <!-- 3: 13749.25 -> h=34 -->
+  <rect x="341" y="296" width="76" height="34" rx="3" fill="#B94A48"/>
+  <text x="379" y="287" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#A63232">-13,749.25</text>
+  <text x="379" y="352" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1D2129">30 万</text>
+  <text x="379" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A6270">20% → 25%</text>
+
+  <!-- 4: 19249.30 -> h=48 -->
+  <rect x="454" y="282" width="76" height="48" rx="3" fill="#B94A48"/>
+  <text x="492" y="273" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#A63232">-19,249.30</text>
+  <text x="492" y="352" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1D2129">42 万</text>
+  <text x="492" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A6270">25% → 30%</text>
+
+  <!-- 5: 30249.35 -> h=76 -->
+  <rect x="567" y="254" width="76" height="76" rx="3" fill="#A63232"/>
+  <text x="605" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#A63232">-30,249.35</text>
+  <text x="605" y="352" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1D2129">66 万</text>
+  <text x="605" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A6270">30% → 35%</text>
+
+  <!-- 6: 87999.45 -> h=220 -->
+  <rect x="680" y="110" width="76" height="220" rx="3" fill="#7F1D1D"/>
+  <text x="718" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#7F1D1D">-87,999.45</text>
+  <text x="718" y="352" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#1D2129">96 万</text>
+  <text x="718" y="369" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#5A6270">35% → 45%</text>
+
+  <!-- Contrast badge -->
+  <rect x="115" y="110" width="520" height="58" rx="7" fill="#F3F8F5" stroke="#B7D7C5" stroke-width="1.2"/>
+  <text x="132" y="133" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#2D6A4F">对比：现行综合所得年度税率表 / 修法补丁（年度速算扣除）</text>
+  <text x="132" y="155" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" fill="#1D2129">六大临界点全部零倒挂（税前每多赚 1 元，税后净收入严格增加 0.55–0.90 元）</text>
+
+  <text x="430" y="400" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12" fill="#5A6270">注：以上为全年一次性奖金跨过临界值 +1 元后的税后净得绝对差额（单位：人民币元）</text>
+</svg>

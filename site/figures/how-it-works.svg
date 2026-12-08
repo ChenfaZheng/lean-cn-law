@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" role="img" aria-label="法律条文数学体检工作流程图">
+  <rect width="880" height="310" rx="10" fill="#FFFFFF" stroke="#E2DED5" stroke-width="1.2"/>
+  <text x="440" y="38" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="18" font-weight="700" fill="#1D2129">给法律做“数学体检”的四个步骤</text>
+  <text x="440" y="61" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#5A6270">不靠人工拍脑袋猜，也不替代法官裁量；把确定性的规则边界彻底算清</text>
+
+  <!-- Step 1 -->
+  <rect x="34" y="92" width="180" height="148" rx="8" fill="#FAF9F5" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="48" y="106" width="26" height="26" rx="13" fill="#1E3A5F"/>
+  <text x="61" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="84" y="124" font-family="system-ui, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#1E3A5F">读取国家原文</text>
+  <text x="48" y="156" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">原字收录 6 部现行法律、</text>
+  <text x="48" y="177" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">条例与司法解释共 284 条，</text>
+  <text x="48" y="198" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">逐字比对校验防篡改，</text>
+  <text x="48" y="219" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#5A6270">标出 85 条人工裁量条款</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 220 166 L 242 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <polygon points="242,161 251,166 242,171" fill="#94A3B8"/>
+
+  <!-- Step 2 -->
+  <rect x="255" y="92" width="180" height="148" rx="8" fill="#FAF9F5" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="269" y="106" width="26" height="26" rx="13" fill="#1E3A5F"/>
+  <text x="282" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="305" y="124" font-family="system-ui, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#1E3A5F">精确算式建模</text>
+  <text x="269" y="156" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">工资、税金用“分”记账，</text>
+  <text x="269" y="177" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">遗产份额用精确分数表达，</text>
+  <text x="269" y="198" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">消除小数四舍五入误差，</text>
+  <text x="269" y="219" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#5A6270">如实还原条文触发条件</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 441 166 L 463 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <polygon points="463,161 472,166 463,171" fill="#94A3B8"/>
+
+  <!-- Step 3 -->
+  <rect x="476" y="92" width="180" height="148" rx="8" fill="#FDF6F6" stroke="#E2B4B4" stroke-width="1.3"/>
+  <rect x="490" y="106" width="26" height="26" rx="13" fill="#A63232"/>
+  <text x="503" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="526" y="124" font-family="system-ui, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#A63232">穷举边界漏洞</text>
+  <text x="490" y="156" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">交给数学证明器检索：</text>
+  <text x="490" y="177" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">是否存在多赚1元反少拿、</text>
+  <text x="490" y="198" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">两人互相推定先死、同日</text>
+  <text x="490" y="219" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">两份遗嘱僵局等极端情况</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 662 166 L 684 166" stroke="#94A3B8" stroke-width="2" fill="none"/>
+  <polygon points="684,161 693,166 684,171" fill="#94A3B8"/>
+
+  <!-- Step 4 -->
+  <rect x="697" y="92" width="150" height="148" rx="8" fill="#F3F8F5" stroke="#B7D7C5" stroke-width="1.3"/>
+  <rect x="711" y="106" width="26" height="26" rx="13" fill="#2D6A4F"/>
+  <text x="724" y="124" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="745" y="124" font-family="system-ui, 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#2D6A4F">修法再验证</text>
+  <text x="711" y="156" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">写出修法建议草案，</text>
+  <text x="711" y="177" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">再在证明器中验证</text>
+  <text x="711" y="198" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#334155">在所有金额与人数下</text>
+  <text x="711" y="219" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#2D6A4F">彻底消除原断崖</text>
+
+  <!-- Footer ribbon -->
+  <text x="440" y="276" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#5A6270">严格区分三类结果：真立法技术瑕疵（5 项） · 待明确解释空白（3 项） · 立法刻意设计（3 项）</text>
+</svg>
