@@ -50,26 +50,27 @@
       });
     }
 
-    // Gentle initial equilibrium settle for the scale emblem
-    var brand = document.querySelector(".brand-link");
-    if (brand) {
-      brand.classList.add("is-settling");
-      window.setTimeout(function () {
-        brand.classList.remove("is-settling");
-      }, 950);
-    }
-
-    // Reading progress bar
+    // Scroll-driven header morph: LEAN-CHINA-LAW (top / hover) <-> LEAN-CN-LAW (scrolled)
+    var header = document.querySelector(".site-header");
     var bar = document.getElementById("progressBar");
-    function updateProgress() {
-      if (!bar) return;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-      bar.style.width = pct.toFixed(1) + "%";
+    function onScrollOrResize() {
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (header) {
+        if (y > 48) {
+          header.classList.add("is-compact");
+        } else {
+          header.classList.remove("is-compact");
+        }
+      }
+      if (bar) {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + "%";
+      }
     }
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress, { passive: true });
-    updateProgress();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    onScrollOrResize();
 
     // Sticky TOC scrollspy
     var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-list a[href^='#']"));

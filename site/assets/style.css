@@ -112,87 +112,108 @@ body {
 .brand-link {
   display: inline-flex;
   align-items: center;
+  gap: 11px;
   text-decoration: none;
   color: var(--ink);
   flex-shrink: 0;
 }
 
-.brand-wordmark-svg {
-  height: 29px;
-  width: auto;
+.brand-emblem {
+  width: 28px;
+  height: 28px;
   display: block;
   overflow: visible;
+  flex-shrink: 0;
 }
 
-.brand-wordmark-svg .wm-ink {
+.brand-emblem .em-ink {
   fill: var(--ink);
-  transition: fill 0.35s var(--ease-silk), transform 0.7s var(--ease-silk);
+  transition: transform 0.56s var(--ease-silk), fill 0.35s var(--ease-silk);
 }
 
-.brand-wordmark-svg .wm-cobalt {
+.brand-emblem .em-cobalt {
   fill: var(--accent);
-  transition: fill 0.35s var(--ease-silk), transform 0.7s var(--ease-silk);
+  transform-origin: 16px 16px;
+  transition: transform 0.56s var(--ease-silk), fill 0.35s var(--ease-silk);
 }
 
-.brand-wordmark-svg .wm-cyan {
+.brand-emblem .em-cyan {
   fill: var(--accent-cyan);
-  transform-origin: 21px 11.6px;
-  transition: transform 0.65s var(--ease-silk), fill 0.35s var(--ease-silk);
+  transform-origin: 16px 16px;
+  transition: transform 0.56s var(--ease-silk), fill 0.35s var(--ease-silk);
 }
 
-.brand-wordmark-svg .wm-gold {
+.brand-emblem .em-gold {
   fill: var(--gold);
-  transform-origin: 21px 19.4px;
-  transition: transform 0.7s var(--ease-silk), fill 0.35s var(--ease-silk);
+  transform-origin: 16px 16px;
+  transition: transform 0.62s var(--ease-silk), fill 0.35s var(--ease-silk);
 }
 
-.brand-wordmark-svg .wm-text {
+/* Morphing typographic wordmark: LEAN-CHINA-LAW <-> LEAN-CN-LAW */
+.brand-morph {
+  display: inline-flex;
+  align-items: baseline;
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 20.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  transition: letter-spacing 0.55s var(--ease-silk), fill 0.35s var(--ease-silk);
+  letter-spacing: 0.13em;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
 }
 
-@keyframes strokeSlideLeft {
-  0%   { transform: translateX(0); }
-  35%  { transform: translateX(-2.6px); }
-  100% { transform: translateX(0); }
+.bm-solid {
+  color: var(--ink);
+  transition: color 0.3s var(--ease-silk);
 }
 
-@keyframes strokeSlideRight {
-  0%   { transform: translateX(0); }
-  35%  { transform: translateX(2.6px); }
-  100% { transform: translateX(0); }
+.bm-accent {
+  color: var(--accent);
+  transition: color 0.3s var(--ease-silk);
 }
 
-@keyframes barBreathe {
-  0%   { transform: scaleX(1); }
-  35%  { transform: scaleX(1.18); }
-  100% { transform: scaleX(1); }
+.bm-fold {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  max-width: 2.4em;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    max-width 0.58s var(--ease-silk),
+    opacity 0.34s var(--ease-silk),
+    transform 0.58s var(--ease-silk);
 }
 
-.brand-link:hover .wm-left,
-.brand-link.is-settling .wm-left {
-  animation: strokeSlideLeft 0.78s var(--ease-silk);
+/* Compact state on scroll (smoothly re-expands on hover!) */
+.site-header.is-compact .brand-link:not(:hover) .bm-fold {
+  max-width: 0;
+  opacity: 0;
+  transform: translateY(-1px);
 }
 
-.brand-link:hover .wm-right,
-.brand-link.is-settling .wm-right {
-  animation: strokeSlideRight 0.78s var(--ease-silk);
+.site-header.is-compact .brand-link:not(:hover) .em-pillar-l {
+  transform: translateX(2px);
 }
 
-.brand-link:hover .wm-gold,
-.brand-link.is-settling .wm-gold {
-  animation: barBreathe 0.78s var(--ease-silk);
+.site-header.is-compact .brand-link:not(:hover) .em-pillar-r {
+  transform: translateX(-2px);
 }
 
-.brand-link:hover .wm-cyan {
-  transform: rotate(90deg) scale(1.12);
+.site-header.is-compact .brand-link:not(:hover) .em-beam {
+  transform: scaleX(0.84);
 }
 
-.brand-link:hover .wm-text {
-  letter-spacing: 0.2em;
+.brand-link:hover .em-fulcrum {
+  transform: rotate(90deg) scale(1.08);
+}
+
+.brand-link:hover .em-pillar-l {
+  transform: translateX(-1px);
+}
+
+.brand-link:hover .em-pillar-r {
+  transform: translateX(1px);
 }
 
 .header-nav {
@@ -1087,8 +1108,19 @@ body {
     gap: 12px;
   }
 
-  .brand-wordmark-svg {
-    height: 23px;
+  .brand-emblem {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-morph {
+    font-size: 16.5px;
+    letter-spacing: 0.09em;
+  }
+
+  .brand-link:not(:hover) .bm-fold {
+    max-width: 0;
+    opacity: 0;
   }
 
   .header-nav {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LEAN CN LAW — 中国法律体系形式化建模与立法验证</title>
-  <meta name="description" content="lean-cn-law 致力于构建覆盖中国完整法律体系的形式化建模与立法验证基础设施，在线阅读各期专题报告、白皮书、修法建议草案与演进路线图。">
+  <meta name="description" content="lean-cn-law 致力于构建覆盖中国完整法律体系的形式化建模与立法验证基础设施，提供面向广泛大众的分期公众报告与面向法学与立法界线的分期研究报告。">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,19 +17,20 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-link" href="index.html" aria-label="LEAN CN LAW 门户首页">
-        <svg class="brand-wordmark-svg" viewBox="0 0 264 36" aria-hidden="true">
-          <polygon class="wm-ink wm-left" points="14,5 19.5,5 10.5,31 5,31"/>
-          <polygon class="wm-cobalt wm-right" points="22.5,5 28,5 37,31 31.5,31"/>
-          <rect class="wm-gold" x="9.5" y="18.2" width="23" height="2.4" rx="0.6"/>
-          <polygon class="wm-cyan" points="21,8.5 23.4,11.6 21,14.7 18.6,11.6"/>
-          <text x="52" y="25.5" class="wm-text wm-ink">LEAN <tspan class="wm-cobalt">CN</tspan> LAW</text>
+      <a class="brand-link" href="index.html" aria-label="LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
         </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>
       </a>
       <nav class="header-nav" aria-label="主导航">
         <a href="index.html" aria-current="page">门户</a>
-        <a href="reports/phase-1.html">专题报告</a>
-        <a href="#documents">研究文档</a>
+        <a href="public/phase-1.html">公众报告</a>
+        <a href="research/phase-1.html">研究报告</a>
         <a href="docs/roadmap.html">演进路线</a>
         <a href="docs/contributing.html">参与共建</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
@@ -46,11 +47,11 @@
       <div>
         <h1>中国法律体系形式化建模与立法验证</h1>
         <p class="portal-lead">
-          lean-cn-law 是一项面向中国法律体系的长期开源研究计划。我们逐字对照国家法律法规数据库现行文本，用计算机数学证明工具检验法律条文中的计算公式、先后顺位与逻辑衔接，在法律适用和修订之前找出隐蔽的计算断崖与规则盲区，并提前检验修法方案是否严密。
+          lean-cn-law 是一项面向中国法律体系的长期开源研究计划。我们逐字对照国家法律法规数据库现行文本，借助计算机数学证明工具检验法律条文中的计算公式、先后顺位与逻辑衔接，在法律适用和修订之前发现隐蔽的计算断崖与规则盲区，并对修法方案进行严密的前置验证。
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="reports/phase-1.html">阅读第一期专题报告 →</a>
-          <a class="action-secondary" href="#documents">在线浏览全部研究文档</a>
+          <a class="action-primary" href="public/phase-1.html">阅读第一期公众报告 →</a>
+          <a class="action-secondary" href="research/phase-1.html">查阅第一期研究报告</a>
         </div>
       </div>
 
@@ -59,19 +60,22 @@
       </div>
     </section>
 
-    <!-- Research Reports Index -->
-    <section class="portal-section" id="reports">
+    <!-- Series 1: Public Reports -->
+    <section class="portal-section" id="public-reports">
       <div class="section-header">
-        <h2 class="section-title">专题报告</h2>
+        <h2 class="section-title">公众报告</h2>
       </div>
+      <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
+        面向最广泛的普通读者，以直观的图表与日常生活算例讲解我们在现行法律中发现的边界断崖、常见误区与修法思路，无需具备法学或计算机背景。
+      </p>
 
       <div class="entry-list">
-        <a class="entry-row" href="reports/phase-1.html">
+        <a class="entry-row" href="public/phase-1.html">
           <div class="entry-meta">第一期 / 2026年12月</div>
           <div>
-            <h3 class="entry-title">劳动合同法、个人所得税法与民法典继承编的数学验证与立法检视</h3>
+            <h3 class="entry-title">多赚 1 元反亏数万，病危同日两份遗嘱怎么算：三部民生法律的数学检视</h3>
             <p class="entry-summary">
-              覆盖 6 部现行法律、行政法规与司法解释共 284 条原文，逐一核验全部 90 处法条互引并完成 91 项数学证明。结合职场、报税与家庭继承中的真实算例，剖析多赚 1 元反亏 24 万的经济补偿断崖、年终奖六大税后倒挂点、同时遇难顺序推定盲区与同日多份遗嘱冲突，并对比已通过数学验证的修法路径。
+              围绕《劳动合同法》《个人所得税法》与《民法典》继承编，通过老张 20 年工龄账本、小李 3 万元年终奖、孤寡夫妻同时遇难与同日冲突遗嘱等生活案例，配以插画与对比图，讲清哪些规则算得严密、哪些临界点会让人无意间吃亏。
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -80,9 +84,9 @@
         <a class="entry-row is-upcoming" href="docs/roadmap.html">
           <div class="entry-meta">第二期 / 规划中</div>
           <div>
-            <h3 class="entry-title">民法典全编、公司法、破产法与刑法总则的条文检验与规则验证</h3>
+            <h3 class="entry-title">民法典全编、公司法与刑法总则公众检视报告</h3>
             <p class="entry-summary">
-              将核验范围由继承编扩展至《民法典》全部 7 编 1,260 条，并逐步纳入《公司法》表决与出资期限、《企业破产法》清偿顺位以及《刑法》总则数罪并罚与追诉时效等重点规则。
+              聚焦担保物权清偿顺序、股东五年实缴期限、破产清偿次序与刑法追诉时效等贴近企业与社会公众的重点条款。
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -90,59 +94,77 @@
       </div>
     </section>
 
-    <!-- Online Publications & Reference Documents Directory -->
-    <section class="portal-section" id="documents">
+    <!-- Series 2: Research Reports -->
+    <section class="portal-section" id="research-reports">
       <div class="section-header">
-        <h2 class="section-title">在线研究文档</h2>
+        <h2 class="section-title">研究报告</h2>
+      </div>
+      <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
+        面向法学研究者、立法与司法实务界及财税人力专业人士，完整呈现逐条结构核验统计、全部 Lean 4 定理证明、修法与司法解释建议草案对照表、政策权衡及法条声明双向映射。
+      </p>
+
+      <div class="entry-list">
+        <a class="entry-row" href="research/phase-1.html">
+          <div class="entry-meta">第一期 / 2026年12月</div>
+          <div>
+            <h3 class="entry-title">劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议</h3>
+            <p class="entry-summary">
+              覆盖 6 部官方文本（284 条、410 款、199 项、85 条开放纹理条款、90 处体内交叉引用），完整收录 11 项经 Lean 4.36.0 严格证明的重点发现（5 项立法技术瑕疵、3 项解释与细则空白、3 项制度不对称设计）、全部修法建议草案、单调性补丁证明及 91 条公开定理的法条映射索引。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+
+        <a class="entry-row is-upcoming" href="docs/roadmap.html">
+          <div class="entry-meta">第二期 / 规划中</div>
+          <div>
+            <h3 class="entry-title">民法典全编、公司法、企业破产法与刑法总则形式化验证研究</h3>
+            <p class="entry-summary">
+              扩展全量骨架至《民法典》全部 7 编 1,260 条，推进担保物权竞合、公司表决与出资失权、破产重整分组表决与刑法数罪并罚的形式化建模与补丁验证。
+            </p>
+          </div>
+          <div class="entry-arrow" aria-hidden="true">→</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cross-Phase Project Resources (Zero Overlap) -->
+    <section class="portal-section" id="project">
+      <div class="section-header">
+        <h2 class="section-title">项目演进与协作</h2>
       </div>
 
       <div class="doc-directory">
-        <a class="doc-item" href="docs/findings.html">
+        <a class="doc-item" href="docs/roadmap.html">
           <h3 class="doc-item-title">
-            <span>中国现行法律形式化验证白皮书</span>
+            <span>演进路线图</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">6 部法规的逐条结构核验统计、11 项经数学证明的重点发现、法条原文与日常数字算例。</p>
-        </a>
-
-        <a class="doc-item" href="docs/amendments.html">
-          <h3 class="doc-item-title">
-            <span>修法与司法解释建议草案对照表</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">现行法条原文、建议修改草案、不同政策选项的利弊权衡，以及修法后不再倒挂的验证结论。</p>
-        </a>
-
-        <a class="doc-item" href="docs/legal-mapping.html">
-          <h3 class="doc-item-title">
-            <span>法条与验证结论对照索引</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">按法规条文逐一查对“哪一条法律对应哪一项数学验证”，方便法学与实务检索。</p>
+          <p class="doc-item-desc">从第一期三部民生法试点走向覆盖中国完整法律体系、历史修正案追溯与立法草案前置体检的长期规划。</p>
         </a>
 
         <a class="doc-item" href="docs/audit-log.html">
           <h3 class="doc-item-title">
-            <span>多轮独立复核与修订记录</span>
+            <span>多轮独立复核与收敛记录</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">发布前围绕法条原文忠实度、计算准确度与立法规范开展的四轮独立核验与修订明细。</p>
-        </a>
-
-        <a class="doc-item" href="docs/roadmap.html">
-          <h3 class="doc-item-title">
-            <span>中国法律体系全量形式化演进路线图</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">从第一期三部民生法试点走向覆盖全法典、历史修订追溯与立法草案前置体检的长期规划。</p>
+          <p class="doc-item-desc">公开发布前围绕法条原文忠实度、数学工程严谨性与立法技术规范开展的四轮独立核验与修订明细。</p>
         </a>
 
         <a class="doc-item" href="docs/contributing.html">
           <h3 class="doc-item-title">
-            <span>参与共建与线索提交指南</span>
+            <span>参与共建与线索提交</span>
             <span aria-hidden="true">→</span>
           </h3>
           <p class="doc-item-desc">提交疑似法条漏洞或生活算例、反馈法学复核意见、提名下一部法规，或借助 AI 助手参与补充。</p>
+        </a>
+
+        <a class="doc-item" href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">
+          <h3 class="doc-item-title">
+            <span>GitHub 开源仓库与 Lean 4 源码</span>
+            <span aria-hidden="true">↗</span>
+          </h3>
+          <p class="doc-item-desc">查阅官方逐字语料库、Lean 4.36.0 全部形式化证明代码、结构化缺陷数据表与自动化验证流水线。</p>
         </a>
       </div>
     </section>
@@ -161,8 +183,8 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="reports/phase-1.html">第一期专题报告</a>
-        <a href="docs/amendments.html">修法建议草案</a>
+        <a href="public/phase-1.html">第一期公众报告</a>
+        <a href="research/phase-1.html">第一期研究报告</a>
         <a href="docs/contributing.html">参与共建</a>
         <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>

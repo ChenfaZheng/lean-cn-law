@@ -2,7 +2,7 @@
 
 # Formal Verification and Legislative Analysis of PRC Law
 
-[**Online Portal (ZH)**](https://www.yykspace.com/lean-cn-law/) | [**Phase-1 Report**](https://www.yykspace.com/lean-cn-law/reports/phase-1.html) | [**Public Whitepaper**](https://www.yykspace.com/lean-cn-law/docs/findings.html) | [**Amendment Proposals**](https://www.yykspace.com/lean-cn-law/docs/amendments.html) | [**简体中文**](README.md)
+[**Online Portal (ZH)**](https://www.yykspace.com/lean-cn-law/) | [**Phase-1 Public Report**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**Phase-1 Research Report**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**Roadmap**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**简体中文**](README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)

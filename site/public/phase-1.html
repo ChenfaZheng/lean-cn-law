@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第一期公众报告：三部民生法律的数学检视 — LEAN CN LAW</title>
+  <meta name="description" content="LEAN CN LAW 第一期公众报告：用直观图表和日常算例，讲清《劳动合同法》《个人所得税法》《民法典》继承编共 284 条现行条文里的算术断崖、常见误区与修法思路。">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/public/phase-1.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="phase-1.html" aria-current="page">公众报告</a>
+        <a href="../research/phase-1.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="报告目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+        <li><a href="#scope">一、研究范围与方法边界</a></li>
+        <li><a href="#labor">二、《劳动合同法》及实施条例检视</a></li>
+        <li><a href="#tax">三、《个人所得税法》与年终奖检视</a></li>
+        <li><a href="#succession">四、《民法典》继承编检视</a></li>
+        <li><a href="#verification">五、原文保真与核验保障</a></li>
+        <li><a href="#impact">六、这项工作的现实意义与长远潜力</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>多赚 1 元反亏数万，病危同日两份遗嘱怎么算：三部民生法律的数学检视</h1>
+        <p class="article-lead">
+          写软件时，自动化检验工具能在程序上线前拦住算错账或逻辑死循环；但国家法律一旦正式施行，条文里的计算断点、文字歧义或逻辑漏项，往往要等普通人在劳动仲裁、年度报税或遗产纠纷里真正遇上时，才会暴露出来。
+        </p>
+        <p class="article-lead">
+          作为 lean-cn-law 的第一期公众报告，我们逐字收录了与日常生活最密切的三组国家现行法规——《劳动合同法》《个人所得税法》《中华人民共和国民法典》继承编及配套行政法规、司法解释（共 6 部文本、284 条），用计算机数学证明系统把其中的算式和先后规则彻底算了一遍。下文不讲晦涩术语，只通过身边的例子与图表回答两个问题：哪些地方算得严密，哪些临界点会让人无意间吃大亏？
+        </p>
+        <div class="article-meta-line">
+          <span>公众报告系列 第一期</span>
+          <span>2026年12月</span>
+          <span><a href="../research/phase-1.html">查阅完整版：第一期研究报告 →</a></span>
+        </div>
+      </header>
+
+      <!-- Section 1 -->
+      <section id="scope">
+        <h2>一、研究范围与方法边界</h2>
+        <p>
+          法律条文通常包含两种性质不同的内容。一种是<strong>白纸黑字写死的刚性规则</strong>——比如工资按百分之八十算还是按三倍封顶、税率到哪一档跳级、遗产按第几顺序分配；另一种是立法者刻意留给法官结合生活情理作出判断的<strong>弹性条款</strong>——比如条文里写的“合理期限”“情节严重”“可以酌情”。
+        </p>
+        <p>
+          计算机绝不能代替法官去判断“什么叫情节严重”。因此，我们在检验全部 284 条条文时，先核对了所有条号均连续无缺漏、全部 90 处条文之间的互相引用都指向真实有效的现行条文（另发现 1 处指向《民法典》总则编第四十八条的跨编引用），同时把其中 <strong>85 条（29.9%）</strong>包含弹性裁量词汇的条文诚实标注为人工判断保留区，不去强行量化；只针对条文中确定写明的计算公式、门槛数字与先后规则，交由计算机穷举所有可能情形展开严格证明。
+        </p>
+
+        <figure class="figure-block">
+          <img src="../figures/how-it-works.svg" alt="官方语料、精确建模、数学证明、草案复验四步闭环示意图">
+          <figcaption class="figure-caption">图 1：从国家法律法规数据库原文到“发现问题—验证修法草案”的四步闭环流程。</figcaption>
+        </figure>
+
+        <p>
+          为了防止把立法者有意设立的制度门槛误称为“漏洞”，我们将本次经数学证明得出的 <strong>11 项重点发现</strong>区分为三类：
+        </p>
+        <ul>
+          <li><strong>立法技术瑕疵（5 项）</strong>：条文公式或前后句衔接本身存在“多赚 1 元反少拿钱”的计算断崖、口径打架或逻辑自相矛盾，属于立法技术层面的硬伤。</li>
+          <li><strong>待补解释与细则空白（3 项）</strong>：核心措辞留有歧义或缺少配套操作细则，导致各地法院判决不一，或者普通人在申报选择时极易误选而多交钱。</li>
+          <li><strong>立法有意设立的阶梯与不对称设计（3 项）</strong>：立法者为了防滥用或区分保护对象刻意设下的门槛与不同期限，本身并非漏洞，但在日常生活中最容易让人不慎吃亏。</li>
+        </ul>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="labor">
+        <h2>二、《劳动合同法》及实施条例检视</h2>
+        <div class="editorial-plate">
+          <img src="../figures/labor-editorial.jpg" alt="工龄沙漏与拱桥门槛断崖水彩插画" loading="lazy">
+        </div>
+
+        <h3>2.1 第四十七条第二款：高薪经济补偿的“双封顶”断崖</h3>
+        <blockquote>
+          <p>“劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。”</p>
+          <cite>《中华人民共和国劳动合同法》第四十七条第二款</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［立法技术瑕疵］</span>普通人读到这一条，往往觉得“高薪员工只是基数封顶、年限最多算十二年”。但把算式放进计算机检验后就会发现问题：这里设了“月工资超过三倍社平工资”和“补偿年限最高算十二年”两道封顶（“社平工资”指当地政府公布的上年度职工月平均工资），偏偏<strong>两道封顶在同一个工资门槛上同时突然启动</strong>。我们在数学上证明，只要当地社平工资大于零、员工工龄超过 12 年（不涉及 2008 年前入职的分段计算情形），月工资哪怕只比三倍社平多出 1 元甚至 1 分钱，补偿年限就会瞬间被砍成 12 年，必然出现“工资涨了、补偿反跌”的剧烈断崖。
+        </p>
+        <p>
+          举一个日常例子：假设老张 2008 年后入职某公司并干满 <strong>20 年</strong>，所在城市上年度社平月工资为 <strong>10,000 元</strong>，三倍封顶线即 <strong>30,000 元/月</strong>。依法解除合同公司应支付经济补偿（俗称“N”，每满一年付一个月工资），违法辞退则应支付两倍赔偿金（俗称“2N”）。月薪仅差 1 元，结果天差地别：
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>劳动者月工资</th>
+                <th>按现行条文计算方式</th>
+                <th class="num">合法经济补偿（N）</th>
+                <th class="num">违法辞退赔偿（2N）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>30,000 元（恰好三倍社平）</td>
+                <td>未超过三倍线，不受 12 年限制，按实发满算 20 个月</td>
+                <td class="num gain">600,000 元</td>
+                <td class="num gain">1,200,000 元</td>
+              </tr>
+              <tr>
+                <td>30,001 元（仅多赚 1 元）</td>
+                <td>触发双封顶：基数按 3 万元算，年限瞬间截断至 12 年</td>
+                <td class="num loss">360,000 元</td>
+                <td class="num loss">720,000 元</td>
+              </tr>
+              <tr>
+                <td><strong>多赚 1 元的净变化</strong></td>
+                <td><strong>月薪微涨反致补偿骤降</strong></td>
+                <td class="num loss"><strong>-240,000 元</strong></td>
+                <td class="num loss"><strong>-480,000 元</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-block">
+          <img src="../figures/labor-severance-cliff.svg" alt="劳动合同法第四十七条第二款现行法断崖曲线与方案A、方案B修法曲线对比">
+          <figcaption class="figure-caption">图 2：20 年工龄、社平月工资 10,000 元下，现行法在 3 万元处骤降 24 万元，两种修法方案均已证明彻底消除倒挂。</figcaption>
+        </figure>
+
+        <div class="editorial-note">
+          <p><strong>如何修补更平滑？</strong>我们用数学证明检验了两种彻底消除断崖的修法方案（在任意城市、任意工资和工龄下都不会再出现多赚反亏）：<strong>方案 A（解除 12 年年限限制）</strong>仅保留三倍社平的月工资封顶，不再截断高薪员工的工龄，偏重保护长工龄劳动者；<strong>方案 B（统一总额封顶）</strong>如果立法仍希望控制企业最高赔付额，应改为“不论月薪高低，经济补偿总额一律不超过 36 倍社平工资”，同样不再在 3 万元处断崖下跌（代价是 20 年工龄、月薪 1.8 万至 3 万元的中高薪员工也会触及 36 万元上限）。完整条文草案与法理权衡见<a href="../research/phase-1.html#amendments">第一期研究报告第三章</a>。</p>
+        </div>
+
+        <h3>2.2 第十四条第二款第（三）项：两次固定期限合同到期后的续签分歧</h3>
+        <p>
+          <span class="kind-label is-gap">［司法口径待统一］</span>依据《劳动合同法》第十四条第二款第（三）项，员工连续签满两次固定期限合同、且自身不存在法定过错或无过失解除事由，合同到期“<strong>续订劳动合同的</strong>”，只要员工提出或同意续订，单位就应当签订无固定期限劳动合同（俗称“长期合同”）。正因为末尾“续订劳动合同的”这七个字没有把主语写透，全国法院长期分成两派：北京等多数地区认为只要员工提出续订，单位就必须签（这也符合国务院《实施条例》第十一条精神）；而上海传统口径曾长期认为，前提是单位也同意续订，否则合同到期就能直接结束。最高人民法院 2025 年施行的《劳动争议司法解释（二）》已经进一步堵住了企业通过换壳、强迫改签规避“连续二次”的做法，但法律原文末尾的这一句歧义仍有待将来修法彻底写明。
+        </p>
+
+        <h3>2.3 实施条例第二十条：代通知金与经济补偿的工资基数错位</h3>
+        <p>
+          <span class="kind-label is-defect">［立法技术瑕疵］</span>按《劳动合同法》第四十条，企业在部分无过失辞退情形下，需要提前 30 天通知员工，或者额外多付一个月工资作为补偿（俗称“代通知金”）。但《实施条例》第二十条规定代通知金按“<strong>上一个月</strong>工资标准”算，而第四十七条经济补偿按“<strong>前十二个月平均工资</strong>”算。如果一位员工平时底薪 8,000 元、奖金和季度绩效占大头（全年平均月薪 16,000 元），在没发奖金的月份被辞退，代通知金瞬间就只有均薪的一半，甚至可能诱发个别企业在辞退前刻意压低当月绩效。修法时建议直接援引第四十七条第三款和《实施条例》第二十七条的统一平均工资算法，同时保护因大病医疗期满长期拿病假低薪的员工，避免他们改按均薪后反而吃亏。
+        </p>
+
+        <h3>2.4 第十九条第一款：三十六个月合同处的试用期阶梯跳变</h3>
+        <p>
+          <span class="kind-label is-leave">［制度性阶梯设计］</span>《劳动合同法》第十九条规定：合同期限满 1 年不满 3 年，试用期最长 2 个月；满 3 年及以上，试用期最长 6 个月。合同从 <strong>35 个月</strong>多签 1 个月变成 <strong>36 个月</strong>，试用期上限瞬间从 2 个月翻三倍涨到 6 个月，这就是为什么现实里不少只打算用一两年的岗位也一律签“三年期合同”。值得一提的是，早在 2008 年，《实施条例》第十五条就曾精准拆解过《劳动合同法》第二十条关于试用期工资“80%”的句法歧义，避免了部分企业借文字漏洞压低试用期工资，这也说明配套行政法规完全可以起到精细补漏的作用。
+        </p>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="tax">
+        <h2>三、《个人所得税法》与年终奖检视</h2>
+        <div class="editorial-plate">
+          <img src="../figures/tax-editorial.jpg" alt="七级阶梯水流与六枚蓝色晶棱水彩插画" loading="lazy">
+        </div>
+
+        <h3>3.1 综合所得税率表的完备性与年终奖六大临界断崖</h3>
+        <p>
+          先说一个令人安心的正面结论：我们在数学证明系统里对《个人所得税法》附带的<strong>综合所得七级超额累进税率表</strong>（也就是分段计税，只有超出每一档门槛的那部分收入才按更高税率算）做了全面检验，严格证明了<strong>主税表本身完全严密、没有任何断崖</strong>——只要收入正常按综合所得计税，税前每多赚 1 元，税后到手金额一定实打实增加。
+        </p>
+        <p>
+          <span class="kind-label is-defect">［立法技术瑕疵］</span>真正让很多人“多发 1 元反亏几万”的，是延续执行至 <strong>2027 年 12 月 31 日</strong>的全年一次性奖金单独计税政策（财税〔2018〕164 号及财政部、税务总局公告 2023 年第 30 号，每人每年限用一次）。它的算法是先把整笔年终奖<strong>除以 12</strong>，拿商数对照月度税率表找到税率和“月速算扣除数”，再按“奖金 × 税率 － 1 个月速算扣除数”算税。当初这样设计，是为了避免年终奖把平时月薪已经享过的低税率级距再完整享一遍；但从数学上看，<strong>查表时把奖金除以 12，扣减时却只减 1 个月而不是 12 个月的速算扣除数</strong>，导致速算扣除数无法抹平跳档落差——只要奖金多发 1 元跨过六个门槛之一，整笔年终奖都会按高一档税率从头多缴一大截税。
+        </p>
+
+        <figure class="figure-block">
+          <img src="../figures/tax-bonus-cliffs.svg" alt="全年一次性奖金单独计税六大临界点税后净损失柱状图">
+          <figcaption class="figure-caption">图 3：全年一次性奖金单独计税跨越 6 个级距门槛（仅多发 1 元）时的税后净收入损失。</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>年终奖跨越门槛（仅多发 1 元）</th>
+                <th>税率跳档</th>
+                <th class="num">跨槛前税后到手</th>
+                <th class="num">跨槛后税后到手</th>
+                <th class="num">多发 1 元反亏</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>36,000 元 → 36,001 元</td>
+                <td>3% → 10%</td>
+                <td class="num">34,920.00 元</td>
+                <td class="num">32,610.90 元</td>
+                <td class="num loss">-2,309.10 元</td>
+              </tr>
+              <tr>
+                <td>144,000 元 → 144,001 元</td>
+                <td>10% → 20%</td>
+                <td class="num">129,810.00 元</td>
+                <td class="num">116,610.80 元</td>
+                <td class="num loss">-13,199.20 元</td>
+              </tr>
+              <tr>
+                <td>300,000 元 → 300,001 元</td>
+                <td>20% → 25%</td>
+                <td class="num">241,410.00 元</td>
+                <td class="num">227,660.75 元</td>
+                <td class="num loss">-13,749.25 元</td>
+              </tr>
+              <tr>
+                <td>420,000 元 → 420,001 元</td>
+                <td>25% → 30%</td>
+                <td class="num">317,660.00 元</td>
+                <td class="num">298,410.70 元</td>
+                <td class="num loss">-19,249.30 元</td>
+              </tr>
+              <tr>
+                <td>660,000 元 → 660,001 元</td>
+                <td>30% → 35%</td>
+                <td class="num">466,410.00 元</td>
+                <td class="num">436,160.65 元</td>
+                <td class="num loss">-30,249.35 元</td>
+              </tr>
+              <tr>
+                <td>960,000 元 → 960,001 元</td>
+                <td>35% → 45%</td>
+                <td class="num">631,160.00 元</td>
+                <td class="num">543,160.55 元</td>
+                <td class="num loss">-87,999.45 元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="editorial-note">
+          <p><strong>2027 年底政策到期后的两条消崖路径：</strong>路径一是<strong>如期并入综合所得</strong>，最符合“相同总收入缴相同税”的公平原则，且我们已经证明综合所得主税表完全无断崖，权衡在于部分工薪家庭整体税负会上升；路径二是如果决定继续保留年终奖单独优惠，则改按<strong>年度税率表减去 12 倍月速算扣除数</strong>，数学上同样能彻底消灭全部 6 个断崖，只是高额年终奖群体会比现在额外少交不少税（例如 96 万元奖金再少交 78,760 元），需要结合财政与再分配目标统筹权衡。</p>
+        </div>
+
+        <h3>3.2 第六条第一款第（一）项：中低收入群体的计税选择误区</h3>
+        <p>
+          <span class="kind-label is-gap">［申报规则待完善］</span>根据《个人所得税法》第六条，居民每年有 60,000 元免税基本减除额度，再加上社保公积金和子女教育、赡养老人等专项附加扣除。举个例子：假设小李全年工资 <strong>50,000 元</strong>（为便于心算暂不计社保个人扣除），养育一个孩子按 2023 年提高后的标准享受每年 24,000 元子女教育扣除，全年免税扣除总额达到 <strong>84,000 元</strong>；年底小李又拿到 <strong>30,000 元</strong>年终奖。如果他在报税时选了“单独计税”，平时工资没用完的 34,000 元免税额度白白浪费，3 万元年终奖得按 3% 单独缴税 <strong>900.00 元</strong>；而如果选“并入综合所得”，5 万加 3 万等于 8 万元，依然低于 8.4 万元扣除总额，合法一分钱税都不用交（<strong>0.00 元</strong>）。
+        </p>
+        <p>
+          我们进一步证明了一条通用规律：只要“全年工资 + 年终奖不超过全年总扣除额”，合并计税税额<strong>永远是 0 元</strong>。建议税务部门在年度汇算清缴规则中明确，在保留纳税人自主确认权的前提下（如果涉及大额公益捐赠或境外所得抵免，合并与否会影响限额比例），让申报系统默认试算并预填税额较低的选项、醒目提醒确认。
+        </p>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="succession">
+        <h2>四、《民法典》继承编检视</h2>
+        <div class="editorial-plate">
+          <img src="../figures/succession-editorial.jpg" alt="家谱晶树与双环日晷水波倒影水彩插画" loading="lazy">
+        </div>
+
+        <h3>4.1 第一千一百三十条基准下的代位继承份额守恒</h3>
+        <p>
+          先看一个经受住严格数学检验的优美结论：如果一个大家庭里，有子女先于父母去世，依法由孙子、曾孙代替其位置继承（法律上称“代位继承”），再叠加未出生胎儿的预留份，以及对公婆、岳父母尽了主要赡养义务的丧偶儿媳或女婿，按《民法典》第一千一百三十条第一款“一般应当均等”的基准往下分账，会不会分到最后多出一点或少掉一点？我们用没有小数点舍入误差的精确分数建立了家谱分账模型，<strong>严格证明了无论家谱有多少代、多少分支，所有人分得的份额（包含胎儿预留和无人继承时收归国家集体的部分）之和永远恰好等于 100%（1/1）</strong>，每一支先亡子女的后代合起来也永远正好分完该支应得的一份。（当然，法院在个案中根据生活困难、照料多少作出的酌情增减，属于法官裁量范畴。）
+        </p>
+
+        <figure class="figure-block">
+          <img src="../figures/succession-trees.svg" alt="代位继承份额守恒家谱树与第一千一百二十一条第二款死锁和非传递性示意图">
+          <figcaption class="figure-caption">图 4：左图展示先亡次子分支的份额守恒（1/3 + 1/3 + 1/6 + 1/6 = 1/1）；右图展示第一千一百二十一条第二款的逻辑死锁与三人关系盲区。</figcaption>
+        </figure>
+
+        <h3>4.2 第一千一百二十一条第二款：同时遇难死亡顺序的推定盲区与多人排序空白</h3>
+        <blockquote>
+          <p>“相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”</p>
+          <cite>《中华人民共和国民法典》第一千一百二十一条第二款</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">［立法技术瑕疵］</span>这条规定的初衷很温暖——尽量让遗产留在亲人手里，避免因顺序反过来而无人继承。但逐句核查逻辑会发现一个明显漏洞：前一句只说“推定没有其他继承人的人先死亡”，没有限定“另一方必须有其他继承人”；后一句紧接着写“<strong>都有</strong>其他继承人……”，结果直接漏掉了<strong>“双方都没有其他继承人”</strong>的情形！假如一对膝下无子、父母早已过世的孤寡老夫妻在同一场车祸中遇难，后一句覆盖不到；如果机械套用前一句，就会同时推出“推定丈夫比妻子先死”和“推定妻子比丈夫先死”的自相矛盾。修法时应把措辞改为涵盖多人的清晰表达（“其中部分人没有其他继承人、部分人有其他继承人的……”），并对“都没有其他继承人”时究竟推定同时死亡还是按辈份推定作出明确规定。
+        </p>
+        <p>
+          <span class="kind-label is-gap">［三人以上规则空白］</span>当同一事件中有三人及以上遇难时，还会出现更隐蔽的排序难题。假设丈夫、妻子与岳母三人同车遇难、无法查明先后：丈夫与妻子互相是第一顺序继承人，妻子与岳母互相是第一顺序继承人，但丈夫与岳母之间一般并没有直接的相互继承关系（只有在先丧偶且尽了主要赡养义务的特殊前提下，第一千一百二十九条才赋予女婿单向继承岳母遗产的权利，岳母并不反过来法定继承女婿）。也就是说，“互相有继承关系”并不会像链条一样自动传递下去；当多组局部推定交织在一起时，如何拼成互不冲突的全局死亡顺序，现行法与司法解释尚缺少细则。
+        </p>
+
+        <h3>4.3 第一千一百四十二条第三款：同日多份抵触遗嘱的先后认定难题</h3>
+        <p>
+          <span class="kind-label is-defect">［立法技术瑕疵］</span>《民法典》第一千一百四十二条第三款正式取消了过去“公证遗嘱效力最高”的旧规定，改为一律“<strong>以最后的遗嘱为准</strong>”。但第一千一百三十四至一千一百三十七条对自书、代书、打印、录音录像遗嘱的落款，只要求写明“<strong>年、月、日</strong>”，不要求精确到几点几分。如果一位老人在病危同一天立下两份形式完全合法、但内容互相冲突的遗嘱，又找不到可靠的见证或时间证据，单看日期就分不出哪一份在后，裁判会陷入找不到唯一“最后遗嘱”的僵局。
+        </p>
+        <div class="editorial-note">
+          <p><strong>必须守住的法治底线：</strong>解决同日遗嘱冲突时，<strong>绝不能写成“公证遗嘱或带时间戳的遗嘱一律优先于没写几点几分的自书遗嘱”</strong>——否则就会在同日遗嘱场景里变相复活《民法典》已经废除的公证遗嘱特权。更稳妥的司法解释路径是：穷尽全部证据确实仍无法查清先后顺序时，相冲突的部分无法确认最终遗嘱意愿，按第一千一百五十四条转按法定继承处理，互不冲突的有效部分继续有效，并且不能让此前已被合法撤回的旧遗嘱“死而复生”。</p>
+        </div>
+
+        <h3>4.4 第一千一百二十四条与第一千一百二十八条的制度不对称设计</h3>
+        <p>
+          <span class="kind-label is-leave">［制度性不对称设计］</span>第一千一百二十四条对“不说话（沉默）”设定了截然相反的后果：法定继承人或遗嘱继承人在遗产处理前没写书面放弃声明，就算<strong>默认接受</strong>；但如果是<strong>法定继承人以外的人</strong>接受遗赠——比如悉心照料老人的保姆、未婚伴侣或老友——法律要求他在<strong>知道受遗赠后 60 天内</strong>明确表态接受，过期不表态就算<strong>自动放弃</strong>。而且依《民法典》第一百九十九条，这 60 天属于不可中止、不可延长的固定期限（法律上称“除斥期间”）。现实里许多受遗赠人误以为“等办手续自然有我一份”，或者遇到同住继承人兼任遗产管理人故意拖延，白白失去权益。我们建议在司法解释中细化第一千一百四十七条遗产管理人的书面留痕通知义务，并明确由主张“已超期”的一方举证受遗赠人实际知情的时间。
+        </p>
+        <p>
+          <span class="kind-label is-leave">［制度性不对称设计］</span>第一千一百二十八条则体现了直系与旁系代位深度的不同：子女先去世，可以由“直系晚辈血亲”（孙子、曾孙等）一直往下不限代数地代位继承；而在第二顺序中兄弟姐妹先去世，法律只允许其子女（亲侄子、亲外甥）代位，到了侄孙、外甥孙辈便严格截止。
+        </p>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="verification">
+        <h2>五、原文保真与核验保障</h2>
+        <p>
+          这份报告中的每一处数字算例、守恒结论与修法对比，都不是人工估算得出的，而是依托三道硬性保障：
+        </p>
+        <ol>
+          <li><strong>官方原文零篡改核对</strong>：全部 6 部法律法规与司法解释原文均取自国家法律法规数据库公开汇编，每次运行校验前都会自动比对文件的唯一数字指纹（防篡改校验值），确保条文一字不差（例如《民法典》原文中的“辈份”均原字保留）。</li>
+          <li><strong>计算机数学证明器逐行检验</strong>：全部 91 项核心结论均使用数学界广泛应用的计算机证明工具 Lean 4 完成推导——它就像一位极度挑剔的数学审稿人，不允许跳过任何一步推理，也不允许私自加入未经证明的前提；所有工资税金均以最小货币单位“分”记账、所有继承份额均用精确分数表达，彻底杜绝小数点四舍五入误差。</li>
+          <li><strong>多视角独立交叉复核</strong>：公开发布前，我们围绕法条原文忠实度、数学与程序严谨性、立法技术规范与公共可读性三个独立维度开展了四轮交叉核验与修订，完整记录公开于<a href="../docs/audit-log.html">《多轮独立复核与修订记录》</a>。</li>
+        </ol>
+        <p>
+          如需进一步查阅全部 11 项发现的逐条法条引述、完整修法建议草案对照表以及 91 条形式化定理的逐条索引，请阅读同期<a href="../research/phase-1.html">《第一期研究报告》</a>。
+        </p>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="impact">
+        <h2>六、这项工作的现实意义与长远潜力</h2>
+        <p>
+          这三部民生法律只是起点，但它们已经证明了一件此前少有人做到的事：<strong>法律条文里的隐蔽漏洞，不必非要等到成千上万个普通家庭或职场人在现实中蒙受损失之后才被动发现。</strong>
+        </p>
+        <p>
+          在现代工程领域，大桥动工前会做力学仿真，芯片生产前会做形式化电路验证，大型软件上线前会跑自动化测试。而决定亿万人切身利益的国家法律法规与财税政策，一旦出现微小的公式错位或措辞漏项，其波及面远超任何单一工程产品，后续往往要耗费数年乃至十余年的司法磨合与修法成本才能逐步补齐。把数学证明引入法律检视，意味着我们在成文法与现实生活之间架起了一道<strong>可验证的“事前安全阀”</strong>：
+        </p>
+        <ul>
+          <li><strong>守护亿万普通人的切身权益</strong>：将经济补偿断崖、年终奖报税陷阱、60 日遗赠除斥期限等极易吃亏的边界规则提前摊在阳光下，让公众看得懂、避得开，也推动相关规则向更公平、更平滑的方向演进。</li>
+          <li><strong>助力更科学、更精细的国家立法</strong>：当未来的法律修正案、税率调整方案或司法解释尚在征求意见阶段，就可以先送进这套验证系统做一次“数学压力测试”，在生效前直接拦截多赚反亏的断崖、条文间的自相矛盾和失效引用，用极低的验证成本避免巨大的社会运行代价。</li>
+          <li><strong>奠定可信法律人工智能的底层底座</strong>：今天的人工智能擅长阅读和总结，却容易在精确计算与复杂法条适用上产生“幻觉”。一套覆盖全中国法律体系、经数学证明器严格核验的规范底座，能够让未来的智能法律助手、财税合规系统与司法辅助工具真正做到“言必有据、算必无误”。</li>
+        </ul>
+        <p>
+          第一期覆盖的 6 部文本与 284 条规范，已经完整跑通了从国家官方原文收录、数学建模、漏洞证明到修法复验的全流程。随着我们沿着<a href="../docs/roadmap.html">演进路线图</a>逐步向《民法典》全 7 编 1,260 条、《公司法》《企业破产法》《刑法》总则乃至更广泛的中国法律体系推进，这项开源公共基础设施有望成为法学界、立法实务界与全社会共同受益的长期财富。如果您在工作或生活中也遇到过疑似法条断点或逻辑矛盾，欢迎通过<a href="../docs/contributing.html">参与共建指南</a>加入我们。
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="../research/phase-1.html">第一期研究报告</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

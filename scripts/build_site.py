@@ -1,8 +1,17 @@
 #!/usr/bin/env python3
-"""Render human-facing Markdown documents into cohesive serif HTML pages under site/docs/.
+"""Build synchronized HTML pages for the lean-cn-law online reader portal.
 
-Developer-only guides (such as AGENTS.md and docs/architecture.md) are intentionally
-excluded from the public reader portal.
+Site architecture (two serialized publication tracks + cross-phase project pages):
+  - site/index.html                Portal homepage (hand-authored)
+  - site/public/phase-1.html       Phase-1 Public Report (hand-authored, illustrated & accessible)
+  - site/research/phase-1.html     Phase-1 Research Report (auto-composed from findings + amendments + legal-mapping)
+  - site/docs/roadmap.html         Full-system Roadmap (from docs/ROADMAP.md)
+  - site/docs/contributing.html    Contributing Guide (from CONTRIBUTING.md)
+  - site/docs/audit-log.html       Multi-Round Audit Log (from docs/audit-log.md)
+  - Compatibility redirects for earlier URLs (reports/phase-1.html, docs/findings.html,
+    docs/amendments.html, docs/legal-mapping.html) so previously shared links keep working.
+
+Developer-only guides (AGENTS.md, docs/architecture.md) are intentionally excluded.
 """
 
 from __future__ import annotations
@@ -16,74 +25,50 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = ROOT / "site"
 DOCS_OUT_DIR = SITE_DIR / "docs"
+RESEARCH_OUT_DIR = SITE_DIR / "research"
+REPORTS_LEGACY_DIR = SITE_DIR / "reports"
 GITHUB_BLOB = "https://github.com/YinkaiYu/lean-cn-law/blob/main"
 
 DOC_SPECS = [
-    {
-        "src": ROOT / "docs" / "findings-for-public.md",
-        "out": DOCS_OUT_DIR / "findings.html",
-        "nav": "docs",
-        "page_title": "中国现行法律形式化验证白皮书",
-        "description": "第一期 6 部法规与司法解释共 284 条的结构体检与 11 项经 Lean 4 证明的重点发现。",
-    },
-    {
-        "src": ROOT / "docs" / "amendment-proposals.md",
-        "out": DOCS_OUT_DIR / "amendments.html",
-        "nav": "docs",
-        "page_title": "修法与司法解释建议草案对照表",
-        "description": "面向立法与司法研究机关的现行条文对照、建议修改草案、政策权衡与 Lean 4 补丁单调性验证。",
-    },
-    {
-        "src": ROOT / "docs" / "legal-mapping.md",
-        "out": DOCS_OUT_DIR / "legal-mapping.html",
-        "nav": "docs",
-        "page_title": "法条与形式化声明映射索引",
-        "description": "中国现行法律条款项与 Lean 4 骨架模块、语义函数及核心证明定理的双向检索索引。",
-    },
-    {
-        "src": ROOT / "docs" / "audit-log.md",
-        "out": DOCS_OUT_DIR / "audit-log.html",
-        "nav": "docs",
-        "page_title": "独立交叉核验与收敛记录",
-        "description": "围绕法条原文忠实度、数学工程严谨性与立法技术规范开展的四轮独立交叉核验记录。",
-    },
     {
         "src": ROOT / "docs" / "ROADMAP.md",
         "out": DOCS_OUT_DIR / "roadmap.html",
         "nav": "roadmap",
         "page_title": "中国法律体系全量形式化演进路线图",
-        "description": "从三部民生法第一期试点扩展至《民法典》全编、公司法、破产法与刑法总则的长期规划。",
+        "description": "从三部民生法第一期试点扩展至《民法典》全编、公司法、企业破产法与刑法总则的长期规划。",
     },
     {
         "src": ROOT / "CONTRIBUTING.md",
         "out": DOCS_OUT_DIR / "contributing.html",
         "nav": "contributing",
         "page_title": "参与共建与线索提交指南",
-        "description": "向 lean-cn-law 提交法条漏洞线索、法学复核意见或借助 AI 助手参与补充的说明。",
+        "description": "向 lean-cn-law 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。",
+    },
+    {
+        "src": ROOT / "docs" / "audit-log.md",
+        "out": DOCS_OUT_DIR / "audit-log.html",
+        "nav": "research",
+        "page_title": "多轮独立复核与收敛记录",
+        "description": "围绕法条原文忠实度、Lean 4 形式化与工程严谨性、立法技术规范开展的四轮独立核验与修订归档。",
     },
 ]
 
-LOCAL_DOC_MAP = {
-    "findings-for-public.md": "findings.html",
-    "docs/findings-for-public.md": "findings.html",
-    "amendment-proposals.md": "amendments.html",
-    "docs/amendment-proposals.md": "amendments.html",
-    "legal-mapping.md": "legal-mapping.html",
-    "docs/legal-mapping.md": "legal-mapping.html",
-    "audit-log.md": "audit-log.html",
-    "docs/audit-log.md": "audit-log.html",
-    "ROADMAP.md": "roadmap.html",
-    "docs/ROADMAP.md": "roadmap.html",
-    "CONTRIBUTING.md": "contributing.html",
-}
+# Legacy redirect stubs so earlier links never 404
+REDIRECT_SPECS = [
+    (REPORTS_LEGACY_DIR / "phase-1.html", "../public/phase-1.html", "第一期公众报告"),
+    (DOCS_OUT_DIR / "findings.html", "../research/phase-1.html#findings", "第一期研究报告：核心发现"),
+    (DOCS_OUT_DIR / "amendments.html", "../research/phase-1.html#amendments", "第一期研究报告：修法与司法解释建议草案"),
+    (DOCS_OUT_DIR / "legal-mapping.html", "../research/phase-1.html#mapping", "第一期研究报告：法条与形式化声明映射"),
+]
 
-BRAND_SVG = """<svg class="brand-wordmark-svg" viewBox="0 0 264 36" aria-hidden="true">
-  <polygon class="wm-ink wm-left" points="14,5 19.5,5 10.5,31 5,31"/>
-  <polygon class="wm-cobalt wm-right" points="22.5,5 28,5 37,31 31.5,31"/>
-  <rect class="wm-gold" x="9.5" y="18.2" width="23" height="2.4" rx="0.6"/>
-  <polygon class="wm-cyan" points="21,8.5 23.4,11.6 21,14.7 18.6,11.6"/>
-  <text x="52" y="25.5" class="wm-text wm-ink">LEAN <tspan class="wm-cobalt">CN</tspan> LAW</text>
-</svg>"""
+BRAND_SVG = """<svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>"""
 
 EPIGRAPH_CREST = """<svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
   <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -91,26 +76,54 @@ EPIGRAPH_CREST = """<svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden=
 </svg>"""
 
 
-def rewrite_href(href: str, src_path: Path) -> str:
+def rewrite_href(href: str, src_path: Path, in_research_page: bool = False) -> str:
     if href.startswith(("http://", "https://", "#", "mailto:")):
         return href
     clean = href.split("#")[0]
     frag = "#" + href.split("#", 1)[1] if "#" in href else ""
-    if clean in LOCAL_DOC_MAP:
-        return LOCAL_DOC_MAP[clean] + frag
-    # Resolve relative to source markdown file and map repo files to GitHub blob
+
+    if in_research_page:
+        research_map = {
+            "amendment-proposals.md": "#amendments",
+            "docs/amendment-proposals.md": "#amendments",
+            "findings-for-public.md": "#findings",
+            "docs/findings-for-public.md": "#findings",
+            "legal-mapping.md": "#mapping",
+            "docs/legal-mapping.md": "#mapping",
+            "audit-log.md": "../docs/audit-log.html",
+            "docs/audit-log.md": "../docs/audit-log.html",
+            "ROADMAP.md": "../docs/roadmap.html",
+            "docs/ROADMAP.md": "../docs/roadmap.html",
+            "CONTRIBUTING.md": "../docs/contributing.html",
+        }
+        if clean in research_map:
+            return research_map[clean] + (frag if not research_map[clean].startswith("#") else "")
+    else:
+        doc_map = {
+            "amendment-proposals.md": "../research/phase-1.html#amendments",
+            "docs/amendment-proposals.md": "../research/phase-1.html#amendments",
+            "findings-for-public.md": "../research/phase-1.html#findings",
+            "docs/findings-for-public.md": "../research/phase-1.html#findings",
+            "legal-mapping.md": "../research/phase-1.html#mapping",
+            "docs/legal-mapping.md": "../research/phase-1.html#mapping",
+            "audit-log.md": "audit-log.html",
+            "docs/audit-log.md": "audit-log.html",
+            "ROADMAP.md": "roadmap.html",
+            "docs/ROADMAP.md": "roadmap.html",
+            "CONTRIBUTING.md": "contributing.html",
+        }
+        if clean in doc_map:
+            return doc_map[clean] + (frag if "#" not in doc_map[clean] else "")
+
     resolved = (src_path.parent / clean).resolve()
     try:
         rel = resolved.relative_to(ROOT).as_posix()
-        if rel in LOCAL_DOC_MAP:
-            return LOCAL_DOC_MAP[rel] + frag
         return f"{GITHUB_BLOB}/{rel}{frag}"
     except ValueError:
         return href
 
 
-def render_inline(text: str, src_path: Path) -> str:
-    # Protect inline code spans first
+def render_inline(text: str, src_path: Path, in_research_page: bool = False) -> str:
     code_tokens: list[str] = []
 
     def stash_code(m: re.Match[str]) -> str:
@@ -118,34 +131,22 @@ def render_inline(text: str, src_path: Path) -> str:
         return f"\x00CODE{len(code_tokens) - 1}\x00"
 
     text = re.sub(r"`([^`]+)`", stash_code, text)
-
-    # Protect intentional <br> tags from table cells
     text = text.replace("<br>", "\x00BR\x00").replace("<br/>", "\x00BR\x00")
-
-    # Strip ornamental emoji prefixes for cohesive serif editorial typography
     text = text.replace("💡 ", "").replace("✅ ", "")
-
-    # Escape HTML
     text = html.escape(text, quote=False)
 
-    # Links: [label](href)
     def repl_link(m: re.Match[str]) -> str:
         label = m.group(1)
-        href = rewrite_href(m.group(2), src_path)
+        href = rewrite_href(m.group(2), src_path, in_research_page=in_research_page)
         ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
         return f'<a href="{html.escape(href, quote=True)}"{ext}>{label}</a>'
 
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
-
-    # Bold & Italic
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
-
-    # Restore <br> and code spans
     text = text.replace("\x00BR\x00", "<br>")
     for idx, tok in enumerate(code_tokens):
         text = text.replace(f"\x00CODE{idx}\x00", tok)
-
     return text
 
 
@@ -175,8 +176,14 @@ def parse_alignments(sep_line: str) -> list[str]:
     return aligns
 
 
-def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str, str]]]:
-    """Return (h1_title, body_html, toc_items[(id, title)])."""
+def markdown_to_html(
+    md: str,
+    src_path: Path,
+    heading_shift: int = 0,
+    in_research_page: bool = False,
+    id_prefix: str = "sec",
+) -> tuple[str, str, list[tuple[str, str]]]:
+    """Convert Markdown to HTML; returns (h1_title, body_html, toc_items[(id, title)])."""
     lines = md.splitlines()
     i = 0
     h1_title = ""
@@ -192,13 +199,11 @@ def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str,
             i += 1
             continue
 
-        # Horizontal rule
         if re.fullmatch(r"-{3,}", stripped):
             out.append("<hr>")
             i += 1
             continue
 
-        # Fenced code block
         if stripped.startswith("```"):
             i += 1
             code_lines: list[str] = []
@@ -210,19 +215,19 @@ def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str,
             out.append(f"<pre><code>{html.escape(chr(10).join(code_lines))}</code></pre>")
             continue
 
-        # Headings
         hm = re.match(r"^(#{1,4})\s+(.+)$", stripped)
         if hm:
-            level = len(hm.group(1))
+            raw_level = len(hm.group(1))
             raw_title = hm.group(2).strip()
-            if level == 1 and not h1_title:
+            if raw_level == 1 and not h1_title:
                 h1_title = raw_title
                 i += 1
                 continue
-            rendered = render_inline(raw_title, src_path)
+            level = min(4, raw_level + heading_shift)
+            rendered = render_inline(raw_title, src_path, in_research_page=in_research_page)
             if level == 2:
                 sec_idx += 1
-                sec_id = f"sec-{sec_idx}"
+                sec_id = f"{id_prefix}-{sec_idx}"
                 plain = html.unescape(re.sub(r"<[^>]+>", "", rendered))
                 toc.append((sec_id, plain))
                 out.append(f'<h2 id="{sec_id}">{rendered}</h2>')
@@ -231,30 +236,28 @@ def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str,
             i += 1
             continue
 
-        # Blockquote
         if stripped.startswith(">"):
             bq_lines: list[str] = []
             while i < len(lines) and lines[i].strip().startswith(">"):
-                content = lines[i].strip()[1:].lstrip()
-                bq_lines.append(content)
+                bq_lines.append(lines[i].strip()[1:].lstrip())
                 i += 1
-            # Group into paragraphs separated by blank quote lines
             paras: list[str] = []
             buf: list[str] = []
             for bl in bq_lines:
                 if not bl:
                     if buf:
-                        paras.append("<br>".join(render_inline(x, src_path) for x in buf))
+                        paras.append(
+                            "<br>".join(render_inline(x, src_path, in_research_page) for x in buf)
+                        )
                         buf = []
                 else:
                     buf.append(bl)
             if buf:
-                paras.append("<br>".join(render_inline(x, src_path) for x in buf))
+                paras.append("<br>".join(render_inline(x, src_path, in_research_page) for x in buf))
             inner = "".join(f"<p>{p}</p>" for p in paras)
             out.append(f"<blockquote>{inner}</blockquote>")
             continue
 
-        # GFM Table
         if "|" in stripped and i + 1 < len(lines) and is_table_sep(lines[i + 1]):
             headers = split_table_row(line)
             aligns = parse_alignments(lines[i + 1])
@@ -265,14 +268,14 @@ def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str,
                 i += 1
             thead = "".join(
                 f'<th{f" class=\"{aligns[idx]}\"" if idx < len(aligns) and aligns[idx] == "num" else ""}>'
-                f"{render_inline(cell, src_path)}</th>"
+                f"{render_inline(cell, src_path, in_research_page)}</th>"
                 for idx, cell in enumerate(headers)
             )
             tbody_rows: list[str] = []
             for row in rows:
                 tds = "".join(
                     f'<td{f" class=\"{aligns[idx]}\"" if idx < len(aligns) and aligns[idx] == "num" else ""}>'
-                    f"{render_inline(cell, src_path)}</td>"
+                    f"{render_inline(cell, src_path, in_research_page)}</td>"
                     for idx, cell in enumerate(row)
                 )
                 tbody_rows.append(f"<tr>{tds}</tr>")
@@ -284,13 +287,11 @@ def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str,
             )
             continue
 
-        # Lists (unordered / ordered, with nested sub-items & indented quotes)
         if re.match(r"^(\s*)([-*]|\d+\.)\s+", line):
-            list_html, i = parse_list(lines, i, src_path)
+            list_html, i = parse_list(lines, i, src_path, in_research_page)
             out.append(list_html)
             continue
 
-        # Paragraph
         para_lines: list[str] = []
         while i < len(lines):
             cur = lines[i]
@@ -305,13 +306,15 @@ def markdown_to_html(md: str, src_path: Path) -> tuple[str, str, list[tuple[str,
                 break
             para_lines.append(s)
             i += 1
-        joined = "<br>".join(render_inline(x, src_path) for x in para_lines)
+        joined = "<br>".join(render_inline(x, src_path, in_research_page) for x in para_lines)
         out.append(f"<p>{joined}</p>")
 
     return h1_title, "\n".join(out), toc
 
 
-def parse_list(lines: list[str], start: int, src_path: Path) -> tuple[str, int]:
+def parse_list(
+    lines: list[str], start: int, src_path: Path, in_research_page: bool = False
+) -> tuple[str, int]:
     first_m = re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", lines[start])
     assert first_m is not None
     base_indent = len(first_m.group(1))
@@ -328,30 +331,25 @@ def parse_list(lines: list[str], start: int, src_path: Path) -> tuple[str, int]:
         if not m or len(m.group(1)) < base_indent:
             break
         if len(m.group(1)) > base_indent:
-            # Nested list attached to previous item
-            sub_html, i = parse_list(lines, i, src_path)
+            sub_html, i = parse_list(lines, i, src_path, in_research_page)
             if items:
                 items[-1] = items[-1][:-5] + sub_html + "</li>"
             continue
-        cur_ordered = m.group(2).endswith(".")
-        if cur_ordered != ordered:
+        if m.group(2).endswith(".") != ordered:
             break
 
         item_text = m.group(3).strip()
-        # Clean task-list checkboxes cleanly into readable glyphs
-        if item_text.startswith("[x] ") or item_text.startswith("[X] "):
+        if item_text.startswith(("[x] ", "[X] ")):
             item_text = "已完成：" + item_text[4:]
         elif item_text.startswith("[ ] "):
             item_text = "规划中：" + item_text[4:]
 
-        parts = [render_inline(item_text, src_path)]
+        parts = [render_inline(item_text, src_path, in_research_page)]
         i += 1
 
-        # Absorb indented continuation lines / nested quotes / nested lists
         while i < len(lines):
             nxt = lines[i]
             if not nxt.strip():
-                # Peek ahead: if next non-empty line is indented more than base, keep going
                 j = i + 1
                 while j < len(lines) and not lines[j].strip():
                     j += 1
@@ -363,14 +361,16 @@ def parse_list(lines: list[str], start: int, src_path: Path) -> tuple[str, int]:
             if nxt_indent <= base_indent:
                 break
             if re.match(r"^(\s*)([-*]|\d+\.)\s+", nxt):
-                sub_html, i = parse_list(lines, i, src_path)
+                sub_html, i = parse_list(lines, i, src_path, in_research_page)
                 parts.append(sub_html)
             elif nxt.strip().startswith(">"):
                 q_text = nxt.strip()[1:].lstrip()
-                parts.append(f"<blockquote><p>{render_inline(q_text, src_path)}</p></blockquote>")
+                parts.append(
+                    f"<blockquote><p>{render_inline(q_text, src_path, in_research_page)}</p></blockquote>"
+                )
                 i += 1
             else:
-                parts.append("<br>" + render_inline(nxt.strip(), src_path))
+                parts.append("<br>" + render_inline(nxt.strip(), src_path, in_research_page))
                 i += 1
 
         items.append("<li>" + "".join(parts) + "</li>")
@@ -378,28 +378,41 @@ def parse_list(lines: list[str], start: int, src_path: Path) -> tuple[str, int]:
     return f"<{tag}>" + "".join(items) + f"</{tag}>", i
 
 
-def render_doc_page(spec: dict) -> str:
-    src: Path = spec["src"]
-    md = src.read_text(encoding="utf-8")
-    h1_raw, body_html, toc = markdown_to_html(md, src)
-    h1_display = spec["page_title"] or h1_raw
-    nav_key = spec["nav"]
+def render_shell(
+    *,
+    title: str,
+    description: str,
+    canonical_rel: str,
+    nav_active: str,
+    h1: str,
+    lead_html: str,
+    meta_items: list[str],
+    toc: list[tuple[str, str]],
+    body_html: str,
+) -> str:
+    def nav_attr(key: str) -> str:
+        return ' aria-current="page"' if nav_active == key else ""
 
     toc_items = "\n".join(
         f'          <li><a href="#{sec_id}">{html.escape(label)}</a></li>'
         for sec_id, label in toc
     )
-
-    def nav_attr(key: str) -> str:
-        return ' aria-current="page"' if nav_key == key else ""
+    meta_html = (
+        '\n        <div class="article-meta-line">'
+        + "".join(f"<span>{item}</span>" for item in meta_items)
+        + "</div>"
+        if meta_items
+        else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(h1_display)} — LEAN CN LAW</title>
-  <meta name="description" content="{html.escape(spec['description'], quote=True)}">
+  <title>{html.escape(title)} — LEAN CN LAW</title>
+  <meta name="description" content="{html.escape(description, quote=True)}">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/{canonical_rel}">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,10 +429,10 @@ def render_doc_page(spec: dict) -> str:
       </a>
       <nav class="header-nav" aria-label="主导航">
         <a href="../index.html">门户</a>
-        <a href="../reports/phase-1.html">专题报告</a>
-        <a href="findings.html"{nav_attr('docs')}>研究文档</a>
-        <a href="roadmap.html"{nav_attr('roadmap')}>演进路线</a>
-        <a href="contributing.html"{nav_attr('contributing')}>参与共建</a>
+        <a href="../public/phase-1.html"{nav_attr('public')}>公众报告</a>
+        <a href="../research/phase-1.html"{nav_attr('research')}>研究报告</a>
+        <a href="../docs/roadmap.html"{nav_attr('roadmap')}>演进路线</a>
+        <a href="../docs/contributing.html"{nav_attr('contributing')}>参与共建</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
           <span class="arkhe-dot"></span>
           <span class="arkhe-label">芒</span>
@@ -429,7 +442,7 @@ def render_doc_page(spec: dict) -> str:
   </header>
 
   <main class="article-shell">
-    <aside class="article-toc" aria-label="文档目录">
+    <aside class="article-toc" aria-label="目录">
       <a class="toc-back" href="../index.html">← 返回门户首页</a>
       <div class="toc-heading">目录</div>
       <ul class="toc-list">
@@ -439,8 +452,8 @@ def render_doc_page(spec: dict) -> str:
 
     <article class="article-body">
       <header class="article-header">
-        <h1>{html.escape(h1_display)}</h1>
-        <p class="article-lead">{html.escape(spec['description'])}</p>
+        <h1>{html.escape(h1)}</h1>
+        {lead_html}{meta_html}
       </header>
       {body_html}
     </article>
@@ -457,8 +470,8 @@ def render_doc_page(spec: dict) -> str:
       </div>
       <div class="footer-links">
         <a href="../index.html">门户首页</a>
-        <a href="../reports/phase-1.html">第一期专题报告</a>
-        <a href="amendments.html">修法建议草案</a>
+        <a href="../public/phase-1.html">第一期公众报告</a>
+        <a href="../research/phase-1.html">第一期研究报告</a>
         <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
     </div>
@@ -470,17 +483,181 @@ def render_doc_page(spec: dict) -> str:
 """
 
 
+def strip_leading_blockquotes(md: str) -> str:
+    """Drop H1, top disclaimer blockquotes, and leading horizontal rule when composing chapters."""
+    lines = md.splitlines()
+    i = 0
+    while i < len(lines):
+        s = lines[i].strip()
+        if not s or s.startswith("# ") or s.startswith(">") or re.fullmatch(r"-{3,}", s):
+            i += 1
+        else:
+            break
+    return "\n".join(lines[i:])
+
+
+def strip_trailing_next_step(md: str) -> str:
+    """Remove the standalone '下一步阅读' footer from findings-for-public.md when embedded."""
+    return re.sub(r"\n---\s*\n\*\*下一步阅读\*\*.*$", "", md, flags=re.S)
+
+
+def render_phase1_research_report() -> str:
+    """Compose the unified, complete Phase-1 Research Report from authoritative Markdown docs."""
+    findings_src = ROOT / "docs" / "findings-for-public.md"
+    amendments_src = ROOT / "docs" / "amendment-proposals.md"
+    mapping_src = ROOT / "docs" / "legal-mapping.md"
+
+    findings_md = strip_trailing_next_step(strip_leading_blockquotes(findings_src.read_text(encoding="utf-8")))
+    amendments_md = strip_leading_blockquotes(amendments_src.read_text(encoding="utf-8"))
+    mapping_md = strip_leading_blockquotes(mapping_src.read_text(encoding="utf-8"))
+
+    # Split findings into Section 1 (skeleton stats) and Section 2 (11 proved findings)
+    m_split = re.search(r"^## 二、.*$", findings_md, flags=re.M)
+    assert m_split is not None
+    part1_md = re.sub(r"^## 一、.*\n+", "", findings_md[: m_split.start()].strip(), count=1)
+    part2_md = re.sub(r"^## 二、.*\n+", "", findings_md[m_split.start() :].strip(), count=1)
+
+    _, html_skeleton, _ = markdown_to_html(part1_md, findings_src, heading_shift=1, in_research_page=True, id_prefix="sk")
+    _, html_findings, _ = markdown_to_html(part2_md, findings_src, heading_shift=0, in_research_page=True, id_prefix="fd")
+    _, html_amendments, _ = markdown_to_html(amendments_md, amendments_src, heading_shift=1, in_research_page=True, id_prefix="am")
+    _, html_mapping, _ = markdown_to_html(mapping_md, mapping_src, heading_shift=1, in_research_page=True, id_prefix="mp")
+
+    # Clean leading <hr> right after section headings
+    html_findings = re.sub(r"^\s*<hr>\s*", "", html_findings)
+
+    toc = [
+        ("skeleton", "一、语料覆盖与结构静态核验"),
+        ("findings", "二、十一项经 Lean 4 证明的核心发现"),
+        ("amendments", "三、修法与司法解释建议草案对照表"),
+        ("mapping", "四、法条与 Lean 4 形式化声明映射"),
+        ("audit", "五、公理审计与四轮独立复核"),
+        ("significance", "六、范式意义、规模潜力与长远影响"),
+    ]
+
+    body_html = f"""
+      <section id="skeleton">
+        <h2>一、语料覆盖与结构静态核验</h2>
+        {html_skeleton}
+      </section>
+
+      <section id="findings">
+        <h2>二、十一项经 Lean 4 证明的核心发现与法学甄别</h2>
+        {html_findings}
+      </section>
+
+      <section id="amendments">
+        <h2>三、修法与司法解释建议草案对照表</h2>
+        <div class="editorial-note">
+          <p><strong>研究草案声明：</strong>以下条文草案均系面向立法与司法研究机关的学术与立法技术建议稿，不具有现行法律效力。对具备明确算术公式或序结构的缺陷，均已在 Lean 4 中完成形式化重写与全称无漏洞补丁证明；对涉及价值权衡与体系衔接的条款，并列呈现不同政策选项及其财政与分配影响。</p>
+        </div>
+        {html_amendments}
+      </section>
+
+      <section id="mapping">
+        <h2>四、法条与 Lean 4 形式化声明双向映射</h2>
+        {html_mapping}
+      </section>
+
+      <section id="audit">
+        <h2>五、纯内核公理审计与四轮独立复核</h2>
+        <p>
+          本研究报告对应的全部 <strong>91 条公开定理</strong>均在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下完成编译与类型检查，17 个形式化源码文件实现零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 6 份官方语料在校验流水线中执行 SHA-256 指纹核对，所有货币计算采用整数“分”表达，继承份额采用正分母有理数表达，消除浮点舍入误差。
+        </p>
+        <p>
+          发布前，项目围绕法条原文忠实度、形式化与软件工程严谨性、全国人大《立法技术规范》与公共可读性三个独立维度开展了四轮交叉核验与闭环修订，并在多方视角达成一致收敛。完整的修订明细与各轮审查意见见<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>；面向更广泛公众的通俗图文版请参阅<a href="../public/phase-1.html">《第一期公众报告》</a>。
+        </p>
+      </section>
+
+      <section id="significance">
+        <h2>六、范式意义、规模潜力与长远影响</h2>
+        <p>
+          第一期针对三部民生法领域的 284 条试点，其意义远不止于检出若干具体漏洞，而在于验证了一条可复制、可扩展的<strong>成文法形式化验证新范式</strong>，在立法科学化、司法统一适用与可信法律人工智能三个层面均具有深远潜力：
+        </p>
+        <ol>
+          <li><strong>推动立法技术从“事后司法补救”迈向“事前形式化预检”</strong>：在传统立法流程中，条文阈值耦合、规则盲区或跨法冲突往往要在施行数年、酿成大批争议乃至形成南北裁判口径分裂后，才由最高人民法院司法解释或全国人大修法予以事后修补。本项目验证的“原文解析—算式与序结构建模—定理证明—草案补丁单调性复验”闭环，使立法草案在审议与征求意见阶段即可接受确定性压力测试（Legislative CI/CD），从源头提升立法的精密性与体系一致性。</li>
+          <li><strong>面向全中国法律体系的规模化基础设施潜力</strong>：底层内核已按我国《立法法》完整建模规范位阶（<code>NormLevel</code>）、严格遵循《立法技术规范》的“条—款—项”隶属结构，并通过开放纹理标记（<code>OpenTextureTag</code>）清晰划定机器验证与法官自由裁量的宪法性边界；同时双格式解析引擎兼容主流中文法律开源语料与按条拆分的 Git 历史仓。该套基础设施可直接平滑扩展至《民法典》全部 7 编 1,260 条、《公司法》《企业破产法》《社会保险法》与《刑法》总则，并在后续阶段实现跨法典冲突扫描与历史修正案精准溯源（详见<a href="../docs/roadmap.html">演进路线图</a>）。</li>
+          <li><strong>构建高可信法律人工智能的确定性规范底座</strong>：大语言模型具备强大的自然语言理解与检索能力，但在精密税率计算、继承顺位递归、多重优先权竞合等零容错任务中存在难以根除的概率性幻觉。将国家现行成文法沉淀为纯内核验证的 Lean 4 形式化底座，可为未来的智能法律咨询、企业合规引擎与智慧法院辅助裁判提供可审计、可证明、零幻觉的确定性推理核，产生广泛的产业与社会溢出效应。</li>
+          <li><strong>开源公共产品与国际计算法学影响</strong>：本项目以完全开放的方式同时向立法研究机关、司法实务界、高校法学院及全球计算法学社区开放权威语料校验链、形式化证明代码与双轨报告体系，填补了中国现行法律体系在交互式定理证明器（Lean 4）形式化核验领域的空白，也为法学与计算机科学的深度交叉研究提供了可持续共建的公共基准。</li>
+        </ol>
+      </section>
+    """
+
+    lead_html = (
+        '<p class="article-lead">本报告为 LEAN CN LAW 第一期完整研究成果，面向法学研究者、立法与司法实务工作者及财税人力专业人士。作为构建覆盖中国完整法律体系形式化验证基础设施的奠基性实践，全文基于国家法律法规数据库现行逐字文本（6 部法规与司法解释、284 条、410 款、199 项），系统呈现全量条文结构核验、11 项经 Lean 4.36.0 严格证明的重点发现、逐条修法与司法解释建议草案对照、政策权衡分析、全量法条声明映射，以及成文法事前形式化预检的范式意义与长远前景。</p>'
+        '<p class="article-lead">如希望以更直观易懂的方式配合生活算例与插画阅读核心结论，请转至<a href="../public/phase-1.html">第一期公众报告 →</a>。</p>'
+    )
+
+    return render_shell(
+        title="第一期研究报告：三部民生法律及配套规范的形式化验证与立法建议",
+        description="LEAN CN LAW 第一期完整研究报告：覆盖《劳动合同法》《个人所得税法》《民法典》继承编及配套规定共 284 条的结构核验、11 项 Lean 4 定理证明、修法草案对照与法条映射索引。",
+        canonical_rel="research/phase-1.html",
+        nav_active="research",
+        h1="第一期研究报告：劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议",
+        lead_html=lead_html,
+        meta_items=[
+            "研究报告系列 第一期（v0.1）",
+            "2026年12月",
+            "6 部文本 / 284 条 / 90 处互引 / 91 条定理（零 sorry）",
+        ],
+        toc=toc,
+        body_html=body_html,
+    )
+
+
+def render_doc_page(spec: dict) -> str:
+    src: Path = spec["src"]
+    md = src.read_text(encoding="utf-8")
+    h1_raw, body_html, toc = markdown_to_html(md, src)
+    h1_display = spec["page_title"] or h1_raw
+    rel_out = spec["out"].relative_to(SITE_DIR).as_posix()
+    return render_shell(
+        title=h1_display,
+        description=spec["description"],
+        canonical_rel=rel_out,
+        nav_active=spec["nav"],
+        h1=h1_display,
+        lead_html=f'<p class="article-lead">{html.escape(spec["description"])}</p>',
+        meta_items=[],
+        toc=toc,
+        body_html=body_html,
+    )
+
+
+def render_redirect(target: str, label: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url={html.escape(target, quote=True)}">
+  <title>正在前往{html.escape(label)} — LEAN CN LAW</title>
+  <link rel="canonical" href="{html.escape(target, quote=True)}">
+</head>
+<body>
+  <p>页面已迁移至 <a href="{html.escape(target, quote=True)}">{html.escape(label)}</a>。</p>
+</body>
+</html>
+"""
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build online HTML doc pages under site/docs/")
+    parser = argparse.ArgumentParser(description="Build synchronized site pages (research reports, project docs, redirects)")
     parser.add_argument("--check", action="store_true", help="Verify generated HTML files are up to date")
     args = parser.parse_args()
 
     DOCS_OUT_DIR.mkdir(parents=True, exist_ok=True)
-    mismatches: list[str] = []
+    RESEARCH_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    REPORTS_LEGACY_DIR.mkdir(parents=True, exist_ok=True)
 
+    outputs: list[tuple[Path, str]] = [
+        (RESEARCH_OUT_DIR / "phase-1.html", render_phase1_research_report()),
+    ]
     for spec in DOC_SPECS:
-        rendered = render_doc_page(spec)
-        out_path: Path = spec["out"]
+        outputs.append((spec["out"], render_doc_page(spec)))
+    for out_path, target, label in REDIRECT_SPECS:
+        outputs.append((out_path, render_redirect(target, label)))
+
+    mismatches: list[str] = []
+    for out_path, rendered in outputs:
         if args.check:
             if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered:
                 mismatches.append(str(out_path.relative_to(ROOT)))
@@ -490,9 +667,9 @@ def main() -> int:
 
     if args.check:
         if mismatches:
-            print("Out-of-date site doc pages:", ", ".join(mismatches), file=sys.stderr)
+            print("Out-of-date generated site pages:", ", ".join(mismatches), file=sys.stderr)
             return 1
-        print(f"Site doc sync check passed ({len(DOC_SPECS)} online doc pages up to date).")
+        print(f"Site sync check passed ({len(outputs)} generated pages up to date).")
     return 0
 
 

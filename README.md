@@ -2,7 +2,7 @@
 
 # 中国法律体系形式化建模与立法验证
 
-[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**第一期专题报告**](https://www.yykspace.com/lean-cn-law/reports/phase-1.html) | [**形式化验证白皮书**](https://www.yykspace.com/lean-cn-law/docs/findings.html) | [**修法建议草案对照表**](https://www.yykspace.com/lean-cn-law/docs/amendments.html) | [**English**](README_EN.md)
+[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**第一期公众报告**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**第一期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**演进路线图**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**English**](README_EN.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)
@@ -37,17 +37,17 @@
 
 ---
 
-## 二、阅读导览
+## 二、双轨分期报告与阅读导览
 
-- **在线阅读门户**：[**https://www.yykspace.com/lean-cn-law/**](https://www.yykspace.com/lean-cn-law/)（汇总各期专题报告与全部面向公众、法学界的研究文档，支持电脑与手机在线阅读）
-- **第一期专题报告**：[《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法技术检视》](https://www.yykspace.com/lean-cn-law/reports/phase-1.html)
-- **全部在线研究文档**：
-  - [《中国现行法律形式化验证白皮书》](https://www.yykspace.com/lean-cn-law/docs/findings.html)（[Markdown 原稿](docs/findings-for-public.md)）
-  - [《修法与司法解释建议草案对照表》](https://www.yykspace.com/lean-cn-law/docs/amendments.html)（[Markdown 原稿](docs/amendment-proposals.md)）
-  - [《法条与形式化声明映射索引》](https://www.yykspace.com/lean-cn-law/docs/legal-mapping.html)（[Markdown 原稿](docs/legal-mapping.md)）
-  - [《独立交叉核验与收敛记录》](https://www.yykspace.com/lean-cn-law/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
-  - [《中国法律体系全量形式化演进路线图》](https://www.yykspace.com/lean-cn-law/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
-  - [《参与共建与线索提交指南》](https://www.yykspace.com/lean-cn-law/docs/contributing.html)（[Markdown 原稿](CONTRIBUTING.md)）
+- **在线阅读门户**：[**https://www.yykspace.com/lean-cn-law/**](https://www.yykspace.com/lean-cn-law/)（汇总各期公众报告、研究报告与项目资料，支持电脑与手机在线阅读）
+- **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例）：
+  - [第一期公众报告：《多赚 1 元反亏数万，病危同日两份遗嘱怎么算：三部民生法律的数学检视》](https://www.yykspace.com/lean-cn-law/public/phase-1.html)
+- **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
+  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://www.yykspace.com/lean-cn-law/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
+- **项目演进与复核资料**：
+  - [演进路线图](https://www.yykspace.com/lean-cn-law/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
+  - [多轮独立复核与收敛记录](https://www.yykspace.com/lean-cn-law/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
+  - [参与共建与线索提交指南](https://www.yykspace.com/lean-cn-law/docs/contributing.html)（[Markdown 原稿](CONTRIBUTING.md)）
 
 > 与其他开源项目的关系：[`lexifina/china-law`](https://github.com/lexifina/china-law) 高质量保存了中国法律的历史版本，但其漏洞检测目录至今标注“尚未运行”；`lexifina/lean-us-law` 聚焦美国法律。**`lean-cn-law`** 弥补了中国现行法律形式化漏洞核验与修法推演的空白，并在底层数据格式上同时兼容上述两套生态，方便未来扩展到《公司法》《破产法》《刑法》与《民法典》全编。
 

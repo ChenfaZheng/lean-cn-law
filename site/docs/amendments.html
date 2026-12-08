@@ -2,94 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>修法与司法解释建议草案对照表 — LEAN CN LAW</title>
-  <meta name="description" content="面向立法与司法研究机关的现行条文对照、建议修改草案、政策权衡与 Lean 4 补丁单调性验证。">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta http-equiv="refresh" content="0; url=../research/phase-1.html#amendments">
+  <title>正在前往第一期研究报告：修法与司法解释建议草案 — LEAN CN LAW</title>
+  <link rel="canonical" href="../research/phase-1.html#amendments">
 </head>
 <body>
-  <div class="progress-bar" id="progressBar"></div>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="../index.html" aria-label="返回 LEAN CN LAW 门户首页">
-        <svg class="brand-wordmark-svg" viewBox="0 0 264 36" aria-hidden="true">
-  <polygon class="wm-ink wm-left" points="14,5 19.5,5 10.5,31 5,31"/>
-  <polygon class="wm-cobalt wm-right" points="22.5,5 28,5 37,31 31.5,31"/>
-  <rect class="wm-gold" x="9.5" y="18.2" width="23" height="2.4" rx="0.6"/>
-  <polygon class="wm-cyan" points="21,8.5 23.4,11.6 21,14.7 18.6,11.6"/>
-  <text x="52" y="25.5" class="wm-text wm-ink">LEAN <tspan class="wm-cobalt">CN</tspan> LAW</text>
-</svg>
-      </a>
-      <nav class="header-nav" aria-label="主导航">
-        <a href="../index.html">门户</a>
-        <a href="../reports/phase-1.html">专题报告</a>
-        <a href="findings.html" aria-current="page">研究文档</a>
-        <a href="roadmap.html">演进路线</a>
-        <a href="contributing.html">参与共建</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
-          <span class="arkhe-dot"></span>
-          <span class="arkhe-label">芒</span>
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="article-shell">
-    <aside class="article-toc" aria-label="文档目录">
-      <a class="toc-back" href="../index.html">← 返回门户首页</a>
-      <div class="toc-heading">目录</div>
-      <ul class="toc-list">
-          <li><a href="#sec-1">一、建议修订《中华人民共和国劳动合同法》及《实施条例》草案</a></li>
-          <li><a href="#sec-2">二、建议修订个人所得税年终奖政策（财政部 税务总局公告2023年第30号衔接《个人所得税法》）</a></li>
-          <li><a href="#sec-3">三、建议完善《中华人民共和国民法典》继承编及司法解释草案</a></li>
-      </ul>
-    </aside>
-
-    <article class="article-body">
-      <header class="article-header">
-        <h1>修法与司法解释建议草案对照表</h1>
-        <p class="article-lead">面向立法与司法研究机关的现行条文对照、建议修改草案、政策权衡与 Lean 4 补丁单调性验证。</p>
-      </header>
-      <blockquote><p><strong>重要声明与定位</strong>：本对照表专为立法研究机关、全国人大常委会法工委、国务院司法行政与财税/人社主管部门、最高人民法院及法学界撰写，<strong>所列草案条文均为学术/立法研究建议稿，不具有现行法律效力</strong>。<br>对具备明确算术公式或偏序结构的缺陷，我们已经在 Lean 4 中完成形式化重写与<strong>全称无漏洞补丁证明（Patch Verification）</strong>；对涉及价值判断、证明责任或系统性政策权衡的条文，则同时客观列出不同立法选项及其财政、分配与体系衔接影响，避免偏颇或过度宣称。</p></blockquote>
-<hr>
-<h2 id="sec-1">一、建议修订《中华人民共和国劳动合同法》及《实施条例》草案</h2>
-<div class="table-scroll"><table><thead><tr><th>现行法条原文</th><th>形式化暴露的问题与实务影响</th><th>建议修改/补充条文草案（拟定稿与备选方案对比）</th><th>Lean 4 补丁证明与建模边界</th></tr></thead><tbody><tr><td><strong>《劳动合同法》第四十七条第二款</strong>：<br>“劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。”</td><td>“三倍社平封顶”与“十二年年限封顶”在同一薪资阈值处同时骤然触发，导致工龄大于 12 年的劳动者月薪刚跨过 3 倍社平（+1元）时，经济补偿与违法解除赔偿金（2N）剧烈倒挂（20年工龄少拿 24 万元，2N 少拿 48 万元）。另实务中需注意第 97 条第 3 款对 2008 年前工龄的分段计算。<br>详见定理 <code>severance_non_monotone_cliff</code>。</td><td><strong>方案 A（解除双封顶耦合，偏重长工龄保护）</strong>：<br>删除现行第二款句末“，向其支付经济补偿的年限最高不超过十二年”，仅保留三倍社平月工资基数封顶（<code>min(w, 3A) × N</code>，其中 <code>w</code> 为月工资、<code>A</code> 为当地上年度社平月工资、<code>N</code> 为工作年限）。<br><br><strong>方案 B（统一总额封顶，兼顾高管控费立法初衷）</strong>：<br>若立法政策仍拟控制高薪长期员工最高赔付成本，则应当将现行“高薪才限 12 年”改写为与三倍门槛脱钩的统一总额上限，即任何劳动者依据第一款、第二款计算的经济补偿总额不超过当地上年度职工月平均工资三倍的十二倍（<code>min(min(w, 3A) × N, 36A)</code>）。<em>注：方案 B 同样消除了 w = 3A 处的骤降断崖，但其政策代价是对工龄 N &gt; 12 且月薪 w &gt; (36 / N) × A（例如 20 年工龄下月薪介于 1.8A–3A 之间）的普通中高薪劳动者亦适用 36 倍社平封顶。</em></td><td><strong><code>severance_patched_monotone_wage</code></strong> &amp; <strong><code>severance_patched_monotone_tenure</code></strong>（对应方案 A）<br>与 <strong><code>severance_total_cap_monotone_wage</code></strong> &amp; <strong><code>severance_total_cap_monotone_tenure</code></strong>（对应方案 B）：<br>均严格证明对任意工龄、社平工资与薪资同时满足全局单调不减，彻底消除“多赚 1 元反亏 24 万元”的逆向断崖。</td></tr><tr><td><strong>《劳动合同法》第十四条第二款第（三）项</strong>：<br>“连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。”</td><td>句末“续订劳动合同的”语焉不详，长期分裂为北京等多数高院口径（劳动者单方要求即可续签无固定期限，契合《实施条例》第十一条精神）与上海传统口径（需双方合意续订）两大口径。（注：最高法 2025 年《劳动争议司法解释（二）》已规制变相规避连续二次的行为，但原法条文义仍有待修法澄清。）<br>详见定理 <code>art14_interpretation_divergence</code>。</td><td><strong>采北京/劳动者单方选择权路线（符合《立法技术规范》）</strong>：<br>直接删除第（三）项句末“，续订劳动合同的”（保留句末助词“的”，即“……规定的情形的”以保持与第（一）（二）项并列），使之与第（二）款款首“劳动者提出或者同意续订、订立劳动合同的”直接衔接（避免重复制约款首或限缩“同意续订”情形）。<br><br><strong>若立法本意采合意模式</strong>：<br>则须在原句末明确改写为“，经用人单位与劳动者协商一致续订劳动合同的”，彻底消除同案不同判。</td><td><em>语义歧义消解建议（无独立补丁定理）</em>：<br>在模型 <code>mustSignOpenEnded</code> 中显式固定解释分支后，全国仲裁与法院在同一客观事实下不再分裂。</td></tr><tr><td><strong>《劳动合同法实施条例》第二十条</strong>：<br>“用人单位依照劳动合同法第四十条的规定，选择额外支付劳动者一个月工资解除劳动合同的，其额外支付的工资应当按照该劳动者上一个月的工资标准确定。”<br>（对比《劳动合同法》第四十七条第三款）</td><td>代通知金取“上一个月”，经济补偿金取“前十二个月平均工资”。在按季/年发绩效奖金下二者分裂；且第 40 条第（一）项（医疗期满不能胜任工作解除）下，劳动者前一个月乃至前十二个月可能均为病假工资，单纯改为 12 个月均薪亦会影响近月刚涨薪员工或医疗期满员工权益。<br>详见定理 <code>notice_pay_base_divergence</code>。</td><td><strong>建议修改《实施条例》第二十条（可直接衔接第 47 条与第 27 条避免局部重复）</strong>：<br>“……其额外支付的工资按照劳动合同法第四十七条第三款及本条例第二十七条的规定确定；但劳动者解除前因病假、产假或者其他非本人原因导致工资显著低于正常工作期间约定标准的，不得低于正常出勤月标准或者与前十二个月正常出勤平均工资就高确定。”<br><em>（注：直接引致本条例第二十七条可完整保留不满 12 个月按实际月数折算及当地最低工资保底规则，避免立法重复。）</em></td><td><strong><code>notice_pay_patched_eq_severance_base</code></strong>：<br>在定义层面将代通知金锚定至 <code>avg12MonthWageFen</code>（12个月均薪基准），将单月刻意压低绩效的影响权重大幅稀释至 1/12；最低工资保底、不满 12 月及医疗期特殊规则留待配套细则规范。</td></tr></tbody></table></div>
-<hr>
-<h2 id="sec-2">二、建议修订个人所得税年终奖政策（财政部 税务总局公告2023年第30号衔接《个人所得税法》）</h2>
-<blockquote><p><strong>政策窗口期与体系衔接提示</strong>：依据《财政部 税务总局关于延续实施全年一次性奖金个人所得税政策的公告》（财政部 税务总局公告2023年第30号），全年一次性奖金单独计税优惠执行至 <strong>2027 年 12 月 31 日</strong>；另外，现行政策严格限制“在一个纳税年度内，对每一个纳税人，该计税办法只允许采用一次”。面向 2028 年后的长期税制改革，以下同步呈现“并入综合所得”与“延续单独优惠但修正公式”两种可行路径及其财政/税负权衡。</p></blockquote>
-<div class="table-scroll"><table><thead><tr><th>现行规则与公式</th><th>形式化暴露的问题与实务影响</th><th>建议修改/补充规则草案（按《立法技术规范》表意 + 政策对比）</th><th>Lean 4 补丁证明与建模边界</th></tr></thead><tbody><tr><td><strong>财税〔2018〕164号 &amp; 财政部 税务总局公告2023年第30号</strong>：<br>以“全年一次性奖金收入 ÷ 12”对照本公告所附《按月换算后的综合所得税率表》确定适用税率与月度速算扣除数，再按<code>奖金 × 适用税率 - 1个月速算扣除数</code>计算纳税。</td><td>早期文件设计初衷虽为避免对年终奖再重复享受一套完整的综合所得低税率级距，但“用月商查税率却只扣 1 个月速算扣除数”在数学上造成了在 3.6万、14.4万、30万、42万、66万、96万元 6 个临界点全线税后净得倒挂（多发 1 元反亏 2,309.10 元至 87,999.45 元）。<br>详见定理 <code>bonus_all_six_cliffs</code>。</td><td><strong>路径 A（2027 年底到期后并入综合所得，兼顾量能课税与横向公平）</strong>：<br>取消单独计税过渡优惠，一律并入居民个人当年综合所得统一适用《个人所得税法》所附综合所得税率表（年度表）计税。<em>政策效果：同样彻底消灭全部 6 处断崖，且高收入者不再享受拆分税基优惠，最符合税制公平；但对中等工薪阶层可能产生税负上升效应，需配合优化综合所得级距。</em><br><br><strong>路径 B（若决定继续保留年终奖单独优惠，则改采年度超额累进公式）</strong>：<br>在财政部、税务总局公告正文修改第一条：“……不并入当年综合所得，以全年一次性奖金收入直接适用《个人所得税法》所附综合所得税率表（年度表）及相应年度速算扣除数（附表），独立计算应纳税额。在一个纳税年度内，对每一个纳税人，该计税办法只允许采用一次。”<em>（具体计算公式与年度速算扣除数表依规随附公告附件，避免在法规正文穿插等号或乘号。）</em><br><em>政策代价提示：相比现行单独计税，路径 B 会对高额年终奖人群额外减税（如 96 万元奖金再少交 78,760 元），须与财政再分配目标综合权衡。</em></td><td><strong>路径 A</strong>：<strong><code>comprehensive_quick_eq_bracket_sum</code></strong> &amp; <strong><code>comprehensive_net_strictly_monotone_yuan</code></strong>（已严格证明现行综合所得年度超额累进表在任何分币/元级增收下严格单调递增、零断崖）。<br><br><strong>路径 B</strong>：<strong><code>bonus_patched_monotone</code></strong> &amp; <strong><code>bonus_patched_strictly_monotone_yuan</code></strong>（已严格证明改用 12 倍月扣除/年度速算扣除数后，全部 6 处断崖完全消失）。</td></tr><tr><td><strong>《个人所得税法》第六条第一款第（一）项与单独计税选择机制</strong></td><td>平时工资低于基本减除（6万）及专项扣除、专项附加扣除之和时，未充分试算而盲目选用“单独计税”，将浪费剩余扣除额度，平白多缴税（“负税基陷阱”）。<br>详见定理 <code>separate_tax_negative_base_trap</code>。</td><td><strong>建议在国家税务总局《个人所得税综合所得汇算清缴管理办法》（部门规章）中补充操作规范</strong>（若 2027 年后仍保留双轨选择期）：<br>“税务机关在办理居民个人年度汇算清缴申报服务时，应当在尊重纳税人依法自主申报权的前提下，通过信息系统对符合条件的纳税人自动比较并入综合所得与单独计算全年一次性奖金两项应纳税额试算结果，<strong>默认预填税额较低的计税方式并显著提示纳税人核对确认</strong>。”<br><em>（注：不强制越权自动覆盖申报，符合《税收征收管理法》纳税人自核自报责任；同时提示若纳税人涉及个人所得税法第六条第三款 30% 公益捐赠扣除限额或第七条境外所得抵免限额，合并与否亦会影响上述比例限额。）</em></td><td><strong><code>optimalBonusChoice_spec</code></strong> &amp; <strong><code>combined_zero_when_total_le_deduction</code></strong>：<br>严格证明选择算子在给定应纳税所得基数下恒取 <code>min(合并税额, 单独税额)</code>，且总收入不超过总扣除时合并计税恒为 <code>0</code>（注：模型未纳入捐赠限额或境外抵免联动变量）。</td></tr></tbody></table></div>
-<hr>
-<h2 id="sec-3">三、建议完善《中华人民共和国民法典》继承编及司法解释草案</h2>
-<div class="table-scroll"><table><thead><tr><th>现行法条原文</th><th>形式化暴露的问题与实务影响</th><th>建议修改/补充条文草案（严守《立法法》立法/解释权限）</th><th>Lean 4 补丁证明与建模边界</th></tr></thead><tbody><tr><td><strong>《民法典》第一千一百二十一条第二款</strong>：<br>“相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”</td><td>1. 遗漏“均没有其他继承人”情形，且前句未限定另一方有其他继承人，字面套用会导致 <code>甲先于乙 ∧ 乙先于甲</code> 的逻辑死锁；<br>2. 在三人以上遇难时，若仅用二元表述（如“一方……另一方……”）仍会漏掉“2人无其他继承人、1人有其他继承人”的混合场景；且“相互有继承关系”不具传递性。<br>详见定理 <code>art1121_both_no_other_heirs_contradiction</code> 与 <code>art1121_kinship_not_transitive</code>。</td><td><strong>一、全国人大常委会修法草案建议（采用多人覆盖措辞）</strong>：<br>“相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，<strong>其中部分人没有其他继承人、部分人有其他继承人的</strong>，推定没有其他继承人的人先死亡。<strong>均有其他继承人或者均没有其他继承人的</strong>，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”<br><em>（学理备选方案：鉴于“推定没有其他继承人的人先死亡”旨在避免遗产依据第 1160 条收归国家/集体，而“<strong>均没有其他继承人</strong>”时无论推定谁先死最终均无亲属可继承，民法学界亦有力主“<strong>均没有其他继承人的，推定同时死亡，相互不发生继承</strong>”，避免因辈份先后推定而偶然改变各方债权人、受遗赠人或无主财产归属利益。以上两案可作为立法抉择对比。）</em><br><br><strong>二、最高法司法解释过渡应用规则（在不改写法律文本权限下阐明适用）</strong>：<br>“人民法院适用民法典第一千一百二十一条第二款时，应当首先区分遇难数人中有无其他继承人的情形，对仅有部分人没有其他继承人的，推定没有其他继承人的人先死亡；均有或者均没有其他继承人的，再行适用辈份及同时死亡推定规则。涉及三人以上且相互间继承关系不具有传递性的，先依直系血亲、配偶与同顺序近亲属关系确定各相互有继承关系的组内部顺序，各组推定结果不得互相矛盾。”</td><td><strong><code>art1121_patched_asymmetric</code></strong>：<br>在 Lean 4 内核中对成对裁决函数 <code>resolveDeathOrderPatched</code> 完成穷举证明，证实成对规则对 <code>hasOtherHeirs</code> 全部 4 种布尔组合均全覆盖且严格满足非对称性；三人以上非传递关系的全局排序规则留待司法解释明确。</td></tr><tr><td><strong>《民法典》第一千一百四十二条第三款</strong>（配合第一千一百三十四条至第一千一百三十七条）：<br>“立有数份遗嘱，内容相抵触的，以最后的遗嘱为准。”</td><td>现行形式要件仅要求注明“年、月、日”，且《民法典》已明确废除旧《继承法》公证遗嘱的最高效力。同一天立下多份合法有效、内容相抵触的遗嘱且无客观时序证据时，无法产生唯一“最后的遗嘱”。<br>详见定理 <code>art1142_same_day_wills_no_unique_latest</code>。</td><td><strong>建议在《继承编司法解释》中增设一条（严禁变相恢复公证遗嘱优先权）</strong>：<br>“被继承人在同一日内立有数份<strong>合法有效</strong>且内容相抵触的遗嘱，人民法院应当结合在场见证、录音录像元数据、公证时间记载以及数份遗嘱相互间的客体时间对照等证据查明设立先后顺序；<strong>经举证和查证仍无法确定设立先后顺序的，应当认定就相抵触部分无法形成有效的最终遗嘱意思表示，依民法典第一千一百五十四条转按法定继承办理，各份遗嘱互不抵触且合法有效的部分仍发生效力，且不得因同日遗嘱冲突而复活此前已被合法撤回的在先遗嘱。</strong>”<br><em>（审慎原则：绝不规定“公证遗嘱或带时间戳遗嘱一律优先于无时间戳自书遗嘱”，防止变相复活已被《民法典》废除的公证遗嘱优先规则。）</em></td><td><strong><code>art1142_patched_strict_later_wins</code></strong> &amp; <strong><code>art1142_patched_same_day_conflict_symmetric</code></strong>：<br>严格证明在模型层面“不同日严格后者胜出，同日不可比且内容冲突时按任一参数顺序均对称收敛至法定继承兜底”；法律效力前置要件（第 1134–1143 条）及不复活前序已撤回遗嘱等实体规则通过条文衔接保障。</td></tr><tr><td><strong>《民法典》第一千一百二十四条第二款</strong>：<br>“受遗赠人应当在知道受遗赠后六十日内，作出接受或者放弃受遗赠的表示；到期没有表示的，视为放弃受遗赠。”</td><td>属立法刻意设计的不对称默认规则（继承人无 60 日限制而受遗赠人有 60 日除斥期间）。依据《民法典》总则编第一百九十九条，除斥期间<strong>不适用中止、中断和延长</strong>（法律另有规定除外）；但实务中遗产管理人往往由同居继承人兼任，隐瞒遗嘱会导致受遗赠人受损或对“何时算知道受遗赠”产生激烈举证争议。<br>详见定理 <code>art1124_silence_asymmetry</code>。</td><td><strong>建议在《继承编司法解释》中围绕第 1147 条（遗产管理人职责）与“知道受遗赠”举证责任作出规定（严守第 199 条边界）</strong>：<br>“遗产管理人依据民法典第一千一百四十七条清理遗产、通知继承人和受遗赠人时，<strong>应当以书面或者可留痕方式向已知受遗赠人通知遗嘱内容及民法典第一千一百二十四条第二款规定的六十日表示期间与法律后果</strong>；主张受遗赠人已超过六十日除斥期间的，由主张方对受遗赠人<strong>实际知道其受遗赠内容的时间</strong>承担举证责任。因遗产管理人或者其他继承人故意隐瞒遗嘱、恶意阻挠致使受遗赠人未能及时知悉或者无法实现受遗赠权利的，受遗赠人有权依法请求损害赔偿（其中遗产管理人故意或者重大过失致损的，适用民法典第一千一百四十八条），并自实际知悉之日起计算该六十日期间。”<br><em>（注：若需允许受遗赠人在“确实知道后”因不可抗力本身延长/中止该 60 日除斥期间，则须遵循第 199 条“法律另有规定除外”之保留条款，由全国人大常委会修改《民法典》增设例外，不宜越权以司法解释直接突破。）</em></td><td><em>程序告知与举证规则建议（无独立补丁定理）</em>：<br>通过明确“实际知道受遗赠”的举证分配与遗产管理人第 1147/1148 条通知及损害赔偿责任，在严格恪守第 199 条除斥期间刚性的前提下，降低继承人隐瞒遗嘱导致的道德风险与公众误失权风险。</td></tr></tbody></table></div>
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
-        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
-          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
-  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
-  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
-</svg>
-          <span class="epigraph-text">水之流转，法之衡平。</span>
-        </button>
-      </div>
-      <div class="footer-links">
-        <a href="../index.html">门户首页</a>
-        <a href="../reports/phase-1.html">第一期专题报告</a>
-        <a href="amendments.html">修法建议草案</a>
-        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../assets/app.js"></script>
+  <p>页面已迁移至 <a href="../research/phase-1.html#amendments">第一期研究报告：修法与司法解释建议草案</a>。</p>
 </body>
 </html>

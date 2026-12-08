@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="LEAN CN LAW">
-  <polygon fill="#181830" points="11.5,5 16.5,5 8.5,31 3.5,31"/>
-  <polygon fill="#1854C0" points="19.5,5 24.5,5 32.5,31 27.5,31"/>
-  <rect fill="#B49060" x="7.5" y="18.2" width="21" height="2.4" rx="0.6"/>
-  <polygon fill="#24B4CC" points="18,8.5 20.4,11.6 18,14.7 15.6,11.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="LEAN-CHINA-LAW">
+  <rect fill="#181830" x="5.5" y="7" width="2.5" height="18" rx="0.5"/>
+  <rect fill="#181830" x="24" y="7" width="2.5" height="18" rx="0.5"/>
+  <rect fill="#1854C0" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect fill="#24B4CC" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon fill="#B49060" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
 </svg>

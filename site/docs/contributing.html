@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>参与共建与线索提交指南 — LEAN CN LAW</title>
-  <meta name="description" content="向 lean-cn-law 提交法条漏洞线索、法学复核意见或借助 AI 助手参与补充的说明。">
+  <meta name="description" content="向 lean-cn-law 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/docs/contributing.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,20 +18,21 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-link" href="../index.html" aria-label="返回 LEAN CN LAW 门户首页">
-        <svg class="brand-wordmark-svg" viewBox="0 0 264 36" aria-hidden="true">
-  <polygon class="wm-ink wm-left" points="14,5 19.5,5 10.5,31 5,31"/>
-  <polygon class="wm-cobalt wm-right" points="22.5,5 28,5 37,31 31.5,31"/>
-  <rect class="wm-gold" x="9.5" y="18.2" width="23" height="2.4" rx="0.6"/>
-  <polygon class="wm-cyan" points="21,8.5 23.4,11.6 21,14.7 18.6,11.6"/>
-  <text x="52" y="25.5" class="wm-text wm-ink">LEAN <tspan class="wm-cobalt">CN</tspan> LAW</text>
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
 </svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>
       </a>
       <nav class="header-nav" aria-label="主导航">
         <a href="../index.html">门户</a>
-        <a href="../reports/phase-1.html">专题报告</a>
-        <a href="findings.html">研究文档</a>
-        <a href="roadmap.html">演进路线</a>
-        <a href="contributing.html" aria-current="page">参与共建</a>
+        <a href="../public/phase-1.html">公众报告</a>
+        <a href="../research/phase-1.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html" aria-current="page">参与共建</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
           <span class="arkhe-dot"></span>
           <span class="arkhe-label">芒</span>
@@ -40,7 +42,7 @@
   </header>
 
   <main class="article-shell">
-    <aside class="article-toc" aria-label="文档目录">
+    <aside class="article-toc" aria-label="目录">
       <a class="toc-back" href="../index.html">← 返回门户首页</a>
       <div class="toc-heading">目录</div>
       <ul class="toc-list">
@@ -53,12 +55,12 @@
     <article class="article-body">
       <header class="article-header">
         <h1>参与共建与线索提交指南</h1>
-        <p class="article-lead">向 lean-cn-law 提交法条漏洞线索、法学复核意见或借助 AI 助手参与补充的说明。</p>
+        <p class="article-lead">向 lean-cn-law 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。</p>
       </header>
       <p>欢迎法学研究者、立法工作者、法官、律师、财税与人力从业者，以及关注公共法学的读者共同参与 <code>lean-cn-law</code> 的建设。</p>
 <hr>
 <h2 id="sec-1">方式一：通过网页提交线索与意见</h2>
-<ol><li><strong>提交疑似法律逻辑漏洞或算例冲突线索</strong><ul><li>直接打开 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md" target="_blank" rel="noopener">法律漏洞 / 冲突线索模板</a> 提交一条反馈；</li><li>只需用自然语言写清：<strong>相关法条原文 + 触发场景（具体工资金额、工龄或亲属关系）+ 实务影响 + 您的修改建议</strong>；</li><li>如果事例来源于真实案件，请务必做好姓名、公司名、案号等个人隐私与涉密信息脱敏。</li></ul></li><li><strong>对现有结论做“法条忠实性”对抗复核</strong><ul><li>审阅 <a href="findings.html"><code>docs/findings-for-public.md</code></a> 与 <a href="amendments.html"><code>docs/amendment-proposals.md</code></a>；</li><li>使用 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md" target="_blank" rel="noopener">法条核对与法学复核模板</a> 指出：哪些情形已被最新司法解释解决、哪些属于立法有意留白、以及修法草案是否符合我国立法技术规范。</li></ul></li><li><strong>提名下一批需要“数学体检”的中国法律法规</strong><ul><li>使用 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md" target="_blank" rel="noopener">新增法规建议模板</a>，推荐社会关注度高或计算/顺位复杂的法规（如《公司法》《企业破产法》《社会保险法》《刑法》总则等）。</li></ul></li></ol>
+<ol><li><strong>提交疑似法律逻辑漏洞或算例冲突线索</strong><ul><li>直接打开 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md" target="_blank" rel="noopener">法律漏洞 / 冲突线索模板</a> 提交一条反馈；</li><li>只需用自然语言写清：<strong>相关法条原文 + 触发场景（具体工资金额、工龄或亲属关系）+ 实务影响 + 您的修改建议</strong>；</li><li>如果事例来源于真实案件，请务必做好姓名、公司名、案号等个人隐私与涉密信息脱敏。</li></ul></li><li><strong>对现有结论做“法条忠实性”对抗复核</strong><ul><li>审阅 <a href="../research/phase-1.html#findings"><code>docs/findings-for-public.md</code></a> 与 <a href="../research/phase-1.html#amendments"><code>docs/amendment-proposals.md</code></a>；</li><li>使用 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md" target="_blank" rel="noopener">法条核对与法学复核模板</a> 指出：哪些情形已被最新司法解释解决、哪些属于立法有意留白、以及修法草案是否符合我国立法技术规范。</li></ul></li><li><strong>提名下一批需要“数学体检”的中国法律法规</strong><ul><li>使用 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md" target="_blank" rel="noopener">新增法规建议模板</a>，推荐社会关注度高或计算/顺位复杂的法规（如《公司法》《企业破产法》《社会保险法》《刑法》总则等）。</li></ul></li></ol>
 <hr>
 <h2 id="sec-2">方式二：借助 AI 助手参与补充</h2>
 <p>将下方括号内的内容换成您的想法，直接发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek Harness、Claude Code 等）即可：</p>
@@ -83,8 +85,8 @@
       </div>
       <div class="footer-links">
         <a href="../index.html">门户首页</a>
-        <a href="../reports/phase-1.html">第一期专题报告</a>
-        <a href="amendments.html">修法建议草案</a>
+        <a href="../public/phase-1.html">第一期公众报告</a>
+        <a href="../research/phase-1.html">第一期研究报告</a>
         <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
     </div>
