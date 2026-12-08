@@ -17,6 +17,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify generated bilingual site pages are synced
+        run: python3 scripts/build_site.py --check
+
 
       - name: Cache elan & pinned Lean toolchain
         id: cache-elan
