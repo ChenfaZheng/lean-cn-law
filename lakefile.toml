@@ -1,0 +1,9 @@
+name = "CnLaw"
+defaultTargets = ["CnLaw", "cnlaw-audit"]
+
+[[lean_lib]]
+name = "CnLaw"
+
+[[lean_exe]]
+name = "cnlaw-audit"
+root = "Main"
