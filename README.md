@@ -1,8 +1,13 @@
-# lean-cn-law：用数学帮现行法律“找漏洞、试补丁”
+# lean-cn-law：中国法律体系形式化建模与立法验证
 
 [**在线阅读图文技术报告**](https://www.yykspace.com/lean-cn-law) · [**English**](README_EN.md) · [**公众与法学界白皮书**](docs/findings-for-public.md) · [**修法建议草案对照表**](docs/amendment-proposals.md) · [**多轮独立审计日志**](docs/audit-log.md)
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+[![Verify CI](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml/badge.svg)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
+[![Online Report](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/pages.yml/badge.svg)](https://www.yykspace.com/lean-cn-law/)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1E3A5F.svg)](lean-toolchain)
+[![Theorems](https://img.shields.io/badge/Theorems-91%20verified%20%7C%200%20sorry-2D6A4F.svg)](CnLaw/AxiomAudit.lean)
+[![Phase 1 Corpus](https://img.shields.io/badge/v0.1%20Corpus-6%20Texts%20%C2%B7%20284%20Articles-4A515E.svg)](reports/skeleton_audit.json)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 `lean-cn-law` 是一项面向中国法律体系的长期开源形式化工程，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 

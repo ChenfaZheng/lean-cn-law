@@ -1,8 +1,13 @@
-# lean-cn-law: Finding Loopholes & Testing Amendments in PRC Law with Formal Math
+# lean-cn-law: Formal Verification and Legislative Analysis of PRC Law
 
 [**Illustrated Online Report (ZH)**](https://www.yykspace.com/lean-cn-law) · [**简体中文**](README.md) · [**Public Findings Whitepaper (ZH)**](docs/findings-for-public.md) · [**Legislative Amendment Proposals (ZH)**](docs/amendment-proposals.md) · [**Legal Mapping**](docs/legal-mapping.md) · [**Multi-Round Audit Log**](docs/audit-log.md)
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+[![Verify CI](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml/badge.svg)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
+[![Online Report](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/pages.yml/badge.svg)](https://www.yykspace.com/lean-cn-law/)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1E3A5F.svg)](lean-toolchain)
+[![Theorems](https://img.shields.io/badge/Theorems-91%20verified%20%7C%200%20sorry-2D6A4F.svg)](CnLaw/AxiomAudit.lean)
+[![Phase 1 Corpus](https://img.shields.io/badge/v0.1%20Corpus-6%20Texts%20%C2%B7%20284%20Articles-4A515E.svg)](reports/skeleton_audit.json)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 `lean-cn-law` is a long-term open initiative to build machine-verified logical and mathematical models across the PRC legal system—spanning statutes, administrative regulations, and judicial interpretations—to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
