@@ -1,27 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 48" role="img" aria-label="LEAN-CHINA-LAW 谕示裁定枢机">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 36" role="img" aria-label="LEAN-CHINA-LAW 谕示裁定枢机">
   <defs>
-    <!-- Neuvillette Hydro-Sapphire gradient for the seal inscription (Light) -->
     <linearGradient id="oratriceLight" gradientUnits="userSpaceOnUse" x1="322" y1="0" x2="462" y2="0">
       <stop offset="0%" stop-color="#181830"/>
       <stop offset="55%" stop-color="#1854C0"/>
       <stop offset="100%" stop-color="#1B8CA8"/>
     </linearGradient>
-    <!-- Luminous Ousia-Hydro gradient (Dark) -->
     <linearGradient id="oratriceDark" gradientUnits="userSpaceOnUse" x1="322" y1="0" x2="462" y2="0">
       <stop offset="0%" stop-color="#EFF5FF"/>
       <stop offset="55%" stop-color="#6BB8FF"/>
       <stop offset="100%" stop-color="#3CCCF0"/>
-    </linearGradient>
-    <!-- Antique-gold to tidal-cyan hairline underline -->
-    <linearGradient id="goldRuleLight" gradientUnits="userSpaceOnUse" x1="322" y1="0" x2="460" y2="0">
-      <stop offset="0%" stop-color="#B49060" stop-opacity="0.85"/>
-      <stop offset="68%" stop-color="#B49060" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#24B4CC" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="goldRuleDark" gradientUnits="userSpaceOnUse" x1="322" y1="0" x2="460" y2="0">
-      <stop offset="0%" stop-color="#DFBD7E" stop-opacity="0.9"/>
-      <stop offset="68%" stop-color="#DFBD7E" stop-opacity="0.78"/>
-      <stop offset="100%" stop-color="#3CCCF0" stop-opacity="0.9"/>
     </linearGradient>
   </defs>
 
@@ -43,36 +30,23 @@
       letter-spacing: 0.26em;
       fill: url(#oratriceLight);
     }
-    .seal-rule {
-      fill: url(#goldRuleLight);
-    }
     @media (prefers-color-scheme: dark) {
       .ink { fill: #EFF5FF; }
       .cobalt { fill: #4DA3FF; }
       .cyan { fill: #3CCCF0; }
       .gold { fill: #DFBD7E; }
       .cn-seal { fill: url(#oratriceDark); }
-      .seal-rule { fill: url(#goldRuleDark); }
     }
   </style>
 
-  <!-- Left: Original geometric equilibrium emblem -->
-  <g transform="translate(0, 6)">
-    <rect class="ink" x="5.5" y="9" width="2.4" height="18" rx="0.5"/>
-    <rect class="ink" x="24.1" y="9" width="2.4" height="18" rx="0.5"/>
-    <rect class="cobalt" x="6.5" y="16.8" width="19" height="2.4" rx="0.5"/>
-    <rect class="cyan" x="15" y="6" width="2" height="24" rx="0.5"/>
-    <polygon class="gold" points="16,14.2 19.8,18 16,21.8 12.2,18"/>
-  </g>
+  <!-- Original geometric equilibrium emblem -->
+  <rect class="ink" x="5.5" y="9" width="2.4" height="18" rx="0.5"/>
+  <rect class="ink" x="24.1" y="9" width="2.4" height="18" rx="0.5"/>
+  <rect class="cobalt" x="6.5" y="16.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="cyan" x="15" y="6" width="2" height="24" rx="0.5"/>
+  <polygon class="gold" points="16,14.2 19.8,18 16,21.8 12.2,18"/>
 
-  <!-- Primary English serif wordmark -->
-  <text x="44" y="31" class="word ink">LEAN-<tspan class="cobalt">CHINA</tspan>-LAW</text>
-
-  <!-- Companion Chinese inscription: 谕示裁定枢机 + crisp antique-gold-to-cyan architectural underline -->
-  <g>
-    <text x="322" y="29.6" class="cn-seal">谕示裁定枢机</text>
-    <rect class="seal-rule" x="324" y="36.8" width="134" height="1.15" rx="0.5"/>
-    <polygon class="gold" points="322.5,35.4 324.5,37.4 322.5,39.4 320.5,37.4"/>
-    <polygon class="cyan" points="459.5,35.4 461.5,37.4 459.5,39.4 457.5,37.4"/>
-  </g>
+  <!-- Primary English serif wordmark + minimalist Chinese inscription -->
+  <text x="44" y="25.2" class="word ink">LEAN-<tspan class="cobalt">CHINA</tspan>-LAW</text>
+  <text x="322" y="24.2" class="cn-seal">谕示裁定枢机</text>
 </svg>

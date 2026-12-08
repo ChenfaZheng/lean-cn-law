@@ -1,4 +1,4 @@
-<p><img src="site/assets/logo.svg" height="46" alt="LEAN-CHINA-LAW — 谕示裁定枢机"></p>
+<p><img src="site/assets/logo.svg" height="40" alt="LEAN-CHINA-LAW — 谕示裁定枢机"></p>
 
 # Formal Verification and Legislative Analysis of PRC Law
 
