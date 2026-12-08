@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1.0",
+  "corpora": [
+    {
+      "id": "labor_contract_law",
+      "title_zh": "中华人民共和国劳动合同法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/劳动合同法",
+      "articles": 98,
+      "paragraphs": 152,
+      "items": 80,
+      "open_texture_articles": 31,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 5,
+        "discretionaryMay": 24,
+        "indeterminateStandard": 6,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_contract_law_impl",
+      "title_zh": "中华人民共和国劳动合同法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/中华人民共和国劳动合同法实施条例",
+      "articles": 38,
+      "paragraphs": 40,
+      "items": 32,
+      "open_texture_articles": 6,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3,
+        "fairnessOrGoodFaith": 1,
+        "indeterminateStandard": 3,
+        "reasonableScope": 1,
+        "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "income_tax_law",
+      "title_zh": "中华人民共和国个人所得税法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/个人所得税法",
+      "articles": 22,
+      "paragraphs": 43,
+      "items": 40,
+      "open_texture_articles": 6,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 2,
+        "discretionaryMay": 3,
+        "reasonableScope": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "income_tax_impl",
+      "title_zh": "中华人民共和国个人所得税法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/中华人民共和国个人所得税法实施条例",
+      "articles": 36,
+      "paragraphs": 56,
+      "items": 26,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 1,
+        "discretionaryMay": 5,
+        "reasonableScope": 4,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "civil_code_succession",
+      "title_zh": "中华人民共和国民法典（第六编 继承）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 45,
+      "paragraphs": 71,
+      "items": 21,
+      "open_texture_articles": 16,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 1,
+        "severityThreshold": 1,
+        "discretionaryMay": 12,
+        "reasonableScope": 4
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "civil_code_succession_interp1",
+      "title_zh": "最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
+      "articles": 45,
+      "paragraphs": 52,
+      "items": 0,
+      "open_texture_articles": 17,
+      "open_texture_breakdown": {
+        "discretionaryMay": 16,
+        "reasonableScope": 6,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    }
+  ],
+  "totals": {
+    "corpora_count": 6,
+    "articles": 284,
+    "paragraphs": 414,
+    "items": 199,
+    "open_texture_articles": 85,
+    "in_scope_resolved_refs": 94,
+    "external_refs": 1,
+    "unresolved_refs": 0,
+    "parenthesis_issues": 0,
+    "numbering_issues": 0
+  },
+  "external_ref_details": [
+    {
+      "source": "civil_code_succession_interp1#art1p2",
+      "target": "civil_code_succession#art48",
+      "words": "民法典第四十八条"
+    }
+  ]
+}

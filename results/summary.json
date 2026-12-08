@@ -1,0 +1,49 @@
+{
+  "total_faults": 11,
+  "proved": 11,
+  "mechanical": 0,
+  "reading": 0,
+  "by_taxonomy": {
+    "legislativeDefect": 5,
+    "interpretiveGap": 3,
+    "constructiveLeave": 3
+  },
+  "breakdown": [
+    {
+      "family": "logic",
+      "kind": "ambiguity-or-gap",
+      "basis": "proved",
+      "count": "1"
+    },
+    {
+      "family": "logic",
+      "kind": "asymmetric-default",
+      "basis": "proved",
+      "count": "2"
+    },
+    {
+      "family": "logic",
+      "kind": "cross-statute-mismatch",
+      "basis": "proved",
+      "count": "1"
+    },
+    {
+      "family": "logic",
+      "kind": "judicial-split",
+      "basis": "proved",
+      "count": "1"
+    },
+    {
+      "family": "logic",
+      "kind": "non-monotone-cliff",
+      "basis": "proved",
+      "count": "4"
+    },
+    {
+      "family": "logic",
+      "kind": "partial-order-deadlock",
+      "basis": "proved",
+      "count": "2"
+    }
+  ]
+}

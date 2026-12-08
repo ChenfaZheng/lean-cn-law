@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""Dual-format PRC statutory parser and mechanical auditor.
+
+Supports:
+1. single_md: LawRefBook/Laws single markdown files (corpus/*.md)
+2. per_article_dir: lexifina/china-law per-article directories (第001条.md, ...)
+
+Follows PRC 《立法技术规范（试行）》 conventions:
+- Articles are numbered 第一条 .. 第一千二百六十条.
+- Paragraphs (款) are top-level prose blocks within an article.
+- Numbered items (项: （一）, （二）, ...) belong to the immediately preceding paragraph (款).
+"""
+
+from __future__ import annotations
+
+import pathlib
+import re
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Tuple
+
+
+CN_DIGITS = {
+    "零": 0,
+    "〇": 0,
+    "一": 1,
+    "二": 2,
+    "两": 2,
+    "三": 3,
+    "四": 4,
+    "五": 5,
+    "六": 6,
+    "七": 7,
+    "八": 8,
+    "九": 9,
+}
+
+CN_UNITS = {
+    "十": 10,
+    "百": 100,
+    "千": 1000,
+    "万": 10000,
+}
+
+
+def parse_cn_numeral(s: str) -> Optional[int]:
+    """Parse Chinese numerals such as 一, 十, 二十, 一百零一, 一千一百一十九."""
+    s = s.strip()
+    if not s:
+        return None
+    if s.isdigit():
+        return int(s)
+
+    total = 0
+    section = 0
+    number = 0
+    saw_any = False
+
+    for ch in s:
+        if ch in CN_DIGITS:
+            number = CN_DIGITS[ch]
+            saw_any = True
+        elif ch in CN_UNITS:
+            saw_any = True
+            unit = CN_UNITS[ch]
+            if unit == 10000:
+                section = (section + number) * unit
+                total += section
+                section = 0
+                number = 0
+            else:
+                if number == 0:
+                    number = 1
+                section += number * unit
+                number = 0
+        else:
+            return None
+
+    if not saw_any:
+        return None
+    return total + section + number
+
+
+ARTICLE_RE = re.compile(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条(?:\s+(.*))?$")
+ITEM_RE = re.compile(r"^（[一二三四五六七八九十百零]+）")
+HEADING_RE = re.compile(r"^#{1,6}\s+")
+APPENDIX_STOP_RE = re.compile(r"^个人所得税税率表[一二]")
+
+
+OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [
+    ("indeterminateStandard", ["其他情形", "其他人员", "其他原因", "其他合法", "重大误解", "客观情况发生重大变化", "严重失职", "难以确定"]),
+    ("discretionaryMay", ["可以", "酌情", "视情况"]),
+    ("fairnessOrGoodFaith", ["诚实信用", "公平", "显失公平", "应当遵循合法、公平"]),
+    ("severityThreshold", ["情节严重", "情节恶劣", "明显不当", "重大损害", "严重违反", "严重影响", "严重失职", "虐待", "遗弃"]),
+    ("reasonableScope", ["合理", "适当", "必要限度", "相当", "及时"]),
+    ("publicOrderGoodMorals", ["公序良俗", "社会公共利益", "公共利益", "道德"]),
+]
+
+
+@dataclass
+class Paragraph:
+    para_no: int  # 1-indexed
+    text: str
+    items: List[str] = field(default_factory=list)
+    line_no: int = 0
+
+
+@dataclass
+class Article:
+    law_id: str
+    article_no: int
+    header_raw: str
+    paragraphs: List[Paragraph]
+    open_texture: List[str]
+    source_file: str
+    line_no: int
+
+    @property
+    def full_text(self) -> str:
+        parts = []
+        for p in self.paragraphs:
+            parts.append(p.text)
+            parts.extend(p.items)
+        return "\n".join(parts)
+
+
+@dataclass
+class ExtractedRef:
+    source_law_id: str
+    source_article: int
+    source_para: int
+    target_law_id: str
+    target_article: int
+    target_para: Optional[int]  # None means whole article
+    words: str
+    is_external: bool = False
+    resolved: bool = True
+    resolution_note: str = ""
+
+
+def detect_open_texture(text: str) -> List[str]:
+    tags: List[str] = []
+    for tag, keywords in OPEN_TEXTURE_RULES:
+        if any(kw in text for kw in keywords):
+            tags.append(tag)
+    return tags
+
+
+def parse_single_markdown(
+    law_id: str,
+    path: pathlib.Path,
+    rel_source: str,
+) -> List[Article]:
+    """Parse a LawRefBook/Laws single markdown file into structured Articles."""
+    raw = path.read_text(encoding="utf-8")
+    lines = raw.splitlines()
+    start_idx = 0
+    for i, ln in enumerate(lines):
+        if "<!-- INFO END -->" in ln:
+            start_idx = i + 1
+            break
+
+    articles: List[Article] = []
+    cur_art: Optional[Article] = None
+    cur_para: Optional[Paragraph] = None
+
+    for idx in range(start_idx, len(lines)):
+        line_no = idx + 1
+        stripped = lines[idx].strip()
+        if not stripped:
+            continue
+        if APPENDIX_STOP_RE.match(stripped):
+            break
+        if HEADING_RE.match(stripped):
+            continue
+
+        m = ARTICLE_RE.match(stripped)
+        if m:
+            art_no = parse_cn_numeral(m.group(1))
+            if art_no is None:
+                continue
+            if cur_art is not None:
+                cur_art.open_texture = detect_open_texture(cur_art.full_text)
+                articles.append(cur_art)
+
+            first_body = (m.group(2) or "").strip()
+            paras: List[Paragraph] = []
+            cur_para = None
+            if first_body:
+                cur_para = Paragraph(para_no=1, text=first_body, line_no=line_no)
+                paras.append(cur_para)
+            cur_art = Article(
+                law_id=law_id,
+                article_no=art_no,
+                header_raw=f"第{m.group(1)}条",
+                paragraphs=paras,
+                open_texture=[],
+                source_file=rel_source,
+                line_no=line_no,
+            )
+            continue
+
+        if cur_art is None:
+            continue
+
+        if ITEM_RE.match(stripped):
+            if cur_para is None:
+                cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
+                cur_art.paragraphs.append(cur_para)
+            else:
+                cur_para.items.append(stripped)
+        else:
+            next_para_no = len(cur_art.paragraphs) + 1
+            cur_para = Paragraph(para_no=next_para_no, text=stripped, line_no=line_no)
+            cur_art.paragraphs.append(cur_para)
+
+    if cur_art is not None:
+        cur_art.open_texture = detect_open_texture(cur_art.full_text)
+        articles.append(cur_art)
+
+    return articles
+
+
+def parse_china_law_dir(
+    law_id: str,
+    dir_path: pathlib.Path,
+) -> List[Article]:
+    """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
+    articles: List[Article] = []
+    for art_file in sorted(dir_path.glob("第*条.md")):
+        raw = art_file.read_text(encoding="utf-8")
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        title = lines[0].lstrip("#").strip()
+        m = re.match(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条", title)
+        if not m:
+            continue
+        art_no = parse_cn_numeral(m.group(1))
+        if art_no is None:
+            continue
+        paras: List[Paragraph] = []
+        cur_para: Optional[Paragraph] = None
+        for i, ln in enumerate(lines[1:], start=2):
+            if ITEM_RE.match(ln):
+                if cur_para is None:
+                    cur_para = Paragraph(para_no=1, text=ln, line_no=i)
+                    paras.append(cur_para)
+                else:
+                    cur_para.items.append(ln)
+            else:
+                cur_para = Paragraph(para_no=len(paras) + 1, text=ln, line_no=i)
+                paras.append(cur_para)
+        art = Article(
+            law_id=law_id,
+            article_no=art_no,
+            header_raw=title,
+            paragraphs=paras,
+            open_texture=[],
+            source_file=str(art_file),
+            line_no=1,
+        )
+        art.open_texture = detect_open_texture(art.full_text)
+        articles.append(art)
+    return articles
+
+
+# Regexes for Chinese statutory cross-references
+SELF_SCOPE_MAP = {
+    "labor_contract_law": "本法",
+    "labor_contract_law_impl": "本条例",
+    "income_tax_law": "本法",
+    "income_tax_impl": "本条例",
+    "civil_code_succession": "本编",
+    "civil_code_succession_interp1": "本解释",
+}
+
+CROSS_STATUTE_PREFIXES = {
+    "劳动合同法": "labor_contract_law",
+    "个人所得税法": "income_tax_law",
+    "民法典": "civil_code_succession",
+}
+
+CLAUSE_GROUP_RE = re.compile(
+    r"(?P<prefix>中华人民共和国)?(?P<statute>本法|本条例|本编|本解释|劳动合同法|个人所得税法|民法典)"
+    r"(?P<body1>第[零〇一二三四五六七八九十百千万两]+条(?:第[零〇一二三四五六七八九十]+款)?)"
+    r"(?P<tail>(?:(?:、|和|或者|以及)第[零〇一二三四五六七八九十百千万两]+条(?:第[零〇一二三四五六七八九十]+款)?)*)"
+)
+SINGLE_ART_PARA_RE = re.compile(r"第([零〇一二三四五六七八九十百千万两]+)条(?:第([零〇一二三四五六七八九十]+)款)?")
+THIS_ART_PARA_RE = re.compile(r"本条第([零〇一二三四五六七八九十]+)款")
+PREV_PARA_RE = re.compile(r"前款")
+PREV_ART_RE = re.compile(r"前条")
+
+
+def extract_refs_for_corpus(
+    statute_articles: Dict[str, Dict[int, Article]],
+) -> List[ExtractedRef]:
+    """Extract and resolve internal and cross-statute citations across all loaded corpora."""
+    refs: List[ExtractedRef] = []
+
+    for law_id, art_map in statute_articles.items():
+        for art_no, art in sorted(art_map.items()):
+            for para in art.paragraphs:
+                para_text = "\n".join([para.text] + para.items)
+
+                # 1. Explicit statute/self-law article chains: e.g. 本法第三十九条和第四十条 / 民法典第一千一百三十条
+                for m in CLAUSE_GROUP_RE.finditer(para_text):
+                    statute_kw = m.group("statute")
+                    if statute_kw in ("本法", "本条例", "本编", "本解释"):
+                        target_law = law_id
+                    else:
+                        target_law = CROSS_STATUTE_PREFIXES[statute_kw]
+
+                    chain_text = m.group("body1") + m.group("tail")
+                    for sm in SINGLE_ART_PARA_RE.finditer(chain_text):
+                        t_art = parse_cn_numeral(sm.group(1))
+                        t_para = parse_cn_numeral(sm.group(2)) if sm.group(2) else None
+                        if t_art is None:
+                            continue
+
+                        # Civil Code corpus here is Book VI (arts. 1119-1163); e.g. 民法典第四十八条 is external
+                        is_ext = (
+                            target_law == "civil_code_succession"
+                            and t_art not in art_map
+                            and (t_art < 1119 or t_art > 1163)
+                        )
+                        target_map = statute_articles.get(target_law, {})
+                        resolved = True
+                        note = ""
+                        if not is_ext:
+                            if t_art not in target_map:
+                                resolved = False
+                                note = f"Target article {target_law}#{t_art} not found"
+                            elif t_para is not None and not any(
+                                p.para_no == t_para for p in target_map[t_art].paragraphs
+                            ):
+                                resolved = False
+                                note = f"Target paragraph {target_law}#{t_art}p{t_para} not found"
+
+                        refs.append(
+                            ExtractedRef(
+                                source_law_id=law_id,
+                                source_article=art_no,
+                                source_para=para.para_no,
+                                target_law_id=target_law,
+                                target_article=t_art,
+                                target_para=t_para,
+                                words=m.group(0),
+                                is_external=is_ext,
+                                resolved=resolved,
+                                resolution_note=note,
+                            )
+                        )
+
+                # 2. "本条第X款"
+                for m in THIS_ART_PARA_RE.finditer(para_text):
+                    t_para = parse_cn_numeral(m.group(1))
+                    if t_para is None:
+                        continue
+                    resolved = any(p.para_no == t_para for p in art.paragraphs)
+                    refs.append(
+                        ExtractedRef(
+                            source_law_id=law_id,
+                            source_article=art_no,
+                            source_para=para.para_no,
+                            target_law_id=law_id,
+                            target_article=art_no,
+                            target_para=t_para,
+                            words=m.group(0),
+                            is_external=False,
+                            resolved=resolved,
+                            resolution_note="" if resolved else f"Missing paragraph {t_para} in {law_id}#{art_no}",
+                        )
+                    )
+
+                # 3. "前款"
+                for m in PREV_PARA_RE.finditer(para_text):
+                    target_p = para.para_no - 1
+                    resolved = target_p >= 1 and any(p.para_no == target_p for p in art.paragraphs)
+                    refs.append(
+                        ExtractedRef(
+                            source_law_id=law_id,
+                            source_article=art_no,
+                            source_para=para.para_no,
+                            target_law_id=law_id,
+                            target_article=art_no,
+                            target_para=max(1, target_p),
+                            words=m.group(0),
+                            is_external=False,
+                            resolved=resolved,
+                            resolution_note="" if resolved else f"前款 used in paragraph 1 of {law_id}#{art_no}",
+                        )
+                    )
+
+                # 4. "前条"
+                for m in PREV_ART_RE.finditer(para_text):
+                    t_art = art_no - 1
+                    resolved = t_art in art_map
+                    refs.append(
+                        ExtractedRef(
+                            source_law_id=law_id,
+                            source_article=art_no,
+                            source_para=para.para_no,
+                            target_law_id=law_id,
+                            target_article=t_art,
+                            target_para=None,
+                            words=m.group(0),
+                            is_external=False,
+                            resolved=resolved,
+                            resolution_note="" if resolved else f"前条 target {t_art} missing in {law_id}",
+                        )
+                    )
+
+    return refs
+
+
+def check_parentheses_balance(articles: List[Article]) -> List[Dict[str, str]]:
+    """Verify balanced （）, (), 《》 inside every article body."""
+    issues: List[Dict[str, str]] = []
+    pairs = [("（", "）"), ("(", ")"), ("《", "》")]
+    for art in articles:
+        text = art.full_text
+        for left, right in pairs:
+            if text.count(left) != text.count(right):
+                issues.append(
+                    {
+                        "law_id": art.law_id,
+                        "article": str(art.article_no),
+                        "pair": f"{left}{right}",
+                        "counts": f"{text.count(left)}/{text.count(right)}",
+                    }
+                )
+    return issues

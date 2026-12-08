@@ -1,0 +1,388 @@
+import CnLaw.Kernel.Basic
+
+/-!
+# CnLaw.Generated.IncomeTaxImpl — 中华人民共和国个人所得税法实施条例（自动生成结构骨架）
+
+来源：`corpus/income_tax_impl.md`（对照 `lexifina/china-law`: `行政法规/中华人民共和国个人所得税法实施条例`）
+共 36 条，56 款，26 项。
+请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
+-/
+
+namespace CnLaw.Generated.IncomeTaxImpl
+open CnLaw
+
+def sec_1 : Sec :=
+  { id := "income_tax_impl#art1"
+    lawId := "income_tax_impl"
+    articleNo := 1
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 17 }
+
+def sec_2 : Sec :=
+  { id := "income_tax_impl#art2"
+    lawId := "income_tax_impl"
+    articleNo := 2
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 19 }
+
+def sec_3 : Sec :=
+  { id := "income_tax_impl#art3"
+    lawId := "income_tax_impl"
+    articleNo := 3
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 21 }
+
+def sec_4 : Sec :=
+  { id := "income_tax_impl#art4"
+    lawId := "income_tax_impl"
+    articleNo := 4
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 33 }
+
+def sec_5 : Sec :=
+  { id := "income_tax_impl#art5"
+    lawId := "income_tax_impl"
+    articleNo := 5
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 35 }
+
+def sec_6 : Sec :=
+  { id := "income_tax_impl#art6"
+    lawId := "income_tax_impl"
+    articleNo := 6
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce), ("4", Status.inForce), ("5", Status.inForce), ("6", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 37 }
+
+def sec_7 : Sec :=
+  { id := "income_tax_impl#art7"
+    lawId := "income_tax_impl"
+    articleNo := 7
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 67 }
+
+def sec_8 : Sec :=
+  { id := "income_tax_impl#art8"
+    lawId := "income_tax_impl"
+    articleNo := 8
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 69 }
+
+def sec_9 : Sec :=
+  { id := "income_tax_impl#art9"
+    lawId := "income_tax_impl"
+    articleNo := 9
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 71 }
+
+def sec_10 : Sec :=
+  { id := "income_tax_impl#art10"
+    lawId := "income_tax_impl"
+    articleNo := 10
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 73 }
+
+def sec_11 : Sec :=
+  { id := "income_tax_impl#art11"
+    lawId := "income_tax_impl"
+    articleNo := 11
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 75 }
+
+def sec_12 : Sec :=
+  { id := "income_tax_impl#art12"
+    lawId := "income_tax_impl"
+    articleNo := 12
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := [OpenTextureTag.indeterminateStandard]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 77 }
+
+def sec_13 : Sec :=
+  { id := "income_tax_impl#art13"
+    lawId := "income_tax_impl"
+    articleNo := 13
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce)]
+    openTexture := [OpenTextureTag.discretionaryMay]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 79 }
+
+def sec_14 : Sec :=
+  { id := "income_tax_impl#art14"
+    lawId := "income_tax_impl"
+    articleNo := 14
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 83 }
+
+def sec_15 : Sec :=
+  { id := "income_tax_impl#art15"
+    lawId := "income_tax_impl"
+    articleNo := 15
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 93 }
+
+def sec_16 : Sec :=
+  { id := "income_tax_impl#art16"
+    lawId := "income_tax_impl"
+    articleNo := 16
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce), ("4", Status.inForce)]
+    openTexture := [OpenTextureTag.reasonableScope]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 99 }
+
+def sec_17 : Sec :=
+  { id := "income_tax_impl#art17"
+    lawId := "income_tax_impl"
+    articleNo := 17
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := [OpenTextureTag.reasonableScope]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 115 }
+
+def sec_18 : Sec :=
+  { id := "income_tax_impl#art18"
+    lawId := "income_tax_impl"
+    articleNo := 18
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 117 }
+
+def sec_19 : Sec :=
+  { id := "income_tax_impl#art19"
+    lawId := "income_tax_impl"
+    articleNo := 19
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 119 }
+
+def sec_20 : Sec :=
+  { id := "income_tax_impl#art20"
+    lawId := "income_tax_impl"
+    articleNo := 20
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 121 }
+
+def sec_21 : Sec :=
+  { id := "income_tax_impl#art21"
+    lawId := "income_tax_impl"
+    articleNo := 21
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce)]
+    openTexture := [OpenTextureTag.discretionaryMay]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 123 }
+
+def sec_22 : Sec :=
+  { id := "income_tax_impl#art22"
+    lawId := "income_tax_impl"
+    articleNo := 22
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 129 }
+
+def sec_23 : Sec :=
+  { id := "income_tax_impl#art23"
+    lawId := "income_tax_impl"
+    articleNo := 23
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 131 }
+
+def sec_24 : Sec :=
+  { id := "income_tax_impl#art24"
+    lawId := "income_tax_impl"
+    articleNo := 24
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 133 }
+
+def sec_25 : Sec :=
+  { id := "income_tax_impl#art25"
+    lawId := "income_tax_impl"
+    articleNo := 25
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 137 }
+
+def sec_26 : Sec :=
+  { id := "income_tax_impl#art26"
+    lawId := "income_tax_impl"
+    articleNo := 26
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 151 }
+
+def sec_27 : Sec :=
+  { id := "income_tax_impl#art27"
+    lawId := "income_tax_impl"
+    articleNo := 27
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 153 }
+
+def sec_28 : Sec :=
+  { id := "income_tax_impl#art28"
+    lawId := "income_tax_impl"
+    articleNo := 28
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce)]
+    openTexture := [OpenTextureTag.discretionaryMay]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 155 }
+
+def sec_29 : Sec :=
+  { id := "income_tax_impl#art29"
+    lawId := "income_tax_impl"
+    articleNo := 29
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := [OpenTextureTag.discretionaryMay]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 159 }
+
+def sec_30 : Sec :=
+  { id := "income_tax_impl#art30"
+    lawId := "income_tax_impl"
+    articleNo := 30
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce)]
+    openTexture := [OpenTextureTag.discretionaryMay, OpenTextureTag.severityThreshold, OpenTextureTag.reasonableScope]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 161 }
+
+def sec_31 : Sec :=
+  { id := "income_tax_impl#art31"
+    lawId := "income_tax_impl"
+    articleNo := 31
+    status := Status.inForce
+    subs := [("1", Status.inForce), ("2", Status.inForce)]
+    openTexture := [OpenTextureTag.reasonableScope]
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 167 }
+
+def sec_32 : Sec :=
+  { id := "income_tax_impl#art32"
+    lawId := "income_tax_impl"
+    articleNo := 32
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 171 }
+
+def sec_33 : Sec :=
+  { id := "income_tax_impl#art33"
+    lawId := "income_tax_impl"
+    articleNo := 33
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 173 }
+
+def sec_34 : Sec :=
+  { id := "income_tax_impl#art34"
+    lawId := "income_tax_impl"
+    articleNo := 34
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 175 }
+
+def sec_35 : Sec :=
+  { id := "income_tax_impl#art35"
+    lawId := "income_tax_impl"
+    articleNo := 35
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 177 }
+
+def sec_36 : Sec :=
+  { id := "income_tax_impl#art36"
+    lawId := "income_tax_impl"
+    articleNo := 36
+    status := Status.inForce
+    subs := [("1", Status.inForce)]
+    openTexture := []
+    sourceFile := "corpus/income_tax_impl.md"
+    lineNo := 179 }
+
+def sections : List Sec :=
+  [sec_1, sec_2, sec_3, sec_4, sec_5, sec_6, sec_7, sec_8, sec_9, sec_10, sec_11, sec_12, sec_13, sec_14, sec_15, sec_16, sec_17, sec_18, sec_19, sec_20, sec_21, sec_22, sec_23, sec_24, sec_25, sec_26, sec_27, sec_28, sec_29, sec_30, sec_31, sec_32, sec_33, sec_34, sec_35, sec_36]
+
+def statute : Statute :=
+  { id := "income_tax_impl"
+    titleZh := "中华人民共和国个人所得税法实施条例"
+    titleEn := "Implementing Regulations for the Individual Income Tax Law of the PRC"
+    level := NormLevel.adminRegulation
+    enactedDate := "1994-01-28"
+    effectiveDate := "2019-01-01"
+    chinaLawPath := "行政法规/中华人民共和国个人所得税法实施条例"
+    expectedStartArticle := 1
+    sections := sections }
+
+end CnLaw.Generated.IncomeTaxImpl

@@ -1,0 +1,646 @@
+#!/usr/bin/env python3
+"""Generate Lean 4 skeleton modules, kernel proof checks, audit reports, and results/ tables.
+
+Supports --check mode for CI synchronization verification.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import pathlib
+import sys
+from typing import Any, Dict, List
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from parsers import (  # noqa: E402
+    Article,
+    ExtractedRef,
+    check_parentheses_balance,
+    extract_refs_for_corpus,
+    parse_single_markdown,
+)
+
+
+MODULE_NAMES: Dict[str, str] = {
+    "labor_contract_law": "LaborContractLaw",
+    "labor_contract_law_impl": "LaborContractLawImpl",
+    "income_tax_law": "IncomeTaxLaw",
+    "income_tax_impl": "IncomeTaxImpl",
+    "civil_code_succession": "CivilCodeSuccession",
+    "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
+}
+
+
+# Curated semantic & legislative faults proved in CnLaw/Semantics/*.lean.
+# Every lean_decl and lean_file here MUST correspond to a compiled Lean declaration.
+SEMANTIC_FAULTS: List[Dict[str, Any]] = [
+    {
+        "seed": "labor-47-non-monotone-cliff",
+        "family": "logic",
+        "kind": "non-monotone-cliff",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《劳动合同法》第四十七条第二款",
+        "provision_id": "/cn/law/labor_contract_law/art47/p2",
+        "words": "劳动者月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资三倍的，向其支付经济补偿的标准按职工月平均工资三倍的数额支付，向其支付经济补偿的年限最高不超过十二年。",
+        "target_citation": "《劳动合同法》第四十七条第一款",
+        "explanation_zh": "“三倍社平工资”与“十二年上限”双封顶在同一阈值处同时触发且缺乏过渡，导致工龄超过12年的劳动者在月薪跨过3倍社平（多1元）时，经济补偿金与违法解除赔偿金（2N）发生断崖式暴跌（20年工龄少拿24万元，2N少拿48万元）。",
+        "explanation_en": "Simultaneous triggering of the 3x local average wage cap and the 12-year tenure cap causes a severe non-monotonicity cliff: earning 1 RMB above 3x average wage cuts severance for >12y tenure.",
+        "lean_decl": "CnLaw.Semantics.LaborContract.severance_non_monotone_cliff",
+        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "featured": True,
+    },
+    {
+        "seed": "labor-19-probation-cliff",
+        "family": "logic",
+        "kind": "non-monotone-cliff",
+        "basis": "proved",
+        "taxonomy": "constructiveLeave",
+        "citation_zh": "《劳动合同法》第十九条第一款",
+        "provision_id": "/cn/law/labor_contract_law/art19/p1",
+        "words": "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。",
+        "target_citation": "",
+        "explanation_zh": "三年临界点处存在阶梯跳变：35个月合同试用期上限为2个月，36个月合同试用期上限骤增至6个月，实践中常诱发企业刻意签36个月合同以换取超长试用期。",
+        "explanation_en": "Step jump at the 36-month boundary: maximum probation leaps from 2 months (35-month contract) to 6 months (36-month contract).",
+        "lean_decl": "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
+        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "featured": False,
+    },
+    {
+        "seed": "labor-14-second-term-split",
+        "family": "logic",
+        "kind": "judicial-split",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《劳动合同法》第十四条第二款第（三）项",
+        "provision_id": "/cn/law/labor_contract_law/art14/p2",
+        "words": "连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。",
+        "target_citation": "《劳动合同法》第四十四条第（一）项",
+        "explanation_zh": "“续订劳动合同的”究竟赋予劳动者单方强制续签无固定期限合同的权利（北京等多数地区口径），还是仅指用人单位也同意续订时方能适用（上海口径），长期引发全国同案不同判。",
+        "explanation_en": "Ambiguous statutory antecedent 'upon renewal' causes longstanding judicial divergence between unilateral employee entitlement (Beijing) and mutual renewal consent (Shanghai).",
+        "lean_decl": "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
+        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "featured": True,
+    },
+    {
+        "seed": "labor-40-vs-impl-20-notice-base",
+        "family": "logic",
+        "kind": "cross-statute-mismatch",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《劳动合同法实施条例》第二十条",
+        "provision_id": "/cn/reg/labor_contract_law_impl/art20",
+        "words": "用人单位依照劳动合同法第四十条的规定，选择额外支付劳动者一个月工资解除劳动合同的，其额外支付的工资应当按照该劳动者上一个月的工资标准确定。",
+        "target_citation": "《劳动合同法》第四十七条第三款",
+        "explanation_zh": "代通知金采用“上一个月工资标准”（实施条例第20条），经济补偿金采用“前十二个月平均工资”（劳动合同法第47条第3款），工资存在绩效/年终奖波动时两者口径分裂且易引发临近解雇前压低月薪的道德风险。",
+        "explanation_en": "Notice pay uses the last single month's wage (Implementing Reg. Art. 20) whereas severance uses the 12-month average (Labor Contract Law Art. 47(3)), diverging under variable pay.",
+        "lean_decl": "CnLaw.Semantics.LaborContract.notice_pay_base_divergence",
+        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "featured": False,
+    },
+    {
+        "seed": "tax-bonus-six-cliffs",
+        "family": "logic",
+        "kind": "non-monotone-cliff",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "财政部 税务总局公告2023年第30号 / 财税〔2018〕164号（衔接《个人所得税法》第三条）",
+        "provision_id": "/cn/law/income_tax_law/art3/p1",
+        "words": "居民个人取得全年一次性奖金，符合《国家税务总局关于调整个人取得全年一次性奖金等计算征收个人所得税方法问题的通知》规定的，在2027年12月31日前，不并入当年综合所得，以全年一次性奖金收入除以12个月得到的数额，按照按月换算后的综合所得税率表，确定适用税率和速算扣除数，单独计算纳税。",
+        "target_citation": "《个人所得税法》个人所得税税率表一",
+        "explanation_zh": "年终奖单独计税时“用除以12后的月商数查税率，却只扣1个月的速算扣除数”，在3.6万、14.4万、30万、42万、66万、96万元六个跳档点形成税后所得倒挂（例如多发1元年终奖反亏2,309.10元至85,249.45元）。",
+        "explanation_en": "Dividing the annual bonus by 12 to pick the marginal rate while subtracting only 1x monthly quick deduction creates 6 severe tax cliffs where +1 RMB gross bonus reduces net pay by up to 85,249.45 RMB.",
+        "lean_decl": "CnLaw.Semantics.IncomeTax.bonus_all_six_cliffs",
+        "lean_file": "CnLaw/Semantics/IncomeTax.lean",
+        "featured": True,
+    },
+    {
+        "seed": "tax-bonus-negative-base-trap",
+        "family": "logic",
+        "kind": "non-monotone-cliff",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《个人所得税法》第六条第一款第（一）项与年终奖单独计税规则",
+        "provision_id": "/cn/law/income_tax_law/art6/p1",
+        "words": "居民个人的综合所得，以每一纳税年度的收入额减除费用六万元以及专项扣除、专项附加扣除和依法确定的其他扣除后的余额，为应纳税所得额。",
+        "target_citation": "《个人所得税法》第三条第（一）项",
+        "explanation_zh": "当纳税人平时工资低于6万元基本减除费用与专项附加扣除之和时，选择“年终奖单独计税”会导致未能用足的基本扣除与专项附加扣除白白浪费，实缴税额反而严格高于合并计税。",
+        "explanation_en": "When regular comprehensive income is below personal/special deductions, separate bonus taxation wastes unused deductions and strictly increases total tax compared to combined filing.",
+        "lean_decl": "CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap",
+        "lean_file": "CnLaw/Semantics/IncomeTax.lean",
+        "featured": False,
+    },
+    {
+        "seed": "civil-1121-simultaneous-death-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《民法典》第一千一百二十一条第二款",
+        "provision_id": "/cn/law/civil_code_succession/art1121/p2",
+        "words": "相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。",
+        "target_citation": "《民法典》第一千一百六十条",
+        "explanation_zh": "第1121条第2款前句仅规定“推定没有其他继承人的人先死亡”，后句却只衔接“都有其他继承人”，遗漏了“均没有其他继承人”的情形；若字面套用前句于双方皆无其他继承人的情形，会推出互推先死（A先于B且B先于A）的逻辑矛盾。",
+        "explanation_en": "Art. 1121(2) omits the symmetric case where neither deceased person has other heirs; literal application of its first sentence yields a mutual-predecease contradiction (A < B and B < A).",
+        "lean_decl": "CnLaw.Semantics.Succession.art1121_both_no_other_heirs_contradiction",
+        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "featured": True,
+    },
+    {
+        "seed": "civil-1121-non-transitive-kinship",
+        "family": "logic",
+        "kind": "partial-order-deadlock",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《民法典》第一千一百二十一条第二款",
+        "provision_id": "/cn/law/civil_code_succession/art1121/p2",
+        "words": "相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。",
+        "target_citation": "《民法典》第一千一百二十七条",
+        "explanation_zh": "“相互有继承关系”并非数学上的传递关系（例如丈夫甲与妻子乙互为第一顺序继承人，妻子乙与岳母丙互为第一顺序继承人，但甲与丙并无直接法定继承关系），三人及以上遇难时需司法解释明确成对推定与全局序的一致性规则。",
+        "explanation_en": "The statutory relation 'mutually eligible to inherit' is non-transitive (e.g. Husband–Wife–Wife's Parent), creating ordering ambiguity for 3+ simultaneous deaths.",
+        "lean_decl": "CnLaw.Semantics.Succession.art1121_kinship_not_transitive",
+        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "featured": False,
+    },
+    {
+        "seed": "civil-1142-same-day-will-tie",
+        "family": "logic",
+        "kind": "partial-order-deadlock",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《民法典》第一千一百四十二条第三款",
+        "provision_id": "/cn/law/civil_code_succession/art1142/p3",
+        "words": "立有数份遗嘱，内容相抵触的，以最后的遗嘱为准。",
+        "target_citation": "《民法典》第一千一百三十四条至第一千一百三十七条",
+        "explanation_zh": "《民法典》第1134—1137条仅要求遗嘱注明“年、月、日”（未要求时、分、秒），同一天立下多份内容相抵触的遗嘱时，第1142条第3款“以最后的遗嘱为准”无法产生唯一最大值。",
+        "explanation_en": "Formal will provisions require only Y-M-D dates (Arts. 1134-1137), leaving 'the latest will prevails' (Art. 1142(3)) without a unique maximum for conflicting same-day wills.",
+        "lean_decl": "CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest",
+        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "featured": True,
+    },
+    {
+        "seed": "civil-1124-silence-asymmetry",
+        "family": "logic",
+        "kind": "asymmetric-default",
+        "basis": "proved",
+        "taxonomy": "constructiveLeave",
+        "citation_zh": "《民法典》第一千一百二十四条第一款、第二款",
+        "provision_id": "/cn/law/civil_code_succession/art1124",
+        "words": "继承开始后，继承人放弃继承的，应当在遗产处理前，以书面形式作出放弃继承的表示；没有表示的，视为接受继承。受遗赠人应当在知道受遗赠后六十日内，作出接受或者放弃受遗赠的表示；到期没有表示的，视为放弃受遗赠。",
+        "target_citation": "《民法典》第一千一百二十三条",
+        "explanation_zh": "同为“沉默（未作书面表示）”，法定/遗嘱继承人推定为“接受继承”，而受遗赠人超过60日（且法条未明确是否允许法定继承人以外之人因客观障碍顺延）则推定为“放弃受遗赠”，属于立法者刻意设计的不对称缺省规则，在实务中极易导致受遗赠人因不了解60日除斥期间而丧失权益。",
+        "explanation_en": "Identical silence triggers opposite statutory defaults: acceptance for heirs (Art. 1124(1)) versus renunciation after 60 days for legatees (Art. 1124(2)).",
+        "lean_decl": "CnLaw.Semantics.Succession.art1124_silence_asymmetry",
+        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "featured": False,
+    },
+    {
+        "seed": "civil-1128-subrogation-depth-asymmetry",
+        "family": "logic",
+        "kind": "asymmetric-default",
+        "basis": "proved",
+        "taxonomy": "constructiveLeave",
+        "citation_zh": "《民法典》第一千一百二十八条第一款、第二款",
+        "provision_id": "/cn/law/civil_code_succession/art1128",
+        "words": "被继承人的子女先于被继承人死亡的，由被继承人的子女的直系晚辈血亲代位继承。被继承人的兄弟姐妹先于被继承人死亡的，由被继承人的兄弟姐妹的子女代位继承。",
+        "target_citation": "《民法典》第一千一百二十七条",
+        "explanation_zh": "直系卑亲属代位继承不限代际深度（孙辈、曾孙辈均可），而兄弟姐妹（第二顺序）代位继承严格截断于第一代（仅限外甥/外甥女、侄子/侄女，不含再下一代），形成代位递归深度的结构性不对称。",
+        "explanation_en": "Direct-line subrogation recurses indefinitely down lineal descendants (Art. 1128(1)), whereas collateral subrogation terminates strictly at depth 1 (nieces/nephews only, Art. 1128(2)).",
+        "lean_decl": "CnLaw.Semantics.Succession.art1128_subrogation_depth_asymmetry",
+        "lean_file": "CnLaw/Semantics/Succession.lean",
+        "featured": False,
+    },
+]
+
+
+def lean_str(s: str) -> str:
+    escaped = (
+        s.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\r", "")
+    )
+    return f'"{escaped}"'
+
+
+def make_fault_id(seed: str) -> str:
+    return hashlib.sha1(seed.encode("utf-8")).hexdigest()[:12]
+
+
+def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
+    normalized = content.replace("\r\n", "\n")
+    if not normalized.endswith("\n"):
+        normalized += "\n"
+    data = normalized.encode("utf-8")
+    if check:
+        if not path.exists() or path.read_bytes() != data:
+            return False
+        return True
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return True
+
+
+def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
+    mod = MODULE_NAMES[meta["id"]]
+    lines: List[str] = [
+        "import CnLaw.Kernel.Basic",
+        "",
+        "/-!",
+        f"# CnLaw.Generated.{mod} — {meta['title_zh']}（自动生成结构骨架）",
+        "",
+        f"来源：`{meta['local_file']}`（对照 `lexifina/china-law`: `{meta['china_law_path']}`）",
+        f"共 {len(articles)} 条，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
+        "请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。",
+        "-/",
+        "",
+        f"namespace CnLaw.Generated.{mod}",
+        "open CnLaw",
+        "",
+    ]
+
+    sec_names: List[str] = []
+    for art in articles:
+        sname = f"sec_{art.article_no}"
+        sec_names.append(sname)
+        subs_str = ", ".join(f'("{p.para_no}", Status.inForce)' for p in art.paragraphs)
+        ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
+        lines.extend(
+            [
+                f"def {sname} : Sec :=",
+                f'  {{ id := {lean_str(f"{meta['id']}#art{art.article_no}")}',
+                f'    lawId := {lean_str(meta["id"])}',
+                f"    articleNo := {art.article_no}",
+                "    status := Status.inForce",
+                f"    subs := [{subs_str}]",
+                f"    openTexture := [{ot_str}]",
+                f'    sourceFile := {lean_str(art.source_file)}',
+                f"    lineNo := {art.line_no} }}",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "def sections : List Sec :=",
+            f"  [{', '.join(sec_names)}]",
+            "",
+            "def statute : Statute :=",
+            f'  {{ id := {lean_str(meta["id"])}',
+            f'    titleZh := {lean_str(meta["title_zh"])}',
+            f'    titleEn := {lean_str(meta["title_en"])}',
+            f'    level := NormLevel.{meta["norm_level"]}',
+            f'    enactedDate := {lean_str(meta["enacted_date"])}',
+            f'    effectiveDate := {lean_str(meta["effective_date"])}',
+            f'    chinaLawPath := {lean_str(meta["china_law_path"])}',
+            f'    expectedStartArticle := {meta["expected_start_article"]}',
+            "    sections := sections }",
+            "",
+            f"end CnLaw.Generated.{mod}",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def loc_expr(art_map: Dict[str, Dict[int, Article]], law_id: str, art_no: int, para_no: int | None) -> str:
+    mod = MODULE_NAMES[law_id]
+    sec_ref = f"CnLaw.Generated.{mod}.sec_{art_no}"
+    if para_no is None:
+        return f'{{ sec := {sec_ref}, path := "", idx := none }}'
+    art = art_map[law_id][art_no]
+    idx = next(i for i, p in enumerate(art.paragraphs) if p.para_no == para_no)
+    return f'{{ sec := {sec_ref}, path := "{para_no}", idx := some {idx} }}'
+
+
+def render_skeleton_proofs(
+    corpora: List[Dict[str, Any]],
+    statutes: Dict[str, Dict[int, Article]],
+    resolved_refs: List[ExtractedRef],
+) -> str:
+    imports = "\n".join(f"import CnLaw.Generated.{MODULE_NAMES[c['id']]}" for c in corpora)
+    lines: List[str] = [
+        "import CnLaw.Kernel.Index",
+        "import CnLaw.Kernel.Fault",
+        imports,
+        "",
+        "/-!",
+        "# CnLaw.Generated.SkeletonProofs — 全量语料内核级结构与引用证明",
+        "",
+        "由 `scripts/build_skeleton.py` 自动生成，所有定理均由 Lean 4 内核通过 `by decide` 严格验证。",
+        "-/",
+        "",
+        "namespace CnLaw.Generated",
+        "open CnLaw",
+        "",
+        "def resolvedRefs : List Ref := [",
+    ]
+
+    for r in resolved_refs:
+        site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
+        tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+        lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
+
+    lines.extend(
+        [
+            "]",
+            "",
+            "def allStatutes : List Statute := [",
+            "  " + ", ".join(f"CnLaw.Generated.{MODULE_NAMES[c['id']]}.statute" for c in corpora),
+            "]",
+            "",
+        ]
+    )
+
+    for c in corpora:
+        mod = MODULE_NAMES[c["id"]]
+        lines.extend(
+            [
+                f"theorem {c['id']}_numbering_ok :",
+                f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by decide",
+                "",
+                f"theorem {c['id']}_increasing_ok :",
+                f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true := by decide",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
+            "",
+            "theorem all_resolved_refs_sound :",
+            "    ∀ r ∈ resolvedRefs, r.site.sec.live r.site.path = true ∧ r.target.sec.live r.target.path = true :=",
+            "  allRefsOk_sound all_resolved_refs_ok",
+            "",
+            "theorem labor_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborContractLawImpl.statute = true := by decide",
+            "",
+            "theorem tax_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.IncomeTaxLaw.statute CnLaw.Generated.IncomeTaxImpl.statute = true := by decide",
+            "",
+            "theorem succession_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.CivilCodeSuccession.statute CnLaw.Generated.CivilCodeSuccessionInterp1.statute = true := by decide",
+            "",
+            "end CnLaw.Generated",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def build_fault_rows(mechanical_faults: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    rows: List[Dict[str, Any]] = []
+    for item in mechanical_faults + SEMANTIC_FAULTS:
+        rows.append(
+            {
+                "id": make_fault_id(item["seed"]),
+                "family": item["family"],
+                "kind": item["kind"],
+                "basis": item["basis"],
+                "taxonomy": item["taxonomy"],
+                "citation_zh": item["citation_zh"],
+                "provision_id": item["provision_id"],
+                "words": item["words"],
+                "target_citation": item.get("target_citation", ""),
+                "explanation_zh": item["explanation_zh"],
+                "explanation_en": item["explanation_en"],
+                "lean_decl": item["lean_decl"],
+                "lean_file": item["lean_file"],
+                "featured": "true" if item.get("featured", False) else "false",
+            }
+        )
+    return rows
+
+
+def render_csv(rows: List[Dict[str, Any]], fieldnames: List[str]) -> str:
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=fieldnames, lineterminator="\n")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow(row)
+    return buf.getvalue()
+
+
+def render_results_schema() -> str:
+    return """# `results/` 数据表字段说明（对齐 `lexifina/lean-us-law` `results/SCHEMA.md`）
+
+本目录的 CSV / JSONL / JSON 表格由 `scripts/build_skeleton.py` 自动生成并经 `--check` 校验同步。
+
+| 列名 | 含义 |
+|---|---|
+| `id` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
+| `family` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
+| `kind` | 缺陷细分类型（如 `non-monotone-cliff`、`ambiguity-or-gap`、`judicial-split` 等） |
+| `basis` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
+| `taxonomy` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释待填补空白）、`constructiveLeave`（有意留白） |
+| `citation_zh` | 中文法定条文引用（如《劳动合同法》第四十七条第二款） |
+| `provision_id` | 规范化条文路径（如 `/cn/law/labor_contract_law/art47/p2`） |
+| `words` | 所依据的官方条文原文摘录 |
+| `target_citation` | 关联条文引用（若无则为空） |
+| `explanation_zh` | 面向中国法律界与公众的一句话问题说明 |
+| `explanation_en` | 英文简要说明 |
+| `lean_decl` | 对应的 Lean 4 定理声明全名 |
+| `lean_file` | 对应的 Lean 4 源码路径 |
+| `featured` | 是否为重点展示案例（`true` / `false`） |
+"""
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
+    parser.add_argument("--check", action="store_true", help="Verify generated files match corpus without modifying disk.")
+    args = parser.parse_args()
+
+    manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    corpora: List[Dict[str, Any]] = manifest["corpora"]
+
+    statutes: Dict[str, Dict[int, Article]] = {}
+    corpus_stats: List[Dict[str, Any]] = []
+    paren_issues_all: List[Dict[str, str]] = []
+    numbering_issues_all: List[Dict[str, str]] = []
+
+    for c in corpora:
+        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        statutes[c["id"]] = {a.article_no: a for a in arts}
+
+        p_issues = check_parentheses_balance(arts)
+        paren_issues_all.extend(p_issues)
+
+        expected = c["expected_start_article"]
+        for idx, art in enumerate(arts):
+            if art.article_no != expected + idx:
+                numbering_issues_all.append(
+                    {"law_id": c["id"], "expected": str(expected + idx), "actual": str(art.article_no)}
+                )
+
+        ot_counts: Dict[str, int] = {}
+        for art in arts:
+            for tag in art.open_texture:
+                ot_counts[tag] = ot_counts.get(tag, 0) + 1
+
+        corpus_stats.append(
+            {
+                "id": c["id"],
+                "title_zh": c["title_zh"],
+                "norm_level": c["norm_level"],
+                "china_law_path": c["china_law_path"],
+                "articles": len(arts),
+                "paragraphs": sum(len(a.paragraphs) for a in arts),
+                "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
+                "open_texture_articles": sum(1 for a in arts if a.open_texture),
+                "open_texture_breakdown": ot_counts,
+                "parenthesis_issues": len(p_issues),
+            }
+        )
+
+    all_refs = extract_refs_for_corpus(statutes)
+    in_scope_resolved = [r for r in all_refs if not r.is_external and r.resolved]
+    external_refs = [r for r in all_refs if r.is_external]
+    unresolved_refs = [r for r in all_refs if not r.is_external and not r.resolved]
+
+    mechanical_faults: List[Dict[str, Any]] = []
+    for ur in unresolved_refs:
+        mechanical_faults.append(
+            {
+                "seed": f"ref-{ur.source_law_id}-{ur.source_article}-{ur.source_para}-{ur.target_law_id}-{ur.target_article}",
+                "family": "reference",
+                "kind": "dangling-ref",
+                "basis": "mechanical",
+                "taxonomy": "legislativeDefect",
+                "citation_zh": f"{ur.source_law_id}第{ur.source_article}条第{ur.source_para}款",
+                "provision_id": f"/cn/law/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
+                "words": ur.words,
+                "target_citation": f"{ur.target_law_id}第{ur.target_article}条",
+                "explanation_zh": ur.resolution_note,
+                "explanation_en": ur.resolution_note,
+                "lean_decl": "CnLaw.Generated.SkeletonProofs",
+                "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
+                "featured": False,
+            }
+        )
+
+    outputs: Dict[pathlib.Path, str] = {}
+    for c in corpora:
+        mod = MODULE_NAMES[c["id"]]
+        arts = [statutes[c["id"]][k] for k in sorted(statutes[c["id"]].keys())]
+        outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, arts)
+
+    outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
+        corpora, statutes, in_scope_resolved
+    )
+
+    audit_report = {
+        "schema_version": "0.1.0",
+        "corpora": corpus_stats,
+        "totals": {
+            "corpora_count": len(corpus_stats),
+            "articles": sum(x["articles"] for x in corpus_stats),
+            "paragraphs": sum(x["paragraphs"] for x in corpus_stats),
+            "items": sum(x["items"] for x in corpus_stats),
+            "open_texture_articles": sum(x["open_texture_articles"] for x in corpus_stats),
+            "in_scope_resolved_refs": len(in_scope_resolved),
+            "external_refs": len(external_refs),
+            "unresolved_refs": len(unresolved_refs),
+            "parenthesis_issues": len(paren_issues_all),
+            "numbering_issues": len(numbering_issues_all),
+        },
+        "external_ref_details": [
+            {
+                "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
+                "target": f"{r.target_law_id}#art{r.target_article}",
+                "words": r.words,
+            }
+            for r in external_refs
+        ],
+    }
+    outputs[ROOT / "reports" / "skeleton_audit.json"] = json.dumps(
+        audit_report, ensure_ascii=False, indent=2
+    )
+
+    fault_rows = build_fault_rows(mechanical_faults)
+    fault_fields = [
+        "id",
+        "family",
+        "kind",
+        "basis",
+        "taxonomy",
+        "citation_zh",
+        "provision_id",
+        "words",
+        "target_citation",
+        "explanation_zh",
+        "explanation_en",
+        "lean_decl",
+        "lean_file",
+        "featured",
+    ]
+    outputs[ROOT / "results" / "SCHEMA.md"] = render_results_schema()
+    outputs[ROOT / "results" / "faults.csv"] = render_csv(fault_rows, fault_fields)
+    outputs[ROOT / "results" / "faults.json"] = json.dumps(fault_rows, ensure_ascii=False, indent=2)
+    outputs[ROOT / "results" / "faults.jsonl"] = "\n".join(
+        json.dumps(r, ensure_ascii=False) for r in fault_rows
+    )
+
+    for fam in ("reference", "numbering", "wording", "logic", "outdated"):
+        fam_rows = [r for r in fault_rows if r["family"] == fam]
+        outputs[ROOT / "results" / "by-family" / f"{fam}.csv"] = render_csv(fam_rows, fault_fields)
+
+    summary_counts: Dict[tuple[str, str, str], int] = {}
+    for r in fault_rows:
+        key = (r["family"], r["kind"], r["basis"])
+        summary_counts[key] = summary_counts.get(key, 0) + 1
+
+    summary_rows = [
+        {"family": k[0], "kind": k[1], "basis": k[2], "count": str(v)}
+        for k, v in sorted(summary_counts.items())
+    ]
+    outputs[ROOT / "results" / "summary.csv"] = render_csv(
+        summary_rows, ["family", "kind", "basis", "count"]
+    )
+    outputs[ROOT / "results" / "summary.json"] = json.dumps(
+        {
+            "total_faults": len(fault_rows),
+            "proved": sum(1 for r in fault_rows if r["basis"] == "proved"),
+            "mechanical": sum(1 for r in fault_rows if r["basis"] == "mechanical"),
+            "reading": sum(1 for r in fault_rows if r["basis"] == "reading"),
+            "by_taxonomy": {
+                "legislativeDefect": sum(1 for r in fault_rows if r["taxonomy"] == "legislativeDefect"),
+                "interpretiveGap": sum(1 for r in fault_rows if r["taxonomy"] == "interpretiveGap"),
+                "constructiveLeave": sum(1 for r in fault_rows if r["taxonomy"] == "constructiveLeave"),
+            },
+            "breakdown": summary_rows,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+    mismatches: List[pathlib.Path] = []
+    for path, content in outputs.items():
+        ok = write_if_changed(path, content, check=args.check)
+        if not ok:
+            mismatches.append(path)
+
+    if args.check:
+        if mismatches:
+            print("SYNC CHECK FAILED. Out-of-date files:")
+            for m in mismatches:
+                print(f"  - {m.relative_to(ROOT)}")
+            return 1
+        print(f"Sync check passed ({len(outputs)} generated files up to date).")
+        return 0
+
+    print(
+        f"Generated {len(outputs)} files: "
+        f"{audit_report['totals']['articles']} articles, "
+        f"{audit_report['totals']['in_scope_resolved_refs']} resolved refs, "
+        f"{len(fault_rows)} cataloged faults."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
