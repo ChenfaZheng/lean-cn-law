@@ -1,0 +1,88 @@
+# Formalization Roadmap for the PRC Legal System
+
+Bridges undergo structural simulation before ground is broken. Microchips undergo formal circuit verification before tape-out. Spacecraft undergo wind-tunnel and digital-twin trials before launch. Yet the statutory legal system governing workplace contracts, annual taxes, family succession, corporate governance, and personal liberty for 1.4 billion people has long lacked an open, rigorous, machine-verified pre-enactment safeguard.
+
+As China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification, **LEAN-CHINA-LAW** is building that infrastructure from the ground up. This is not a distant blueprint on paper—**Phase I has already proven the entire pipeline end to end**: we ingested 6 verbatim authoritative texts (284 articles), proved 91 strict theorems inside a pure mathematical theorem prover, pinpointed deep hidden traps ("earn 1 RMB more in monthly salary and lose 240,000 RMB in severance," "receive 1 RMB more in annual bonus and lose up to 87,999.45 RMB after tax," and "a logical deadlock when childless spouses perish together"), and mathematically verified ahead of time that concrete draft amendments eliminate every cliff completely.
+
+That is only the prologue. Across four clear, pragmatic, and ambitious stages, we will extend this battle-tested methodology across the broader edifice of PRC statutory law.
+
+![Watercolor architectural panorama progressing from three everyday-law cornerstones to the full statutory edifice of PRC law](../../site/figures/roadmap-horizon.jpg)
+
+---
+
+## I. Four-Stage Evolution Blueprint
+
+![Four-stage roadmap milestone overview for formalizing the PRC legal system](../../site/figures/en/roadmap-timeline.svg)
+
+| Stage | Core Coverage | Key Capability Leap | Direct Value to Society and the Rule of Law |
+|---|---|---|---|
+| **Stage I (`v0.1`, Completed)** | *Labor Contract Law*, *Individual Income Tax Law*, *Civil Code* Book VI (Succession), plus implementing regulations and judicial interpretation (6 texts, 284 articles) | Closed the full loop: verbatim corpus checks, exact modeling, defect proofs, and amendment re-verification | Published Phase-1 Public and Research Reports, proving the methodology is rigorous and practical |
+| **Stage II (`v0.2`, Near-Term)** | All 7 books of the *Civil Code* (1,260 articles), plus the *Company Law*, *Enterprise Bankruptcy Law*, and *Criminal Law* General Provisions | Horizontal unification of core civil, commercial, and criminal codes, paired with automated boundary counterexample search | Covers high-risk zones in business operations, secured-creditor priority, corporate governance, and criminal sentencing |
+| **Stage III (`v0.3`, Mid-Term)** | Nationwide active statutes, major administrative regulations, and the SPC/SPP judicial-interpretation network | Historical amendment timelines and system-wide cross-statute reference health checks | Traces any textual flaw to its exact historical amendment and systematically exposes dormant clauses and inter-statute conflicts |
+| **Stage IV (`v1.0`, Long-Term Vision)** | An open, formally verified public foundation spanning the complete PRC statutory system | Legislative Pre-Flight stress testing for draft bills and a deterministic kernel for trustworthy Legal AI | Shifts legal error-correction ahead of enactment and ends arithmetic and citation hallucinations in Legal AI |
+
+---
+
+## II. Stage I (`v0.1`, Completed): Closing the Loop on Three Everyday Laws
+
+Phase I set out to answer one foundational question using the three statutory domains closest to everyday life: **can formal mathematical theorem proving genuinely comprehend PRC statutory law and deliver results that withstand scrutiny from both legal scholars and frontline practitioners?**
+
+Our answer is an unambiguous yes:
+
+- **Completed**: Verbatim ingestion and cryptographic fingerprinting of 6 authoritative texts (284 articles, 410 paragraphs, 199 items). All 90 in-corpus cross-references are machine-proved live and valid, while 85 articles (29.9%) containing open-texture phrases such as "reasonable period" or "serious circumstances" are transparently reserved for human judicial discretion without mechanical overreach.
+- **Completed**: 91 mathematical theorems proved in a zero-dependency pure Lean 4 kernel, cleanly distinguishing 5 technical legislative defects, 3 interpretive and regulatory gaps, and 3 trap-prone institutional asymmetries—accompanied by formally verified amendment proposals for the dual-cap severance cliff, the six annual-bonus cliffs, the simultaneous-death presumption blind spot, and same-day conflicting wills.
+- **Completed**: Published the accessible [Phase-1 Public Report](../../site/en/public/phase-1.html) for general readers alongside the technical [Phase-1 Research Report](../../site/en/research/phase-1.html) for legal scholars and lawmakers, achieving unanimous convergence across four independent multi-perspective audit rounds.
+
+---
+
+## III. Stage II (`v0.2`, Near-Term): Unifying the Full Civil Code and Core Commercial & Criminal Law
+
+With the methodology validated in Phase I, Stage II delivers our first major leap in scale and real-world impact—extending mathematical inspection from individual employment and family estates into the central arteries of the market economy and criminal justice:
+
+- **Planned: Full 7-Book Unification of the Civil Code of the PRC (1,260 Articles)**
+  - Expand from the completed Book VI (Succession) across General Provisions, Property Rights, Contracts, Personality Rights, Marriage and Family, and Tort Liability, linking every cross-book reference (resolving the out-of-scope pointer to Article 48 of the General Provisions flagged in Phase I).
+  - Focus on the hardest calculation and ordering puzzles in judicial practice: **competing priority of security interests** (interactions among mortgages, pledges, statutory liens, and purchase-money super-priority over movables), **limitation-of-action vs. peremptory-period boundaries**, and **concurrent liquidated-damages and earnest-money computations**.
+- **Planned: Deep Formalization of Three High-Impact, Rule-Dense Pillar Statutes**
+  - **Company Law of the PRC (2023 Revision)**: Exhaustively verify the "five-year subscribed capital contribution deadline" affecting tens of millions of enterprises, the shareholder capital-call and forfeiture state machine, look-through voting-rights arithmetic, and shareholder/board resolution thresholds to detect logical clashes between corporate charters and statutory boundaries early.
+  - **Enterprise Bankruptcy Law of the PRC**: Use exact rational arithmetic and priority-ordering models to verify conservation in bankruptcy estate distributions (bankruptcy expenses, common-benefit debts, employee claims, tax claims, general unsecured claims, and exclusion rights) alongside the "double majority" creditor-class voting threshold for reorganization plans, guarding against hidden priority inversions in complex restructurings.
+  - **Criminal Law of the PRC (General Provisions)**: Formally verify stepped age-of-criminal-responsibility thresholds, starting and interruption rules for prosecution limitation periods, sentencing upper and lower bounds under combined punishment for multiple offenses (absorption, restricted aggravation, and cumulative imposition), and the *lex mitior* ("old law unless the new law is lighter") retroactivity rule.
+- **Planned: Automated Boundary Counterexample Search Engine**
+  - Pair theorem proving with automated constraint solvers (SMT / Z3) so newly ingested statutes can be scanned across hundreds of millions of extreme parameter combinations from day one—proactively sniffing out non-obvious "earn more, net less" cliffs and regulatory arbitrage gaps before handing them to Lean 4 for airtight mathematical proof.
+
+---
+
+## IV. Stage III (`v0.3`, Mid-Term): Full Historical Amendment Genealogy & Cross-Statute Diagnostics
+
+PRC law is not a collection of static islands; it is an evolving web of statutes, administrative regulations, and thousands of judicial interpretations woven over decades. Stage III lifts our perspective from individual enactments to the entire normative network across time:
+
+- **Planned: Connecting Full Historical Version Lineages for Legislative Archaeology**
+  - Integrate deeply with [`lexifina/china-law`](https://github.com/lexifina/china-law) (an article-level historical repository of PRC statutes) and the [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) ecosystem, turning every historical amendment into a machine-checkable timeline.
+  - Whenever a logical conflict or arithmetic cliff is discovered, the system will trace its provenance with version-control precision: **"In which year and amendment was this flaw introduced? What earlier problem was it solving, and what unintended edge case did it leave behind?"**
+- **Planned: Compiler-Grade Cross-Code and Judicial-Interpretation Health Checks**
+  - Run large-scale normative-hierarchy verification and cross-reference scans across national statutes, State Council administrative regulations, and Supreme People's Court / Supreme People's Procuratorate judicial interpretations to expose broken citations, dormant clauses, and silent definitional clashes across legal domains—filling the long-standing gap in open-source Chinese legal infrastructure between archiving raw text and verifying legal logic.
+
+---
+
+## V. Stage IV (`v1.0`, Long-Term Vision): Legislative Pre-Flight & a Deterministic Legal AI Kernel
+
+Once an open, formally verified foundation spans the core of PRC statutory law, it unlocks two transformative applications for both governance and technology:
+
+- **Planned: "Legislative Pre-Flight" Stress Testing for Evidence-Based Lawmaking**
+  - Envision future public-consultation drafts: the NPC Legislative Affairs Commission, State Council ministries, or university drafting teams feed a proposed statutory amendment or revised tax schedule into an open verification engine and receive an objective mathematical diagnostic report within minutes—**Does this draft accidentally create a new "earn more, net less" cliff at some income or tenure threshold? Which dozens of downstream regulations and judicial interpretations will its edits affect? Is it strictly monotone and smooth across real-world demographic and income distributions?**
+  - This moves legal error-correction from years of post-enactment disputes and patchwork judicial interpretations to rigorous pre-enactment verification before a bill ever takes effect.
+- **Planned: A Deterministic Normative Kernel Ending Legal AI Hallucinations**
+  - Large language models read rapidly and write fluently, yet on exact tax computation, complex subrogated estate shares, bankruptcy waterfalls, and cumulative sentencing—where being off by a single cent or a single day is unacceptable—pure probabilistic generation carries inherent hallucination risk.
+  - An open, transparent, theorem-prover-verified PRC legal foundation provides the **deterministic reasoning kernel** for next-generation trustworthy Legal AI: language models interpret real-world facts and retrieve context, while the formal kernel strictly enforces every statutory formula and logical boundary—empowering citizens, enterprises, and courts with accessible rule-of-law tools that are always grounded in statutory text and exact in arithmetic.
+
+---
+
+## VI. Why Now Is the Best Moment to Join
+
+Public infrastructure spanning an entire national legal system cannot be built alone. Today we have lit the first beacon, and every contribution from diverse disciplines helps shape the foundational DNA of this open platform:
+
+- **Legal scholars, faculty, and students**: Turn your doctrinal insights and hard-case analyses into permanently open, independently reproducible formal proofs and high-impact legislative reform proposals.
+- **Lawyers, judges, tax specialists, and HR practitioners**: The statutory reefs you encounter firsthand in litigation, arbitration, and annual tax filings are the single most valuable source of real-world leads.
+- **Mathematicians, computer scientists, and formal-verification enthusiasts**: Help refine Chinese statutory parsers, Lean 4 domain-modeling patterns, and automated counterexample search tools at the frontier of computational law.
+- **Every citizen who cares about fairness and the rule of law**: Simply nominating the next statute you care about, sharing an anonymized real-world calculation, or pasting a single prompt for your AI assistant to file a lead moves this public project forward.
+
+See how easily you can get involved today: [Contributing & Lead Submission Guide](../../CONTRIBUTING_EN.md).

@@ -1,23 +1,23 @@
-<p><img src="site/assets/logo.svg" height="40" alt="LEAN CN LAW"></p>
+<p><img src="site/assets/logo.svg" height="40" alt="LEAN-CHINA-LAW"></p>
 
 # Formal Verification and Legislative Analysis of PRC Law
 
-[**Online Portal (ZH)**](https://www.yykspace.com/lean-cn-law/) | [**Phase-1 Public Report**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**Phase-1 Research Report**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**Roadmap**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**简体中文**](README.md)
+[**Online Portal (EN)**](https://www.yykspace.com/lean-cn-law/en/) | [**Phase-1 Public Report**](https://www.yykspace.com/lean-cn-law/en/public/phase-1.html) | [**Phase-1 Research Report**](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) | [**About Lean (Interactive)**](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html) | [**Roadmap**](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) | [**简体中文**](README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)
+[![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/en/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
 
-`lean-cn-law` is a long-term open initiative to build machine-verified logical and mathematical models across the PRC legal system—spanning statutes, administrative regulations, and judicial interpretations—to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
+`lean-cn-law` is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full-system expansion roadmap.
+The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See the [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md)) for the full-system expansion plan.
 
 ---
 
-## Phase-1 Pilot Findings (6 Official Texts, 284 Articles, 410 Paragraphs, 199 Items)
+## Phase-1 Pilot Findings (6 Official Texts / 284 Articles / 410 Paragraphs / 199 Items)
 
-Using pure formal theorem proving (Lean 4) across verbatim statutory texts sourced from the National Laws and Regulations Database (`284` articles audited with contiguous numbering, `90` unique in-corpus cross-references proved live and valid plus `1` out-of-scope reference to Civil Code Art. 48, and `85` articles transparently flagged as open-texture human discretion), we proved **11** key findings—categorized cleanly into **5 technical legislative defects**, **3 interpretive/administrative gaps**, and **3 intentional threshold/asymmetric designs**:
+Using pure formal theorem proving (Lean 4.36.0, zero external math dependencies, zero `sorry`, zero custom axioms) across verbatim statutory texts sourced from the National Laws and Regulations Database (`284` articles audited with contiguous numbering, `90` unique in-corpus cross-references proved live and valid plus `1` out-of-scope reference to Civil Code Art. 48, and `85` articles transparently flagged as open-texture human discretion), we proved **11** key findings—classified cleanly into **5 technical legislative defects**, **3 interpretive/administrative gaps**, and **3 intentional threshold/asymmetric designs**:
 
 1. **Labor Contract Law Art. 47(2) Dual-Cap Severance Cliff**: Simultaneous triggering of the 3× local average wage cap and the 12-year tenure cap produces a sharp backward drop: for 20 years tenure under a 10,000 RMB local average wage, earning **30,001 RMB/month** cuts statutory severance from **600,000 RMB** to **360,000 RMB** (a 240,000 RMB loss—or 480,000 RMB for unlawful termination double damages). Both coherent reforms (**Option A**: removing the 12-year tenure cap; **Option B**: uniform 36× total payout cap) are formally proved globally monotone.
 2. **Labor Contract Law Art. 14(2)(iii), Impl. Reg. Art. 20, and Art. 19(1)**: Formalizes the longstanding Beijing vs. traditional Shanghai split over post-second-term open-ended contract renewal (alongside SPC 2025 Interpretation II), the notice-pay (last single month) vs. severance (12-month average) wage-base mismatch, and the 35-vs-36-month probation jump (`2` months to `6` months).
@@ -26,6 +26,21 @@ Using pure formal theorem proving (Lean 4) across verbatim statutory texts sourc
    - **Art. 1121(2) Mutual-Predecease Deadlock**: Omitting the case where *neither* deceased party has other heirs lets literal application infer both die before each other, while 3+-party accidents expose non-transitivity of statutory kinship eligibility.
    - **Art. 1142(3) Same-Day Conflicting Wills**: Because formal wills only require Y-M-D dates, multiple conflicting valid wills executed on the same day lack a unique maximum (resolved without reviving abolished notarized-will supremacy).
    - **Arts. 1124 & 1128 Policy Asymmetries**: Opposite silence defaults (heirs implicitly accept if no written renunciation before estate division vs. non-heir legatees implicitly renounce after 60 days from knowledge) and infinite direct-line subrogation vs. depth-1 collateral subrogation.
+
+---
+
+## Two-Track Publications & Reading Guide
+
+- **Online Portal (Bilingual EN / ZH)**: [**https://www.yykspace.com/lean-cn-law/en/**](https://www.yykspace.com/lean-cn-law/en/)
+- **Public Reports Series** (accessible, illustrated, example-driven essays for general readers):
+  - [Phase-1 Public Report: *When Mathematical Proof Enters Statutory Law*](https://www.yykspace.com/lean-cn-law/en/public/phase-1.html)
+- **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping):
+  - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
+- **Interactive Primer, Roadmap & Audit Archive**:
+  - [About Lean: Interactive Primer](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html)
+  - [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
+  - [Multi-Round Independent Audit Log](https://www.yykspace.com/lean-cn-law/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
+  - [Contributing Guide](https://www.yykspace.com/lean-cn-law/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
 
 ---
 

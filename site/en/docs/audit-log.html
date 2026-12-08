@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Round Independent Audit &amp; Convergence Log — LEAN CN LAW</title>
+  <meta name="author" content="Yin-Kai Yu (余荫铠)">
+  <meta name="description" content="Complete record of four independent cross-audits across statutory fidelity, Lean 4 formal rigor, and legislative drafting standards prior to public release.">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/en/docs/audit-log.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../public/phase-1.html">Public Reports</a>
+        <a href="../research/phase-1.html" aria-current="page">Research Reports</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../docs/audit-log.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">Round 1: Independent Adversarial Audit (2 Parallel Tracks)</a></li>
+          <li><a href="#sec-2">Round 2: Independent Multi-Perspective Audit (3 Fresh Parallel Tracks)</a></li>
+          <li><a href="#sec-3">Round 3 Convergence Review &amp; Round 4 Confirmation (Round 3 -&gt; Round 4)</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Multi-Round Independent Audit &amp; Convergence Log</h1>
+        <p class="article-lead">Complete record of four independent cross-audits across statutory fidelity, Lean 4 formal rigor, and legislative drafting standards prior to public release.</p>
+      </header>
+      <p>To ensure verbatim statutory fidelity, Lean 4 formalization and engineering rigor, and adherence to legislative drafting norms and public readability, the project completed four independent cross-verification rounds and closed-loop remediations across all three dimensions prior to public release.</p>
+<hr>
+<h2 id="sec-1">Round 1: Independent Adversarial Audit (2 Parallel Tracks)</h2>
+<ul><li><strong>Legal Fidelity Auditor</strong> + <strong>Formalization &amp; Engineering Rigor Auditor</strong> cross-examined the entire codebase, statutory corpora, exported tables, and documentation, identifying and fully resolving the following core issues (see Commit <code>a20853c</code>):<ol><li><strong>Maximum annual-bonus cliff discrepancy</strong>: Fixed a legacy <code>85,249.45</code> RMB figure in <code>scripts/build_skeleton.py</code>, aligning it with <strong><code>87,999.45</code> RMB</strong> (<code>631,160.00 - 543,160.55</code>) as strictly proved by Lean 4 theorem <code>bonus_cliff_960k</code>.</li><li><strong>Verbatim regulatory quotation normalization</strong>: Replaced the stitched <code>words</code> field of <code>tax-bonus-six-cliffs</code> with verbatim excerpts from Articles 1 and 3 of <em>MOF &amp; STA Announcement No. 30 of 2023</em> (separated by <code>……</code>) and set <code>provision_id</code> to <code>/cn/norm/mof_sta_2023_30/art1</code>.</li><li><strong>Parsing precision for IIT Implementing Regulations Art. 6</strong>: Fixed <code>ITEM_RE</code> so third-level sub-items (<code>1．</code>–<code>4．</code>) under business income are no longer misparsed as standalone paragraphs, correcting the total corpus paragraph count from <code>414</code> to the exact <strong><code>410</code> paragraphs</strong> (<code>income_tax_impl</code> <code>56 -&gt; 52</code>), and deduplicated <code>SkeletonProofs</code> cross-references (<code>94 -&gt; 90</code> unique live in-corpus references).</li><li><strong>Civil Code Book VI (Succession) boundary corrections</strong>: Fixed a comment on <code>LinealDescendant</code> in <code>Succession.lean</code> that inaccurately listed forfeiture or renunciation of inheritance rights as triggering subrogation (restoring strict fidelity to Art. 1128 "predeceasing the decedent" and <em>Succession Interpretation I</em> Arts. 14 &amp; 17); renamed and refined Art. 1124 <code>silenceOutcomeAfterDeadline</code> to distinguish "prior to estate disposition" from "within 60 days of learning of the legacy"; and strengthened the per-stirpes subrogation conservation theorem <code>subrogation_per_stirpes_conserved</code> (<code>1/3</code> and <code>1/6 + 1/6</code>) along with its universal corollary <code>subrogation_branch_sum_eq_share</code>.</li><li><strong>IIT and engineering completeness hardening</strong>: Added <code>optimalBonusChoice_spec</code>, <code>combined_zero_when_total_le_deduction</code>, and <code>notice_pay_patched_eq_severance_base</code>; registered all <strong>89</strong> public theorems in <code>CnLaw/AxiomAudit.lean</code>; added SHA-256 corpus verification and declaration-coverage checks in <code>scripts/verify.py</code>; split out <code>NOTICE</code> so <code>LICENSE</code> remains pure Apache-2.0; and added <code>.gitattributes</code> enforcing <code>eol=lf</code>.</li></ol></li></ul>
+<hr>
+<h2 id="sec-2">Round 2: Independent Multi-Perspective Audit (3 Fresh Parallel Tracks)</h2>
+<p>Following Round 1 remediation, three new independent auditors sharing no context (<strong>Legal Fidelity</strong>, <strong>Formalization &amp; Engineering Rigor</strong>, and <strong>Legislative Technique &amp; Public Readability</strong>) conducted a comprehensive review of Commit <code>a20853c</code>, surfacing and resolving the following deeper issues:</p>
+<ol><li><strong>Deep audit of legislative technique and systematic coherence (5 core revisions)</strong>:<ul><li><strong>Civil Code Art. 1142(3) same-day wills proposal</strong>: Removed "notarized wills or wills bearing objective timestamps take precedence" from the draft to eliminate any disguised revival of notarized-will supremacy abolished by the <em>Civil Code</em>; restored the "lawfully valid" precondition, fallback to statutory succession under Art. 1154 when same-day execution order cannot be ascertained, and the rule that previously revoked wills are not revived.</li><li><strong>Civil Code Art. 1121(2) amendment draft</strong>: Generalized binary phrasing ("one party ... while the other ...") to multi-party wording covering three or more decedents ("where some have no other heirs while others have other heirs ..."); strictly separated the <strong>NPC Standing Committee statutory amendment draft</strong> from <strong>SPC judicial-interpretation application rules</strong> (observing the <em>Legislation Law</em>'s allocation of authority); and presented side-by-side the two doctrinal approaches when <em>none</em> of the decedents have other heirs ("presume simultaneous death" vs. "presume order by generation/seniority").</li><li><strong>Civil Code Art. 1124(2) proposal</strong>: Strictly respected <em>Civil Code</em> General Provisions Art. 199 ("peremptory periods are not subject to suspension, interruption, or extension"), restructuring the judicial-interpretation proposal into "estate administrator's Art. 1147 written-notification duty + burden of proof on the legatee's actual time of knowledge + Art. 1148 liability for malicious concealment."</li><li><strong>Labor Contract Law &amp; Implementing Regulations multi-option comparison</strong>: Removed the self-contradictory parenthetical fallback in Art. 47(2), presenting side-by-side <strong>Option A (removing the 12-year tenure cap)</strong> and <strong>Option B (retaining a uniform 36× local-average-wage total cap <code>severancePatchedTotalCapFen</code>)</strong>, both formally proved globally monotone; revised the deletion-style draft for Art. 14(2)(iii) per the <em>Legislative Drafting Specifications (Trial)</em> while citing <em>Implementing Regulations</em> Art. 11; and aligned the <em>Implementing Regulations</em> Art. 20 proposal directly with <em>Labor Contract Law</em> Art. 47(3) and <em>Implementing Regulations</em> Art. 27 while accommodating Art. 40(i) medical-treatment-period cases.</li><li><strong>Annual-bonus tax preference &amp; annual settlement</strong>: Moved statutory calculation formulas into an annexed schedule per the <em>Legislative Drafting Specifications (Trial)</em>, preserved the "once per calendar year" limit, and objectively contrasted post-2027 sunset paths between "integrating into comprehensive income" (ability-to-pay and horizontal equity) and "adopting an annual quick deduction" (fiscal trade-off of additional tax relief); placed the annual-settlement "pre-filled default with taxpayer confirmation prompt" (without unauthorized silent override) into STA departmental rules and noted boundary conditions for Art. 6(3) charitable-donation caps and Art. 7 foreign tax credits.</li></ul></li><li><strong>Legal fidelity refinements</strong>:<ul><li>Corrected single-paragraph citation labels (<em>Individual Income Tax Law</em> Art. 3(i) contains no "Paragraph 1"); fixed an inaccurate comment in <code>LaborContract.lean</code> labeling Art. 40 no-fault termination as "fault" (renamed to <code>noArt39Or40Exclusion</code>); refined Art. 1125(iii) scope ("abandoning the decedent, or abusing the decedent under serious circumstances"); documented the Art. 1130(1) equal-share baseline boundary in <code>Succession.lean</code>; aligned the 11 numbered findings across <code>README.md</code> and <code>findings-for-public.md</code>; and synchronized the <code>90</code> in-corpus reference count in <code>ROADMAP.md</code>.</li></ul></li><li><strong>Formalization and engineering pipeline hardening</strong>:<ul><li>Fixed a latent bug in <code>scripts/parsers.py</code> <code>extract_refs_for_corpus</code> that queried <code>art_map</code> instead of <code>target_map</code> when detecting cross-book <em>Civil Code</em> external references; hardened <code>SUBITEM_RE</code> against false matches on decimals such as <code>1.5</code> and extended recognition of Chinese book-title marks <code>《》</code>, chained multiple paragraphs, the range marker <code>至</code>, and <code>前条第X款</code> ("Paragraph X of the preceding article"); preserved original parsed order in <code>build_skeleton.py</code> so potential duplicate article numbers remain visible to Lean checks and corrected the <code>mechanical_faults</code> declaration name; implemented strict <code>{propext, Classical.choice, Quot.sound}</code> axiom-whitelist parsing in <code>scripts/verify.py</code>; added <code>~/.elan</code> caching in CI; and added scope boundaries, disclaimers, and case-anonymization reminders to the public report, amendment proposals, and Issue templates.</li></ul></li></ol>
+<hr>
+<h2 id="sec-3">Round 3 Convergence Review &amp; Round 4 Confirmation (Round 3 -&gt; Round 4)</h2>
+<ol><li><strong>Round 3 results (3 fresh independent reviewers)</strong>:<ul><li><strong>R3 Formalization &amp; Engineering Reviewer</strong>: Inspected all 91 public theorems, the Python parsing/verification pipeline, cross-document links, and CI, issuing a formal <strong><code>CONVERGED</code></strong> verdict (<code>0 CRITICAL / 0 MAJOR / 0 substantive MINOR</code>).</li><li><strong>R3 Legal Fidelity Reviewer</strong> and <strong>R3 Legislative &amp; Public Readability Reviewer</strong>: Both independently caught a lingering "notarized-will priority" comment at <code>CnLaw/Semantics/Succession.lean:791</code> contradicting Art. 1142's abolition of notarized-will supremacy and Round 2's documentation updates, and noted 5 wording and formula-boundary refinements (the Option B applicability threshold <code>w &gt; (36/N)A</code> for <em>Labor Contract Law</em> Art. 47(2), exact statutory terminology "economic compensation" / <code>经济补偿</code> and parallel trailing particle <code>的</code> in Art. 14(2)(iii), unidirectionality note on Art. 1129, wording "each group with mutual inheritance relations" / <code>各相互有继承关系的组</code> in Art. 1121, and clarifying Art. 1148 damages positioning along with standard phrasing "calculated from the date of actual knowledge" / <code>自实际知悉之日起计算</code>).</li></ul></li><li><strong>Round 3 closed-loop remediation and Round 4 targeted convergence sign-off</strong>:<ul><li>All 6 items were resolved one by one (Commit <code>9166af7</code>) and re-verified with <code>python -u scripts/verify.py</code> (all 91 public theorems passed strict axiom-whitelist checks with zero errors).</li><li>A fresh read-only independent Round 4 review was then launched for the two perspectives not yet converged in Round 3: <strong>R4 Legal Fidelity Reviewer</strong> and <strong>R4 Legislative &amp; Public Readability Reviewer</strong> both issued formal <strong><code>CONVERGED</code></strong> verdicts (<code>0 CRITICAL / 0 MAJOR / 0 substantive MINOR</code>). Together with the already-converged <strong>R3 Formalization &amp; Engineering Reviewer</strong>, all three independent audit tracks reached unanimous convergence at Commit <code>9166af7</code>.</li></ul></li></ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed. All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a><a href="../public/phase-1.html">Phase-1 Public Report</a><a href="../research/phase-1.html">Phase-1 Research Report</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

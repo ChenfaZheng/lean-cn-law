@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 196" role="img" aria-label="Four-step formal verification workflow for statutory texts">
+  <rect width="840" height="196" fill="#FFFFFF"/>
+
+  <!-- Connecting hairline axis -->
+  <line x1="120" y1="86" x2="720" y2="86" stroke="#B5CAEC" stroke-width="1.4"/>
+
+  <!-- Diamond flow nodes between steps -->
+  <polygon points="222,86 227,81 232,86 227,91" fill="#B49060"/>
+  <polygon points="415,86 420,81 425,86 420,91" fill="#B49060"/>
+  <polygon points="608,86 613,81 618,86 613,91" fill="#B49060"/>
+
+  <!-- Step I -->
+  <circle cx="130" cy="86" r="28" fill="#F6F8FC" stroke="#181830" stroke-width="1.6"/>
+  <text x="130" y="92" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600" fill="#181830">I</text>
+  <text x="130" y="142" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="600" fill="#181830">Official Corpus</text>
+  <text x="130" y="166" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#5F6D8B">284 verbatim articles</text>
+
+  <!-- Step II -->
+  <circle cx="323" cy="86" r="28" fill="#F6F8FC" stroke="#1854C0" stroke-width="1.6"/>
+  <text x="323" y="92" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600" fill="#1854C0">II</text>
+  <text x="323" y="142" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="600" fill="#181830">Exact Modeling</text>
+  <text x="323" y="166" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#5F6D8B">Cents &amp; exact rationals</text>
+
+  <!-- Step III -->
+  <circle cx="517" cy="86" r="28" fill="#FDF6F7" stroke="#B92844" stroke-width="1.6"/>
+  <text x="517" y="92" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600" fill="#B92844">III</text>
+  <text x="517" y="142" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="600" fill="#181830">Formal Proofs</text>
+  <text x="517" y="166" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#5F6D8B">Defects &amp; conservation</text>
+
+  <!-- Step IV -->
+  <circle cx="710" cy="86" r="28" fill="#F1F8F9" stroke="#1890B4" stroke-width="1.6"/>
+  <text x="710" y="92" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="18" font-weight="600" fill="#1890B4">IV</text>
+  <text x="710" y="142" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="600" fill="#181830">Draft Verification</text>
+  <text x="710" y="166" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#5F6D8B">Cliff-free amendments</text>
+</svg>

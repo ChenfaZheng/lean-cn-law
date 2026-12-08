@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When Mathematical Proof Enters Statutory Law: Boundary Audits of Three Everyday PRC Statutes — LEAN CN LAW</title>
+  <meta name="author" content="Yin-Kai Yu (余荫铠)">
+  <meta name="description" content="LEAN CN LAW Phase 1 Public Report: starting from a real statutory threshold where 1 RMB more in monthly pay cuts severance by 240,000 RMB, we examine 284 articles across the Labor Contract Law, Individual Income Tax Law, and Civil Code Succession Book using formal mathematical proof.">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/en/public/phase-1.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Return to LEAN-CHINA-LAW Portal Home">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+          <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+          <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+          <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+        </svg>
+        <span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN-</span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid">-LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="../index.html">Portal</a>
+        <a href="phase-1.html" aria-current="page">Public Reports</a>
+        <a href="../research/phase-1.html">Research Reports</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../public/phase-1.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Report contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#scope">I. Scope and Methodological Boundaries</a></li>
+        <li><a href="#labor">II. Labor Contract Law and Implementing Regulations</a></li>
+        <li><a href="#tax">III. Individual Income Tax Law and Year-End Bonuses</a></li>
+        <li><a href="#succession">IV. Succession Book of the Civil Code</a></li>
+        <li><a href="#verification">V. Textual Fidelity and Verification Safeguards</a></li>
+        <li><a href="#impact">VI. Real-World Significance and Long-Term Potential</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>When Mathematical Proof Enters Statutory Law: Boundary Audits of Three Everyday PRC Statutes</h1>
+        <p class="article-lead">
+          Consider two veteran colleagues who have both worked continuously at the same company for twenty years, in a city where the local prior-year average monthly wage is 10,000 RMB. When the employer lawfully terminates their contracts, the employee earning exactly <strong>30,000 RMB</strong> per month receives <strong>600,000 RMB</strong> in statutory severance. The colleague earning just <strong>1 RMB more</strong>—<strong>30,001 RMB</strong> per month—watches statutory severance drop instantaneously to <strong>360,000 RMB</strong>. One extra RMB in monthly salary erases 240,000 RMB in lawful severance; in an unlawful dismissal carrying double damages, the penalty widens to a staggering <strong>480,000 RMB</strong>.
+        </p>
+        <p class="article-lead">
+          This is not a payroll error. It is the exact mathematical consequence of Article 47(2) of the current <em>Labor Contract Law of the People's Republic of China</em> right at its threshold. Nor is it an isolated anomaly: adding a single RMB to a year-end bonus can reduce after-tax take-home pay by nearly 88,000 RMB; if a childless elderly couple with no other heirs perish in the same accident, applying the succession statute literally deduces that each died before the other; and if a critically ill person executes two conflicting wills on the same day, statutory signature blocks recording only year, month, and day leave no way to identify which will came last.
+        </p>
+        <p class="article-lead">
+          As China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification, <code>lean-cn-law</code> encodes verbatim in this Phase 1 Public Report 6 authoritative PRC legal texts—covering the <em>Labor Contract Law</em>, the <em>Individual Income Tax Law</em>, the <em>Succession Book of the Civil Code</em>, and their companion administrative regulations and judicial interpretations, spanning 284 articles—into a computer-verified mathematical proof assistant. Through intuitive charts and everyday calculations, we show which statutory rules hold rigorously across every possible scenario and which boundary conditions conceal defects and blind spots in urgent need of legislative repair.
+        </p>
+        <div class="article-meta-line">
+          <span>Author: Yin-Kai Yu (余荫铠)</span>
+          <span>Public Reports Series, Phase 1</span>
+          <span>December 2026</span>
+          <span><a href="../research/phase-1.html">Read full edition: Phase 1 Research Report →</a></span>
+        </div>
+      </header>
+
+      <!-- Section I -->
+      <section id="scope">
+        <h2>I. Scope and Methodological Boundaries</h2>
+        <p>
+          Statutory texts typically weave together two fundamentally different kinds of language. The first consists of <strong>rigid, black-letter rules</strong>—whether probationary pay sits at 80%, where a three-times wage cap applies, which income threshold triggers a higher tax bracket, or which tier of heirs inherits first. The second consists of <strong>open-textured discretionary clauses</strong> deliberately left to human judges weighing lived context—phrases such as "a reasonable period," "serious circumstances," or "may adjust as appropriate."
+        </p>
+        <p>
+          A computer must never replace a judge in deciding what counts as "serious circumstances." Accordingly, while auditing all 284 articles, we first verified that article numbering is completely contiguous and that all 90 internal cross-references point to valid current articles (alongside 1 cross-book reference to Article 48 of the General Provisions Book of the Civil Code). We then candidly marked the <strong>85 articles (29.9%)</strong> containing open-textured discretionary wording as a human-judgment preserve, declining to force artificial formulas upon them. Only the deterministic calculations, numeric thresholds, and priority rules written explicitly into statute were submitted to exhaustive mathematical proof across all possible inputs.
+        </p>
+
+        <figure class="figure-block">
+          <img src="../../figures/en/how-it-works.svg" alt="Four-stage closed loop diagram: official corpus, exact modeling, mathematical proof, and draft amendment re-verification">
+          <figcaption class="figure-caption">Figure 1: The four-stage closed loop from official National Laws and Regulations Database text to defect discovery and pre-enactment verification of draft amendments.</figcaption>
+        </figure>
+
+        <p>
+          To avoid mislabeling deliberate legislative policy thresholds as "bugs," we classify our <strong>11 formally proved findings</strong> into three clear categories:
+        </p>
+        <ul>
+          <li><strong>Legislative-Drafting Defects (5 findings)</strong>: cases where a statutory formula or sentence transition directly produces an "earn 1 RMB more, take home far less" cliff, conflicting wage definitions, or a logical self-contradiction.</li>
+          <li><strong>Interpretive and Implementing Gaps (3 findings)</strong>: cases where ambiguous phrasing or missing procedural rules leave regional courts split in their rulings or steer ordinary citizens into costly filing mistakes.</li>
+          <li><strong>Intentional Institutional Steps and Asymmetries (3 findings)</strong>: thresholds and differing deadlines deliberately enacted to deter abuse or distinguish protected groups—not drafting defects in themselves, yet frequent traps in daily life.</li>
+        </ul>
+      </section>
+
+      <!-- Section II -->
+      <section id="labor">
+        <h2>II. Labor Contract Law and Implementing Regulations</h2>
+        <div class="editorial-plate">
+          <img src="../../figures/labor-editorial.jpg" alt="Editorial watercolor illustration of a tenure hourglass and an arched bridge threshold cliff" loading="lazy">
+        </div>
+
+        <h3>2.1 Article 47(2): The Dual-Cap Cliff in High-Earner Severance</h3>
+        <blockquote>
+          <p>"Where the monthly wage of a worker exceeds three times the prior-year average monthly wage of local employees published by the people's government of the municipality directly under the Central Government or the city divided into districts where the employer is located, economic compensation shall be paid to the worker at the rate of three times the average monthly wage of employees, and the number of years for which economic compensation is paid shall not exceed twelve years."</p>
+          <cite>Labor Contract Law of the People's Republic of China, Article 47(2)</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">[Legislative-Drafting Defect]</span>On a casual reading, this paragraph sounds straightforward: high-earning employees have both their monthly wage base and their countable years capped. Yet once the rule is formalized for mathematical proof, a structural flaw leaps out. The statute imposes two ceilings—a monthly wage cap at three times the local average wage and a twelve-year tenure ceiling—and <strong>triggers both ceilings simultaneously at the exact same salary threshold</strong>. We proved mathematically that whenever the local average monthly wage is positive and continuous service exceeds 12 years (setting aside segmented pre-2008 transition calculations), earning even 1 RMB—or 1 fen—above three times the local average wage instantaneously truncates countable tenure to 12 years, guaranteeing a severe inversion in which higher monthly pay yields far smaller severance.
+        </p>
+        <p>
+          Consider a concrete everyday scenario. Suppose Mr. Zhang joined a firm after 2008 and worked continuously for <strong>20 years</strong> in a city whose prior-year average monthly wage is <strong>10,000 RMB</strong>, placing the three-times threshold at <strong>30,000 RMB/month</strong>. Under lawful termination, the employer owes statutory severance (commonly called "N," one month's wage per year of service); under unlawful dismissal, it owes double damages ("2N"). A difference of a single RMB in monthly pay transforms the outcome:
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee Monthly Wage</th>
+                <th>Calculation Under Current Law</th>
+                <th class="num">Lawful Severance (N)</th>
+                <th class="num">Unlawful Damages (2N)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>30,000 RMB (exactly 3x local avg)</td>
+                <td>Does not exceed 3x line; exempt from 12-year cap; full 20 months paid</td>
+                <td class="num gain">600,000 RMB</td>
+                <td class="num gain">1,200,000 RMB</td>
+              </tr>
+              <tr>
+                <td>30,001 RMB (+1 RMB more)</td>
+                <td>Dual cap triggers: base capped at 30,000 RMB, tenure cut to 12 years</td>
+                <td class="num loss">360,000 RMB</td>
+                <td class="num loss">720,000 RMB</td>
+              </tr>
+              <tr>
+                <td><strong>Net Change for +1 RMB</strong></td>
+                <td><strong>Tiny raise triggers steep severance plunge</strong></td>
+                <td class="num loss"><strong>-240,000 RMB</strong></td>
+                <td class="num loss"><strong>-480,000 RMB</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-block">
+          <img src="../../figures/en/labor-severance-cliff.svg" alt="Comparison chart of the current Labor Contract Law Article 47(2) severance cliff against formally verified Option A and Option B amendment curves">
+          <figcaption class="figure-caption">Figure 2: For 20 years of tenure and a 10,000 RMB local average monthly wage, current law drops by 240,000 RMB at 30,000 RMB, whereas both Option A and Option B are formally proved to eliminate the inversion entirely.</figcaption>
+        </figure>
+
+        <div class="editorial-note">
+          <p><strong>How can the statute be smoothed?</strong> We formally verified two legislative patches that completely eliminate the cliff across every possible city, salary, and tenure: <strong>Option A (remove the 12-year tenure ceiling)</strong> retains only the three-times monthly wage cap without truncating service years, giving stronger protection to long-tenured workers; <strong>Option B (uniform aggregate ceiling)</strong> caps total severance at 36 times the local average monthly wage regardless of salary level if lawmakers still wish to bound maximum employer liability, likewise eliminating the cliff at 30,000 RMB (at the trade-off that 20-year employees earning between 18,000 and 30,000 RMB per month also meet the 360,000 RMB ceiling). Full statutory drafts and policy trade-offs appear in <a href="../research/phase-1.html#amendments">Chapter III of the Phase 1 Research Report</a>.</p>
+        </div>
+
+        <h3>2.2 Article 14(2)(iii): Divergent Court Rulings After Two Fixed-Term Contracts</h3>
+        <p>
+          <span class="kind-label is-gap">[Judicial Divergence to Unify]</span>Under Article 14(2)(iii) of the <em>Labor Contract Law</em>, once an employee completes two consecutive fixed-term contracts without statutory fault or no-fault dismissal grounds, "<strong>when renewing the labor contract</strong>," the employer must conclude an open-ended contract if the employee proposes or agrees to renew. Because the closing Chinese clause leaves its grammatical subject implicit, courts across China split into two camps for years: Beijing and most jurisdictions hold that the employee's unilateral election to renew obligates the employer to sign (matching Article 11 of the State Council <em>Implementing Regulations</em>), whereas Shanghai's traditional approach long held that renewal required the employer's mutual consent, failing which the contract could simply expire. The Supreme People's Court's <em>Judicial Interpretation on Labor Disputes (II)</em> (effective 2025) closed key workarounds used by employers to evade "two consecutive contracts" through affiliate transfers or coerced re-signing, yet clarifying that final statutory phrase directly in future legislation remains essential.
+        </p>
+
+        <h3>2.3 Implementing Regulations Article 20: Mismatched Wage Base for Pay in Lieu of Notice</h3>
+        <p>
+          <span class="kind-label is-defect">[Legislative-Drafting Defect]</span>Under Article 40 of the <em>Labor Contract Law</em>, employers invoking certain no-fault termination grounds must give 30 days' written notice or pay one extra month's wages ("pay in lieu of notice"). Yet Article 20 of the <em>Implementing Regulations</em> anchors notice pay to the "<strong>preceding month's wage</strong>," whereas Article 47 calculates severance from the "<strong>average monthly wage over the preceding twelve months</strong>." An employee with an 8,000 RMB base salary whose quarterly and annual performance bonuses bring the 12-month average to 16,000 RMB receives only half their true monthly earnings if dismissed in a non-bonus month—and the mismatch can even tempt unscrupulous employers to depress variable pay just prior to dismissal. Future revisions should cross-reference the unified 12-month average in Article 47(3) and Implementing Regulations Article 27, while adding a floor protecting employees returning from prolonged statutory medical leave so low sick pay does not pull their notice pay downward.
+        </p>
+
+        <h3>2.4 Article 19(1): The Probationary-Period Step Jump at 36 Months</h3>
+        <p>
+          <span class="kind-label is-leave">[Intentional Step Design]</span>Article 19 caps probation at 2 months for contracts lasting at least 1 year and under 3 years, but raises the cap to 6 months for contracts of 3 years or more. Extending a contract by a single month—from <strong>35 months</strong> to <strong>36 months</strong>—triples the maximum probation period from 2 months to 6 months, which is why even roles intended for one or two years routinely default to "three-year contracts." Notably, back in 2008, Article 15 of the <em>Implementing Regulations</em> cleanly resolved a syntactic ambiguity in Article 20's "80%" probationary-wage floor, preventing employers from underpaying probationary staff through a narrow reading—evidence that precise implementing regulations can effectively seal statutory loopholes.
+        </p>
+      </section>
+
+      <!-- Section III -->
+      <section id="tax">
+        <h2>III. Individual Income Tax Law and Year-End Bonuses</h2>
+        <div class="editorial-plate">
+          <img src="../../figures/tax-editorial.jpg" alt="Editorial watercolor illustration of seven cascading terraces of water and six cobalt crystal prisms" loading="lazy">
+        </div>
+
+        <h3>3.1 Soundness of the Comprehensive Tax Schedule and the Six Year-End Bonus Cliffs</h3>
+        <p>
+          First, a reassuring positive verification: we formally audited the <strong>seven-bracket progressive rate schedule for comprehensive income</strong> attached to the <em>Individual Income Tax Law</em> (under which higher marginal rates apply strictly to the slice of income above each bracket boundary) and proved that <strong>the core statutory schedule is completely airtight, with zero cliffs</strong>. Whenever income is taxed under the standard comprehensive schedule, every extra 1 RMB earned before tax reliably increases after-tax take-home pay.
+        </p>
+        <p>
+          <span class="kind-label is-defect">[Legislative-Drafting Defect]</span>What actually produces headline-grabbing losses from a 1 RMB raise is the separate-taxation regime for annual one-time bonuses, extended through <strong>December 31, 2027</strong> (Cai Shui [2018] No. 164 and MOF/STA Announcement [2023] No. 30, usable once per taxpayer per calendar year). Its formula divides the entire bonus by <strong>12</strong>, looks up the rate and <strong>monthly quick deduction</strong> in the monthly conversion table, and then computes <em>bonus × rate − 1 monthly quick deduction</em>. The policy originally aimed to prevent bonuses from reusing the full low-rate bands already consumed by monthly wages. Mathematically, however, <strong>dividing by 12 to select the tax bracket while subtracting only 1 month—rather than 12 months—of quick deduction</strong> leaves the deduction too small to smooth the rate jump. Crossing any of the six bracket boundaries by just 1 RMB pushes the entire bonus into the next rate tier and triggers an immediate net loss.
+        </p>
+
+        <figure class="figure-block">
+          <img src="../../figures/en/tax-bonus-cliffs.svg" alt="Bar chart showing net after-tax income loss at each of the six year-end bonus separate-taxation bracket cliffs">
+          <figcaption class="figure-caption">Figure 3: Net after-tax take-home loss when an annual one-time bonus taxed separately crosses each of the six bracket thresholds by just 1 RMB.</figcaption>
+        </figure>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Bonus Crossing Threshold (+1 RMB)</th>
+                <th>Rate Jump</th>
+                <th class="num">Net Pay Before</th>
+                <th class="num">Net Pay After</th>
+                <th class="num">Net Loss for +1 RMB</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>36,000 RMB → 36,001 RMB</td>
+                <td>3% → 10%</td>
+                <td class="num">34,920.00 RMB</td>
+                <td class="num">32,610.90 RMB</td>
+                <td class="num loss">-2,309.10 RMB</td>
+              </tr>
+              <tr>
+                <td>144,000 RMB → 144,001 RMB</td>
+                <td>10% → 20%</td>
+                <td class="num">129,810.00 RMB</td>
+                <td class="num">116,610.80 RMB</td>
+                <td class="num loss">-13,199.20 RMB</td>
+              </tr>
+              <tr>
+                <td>300,000 RMB → 300,001 RMB</td>
+                <td>20% → 25%</td>
+                <td class="num">241,410.00 RMB</td>
+                <td class="num">227,660.75 RMB</td>
+                <td class="num loss">-13,749.25 RMB</td>
+              </tr>
+              <tr>
+                <td>420,000 RMB → 420,001 RMB</td>
+                <td>25% → 30%</td>
+                <td class="num">317,660.00 RMB</td>
+                <td class="num">298,410.70 RMB</td>
+                <td class="num loss">-19,249.30 RMB</td>
+              </tr>
+              <tr>
+                <td>660,000 RMB → 660,001 RMB</td>
+                <td>30% → 35%</td>
+                <td class="num">466,410.00 RMB</td>
+                <td class="num">436,160.65 RMB</td>
+                <td class="num loss">-30,249.35 RMB</td>
+              </tr>
+              <tr>
+                <td>960,000 RMB → 960,001 RMB</td>
+                <td>35% → 45%</td>
+                <td class="num">631,160.00 RMB</td>
+                <td class="num">543,160.55 RMB</td>
+                <td class="num loss">-87,999.45 RMB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="editorial-note">
+          <p><strong>Two cliff-free paths when the policy expires at the end of 2027:</strong> Path 1 is to <strong>consolidate year-end bonuses into comprehensive income as scheduled</strong>, which aligns best with horizontal equity ("equal total income pays equal tax") on a schedule already proved completely cliff-free, though some salaried households would see higher overall tax bills. Path 2, should policymakers keep separate preferential bonus taxation, switches to <strong>the annual rate table subtracting 12 months of quick deduction</strong>, which we likewise proved eliminates all six cliffs—at the trade-off of further lowering tax on very large bonuses (for instance, saving an additional 78,760 RMB on a 960,000 RMB bonus), requiring broader fiscal and distributional balancing.</p>
+        </div>
+
+        <h3>3.2 Article 6(1)(i): The Filing-Choice Trap for Low- and Middle-Income Earners</h3>
+        <p>
+          <span class="kind-label is-gap">[Filing Rule to Refine]</span>Under Article 6 of the <em>Individual Income Tax Law</em>, residents receive a 60,000 RMB basic annual deduction alongside social-insurance contributions, housing provident fund payments, and itemized additional deductions such as child education and elderly support. Suppose Xiao Li earns <strong>50,000 RMB</strong> in annual wages (omitting personal social-insurance deductions for simple arithmetic), claims the 24,000 RMB annual child-education deduction raised in 2023—bringing total annual deductions to <strong>84,000 RMB</strong>—and receives a <strong>30,000 RMB</strong> year-end bonus. Selecting "separate taxation" leaves 34,000 RMB of deductions unused and taxes the bonus at 3% for <strong>900.00 RMB</strong>. Selecting "consolidate into comprehensive income" brings total income to 80,000 RMB—still below 84,000 RMB in deductions—resulting in <strong>0.00 RMB</strong> tax legally owed.
+        </p>
+        <p>
+          We further proved a general theorem: whenever <em>annual wages + year-end bonus ≤ total annual deductions</em>, consolidated taxation <strong>always yields exactly 0 RMB in tax</strong>. We recommend that annual tax-reconciliation rules have official filing software automatically compute both options, pre-fill the lower-tax election, and prompt clear confirmation—while keeping taxpayer choice intact where large charitable donations or foreign tax credits interact with statutory deduction limits.
+        </p>
+      </section>
+
+      <!-- Section IV -->
+      <section id="succession">
+        <h2>IV. Succession Book of the Civil Code</h2>
+        <div class="editorial-plate">
+          <img src="../../figures/succession-editorial.jpg" alt="Editorial watercolor illustration of a crystalline family tree and dual-ring sundial reflected in still water" loading="lazy">
+        </div>
+
+        <h3>4.1 Exact Share Conservation in Representation Succession Under Article 1130</h3>
+        <p>
+          We begin again with a reassuring mathematical result. Suppose in a multi-generational family, one or more children predecease their parents so that grandchildren or great-grandchildren step into their places ("representation succession"), alongside a reserved share for an unborn fetus and a widowed daughter-in-law or son-in-law who fulfilled primary caregiving duties for parents-in-law. Under the equal-share baseline of Article 1130(1) of the <em>Civil Code</em>, could recursive division ever lose a sliver or overshoot the whole estate? Modeling family trees in exact rational fractions with zero decimal rounding, we <strong>rigorously proved that regardless of how many generations or branches a family spans, the shares distributed to all heirs (together with fetal reserves and any unclaimed portion escheating to the state or collective) always sum to exactly 100% (1/1)</strong>, and every predeceased child's branch collectively receives exactly that child's share. (Case-specific judicial adjustments for financial hardship or disproportionate care remain within judicial discretion.)
+        </p>
+
+        <figure class="figure-block">
+          <img src="../../figures/en/succession-trees.svg" alt="Diagram showing exact share conservation in representation succession on the left and the Article 1121(2) logical deadlock and three-party non-transitivity on the right">
+          <figcaption class="figure-caption">Figure 4: Left: exact share conservation across a predeceased second child's branch (1/3 + 1/3 + 1/6 + 1/6 = 1/1). Right: logical deadlock and three-party non-transitivity under Article 1121(2).</figcaption>
+        </figure>
+
+        <h3>4.2 Article 1121(2): Simultaneous-Death Presumption Blind Spot and Multi-Party Ordering Gap</h3>
+        <blockquote>
+          <p>"Where several persons having mutual inheritance relations die in the same event and the sequence of death cannot be ascertained, a person without other heirs shall be presumed to have died first. Where all have other heirs and belong to different generations, the elder shall be presumed to have died first; where they belong to the same generation, they shall be presumed to have died simultaneously and shall not inherit from one another."</p>
+          <cite>Civil Code of the People's Republic of China, Article 1121(2)</cite>
+        </blockquote>
+        <p>
+          <span class="kind-label is-defect">[Legislative-Drafting Defect]</span>The humanitarian purpose of this provision is clear: keep family assets with surviving relatives rather than allowing an unfortunate sequence to leave property heirless. Yet auditing its wording sentence by sentence exposes a stark logical gap. The first sentence states that "a person without other heirs shall be presumed to have died first," without requiring that another decedent actually have other heirs; the second sentence jumps immediately to "<strong>where all have</strong> other heirs…," skipping entirely the case in which <strong>none of the decedents have other heirs</strong>. If a childless elderly couple whose parents have already passed away die in the same traffic accident, the second sentence cannot apply—and applying the first sentence mechanically proves both that the husband died before the wife and that the wife died before the husband, a flat logical contradiction. Future amendments should rephrase the trigger cleanly for multiple parties ("where some have no other heirs and others do…") and explicitly stipulate whether simultaneous death or generational order governs when none leave other heirs.
+        </p>
+        <p>
+          <span class="kind-label is-gap">[Multi-Party Ordering Gap]</span>When three or more relatives die in the same disaster, a subtler ordering gap emerges. Suppose a husband, wife, and mother-in-law perish in the same car crash with no ascertainable order of death: husband and wife are mutual first-order heirs, and wife and mother-in-law are mutual first-order heirs, yet husband and mother-in-law generally have no direct mutual inheritance tie (Article 1129 grants a widowed son-in-law who provided primary support only a one-way statutory claim on the mother-in-law's estate, never reciprocally). Because "having mutual inheritance relations" is not automatically transitive, current law and judicial interpretations lack rules reconciling overlapping pairwise presumptions into a single consistent global death order.
+        </p>
+
+        <h3>4.3 Article 1142(3): Determining Priority Among Conflicting Same-Day Wills</h3>
+        <p>
+          <span class="kind-label is-defect">[Legislative-Drafting Defect]</span>Article 1142(3) of the <em>Civil Code</em> abolished the former supremacy of notarized wills and established a uniform rule: "<strong>the last will shall prevail.</strong>" Yet Articles 1134 through 1137 require holographic, witnessed, printed, and audiovisual wills to state only the "<strong>year, month, and day</strong>," not the hour and minute. If a critically ill testator executes two formally valid, mutually conflicting wills on the exact same day without reliable witness testimony or timing evidence, the statutory date alone cannot identify a unique "last will," leaving courts deadlocked.
+        </p>
+        <div class="editorial-note">
+          <p><strong>A rule-of-law boundary that must be preserved:</strong> Any rule resolving same-day conflicts <strong>must never grant automatic priority to notarized or timestamped wills over date-only holographic wills</strong>—otherwise it would quietly revive the abolished privilege of notarized wills within same-day disputes. A sounder judicial-interpretation rule holds that once all extrinsic evidence is exhausted and chronology remains unascertainable, the irreconcilable provisions fail to prove final testamentary intent and pass by statutory succession under Article 1154, while compatible valid provisions remain effective—and previously revoked earlier wills must never spring back into force.</p>
+        </div>
+
+        <h3>4.4 Institutional Asymmetries in Articles 1124 and 1128</h3>
+        <p>
+          <span class="kind-label is-leave">[Intentional Institutional Asymmetry]</span>Article 1124 assigns opposite legal consequences to silence. Statutory and testamentary heirs who make no written renunciation before estate settlement are <strong>deemed to accept</strong>. By contrast, a <strong>legatee outside the statutory heirs</strong>—such as a devoted caregiver, unmarried partner, or close friend—must affirmatively express acceptance <strong>within 60 days of learning of the legacy</strong>, failing which silence counts as an <strong>automatic waiver</strong>. Under Article 199 of the <em>Civil Code</em>, these 60 days form a fixed peremptory period that cannot be suspended, interrupted, or extended. In practice, many legatees assume their bequest will naturally be handled during estate administration, or suffer deliberate stalling by co-residing heirs acting as estate administrators. Judicial interpretations should clarify the estate administrator's documented written-notice duty under Article 1147 and place the burden of proving the legatee's actual date of knowledge on the party alleging expiration.
+        </p>
+        <p>
+          <span class="kind-label is-leave">[Intentional Institutional Asymmetry]</span>Article 1128 draws an intentional depth boundary between lineal and collateral representation: if a child predeceases a parent, "lineal blood descendants" (grandchildren, great-grandchildren, and beyond) represent without generational limit; in the second order, however, if a sibling predeceases the decedent, representation stops strictly at the sibling's children (nieces and nephews) and never extends to grandnieces or grandnephews.
+        </p>
+      </section>
+
+      <!-- Section V -->
+      <section id="verification">
+        <h2>V. Textual Fidelity and Verification Safeguards</h2>
+        <p>
+          None of the calculations, conservation results, or legislative comparisons in this report rest on hand estimation. Every claim is backed by three hard engineering safeguards:
+        </p>
+        <ol>
+          <li><strong>Tamper-Evident Verification of Official Texts</strong>: all 6 statutes, administrative regulations, and judicial interpretations are sourced directly from the public National Laws and Regulations Database. Before every verification run, automated checks match each file's cryptographic fingerprint (SHA-256 digest) to guarantee verbatim fidelity down to the exact original character (preserving statutory orthography such as <em>辈份</em> in the Civil Code).</li>
+          <li><strong>Line-by-Line Checking by a Mathematical Proof Assistant</strong>: all 91 core theorems are formally proved in Lean 4 (if you are new to Lean, try our <a href="../docs/about-lean.html">About Lean Interactive Primer</a>). Lean acts as an unforgiving mathematical referee that forbids skipping any step of reasoning or sneaking in unproved assumptions; every currency calculation is modeled in exact integer fen (1/100 RMB) and every estate share in exact rational fractions, eliminating floating-point rounding error completely.</li>
+          <li><strong>Multi-Perspective Independent Cross-Audits</strong>: prior to publication, we conducted four rounds of independent review and revision across textual fidelity, mathematical and engineering rigor, legislative-drafting standards, and public clarity—recorded transparently in the <a href="../docs/audit-log.html">Multi-Round Audit Log</a>.</li>
+        </ol>
+        <p>
+          For verbatim statutory citations across all 11 findings, complete side-by-side amendment drafts, and the full 91-theorem index, see the companion <a href="../research/phase-1.html">Phase 1 Research Report</a>.
+        </p>
+      </section>
+
+      <!-- Section VI -->
+      <section id="impact">
+        <h2>VI. Real-World Significance and Long-Term Potential</h2>
+        <p>
+          These three everyday statutes are only the beginning, yet they already demonstrate something rarely attempted in legal practice: <strong>hidden flaws in statutory law do not have to wait until thousands of ordinary families and workers suffer real losses before they come to light.</strong>
+        </p>
+        <p>
+          In modern engineering, bridges undergo structural simulation before concrete is poured; microchips undergo formal circuit verification before fabrication; critical software runs automated test suites before launch. Yet national statutes and tax rules govern hundreds of millions of lives. When a formula misaligns or a drafting clause omits a branch, its reach eclipses any single engineered product—often taking years or even a decade of litigation friction and legislative amendment to repair. Bringing mathematical proof into statutory auditing installs a <strong>verifiable pre-flight safety valve</strong> between written legislation and everyday life:
+        </p>
+        <ul>
+          <li><strong>Protecting the Everyday Rights of Hundreds of Millions</strong>: bringing high-risk boundary rules—severance cliffs, year-end bonus tax traps, and the 60-day legacy forfeiture window—into clear daylight so ordinary people can understand and navigate them, while guiding reform toward fairer, smoother statutory design.</li>
+          <li><strong>Enabling More Scientific, Precision-Crafted Legislation</strong>: allowing future statutory amendments, tax-schedule adjustments, and judicial interpretations to undergo a "mathematical stress test" while still in public consultation—catching earn-more-take-less cliffs, logical deadlocks, and broken cross-references before enactment at minimal cost.</li>
+          <li><strong>Building a Deterministic Backbone for Trustworthy Legal AI</strong>: modern AI excels at reading and summarizing text, yet remains vulnerable to probabilistic hallucinations in exact calculation and multi-article legal application. A machine-checked statutory foundation covering Chinese law equips future legal assistants, tax-compliance engines, and judicial tools to be genuinely grounded in text and mathematically error-free.</li>
+        </ul>
+        <p>
+          Phase 1's 6 authoritative texts and 284 articles have already validated the full workflow from official verbatim corpus ingestion and formal modeling to defect proof and amendment re-verification. As we advance along our <a href="../docs/roadmap.html">Roadmap</a> toward all 7 Books and 1,260 articles of the Civil Code, the Company Law, the Enterprise Bankruptcy Law, the General Provisions of the Criminal Law, and Chinese statutory law more broadly, this open-source infrastructure can grow into an enduring public good for legal scholars, lawmakers, practitioners, and citizens alike. If you have encountered a suspected statutory cliff or logical contradiction in work or daily life, we invite you to join us through our <a href="../docs/contributing.html">Contributing &amp; Leads Guide</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed. All content in this project is intended solely for legislative-technique research, legal education, and public discussion, and does not constitute formal legal advice, tax-planning guidance, or judicial authority for any specific case.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+          </svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a>
+        <a href="../research/phase-1.html">Phase 1 Research Report</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

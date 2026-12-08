@@ -35,8 +35,8 @@ lean-cn-law/
 │   └── verify.py           # 一键全量校验脚本
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
-├── docs/                   # 面向公众与法学界的白皮书、修法草案对照表、审计日志、架构与路线图
-├── site/                   # 在线阅读门户（index.html）、分期公众报告（public/）、分期研究报告（research/）、项目文档（docs/）、设计系统（assets/）与插画图表（figures/）
+├── docs/                   # 中英双语研究文档（docs/*.md 与 docs/en/*.md）
+├── site/                   # 中英双语在线门户（index.html 与 en/）、分期公众报告、分期研究报告、互动科普页（about-lean.html）与插画图表
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）

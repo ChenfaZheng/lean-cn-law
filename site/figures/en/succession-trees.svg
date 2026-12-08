@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" role="img" aria-label="Civil Code Book VI Succession: per-stirpes share conservation and Article 1121(2) logical blind spots">
+  <rect width="840" height="330" fill="#FFFFFF"/>
+
+  <!-- Center vertical divider -->
+  <line x1="420" y1="24" x2="420" y2="306" stroke="#D9E2F0" stroke-width="1.2"/>
+
+  <!-- Left: Per-stirpes Subrogation Conservation -->
+  <text x="206" y="42" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="15.5" font-weight="600" fill="#181830">Per-Stirpes Share Conservation</text>
+
+  <rect x="142" y="66" width="124" height="34" rx="3" fill="#181830"/>
+  <text x="204" y="88" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#FFFFFF">Estate 1 / 1</text>
+
+  <line x1="204" y1="100" x2="204" y2="122" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="74" y1="122" x2="322" y2="122" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="74" y1="122" x2="74" y2="146" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="198" y1="122" x2="198" y2="146" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="322" y1="122" x2="322" y2="146" stroke="#9AA9C4" stroke-width="1.4"/>
+
+  <rect x="34" y="146" width="80" height="48" rx="3" fill="#F6F8FC" stroke="#1854C0" stroke-width="1.4"/>
+  <text x="74" y="167" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#181830">Spouse</text>
+  <text x="74" y="185" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" font-weight="600" fill="#1854C0">1 / 3</text>
+
+  <rect x="154" y="146" width="88" height="48" rx="3" fill="#F6F8FC" stroke="#1854C0" stroke-width="1.4"/>
+  <text x="198" y="167" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13.5" fill="#181830">Elder Son</text>
+  <text x="198" y="185" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" font-weight="600" fill="#1854C0">1 / 3</text>
+
+  <rect x="268" y="146" width="108" height="48" rx="3" fill="#FFFFFF" stroke="#8C9AB5" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="322" y="167" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" fill="#5F6D8B">Predeceased Son</text>
+  <text x="322" y="185" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12" fill="#5F6D8B">Branch 1 / 3</text>
+
+  <line x1="322" y1="194" x2="322" y2="216" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="275" y1="216" x2="369" y2="216" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="275" y1="216" x2="275" y2="236" stroke="#9AA9C4" stroke-width="1.4"/>
+  <line x1="369" y1="216" x2="369" y2="236" stroke="#9AA9C4" stroke-width="1.4"/>
+
+  <rect x="233" y="236" width="84" height="46" rx="3" fill="#F1F8F9" stroke="#1890B4" stroke-width="1.4"/>
+  <text x="275" y="256" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="11.5" fill="#181830">Grandchild A</text>
+  <text x="275" y="274" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" font-weight="600" fill="#1890B4">1 / 6</text>
+
+  <rect x="327" y="236" width="84" height="46" rx="3" fill="#F1F8F9" stroke="#1890B4" stroke-width="1.4"/>
+  <text x="369" y="256" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="11.5" fill="#181830">Grandchild B</text>
+  <text x="369" y="274" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" font-weight="600" fill="#1890B4">1 / 6</text>
+
+  <!-- Right: Art. 1121(2) Deadlock & Non-transitivity -->
+  <text x="630" y="42" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="15.5" font-weight="600" fill="#181830">Article 1121(2) Blind Spots</text>
+
+  <!-- Mutual cycle -->
+  <circle cx="524" cy="116" r="24" fill="#FDF6F7" stroke="#B92844" stroke-width="1.5"/>
+  <text x="524" y="122" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="15" font-weight="600" fill="#181830">A</text>
+
+  <circle cx="736" cy="116" r="24" fill="#FDF6F7" stroke="#B92844" stroke-width="1.5"/>
+  <text x="736" y="122" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="15" font-weight="600" fill="#181830">B</text>
+
+  <path d="M 556 104 Q 630 82 704 104" fill="none" stroke="#B92844" stroke-width="1.6"/>
+  <polygon points="704,100 711,106 702,108" fill="#B92844"/>
+  <text x="630" y="88" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" fill="#B92844">A predeceases B</text>
+
+  <path d="M 704 128 Q 630 150 556 128" fill="none" stroke="#B92844" stroke-width="1.6"/>
+  <polygon points="556,124 549,126 556,132" fill="#B92844"/>
+  <text x="630" y="156" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" fill="#B92844">B predeceases A</text>
+
+  <line x1="468" y1="184" x2="792" y2="184" stroke="#E5ECF5" stroke-width="1"/>
+
+  <!-- Non-transitivity chain -->
+  <rect x="454" y="216" width="82" height="36" rx="3" fill="#F6F8FC" stroke="#181830" stroke-width="1.4"/>
+  <text x="495" y="239" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" fill="#181830">Husband</text>
+
+  <rect x="593" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#181830" stroke-width="1.4"/>
+  <text x="630" y="239" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" fill="#181830">Wife</text>
+
+  <rect x="722" y="216" width="96" height="36" rx="3" fill="#F6F8FC" stroke="#181830" stroke-width="1.4"/>
+  <text x="770" y="239" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12" fill="#181830">Mother-in-Law</text>
+
+  <line x1="536" y1="234" x2="593" y2="234" stroke="#1890B4" stroke-width="2"/>
+  <text x="564" y="226" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="11.5" fill="#1890B4">Mutual</text>
+
+  <line x1="667" y1="234" x2="722" y2="234" stroke="#1890B4" stroke-width="2"/>
+  <text x="694" y="226" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="11.5" fill="#1890B4">Mutual</text>
+
+  <path d="M 495 258 Q 632 298 770 258" fill="none" stroke="#B92844" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="632" y="295" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="12.5" fill="#B92844">No direct mutual inheritance</text>
+</svg>
