@@ -771,7 +771,24 @@ body {
   margin-bottom: 0;
 }
 
-/* Clean Typographic Figures */
+/* Clean Typographic Figures & Bespoke Editorial Chapter Plates */
+.editorial-plate {
+  margin: 22px 0 32px;
+}
+
+.editorial-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="ousia"] .editorial-plate img {
+  mix-blend-mode: normal;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
 .figure-block {
   margin: 34px 0 38px;
 }
