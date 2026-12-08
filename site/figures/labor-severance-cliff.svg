@@ -1,58 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" role="img" aria-label="劳动合同法第47条第2款经济补偿金悬崖对比图">
-  <rect width="860" height="430" rx="10" fill="#FFFFFF" stroke="#E2DED5" stroke-width="1.2"/>
-  <text x="430" y="36" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="18" font-weight="700" fill="#1D2129">20 年工龄的合法经济补偿：多赚 1 元月薪，补偿骤降 24 万元</text>
-  <text x="430" y="59" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" fill="#5A6270">前提：当地社平月工资 10,000 元（3 倍封顶线 = 30,000 元），2008 年后入职满 20 年</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 370" role="img" aria-label="劳动合同法第四十七条第二款经济补偿金曲线对比图">
+  <rect width="840" height="370" fill="#FFFFFF"/>
 
-  <!-- Horizontal Gridlines (y = 350 - k*0.4) -->
-  <line x1="110" y1="350" x2="770" y2="350" stroke="#94A3B8" stroke-width="1.4"/>
-  <line x1="110" y1="270" x2="770" y2="270" stroke="#ECE8DF" stroke-width="1"/>
-  <line x1="110" y1="206" x2="770" y2="206" stroke="#ECE8DF" stroke-width="1" stroke-dasharray="3 3"/>
-  <line x1="110" y1="190" x2="770" y2="190" stroke="#ECE8DF" stroke-width="1"/>
-  <line x1="110" y1="110" x2="770" y2="110" stroke="#ECE8DF" stroke-width="1"/>
+  <!-- Minimal top-right legend -->
+  <line x1="472" y1="36" x2="498" y2="36" stroke="#B92844" stroke-width="2.8"/>
+  <text x="506" y="41" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#14234B">现行法</text>
 
-  <!-- Y axis labels -->
-  <text x="98" y="354" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">0 万</text>
-  <text x="98" y="274" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">20 万</text>
-  <text x="98" y="210" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#A63232">36 万</text>
-  <text x="98" y="194" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">40 万</text>
-  <text x="98" y="114" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E3A5F">60 万</text>
+  <line x1="572" y1="36" x2="598" y2="36" stroke="#1E63E9" stroke-width="2.8"/>
+  <text x="606" y="41" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#14234B">方案 A</text>
 
-  <!-- Y axis vertical -->
-  <line x1="110" y1="78" x2="110" y2="350" stroke="#94A3B8" stroke-width="1.4"/>
-  <text x="58" y="92" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12" fill="#5A6270">补偿金额</text>
+  <line x1="674" y1="36" x2="700" y2="36" stroke="#0E8A98" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="708" y="41" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#14234B">方案 B</text>
 
-  <!-- Threshold vertical guide x=470 (30,000 yuan) -->
-  <line x1="470" y1="84" x2="470" y2="350" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <text x="470" y="392" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12" font-weight="700" fill="#B45309">3倍社平临界线: 30,000 元</text>
+  <!-- Horizontal gridlines (y = 304 - k * 3.833; 0->304, 20->227.3, 36->166, 40->150.7, 60->74) -->
+  <line x1="96" y1="304" x2="770" y2="304" stroke="#8C9AB5" stroke-width="1.3"/>
+  <line x1="96" y1="227" x2="770" y2="227" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="166" x2="770" y2="166" stroke="#E5ECF5" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="96" y1="151" x2="770" y2="151" stroke="#E5ECF5" stroke-width="1"/>
+  <line x1="96" y1="74" x2="770" y2="74" stroke="#E5ECF5" stroke-width="1"/>
 
-  <!-- X axis ticks & labels -->
-  <text x="110" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">1 万</text>
-  <text x="254" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#2D6A4F">1.8 万</text>
-  <text x="290" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">2 万</text>
-  <text x="470" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1D2129">3 万</text>
-  <text x="650" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">4 万</text>
-  <text x="740" y="370" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#5A6270">4.5 万(月薪)</text>
+  <!-- Y axis -->
+  <line x1="96" y1="54" x2="96" y2="304" stroke="#8C9AB5" stroke-width="1.3"/>
+  <text x="84" y="309" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">0</text>
+  <text x="84" y="232" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">20 万</text>
+  <text x="84" y="171" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#B92844">36 万</text>
+  <text x="84" y="79" text-anchor="end" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#1E63E9">60 万</text>
+  <text x="48" y="42" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13" fill="#5F6D8B">补偿额</text>
 
-  <!-- Option A curve (110,270 -> 470,110 -> 740,110) -->
-  <polyline points="110,270 470,110 740,110" fill="none" stroke="#1E3A5F" stroke-width="3.2"/>
+  <!-- 3x average wage vertical threshold at x=466 (1w=96, 1.8w=244, 2w=281, 3w=466, 4w=651, 4.5w=744) -->
+  <line x1="466" y1="58" x2="466" y2="304" stroke="#C89B3C" stroke-width="1.2" stroke-dasharray="4 4"/>
 
-  <!-- Option B curve (110,270 -> 254,206 -> 740,206) -->
-  <polyline points="110,270 254,206 740,206" fill="none" stroke="#2D6A4F" stroke-width="2.6" stroke-dasharray="7 5"/>
+  <!-- X axis labels -->
+  <text x="96" y="328" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">1 万</text>
+  <text x="244" y="328" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#0E8A98">1.8 万</text>
+  <text x="281" y="328" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">2 万</text>
+  <text x="466" y="328" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" font-weight="600" fill="#14234B">3 万（三倍社平）</text>
+  <text x="651" y="328" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">4 万</text>
+  <text x="744" y="328" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">月薪</text>
 
-  <!-- Current law: drop segment 470,110 -> 470,206 -> 740,206 -->
-  <polyline points="110,270 470,110" fill="none" stroke="#A63232" stroke-width="3.2" opacity="0.88"/>
-  <line x1="470" y1="115" x2="470" y2="201" stroke="#A63232" stroke-width="3"/>
-  <line x1="474" y1="206" x2="740" y2="206" stroke="#A63232" stroke-width="3"/>
+  <!-- Option A curve -->
+  <polyline points="96,227 466,74 756,74" fill="none" stroke="#1E63E9" stroke-width="2.8"/>
 
-  <!-- Endpoints at x=470 -->
-  <circle cx="470" cy="110" r="5.5" fill="#A63232"/>
-  <circle cx="470" cy="206" r="5.5" fill="#FFFFFF" stroke="#A63232" stroke-width="2.5"/>
+  <!-- Option B curve -->
+  <polyline points="96,227 244,166 756,166" fill="none" stroke="#0E8A98" stroke-width="2.4" stroke-dasharray="6 4"/>
 
-  <!-- Callouts -->
-  <rect x="484" y="132" width="286" height="58" rx="6" fill="#FDF2F2" stroke="#E5B4B4" stroke-width="1"/>
-  <text x="627" y="154" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#A63232">现行法悬崖：60 万 → 36 万</text>
-  <text x="627" y="176" text-anchor="middle" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12" fill="#7F1D1D">月薪多 1 元反亏 24 万（违法辞退双倍赔少 48 万）</text>
+  <!-- Current Law cliff -->
+  <polyline points="96,227 466,74" fill="none" stroke="#B92844" stroke-width="2.8" opacity="0.9"/>
+  <line x1="466" y1="79" x2="466" y2="161" stroke="#B92844" stroke-width="2.8"/>
+  <line x1="471" y1="166" x2="756" y2="166" stroke="#B92844" stroke-width="2.8"/>
 
-  <text x="548" y="98" font-family="system-ui, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">修法方案 A：取消 12 年耦合（稳定 60 万）</text>
-  <text x="515" y="232" font-family="system-ui, 'PingFang SC', sans-serif" font-size="12.5" font-weight="600" fill="#2D6A4F">修法方案 B：统一 36 万总额封顶（平稳封顶，无断崖）</text>
+  <!-- Discontinuity markers -->
+  <circle cx="466" cy="74" r="5" fill="#B92844"/>
+  <circle cx="466" cy="166" r="5" fill="#FFFFFF" stroke="#B92844" stroke-width="2.4"/>
+
+  <!-- Direct minimal numeric callout beside the cliff -->
+  <text x="484" y="116" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#B92844">-24 万元</text>
+  <text x="484" y="138" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13" fill="#5F6D8B">30,000 → 30,001 元</text>
 </svg>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中国法律体系全量形式化演进路线图 — 法衡 lean-cn-law</title>
+  <meta name="description" content="从三部民生法第一期试点扩展至《民法典》全编、公司法、破产法与刑法总则的长期规划。">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回法衡门户首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+  <line class="scale-axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <line class="scale-axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <g class="scale-beam">
+    <line class="beam-bar" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
+    <circle class="node-pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
+    <circle class="node-ousia" cx="29.5" cy="14.5" r="2.7"/>
+  </g>
+  <polygon class="fulcrum-diamond" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+</svg>
+        <span class="brand-wordmark">
+          <span class="brand-cn">法衡</span>
+          <span class="brand-en">lean-cn-law</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../reports/phase-1.html">专题报告</a>
+        <a href="findings.html">研究文档</a>
+        <a href="roadmap.html" aria-current="page">演进路线</a>
+        <a href="contributing.html">参与共建</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="文档目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">v0.1（第一期试点，已完成）：三部民生法领域闭环跑通</a></li>
+          <li><a href="#sec-2">v0.2：横向扩编与司法解释联动（近期规划）</a></li>
+          <li><a href="#sec-3">v0.3：全面对接 lexifina/china-law 与“立法 CI/CD”</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>中国法律体系全量形式化演进路线图</h1>
+        <p class="article-lead">从三部民生法第一期试点扩展至《民法典》全编、公司法、破产法与刑法总则的长期规划。</p>
+      </header>
+      <p><code>lean-cn-law</code> 的长期愿景是逐步建立<strong>覆盖中国完整法律体系</strong>（宪法、民法典各编、刑法、行政法、财税、劳动与商事法规及司法解释）的可机检、可推理、可测试修法补丁的形式化基础设施。全仓采用<strong>“先建全法典可核验骨架，再逐编精装修补语义与漏洞证明”</strong>的长期演进战略，逐步对齐并对接 <a href="https://github.com/lexifina/china-law" target="_blank" rel="noopener"><code>lexifina/china-law</code></a>（中国法律全史 Git 仓）与 <a href="https://github.com/lexifina/lean-us-law" target="_blank" rel="noopener"><code>lexifina/lean-us-law</code></a>。</p>
+<hr>
+<h2 id="sec-1">v0.1（第一期试点，已完成）：三部民生法领域闭环跑通</h2>
+<ul><li>已完成：<strong>双格式解析引擎</strong>：同时兼容 <code>LawRefBook/Laws</code>（单文件 Markdown）与 <code>lexifina/china-law</code>（逐条目录 <code>第001条.md</code>）。</li><li>已完成：<strong>内核层（<code>CnLaw/Kernel/</code>）</strong>：实现中国《立法法》规范位阶 <code>NormLevel</code>、Hart 开放纹理标记 <code>OpenTextureTag</code>、条文与 O(1) 引用核验 <code>Loc</code>/<code>Ref</code>、五类缺陷字典 <code>Fault</code> 与霍菲尔德规范账本 <code>Norm</code>。</li><li>已完成：<strong>全量骨架与内核证明（6 部文本、284 条、90 处体内交叉引用，另加 1 处跨编外部引用）</strong>：完成《劳动合同法》+《实施条例》、《个人所得税法》+《实施条例》、《民法典》继承编 +《继承编解释（一）》的条文连续性、上位法位阶一致性及交叉引用有效性的 <code>by decide</code> 内核证明。</li><li>已完成：<strong>三大精装语义引擎与修法补丁证明</strong>：<ul><li>《劳动合同法》：第 47 条双封顶悬崖（20 年工龄多赚 1 元反亏 24 万 / 2N 亏 48 万）、第 19 条 36 月试用期跳变、第 14 条续订分歧及第 40/47 条与《实施条例》第 20 条基数分裂，及双方案修法补丁单调性定理；</li><li>《个人所得税法》：综合所得速算与分段等价性及零断崖定理、年终奖单独计税六大悬崖及 12 倍扣除补丁定理、低薪“负税基陷阱”；</li><li>《民法典》继承编：正分母 <code>Frac</code> 任意家庭树遗产守恒定理、第 1121 条第 2 款同时死亡盲区、第 1142 条第 3 款同日多份遗嘱死锁、第 1124/1128 条制度不对称，及各自补丁定理。</li></ul></li><li>已完成：<strong>面向法学界与公众的白皮书、修法草案对照表与 CI 全自动校验</strong>。</li></ul>
+<hr>
+<h2 id="sec-2">v0.2：横向扩编与司法解释联动（近期规划）</h2>
+<ul><li>规划中：<strong>《中华人民共和国民法典》全 7 编（1,260 条）骨架接入</strong>：把现有仅覆盖继承编的民法典扩展至总则、物权（重点形式化担保物权清偿顺位竞合与超级优先权）、合同、人格权、婚姻家庭、侵权责任全编，消除类似“民法典第四十八条”的跨编外部引用。</li><li>规划中：<strong>新增强计算/强程序重点法律语义模块</strong>：<ul><li>《中华人民共和国公司法》（2023 修订）：股东会/董事会表决门槛、穿透股权计算、五年认缴出资期限与失权状态机；</li><li>《中华人民共和国企业破产法》：破产财产清偿顺位与重整计划分组表决“双过半”定理；</li><li>《中华人民共和国刑法》总则编：刑事责任年龄分层、追诉时效计算、数罪并罚（吸收/限制加重/并科）与从旧兼从轻溯及力定理。</li></ul></li><li>规划中：<strong>“法律规则 + SMT 求解器（Z3）”自动反例搜索工具</strong>：在 Lean 4 定理证明之外，引入 Z3 对新建法条自动搜索边界套利与非单调点。</li></ul>
+<hr>
+<h2 id="sec-3">v0.3：全面对接 <code>lexifina/china-law</code> 与“立法 CI/CD”</h2>
+<ul><li>规划中：<strong>直接消费 <code>lexifina/china-law</code> 的 <code>git</code> 历史</strong>：引入“Commit-per-Law”时间轴追溯，做到任意一条文缺陷都能通过 <code>git blame</code> 精确定位到最初引入该缺陷的历史修正案（实现类似美国《法典》的立法 <code>git bisect</code>）。</li><li>规划中：<strong>跨法系与司法解释冲突检测</strong>：对最高法历年司法解释、废止决定与现行法典执行全量交叉引用编译体检，填补 <code>lexifina/china-law</code> 中 <code>vulnerabilities/</code> 目录目前的空缺。</li><li>规划中：<strong>面向立法草案的“预编译体检工作流”</strong>：支持输入拟审议的法律修正案草案（Diff），自动生成影响力波及图、新增断崖检测报告与交叉引用失效清单，服务科学立法与精细化修法。</li></ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" type="button" title="点击切换题记">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="../reports/phase-1.html">第一期专题报告</a>
+        <a href="amendments.html">修法建议草案</a>
+        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

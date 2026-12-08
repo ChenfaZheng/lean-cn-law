@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参与共建与线索提交指南 — 法衡 lean-cn-law</title>
+  <meta name="description" content="向 lean-cn-law 提交法条漏洞线索、法学复核意见或借助 AI 助手参与补充的说明。">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回法衡门户首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+  <line class="scale-axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <line class="scale-axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <g class="scale-beam">
+    <line class="beam-bar" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
+    <circle class="node-pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
+    <circle class="node-ousia" cx="29.5" cy="14.5" r="2.7"/>
+  </g>
+  <polygon class="fulcrum-diamond" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+</svg>
+        <span class="brand-wordmark">
+          <span class="brand-cn">法衡</span>
+          <span class="brand-en">lean-cn-law</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../reports/phase-1.html">专题报告</a>
+        <a href="findings.html">研究文档</a>
+        <a href="roadmap.html">演进路线</a>
+        <a href="contributing.html" aria-current="page">参与共建</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="文档目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">方式一：通过网页提交线索与意见</a></li>
+          <li><a href="#sec-2">方式二：借助 AI 助手参与补充</a></li>
+          <li><a href="#sec-3">方式三：仓库规范与验证说明</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>参与共建与线索提交指南</h1>
+        <p class="article-lead">向 lean-cn-law 提交法条漏洞线索、法学复核意见或借助 AI 助手参与补充的说明。</p>
+      </header>
+      <p>欢迎法学研究者、立法工作者、法官、律师、财税与人力从业者，以及关注公共法学的读者共同参与 <code>lean-cn-law</code> 的建设。</p>
+<hr>
+<h2 id="sec-1">方式一：通过网页提交线索与意见</h2>
+<ol><li><strong>提交疑似法律逻辑漏洞或算例冲突线索</strong><ul><li>直接打开 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md" target="_blank" rel="noopener">法律漏洞 / 冲突线索模板</a> 提交一条反馈；</li><li>只需用自然语言写清：<strong>相关法条原文 + 触发场景（具体工资金额、工龄或亲属关系）+ 实务影响 + 您的修改建议</strong>；</li><li>如果事例来源于真实案件，请务必做好姓名、公司名、案号等个人隐私与涉密信息脱敏。</li></ul></li><li><strong>对现有结论做“法条忠实性”对抗复核</strong><ul><li>审阅 <a href="findings.html"><code>docs/findings-for-public.md</code></a> 与 <a href="amendments.html"><code>docs/amendment-proposals.md</code></a>；</li><li>使用 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md" target="_blank" rel="noopener">法条核对与法学复核模板</a> 指出：哪些情形已被最新司法解释解决、哪些属于立法有意留白、以及修法草案是否符合我国立法技术规范。</li></ul></li><li><strong>提名下一批需要“数学体检”的中国法律法规</strong><ul><li>使用 <a href="https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md" target="_blank" rel="noopener">新增法规建议模板</a>，推荐社会关注度高或计算/顺位复杂的法规（如《公司法》《企业破产法》《社会保险法》《刑法》总则等）。</li></ul></li></ol>
+<hr>
+<h2 id="sec-2">方式二：借助 AI 助手参与补充</h2>
+<p>将下方括号内的内容换成您的想法，直接发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek Harness、Claude Code 等）即可：</p>
+<pre><code>请帮我向开源项目 https://github.com/YinkaiYu/lean-cn-law 贡献以下内容：【填写想补充的法律法规、漏洞线索或修改意见】。请先拉取仓库并阅读其中的 AGENTS.md，按规范完成修改、核验并帮我提交贡献（PR）。</code></pre>
+<hr>
+<h2 id="sec-3">方式三：仓库规范与验证说明</h2>
+<p>仓库目录结构、法定文本校对准则、形式化核验规范与自动化检查流程统一维护在 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a> 与 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/.github/PULL_REQUEST_TEMPLATE.md" target="_blank" rel="noopener"><code>.github/PULL_REQUEST_TEMPLATE.md</code></a> 中，供维护者与 AI 协作工具查阅。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" type="button" title="点击切换题记">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="../reports/phase-1.html">第一期专题报告</a>
+        <a href="amendments.html">修法建议草案</a>
+        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

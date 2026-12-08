@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/build_site.py"
+      - "docs/**"
+      - "CONTRIBUTING.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,12 +30,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Verify generated online doc pages are synced
+        run: python3 scripts/build_site.py --check
+
       - name: Stage GitHub Pages site
         run: |
-          mkdir -p _site/figures
+          mkdir -p _site
+          cp -R site/. _site/
           touch _site/.nojekyll
-          cp site/index.html _site/index.html
-          cp site/figures/*.svg _site/figures/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法条与形式化声明映射索引 — 法衡 lean-cn-law</title>
+  <meta name="description" content="中国现行法律条款项与 Lean 4 骨架模块、语义函数及核心证明定理的双向检索索引。">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回法衡门户首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+  <line class="scale-axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <line class="scale-axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <g class="scale-beam">
+    <line class="beam-bar" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
+    <circle class="node-pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
+    <circle class="node-ousia" cx="29.5" cy="14.5" r="2.7"/>
+  </g>
+  <polygon class="fulcrum-diamond" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+</svg>
+        <span class="brand-wordmark">
+          <span class="brand-cn">法衡</span>
+          <span class="brand-en">lean-cn-law</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../reports/phase-1.html">专题报告</a>
+        <a href="findings.html" aria-current="page">研究文档</a>
+        <a href="roadmap.html">演进路线</a>
+        <a href="contributing.html">参与共建</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="文档目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">一、全量骨架层（自动抽取与内核校验）</a></li>
+          <li><a href="#sec-2">二、《劳动合同法》及《实施条例》语义映射（CnLaw/Semantics/LaborContract.lean）</a></li>
+          <li><a href="#sec-3">三、《个人所得税法》及年终奖政策映射（CnLaw/Semantics/IncomeTax.lean）</a></li>
+          <li><a href="#sec-4">四、《民法典》第六编（继承）及司法解释（一）映射（CnLaw/Semantics/Succession.lean）</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>法条与形式化声明映射索引</h1>
+        <p class="article-lead">中国现行法律条款项与 Lean 4 骨架模块、语义函数及核心证明定理的双向检索索引。</p>
+      </header>
+      <p>本索引提供中国现行法律条文（<code>corpus/*.md</code>）与仓库内 Lean 4 模块、结构化数据、可执行函数及证明定理的双向检索，方便法学审阅者核对“哪一条法条对应哪一段代码与定理”。</p>
+<hr>
+<h2 id="sec-1">一、全量骨架层（自动抽取与内核校验）</h2>
+<div class="table-scroll"><table><thead><tr><th>官方文本文件</th><th><code>lexifina/china-law</code> 对应路径</th><th>Lean 4 骨架模块</th><th class="num">条文数</th><th class="num">款数</th><th>编号连续性定理</th></tr></thead><tbody><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/labor_contract_law.md" target="_blank" rel="noopener"><code>corpus/labor_contract_law.md</code></a></td><td><code>法律/劳动合同法</code></td><td><code>CnLaw.Generated.LaborContractLaw</code></td><td class="num">98</td><td class="num">152</td><td><code>labor_contract_law_numbering_ok</code></td></tr><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/labor_contract_law_impl.md" target="_blank" rel="noopener"><code>corpus/labor_contract_law_impl.md</code></a></td><td><code>行政法规/中华人民共和国劳动合同法实施条例</code></td><td><code>CnLaw.Generated.LaborContractLawImpl</code></td><td class="num">38</td><td class="num">40</td><td><code>labor_contract_law_impl_numbering_ok</code></td></tr><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/income_tax_law.md" target="_blank" rel="noopener"><code>corpus/income_tax_law.md</code></a></td><td><code>法律/个人所得税法</code></td><td><code>CnLaw.Generated.IncomeTaxLaw</code></td><td class="num">22</td><td class="num">43</td><td><code>income_tax_law_numbering_ok</code></td></tr><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/income_tax_impl.md" target="_blank" rel="noopener"><code>corpus/income_tax_impl.md</code></a></td><td><code>行政法规/中华人民共和国个人所得税法实施条例</code></td><td><code>CnLaw.Generated.IncomeTaxImpl</code></td><td class="num">36</td><td class="num">52</td><td><code>income_tax_impl_numbering_ok</code></td></tr><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/civil_code_succession.md" target="_blank" rel="noopener"><code>corpus/civil_code_succession.md</code></a></td><td><code>法律/民法典</code>（第1119–1163条）</td><td><code>CnLaw.Generated.CivilCodeSuccession</code></td><td class="num">45</td><td class="num">71</td><td><code>civil_code_succession_numbering_ok</code></td></tr><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/civil_code_succession_interp1.md" target="_blank" rel="noopener"><code>corpus/civil_code_succession_interp1.md</code></a></td><td><code>司法解释/最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）</code></td><td><code>CnLaw.Generated.CivilCodeSuccessionInterp1</code></td><td class="num">45</td><td class="num">52</td><td><code>civil_code_succession_interp1_numbering_ok</code></td></tr></tbody></table></div>
+<p>跨文本结构证明位于 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Generated/SkeletonProofs.lean" target="_blank" rel="noopener"><code>CnLaw/Generated/SkeletonProofs.lean</code></a>：</p>
+<ul><li><code>all_resolved_refs_sound</code>（证明全部 90 处体内唯一去重交叉引用目标真实存在且现行有效）</li><li><code>labor_hierarchy_ok</code>、<code>tax_hierarchy_ok</code>、<code>succession_hierarchy_ok</code>（证明上下位法效力位阶一致）</li></ul>
+<hr>
+<h2 id="sec-2">二、《劳动合同法》及《实施条例》语义映射（<code>CnLaw/Semantics/LaborContract.lean</code>）</h2>
+<div class="table-scroll"><table><thead><tr><th>法定条款项</th><th>规范主题</th><th>Lean 4 建模符号</th><th>核心证明定理</th></tr></thead><tbody><tr><td>《劳动合同法》第12条、第19条第1/3款、第70条</td><td>合同类型与最长试用期上限（1/2/6个月、非全日制与任务型0个月）</td><td><code>ContractKind</code>, <code>maxProbationMonths</code></td><td><code>probation_cliff_at_36_months</code></td></tr><tr><td>《劳动合同法》第20条 + 《实施条例》第15条</td><td>试用期工资底线（80%与当地最低工资）</td><td><code>minProbationWageFen</code></td><td>—</td></tr><tr><td>《劳动合同法》第14条第2款第(三)项 + 第44条第(一)项</td><td>连续两次固定期限合同续订无固定期限的北京/上海口径分歧</td><td><code>Art14SecondTermInterpretation</code>, <code>mustSignOpenEnded</code></td><td><code>art14_interpretation_divergence</code></td></tr><tr><td>《劳动合同法》第47条第1款、第2款</td><td>经济补偿计算（半月折算、3倍社平与12年双封顶）</td><td><code>Tenure</code>, <code>countedHalfMonths</code>, <code>severanceFen</code></td><td><code>severance_monotone_when_tenure_le_12y</code>, <code>severance_non_monotone_cliff</code>, <code>severance_cliff_concrete_20y</code></td></tr><tr><td>《劳动合同法》第47条第2款（修法草案补丁）</td><td>方案 A（解除12年耦合）与方案 B（统一36倍社平总额上限）</td><td><code>severancePatchedFen</code>, <code>severancePatchedTotalCapFen</code></td><td><code>severance_patched_monotone_wage</code>, <code>severance_patched_monotone_tenure</code>, <code>severance_total_cap_monotone_wage</code>, <code>severance_total_cap_monotone_tenure</code></td></tr><tr><td>《劳动合同法》第87条 + 《实施条例》第25条</td><td>违法解除/终止赔偿金（2N）</td><td><code>unlawfulTerminationDamagesFen</code></td><td><code>unlawful_damages_eq_two_times_severance</code></td></tr><tr><td>《劳动合同法》第40条、第47条第3款 + 《实施条例》第20条</td><td>代通知金（上月工资）vs 经济补偿（12个月均薪）口径对比及统一补丁</td><td><code>noticePayFen</code>, <code>avg12MonthWageFen</code>, <code>noticePayPatchedFen</code></td><td><code>notice_pay_base_divergence</code>, <code>notice_pay_patched_eq_severance_base</code></td></tr><tr><td>《劳动合同法》第82条第1款 + 《实施条例》第6条、第7条</td><td>未签书面合同双倍工资差额月数上限（11个月）</td><td><code>doubleWagePenaltyMonths</code></td><td><code>double_wage_max_11_months</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-3">三、《个人所得税法》及年终奖政策映射（<code>CnLaw/Semantics/IncomeTax.lean</code>）</h2>
+<div class="table-scroll"><table><thead><tr><th>法定条款项</th><th>规范主题</th><th>Lean 4 建模符号</th><th>核心证明定理</th></tr></thead><tbody><tr><td>《个人所得税法》第2条第1款第1–4项、第6条第2款</td><td>综合所得（工资100%、劳务80%、特许权80%、稿酬56%）</td><td><code>ComprehensiveGross</code>, <code>comprehensiveIncomeAmountFen</code></td><td>—</td></tr><tr><td>《暂行办法》（国发〔2023〕13号提高标准后）第20条</td><td>七项专项附加扣除与房贷/房租互斥</td><td><code>SpecialAdditionalDeductions</code>, <code>specialAdditionalTotalFen</code></td><td>—</td></tr><tr><td>《个人所得税法》第3条第(一)项、第6条第1款第(一)项及税率表一</td><td>7级超额累进速算扣除法 vs 逐级分段累加法</td><td><code>comprehensiveTaxQuickFen</code>, <code>comprehensiveTaxBracketSumFen</code>, <code>comprehensiveNetFen</code></td><td><code>comprehensive_quick_eq_bracket_sum</code>, <code>comprehensive_net_monotone</code>, <code>comprehensive_net_strictly_monotone_yuan</code></td></tr><tr><td>财税〔2018〕164号 &amp; 财政部 税务总局公告2023年第30号</td><td>年终奖单独计税公式与6大跳档悬崖</td><td><code>bonusSeparateTaxFen</code>, <code>bonusSeparateNetFen</code></td><td><code>bonus_cliff_36k</code> .. <code>bonus_cliff_960k</code>, <code>bonus_all_six_cliffs</code></td></tr><tr><td>年终奖政策衔接修法草案</td><td>将月速算扣除数修正为 <code>12 × 月速算扣除数</code></td><td><code>bonusPatchedTaxFen</code>, <code>bonusPatchedNetFen</code></td><td><code>bonus_patched_monotone</code>, <code>bonus_patched_strictly_monotone_yuan</code></td></tr><tr><td>《个人所得税法》第6条第1款第(一)项 vs 2023年第30号公告第2条</td><td>低薪“负税基陷阱”与自动择优</td><td><code>totalTaxSeparateFen</code>, <code>totalTaxCombinedFen</code>, <code>optimalBonusChoice</code></td><td><code>optimalBonusChoice_spec</code>, <code>combined_zero_when_total_le_deduction</code>, <code>separate_tax_negative_base_trap</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-4">四、《民法典》第六编（继承）及司法解释（一）映射（<code>CnLaw/Semantics/Succession.lean</code>）</h2>
+<div class="table-scroll"><table><thead><tr><th>法定条款项</th><th>规范主题</th><th>Lean 4 建模符号</th><th>核心证明定理</th></tr></thead><tbody><tr><td>《民法典》第1123条</td><td>遗赠扶养协议 &gt; 遗嘱/遗赠 &gt; 法定继承</td><td><code>SuccessionMode</code>, <code>resolveSuccessionMode</code></td><td><code>mode_priority_agreement</code></td></tr><tr><td>《民法典》第1125条第1–2款</td><td>继承权绝对丧失（1-2项）与宽恕恢复（3-5项）</td><td><code>DisqualifyReason</code>, <code>retainsRight</code></td><td><code>absolute_cannot_be_forgiven</code>, <code>relative_forgiven_restores</code></td></tr><tr><td>《民法典》第1127、1128、1129、1130(1)、1155、1160条</td><td>法定继承均等基准全量分配（直系无限代位、旁系1代代位、丧偶儿媳/女婿、胎儿保留份、收归国有/集体；不含酌情增减分产）</td><td><code>LinealDescendant</code>, <code>SiblingBranch</code>, <code>FamilyCase</code>, <code>statutoryDistribute</code></td><td><code>statutory_shares_conserved</code>, <code>second_order_zero_when_first_order_present</code>, <code>subrogation_branch_sum_eq_share</code>, <code>subrogation_per_stirpes_conserved</code></td></tr><tr><td>《民法典》第1121条第2款（及补丁草案）</td><td>同一事件死亡先后推定漏洞（均无其他继承人死锁 + 非传递性）</td><td><code>diesBeforeLiteral</code>, <code>mutuallyEligible</code>, <code>resolveDeathOrderPatched</code></td><td><code>art1121_both_no_other_heirs_contradiction</code>, <code>art1121_kinship_not_transitive</code>, <code>art1121_patched_asymmetric</code></td></tr><tr><td>《民法典》第1134–1137条、第1142条第3款（及补丁）</td><td>遗嘱日期仅到“年、月、日”导致同日多份抵触遗嘱无唯一最大值</td><td><code>FormalWill</code>, <code>dateLater</code>, <code>resolveConflictingWillsPatched</code></td><td><code>art1142_same_day_wills_no_unique_latest</code>, <code>art1142_patched_strict_later_wins</code>, <code>art1142_patched_same_day_conflict_symmetric</code></td></tr><tr><td>《民法典》第1124条第1款 vs 第2款</td><td>沉默期限与推定相反：遗产处理前未书面放弃视为接受 vs 知悉后60日未表示视为放弃</td><td><code>silenceOutcomeAfterDeadline</code></td><td><code>art1124_silence_asymmetry</code></td></tr><tr><td>《民法典》第1128条第1款 vs 第2款</td><td>直系代位无限深度 vs 旁系代位截断于第1代</td><td><code>canSubrogateAtDepth</code></td><td><code>art1128_subrogation_depth_asymmetry</code></td></tr></tbody></table></div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" type="button" title="点击切换题记">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="../reports/phase-1.html">第一期专题报告</a>
+        <a href="amendments.html">修法建议草案</a>
+        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

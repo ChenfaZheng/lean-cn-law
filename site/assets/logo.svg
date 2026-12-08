@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="法衡 lean-cn-law 徽标">
+  <style>
+    .axis { stroke: #14234B; }
+    .beam { stroke: #1E63E9; }
+    .pneuma { fill: #F5F8FD; stroke: #1E63E9; }
+    .ousia { fill: #1E63E9; }
+    .fulcrum { fill: #C89B3C; }
+    @media (prefers-color-scheme: dark) {
+      .axis { stroke: #E8F0FF; }
+      .beam { stroke: #5BA8FF; }
+      .pneuma { fill: #0D1117; stroke: #5BA8FF; }
+      .ousia { fill: #5BA8FF; }
+      .fulcrum { fill: #E8BE5A; }
+    }
+  </style>
+  <line class="axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <line class="axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <line class="beam" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
+  <circle class="pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
+  <circle class="ousia" cx="29.5" cy="14.5" r="2.7"/>
+  <polygon class="fulcrum" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+</svg>

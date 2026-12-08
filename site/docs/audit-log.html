@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>独立交叉核验与收敛记录 — 法衡 lean-cn-law</title>
+  <meta name="description" content="围绕法条原文忠实度、数学工程严谨性与立法技术规范开展的四轮独立交叉核验记录。">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回法衡门户首页">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+  <line class="scale-axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <line class="scale-axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
+  <g class="scale-beam">
+    <line class="beam-bar" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
+    <circle class="node-pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
+    <circle class="node-ousia" cx="29.5" cy="14.5" r="2.7"/>
+  </g>
+  <polygon class="fulcrum-diamond" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+</svg>
+        <span class="brand-wordmark">
+          <span class="brand-cn">法衡</span>
+          <span class="brand-en">lean-cn-law</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a href="../index.html">门户</a>
+        <a href="../reports/phase-1.html">专题报告</a>
+        <a href="findings.html" aria-current="page">研究文档</a>
+        <a href="roadmap.html">演进路线</a>
+        <a href="contributing.html">参与共建</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="文档目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">第一轮独立对抗性审计（Round 1：2 路并行）</a></li>
+          <li><a href="#sec-2">第二轮独立多视角审计（Round 2：3 路全新并行）</a></li>
+          <li><a href="#sec-3">第三轮独立收敛复审与第四轮确认（Round 3 -&gt; Round 4）</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>独立交叉核验与收敛记录</h1>
+        <p class="article-lead">围绕法条原文忠实度、数学工程严谨性与立法技术规范开展的四轮独立交叉核验记录。</p>
+      </header>
+      <p>为保障法条忠实度、Lean 4 形式化与工程严谨性以及立法技术规范与公众可读性，项目在公开发布前围绕这三个独立维度完成了四轮交叉核验与闭环整改，记录如下。</p>
+<hr>
+<h2 id="sec-1">第一轮独立对抗性审计（Round 1：2 路并行）</h2>
+<ul><li><strong>法律忠实度审计员</strong> + <strong>形式化与工程严谨性审计员</strong> 交叉审查全仓源码、语料原文、导出表与文档，共检出并全部修复以下核心问题（见 Commit <code>a20853c</code>）：<ol><li><strong>年终奖最高倒挂额校验偏差</strong>：修复 <code>scripts/build_skeleton.py</code> 中遗留的 <code>85,249.45</code> 元表述，与 Lean 4 定理 <code>bonus_cliff_960k</code> 严格证明的 <strong><code>87,999.45</code> 元</strong>（<code>631,160.00 - 543,160.55</code>）完全统一。</li><li><strong>公告原文摘录规范化</strong>：将 <code>tax-bonus-six-cliffs</code> 的 <code>words</code> 字段由拼合句改写为《财政部 税务总局公告2023年第30号》第一条与第三条逐字摘录（以<code>……</code>分隔），并将 <code>provision_id</code> 设为 <code>/cn/norm/mof_sta_2023_30/art1</code>。</li><li><strong>个税实施条例第 6 条解析精度</strong>：修复 <code>ITEM_RE</code> 将经营所得下的三级“目”（<code>1．</code>–<code>4．</code>）误切为独立段落的缺陷，全仓款数由 <code>414</code> 修正为精确的 <strong><code>410</code> 款</strong>（<code>income_tax_impl</code> <code>56 -&gt; 52</code>），并去重 <code>SkeletonProofs</code> 交叉引用（<code>94 -&gt; 90</code> 处体内唯一有效引用）。</li><li><strong>《民法典》继承编边界修正</strong>：修正 <code>Succession.lean</code> 中 <code>LinealDescendant</code> 误称“丧失/放弃继承权”可代位的注释（回归第 1128 条“先于被继承人死亡”及《继承编解释（一）》第 14、17 条），改名并修正第 1124 条 <code>silenceOutcomeAfterDeadline</code> 对“遗产处理前”与“知悉后 60 日内”的区分，强化代位分配 <code>1/3</code> 与 <code>1/6 + 1/6</code> 定理 <code>subrogation_per_stirpes_conserved</code> 及全称推论 <code>subrogation_branch_sum_eq_share</code>。</li><li><strong>个人所得税与工程完备性强化</strong>：新增 <code>optimalBonusChoice_spec</code>、<code>combined_zero_when_total_le_deduction</code>、<code>notice_pay_patched_eq_severance_base</code>；将全部 <strong>89</strong> 个公开定理纳入 <code>CnLaw/AxiomAudit.lean</code>；在 <code>scripts/verify.py</code> 增加 SHA-256 语料核验与声明覆盖检查；拆分 <code>NOTICE</code> 保持 <code>LICENSE</code> 为纯 Apache-2.0，并新增 <code>.gitattributes</code> 统一 <code>eol=lf</code>。</li></ol></li></ul>
+<hr>
+<h2 id="sec-2">第二轮独立多视角审计（Round 2：3 路全新并行）</h2>
+<p>在第一轮整改后，另启三名互不共享上下文的独立审计员（<strong>法律忠实度</strong>、<strong>形式化与工程严谨性</strong>、<strong>立法技术与公众可读性</strong>）对 Commit <code>a20853c</code> 展开全面复核，重点检出并全部解决以下深层问题：</p>
+<ol><li><strong>立法技术与体系协调深层审查（5 项核心修正）</strong>：<ul><li><strong>《民法典》第 1142 条第 3 款同日遗嘱建议</strong>：删除原草案中“经公证或者有客观时间记载的遗嘱优先”，彻底杜绝在同日遗嘱场景变相复活《民法典》已废除的公证遗嘱优先权；补齐“合法有效”前置要件、同日无法查明时序依第 1154 条转按法定继承、且不复活此前已合法撤回遗嘱之规则。</li><li><strong>《民法典》第 1121 条第 2 款修法草案</strong>：将二元表述“一方……而另一方……”修正为可覆盖三人及以上遇难的多元表述“其中部分人没有其他继承人、部分人有其他继承人的……”，严格区分<strong>全国人大常委会修法草案</strong>与<strong>最高法司法解释应用规则</strong>（严守《立法法》权限），并客观并列对比“均无其他继承人”时采“推定同时死亡”或“按辈份推定”两派学理方案。</li><li><strong>《民法典》第 1124 条第 2 款建议</strong>：严格恪守《民法典》总则编第 199 条“除斥期间不适用中止、中断和延长”之刚性规范，将司法解释建议重构为“遗产管理人第 1147 条书面告知义务 + 受遗赠人实际知悉时间举证分配 + 第 1148 条恶意隐瞒赔偿责任”。</li><li><strong>《劳动合同法》及《实施条例》多方案对比</strong>：删除原第 47 条第 2 款自相矛盾的括注备选，改为形式化均已严格证明单调性的<strong>方案 A（解除 12 年限制）</strong>与<strong>方案 B（保留 36 倍社平统一总额封顶 <code>severancePatchedTotalCapFen</code>）</strong>并列；依《立法技术规范（试行）》修正第 14 条第 2 款第（三）项删除式草案并援引《实施条例》第 11 条；《实施条例》第 20 条建议直接引致本法第 47 条第 3 款与《实施条例》第 27 条并兼顾第 40 条第（一）项病假医疗期特殊场景。</li><li><strong>年终奖优惠政策与汇算清缴</strong>：依《立法技术规范（试行）》将算式剥离至附表，保留“每年只允许采用一次”限制，客观对比 2027 年底到期后“并入综合所得”（量能课税与横向公平）与“改采年度速算扣除数”（额外减税财政权衡）两路径；将汇算清缴“默认预填并提示纳税人确认”（不越权自动覆盖）规范归位至税务总局部门规章并标注第 6 条第 3 款公益捐赠限额与第 7 条境外抵免边界。</li></ul></li><li><strong>法律忠实度细节校准</strong>：<ul><li>修正单款条文误标（<code>《个人所得税法》第三条第（一）项</code>不含<code>第一款</code>）、修正 <code>LaborContract.lean</code> 将第 40 条无过失性辞退误注为“过错”的表述（改名 <code>noArt39Or40Exclusion</code>）、修正第 1125 条第（三）项“遗弃被继承人，或者虐待被继承人情节严重”范围、补充 <code>Succession.lean</code> 第 1130 条第 1 款均等分配基准边界，对齐 <code>README.md</code> 与 <code>findings-for-public.md</code> 的 11 项问题逐一编号及 <code>ROADMAP.md</code> 中 <code>90</code> 处引用数。</li></ul></li><li><strong>形式化与工程管线加固</strong>：<ul><li>修复 <code>scripts/parsers.py</code> <code>extract_refs_for_corpus</code> 在检测跨编民法典外部引用时误查 <code>art_map</code>（应查 <code>target_map</code>）的潜在漏洞；加固 <code>SUBITEM_RE</code> 避免误匹配 <code>1.5</code> 等小数并扩展《》、连缀多款、<code>至</code> 区间与 <code>前条第X款</code>识别；让 <code>build_skeleton.py</code> 按解析原序保留潜在重号条文供 Lean 校验并修复 <code>mechanical_faults</code> 声明名；在 <code>scripts/verify.py</code> 实现 <code>{propext, Classical.choice, Quot.sound}</code> 公理严格白名单解析；为 CI 增加 <code>~/.elan</code> 缓存，并为公开白皮书、修法草案与 Issue 模板补充适用边界、免责声明与案例脱敏提示。</li></ul></li></ol>
+<hr>
+<h2 id="sec-3">第三轮独立收敛复审与第四轮确认（Round 3 -&gt; Round 4）</h2>
+<ol><li><strong>第三轮 3 路全新独立复审结果</strong>：<ul><li><strong>R3 形式化与工程复核员</strong>：检视全部 91 个公开定理、Python 解析/校验管线、跨文档链接与 CI，判定 <strong><code>CONVERGED</code></strong>（0 CRITICAL / 0 MAJOR / 0 实质性 MINOR）。</li><li><strong>R3 法律忠实度复核员</strong>与<strong>R3 立法与公众可读性复核员</strong>：均精准捕捉到 <code>CnLaw/Semantics/Succession.lean:791</code> 遗留的一句“公证优先”旧注释与第 1142 条废除公证遗嘱优先权及第 2 轮文档不符，并提出 5 项文字/公式边界微调（《劳动合同法》第 47 条第 2 款方案 B 适用门槛公式 <code>w &gt; (36/N)A</code>、<code>经济补偿</code> 术语及第 14 条第(三)项末尾“的”字并列、第 1129 条单向性说明、第 1121 条“各相互有继承关系的组”措辞、第 1148 条损害赔偿条款定位及“自实际知悉之日起计算”规范表述）。</li></ul></li><li><strong>第三轮闭环整改与第四轮定向收敛确认</strong>：<ul><li>上述 6 处问题均已逐一修改（Commit <code>9166af7</code>）并重新通过 <code>python -u scripts/verify.py</code>（91 个公开定理全量公理允许名单检验零错误）。</li><li>随后针对第三轮未立即收敛的两路视角启动第四轮全新只读独立复审：<strong>R4 法律忠实度确认员</strong>与 <strong>R4 立法与公众可读性确认员</strong>均正式出具 <strong><code>CONVERGED</code></strong> 结论（0 CRITICAL / 0 MAJOR / 0 实质 MINOR），连同第三轮已收敛的 <strong>R3 形式化与工程复核员</strong>，三方独立视角在 Commit <code>9166af7</code> 上达成一致收敛。</li></ul></li></ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" type="button" title="点击切换题记">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a>
+        <a href="../reports/phase-1.html">第一期专题报告</a>
+        <a href="amendments.html">修法建议草案</a>
+        <a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
