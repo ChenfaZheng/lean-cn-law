@@ -1,10 +1,10 @@
 # 演进路线图（Roadmap）
 
-`lean-cn-law` 采用**“先建全法典可核验骨架，再逐编精装修补语义与漏洞证明”**的长期演进战略，逐步对齐并对接 [`lexifina/china-law`](https://github.com/lexifina/china-law)（中国法律全史 Git 仓）与 [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)。
+`lean-cn-law` 的长期愿景是逐步建立**覆盖中国完整法律体系**（宪法、民法典各编、刑法、行政法、财税、劳动与商事法规及司法解释）的可机检、可推理、可测试修法补丁的形式化基础设施。全仓采用**“先建全法典可核验骨架，再逐编精装修补语义与漏洞证明”**的长期演进战略，逐步对齐并对接 [`lexifina/china-law`](https://github.com/lexifina/china-law)（中国法律全史 Git 仓）与 [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)。
 
 ---
 
-## v0.1（当前版本）：三部试点法规闭环跑通
+## v0.1（第一期试点 · 已完成）：三部民生法领域闭环跑通
 
 - [x] **双格式解析引擎**：同时兼容 `LawRefBook/Laws`（单文件 Markdown）与 `lexifina/china-law`（逐条目录 `第001条.md`）。
 - [x] **内核层（`CnLaw/Kernel/`）**：实现中国《立法法》规范位阶 `NormLevel`、Hart 开放纹理标记 `OpenTextureTag`、条文与 O(1) 引用核验 `Loc`/`Ref`、五类缺陷字典 `Fault` 与霍菲尔德规范账本 `Norm`。

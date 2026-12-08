@@ -1,5 +1,5 @@
 ---
-name: 法律漏洞 / 冲突线索反馈（无需代码）
+name: 法律漏洞 / 冲突线索反馈
 about: 提交你在实务或法条研读中发现的算术断点、逻辑漏洞、空白或口径分裂
 title: "[漏洞线索] 《法律名称》第X条："
 labels: legal-finding, needs-triage

@@ -1,6 +1,6 @@
 # AGENTS.md — AI Agent 协作与仓库维护指南
 
-本仓库 **`lean-cn-law`** 以**中国现行法律的实用缺陷发现、修法建议验证与立法质量提升**为最高目标，Lean 4 形式化核验是支撑该目标的确定性逻辑引擎。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
+本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（当前已完成 **v0.1 第一期试点**：《劳动合同法》《个人所得税法》《民法典》继承编及配套行政法规、司法解释共 6 部文本、284 条）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
 
 ---
 
@@ -34,14 +34,15 @@ lean-cn-law/
 │   └── verify.py           # 一键全量校验脚本
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
-├── docs/                   # 面向公众、法学界与立法的白皮书、修法草案对照表、审计日志、架构与路线图
+├── docs/                   # 面向公众与法学界的白皮书、修法草案对照表、审计日志、架构与路线图
+├── site/                   # 面向广泛公众与非技术读者的图文在线技术报告（GitHub Pages: index.html + figures/*.svg）
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
 ├── .gitattributes          # 统一 LF 换行（防止 Windows CRLF 破坏 --check 与 lean-toolchain）
 ├── lakefile.toml           # Lake 构建清单（纯 Lean 4，无外部包依赖）
 ├── lake-manifest.json      # 锁定零外部包依赖清单
-└── .github/                # CI 工作流与双轨 Issue/PR 模板
+└── .github/                # CI 验证工作流、Pages 部署工作流（pages.yml）与双轨 Issue/PR 模板
 ```
 
 **严禁手改文件**：`CnLaw/Generated/*.lean`、`reports/skeleton_audit.json`、`results/*`。
@@ -77,4 +78,4 @@ python scripts/verify.py
 2. **生成骨架**：在 `scripts/build_skeleton.py` 的 `MODULE_NAMES` 添加映射并运行 `python scripts/build_skeleton.py`，自动完成条号连续性、括号配对、开放纹理统计及交叉引用证明。
 3. **语义精装（如适用）**：在 `CnLaw/Semantics/<LawName>.lean` 中编写可计算模型、性质定理、发现的漏洞定理以及**经证明消除漏洞的修法草案补丁定理**；用“分（1元=100分）”或自包含 `Frac` 保证 `omega` / `decide` 精确无舍入误差。
 4. **注册报表与入口**：将该模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若发现了可证明的漏洞，将其加入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 后重跑生成器。
-5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md` 与 `docs/legal-mapping.md`，最后运行 `python scripts/verify.py`。
+5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `site/index.html`（面向大众的在线图文报告；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，勿填入调试命令），最后运行 `python scripts/verify.py`。

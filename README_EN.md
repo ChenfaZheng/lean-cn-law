@@ -1,51 +1,48 @@
-# lean-cn-law: Practical Verification, Loophole Discovery & Legislative Patching for PRC Law in Lean 4
+# lean-cn-law: Finding Loopholes & Testing Amendments in PRC Law with Formal Math
 
-[**简体中文**](README.md) · [**Public Findings Whitepaper (ZH)**](docs/findings-for-public.md) · [**Legislative Amendment Proposals (ZH)**](docs/amendment-proposals.md) · [**Legal Mapping**](docs/legal-mapping.md) · [**Multi-Round Audit Log**](docs/audit-log.md) · [**Architecture**](docs/architecture.md)
+[**Illustrated Online Report (ZH)**](https://www.yykspace.com/lean-cn-law) · [**简体中文**](README.md) · [**Public Findings Whitepaper (ZH)**](docs/findings-for-public.md) · [**Legislative Amendment Proposals (ZH)**](docs/amendment-proposals.md) · [**Legal Mapping**](docs/legal-mapping.md) · [**Multi-Round Audit Log**](docs/audit-log.md)
 
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
-> **Core Mission**: Formal verification is the engine, not the end goal. **Discovering statutory loopholes, testing legislative amendments, and supporting clearer lawmaking and compliance** is the primary objective.
+`lean-cn-law` is a long-term open initiative to build machine-verified logical and mathematical models across the PRC legal system—spanning statutes, administrative regulations, and judicial interpretations—to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-`lean-cn-law` brings `lexifina/lean-us-law`-grade formal structural verification and deep executable semantics to the laws of the People's Republic of China using pure **Lean 4.36.0** (zero external dependencies, zero `sorry`, zero custom axioms).
-
----
-
-## Scope in v0.1
-
-Across 6 authoritative statutory and interpretive texts (**284 articles, 410 paragraphs, 199 items**), the kernel-verified skeleton + semantic engines establish:
-
-1. **Structural & Citation Integrity (`CnLaw/Generated/SkeletonProofs.lean`)**:
-   - Contiguous article numbering and uniqueness across all 6 texts;
-   - Kernel-checked validity (`all_resolved_refs_sound`) of all **90** unique in-corpus internal and cross-statute citations (plus explicit separation of 1 out-of-scope reference to Civil Code Art. 48);
-   - Strict normative hierarchy consistency under the PRC Legislation Law (`NormLevel.outranks`);
-   - Automated flagging of Hartian **open-texture** discretion in **85 / 284 (29.9%)** articles (`OpenTextureTag`) so discretionary standards are never falsely binarized.
-
-2. **Proved Defects, Edge-Case Cliffs & Verified Legislative Patches (`CnLaw/Semantics/`)**:
-   - **Labor Contract Law (`LaborContract.lean`)**: Proves the Art. 47(2) dual-cap non-monotonicity cliff (`severance_non_monotone_cliff`: at 20 years tenure & 10,000 RMB avg wage, earning **30,001 RMB** cuts statutory severance from **600,000 RMB** to **360,000 RMB**—a 240,000 RMB drop, or 480,000 RMB for unlawful termination 2N), the Art. 19 35-vs-36-month probation jump, Art. 40 vs. Implementing Reg. Art. 20 wage-base divergence, and Art. 14(2)(iii) Beijing/Shanghai split—together with two patched options proved globally monotone (`severance_patched_monotone_wage` removing the 12-year cap, and `severance_total_cap_monotone_wage` enforcing a uniform 36x total payout cap).
-   - **Individual Income Tax Law & Year-End Bonus Policy (`IncomeTax.lean`)**: Proves exact equivalence between the 7-bracket quick-deduction formula and progressive bracket summation (`comprehensive_quick_eq_bracket_sum`) with global strict monotonicity (`comprehensive_net_strictly_monotone_yuan`), then proves all **6 bonus cliffs** at 36k / 144k / 300k / 420k / 660k / 960k RMB (`bonus_all_six_cliffs`, up to **-87,999.45 RMB** for +1 RMB gross) plus the low-income "negative base trap" (`separate_tax_negative_base_trap`, `combined_zero_when_total_le_deduction`), and proves both post-2027 integration (`comprehensive_net_strictly_monotone_yuan`) and the 12x-deduction patch (`bonus_patched_strictly_monotone_yuan`) eliminate all 6 cliffs while `optimalBonusChoice_spec` guarantees minimum tax selection.
-   - **Civil Code Book VI: Succession & SPC Interpretation I (`Succession.lean`)**: Proves universal **1/1 estate share conservation** under the Art. 1130(1) equal-share baseline (`statutory_shares_conserved`, plus `subrogation_branch_sum_eq_share`) across arbitrary recursive lineal subrogation trees, Art. 1129 widowed in-laws, Art. 1155 fetus reserves, and Art. 1160 escheat; proves the Art. 1121(2) mutual-predecease contradiction when neither party has other heirs (`art1121_both_no_other_heirs_contradiction`), kinship non-transitivity, and the Art. 1142(3) same-day will tie (`art1142_same_day_wills_no_unique_latest`), together with verified asymmetric/symmetric-fallback legislative patches.
+The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full-system expansion roadmap.
 
 ---
 
-## Alignment with `lexifina/china-law` & `lexifina/lean-us-law`
+## Phase-1 Pilot Findings (6 Official Texts, 284 Articles, 410 Paragraphs, 199 Items)
 
-- Mirrors `lexifina/lean-us-law`'s `Sec` / `Loc` (O(1) `idx` proofs) / `Ref.ok_sound` / 5-family × 3-basis `Fault` taxonomy and `results/SCHEMA.md` export pipeline.
-- Includes a dual-format parser supporting both `LawRefBook/Laws` single-file Markdown and `lexifina/china-law`'s per-article `第XXX条.md` directory tree for smooth scaling to the full Civil Code (1,260 articles), Company Law, and Criminal Law General Part.
+Using pure formal theorem proving (Lean 4) across verbatim statutory texts sourced from the National Laws and Regulations Database (`284` articles audited with contiguous numbering, `90` unique in-corpus cross-references proved live and valid plus `1` out-of-scope reference to Civil Code Art. 48, and `85` articles transparently flagged as open-texture human discretion), we proved **11** key findings—categorized cleanly into **5 technical legislative defects**, **3 interpretive/administrative gaps**, and **3 intentional threshold/asymmetric designs**:
+
+1. **Labor Contract Law Art. 47(2) Dual-Cap Severance Cliff**: Simultaneous triggering of the 3× local average wage cap and the 12-year tenure cap produces a sharp backward drop: for 20 years tenure under a 10,000 RMB local average wage, earning **30,001 RMB/month** cuts statutory severance from **600,000 RMB** to **360,000 RMB** (a 240,000 RMB loss—or 480,000 RMB for unlawful termination double damages). Both coherent reforms (**Option A**: removing the 12-year tenure cap; **Option B**: uniform 36× total payout cap) are formally proved globally monotone.
+2. **Labor Contract Law Art. 14(2)(iii), Impl. Reg. Art. 20, and Art. 19(1)**: Formalizes the longstanding Beijing vs. traditional Shanghai split over post-second-term open-ended contract renewal (alongside SPC 2025 Interpretation II), the notice-pay (last single month) vs. severance (12-month average) wage-base mismatch, and the 35-vs-36-month probation jump (`2` months to `6` months).
+3. **IIT Comprehensive Tax Integrity vs. 6 Year-End Bonus Cliffs**: Proves the statutory 7-bracket comprehensive income tax table itself has **zero cliffs** (every +1 RMB gross strictly increases net pay). In contrast, the separate annual-bonus shortcut (dividing by 12 to select the tax bracket while subtracting only 1× monthly quick deduction, extended through December 31, 2027) causes **all 6 thresholds** (36k / 144k / 300k / 420k / 660k / 960k RMB) to lose between **2,309.10 RMB** and **87,999.45 RMB** net when a bonus rises by 1 RMB. Both **post-2027 integration into comprehensive income** and **12× annual quick-deduction reform** are proved cliff-free, alongside the low-income filing trap (`900 RMB` separate tax vs. `0 RMB` combined tax for 50k salary + 84k deductions + 30k bonus).
+4. **Civil Code Book VI (Succession) Share Conservation & Blind Spots**: Under the Art. 1130(1) equal-share baseline across arbitrary generational subrogation trees, Art. 1129 widowed in-laws, Art. 1155 fetus reserves, and Art. 1160 escheat, distributed shares **always conserve 100% (`1/1`)**. Against that baseline, the proofs uncover two concrete textual defects and two policy asymmetries:
+   - **Art. 1121(2) Mutual-Predecease Deadlock**: Omitting the case where *neither* deceased party has other heirs lets literal application infer both die before each other, while 3+-party accidents expose non-transitivity of statutory kinship eligibility.
+   - **Art. 1142(3) Same-Day Conflicting Wills**: Because formal wills only require Y-M-D dates, multiple conflicting valid wills executed on the same day lack a unique maximum (resolved without reviving abolished notarized-will supremacy).
+   - **Arts. 1124 & 1128 Policy Asymmetries**: Opposite silence defaults (heirs implicitly accept if no written renunciation before estate division vs. non-heir legatees implicitly renounce after 60 days from knowledge) and infinite direct-line subrogation vs. depth-1 collateral subrogation.
 
 ---
 
-## Quick Start
+## How to Contribute
 
-```sh
-python scripts/verify.py
+Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
+
+1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](.github/ISSUE_TEMPLATE/legal-loophole.md), [Legal Review Template](.github/ISSUE_TEMPLATE/legal-review.md), or [New Statute Proposal Template](.github/ISSUE_TEMPLATE/new-statute.md).
+2. **Contribute with an AI Workspace Assistant**: If you use an AI assistant (Antigravity, Claude Code, Cursor, Codex, etc.), fill in the bracketed topic and paste the message below—[`AGENTS.md`](AGENTS.md) provides the statutory anti-fabrication rules and verification workflow:
+
+```text
+Please read AGENTS.md at the repository root and follow every rule and verification step in it.
+I would like to contribute the following to lean-cn-law: [DESCRIBE THE PRC STATUTE, LOOPHOLE EXAMPLE, OR REVIEW CORRECTION HERE].
+Please:
+1. Collect and verify verbatim statutory text without fabricating or altering any legal wording;
+2. Update the reader-friendly documentation (whitepaper, amendment proposals, and legal mapping) so general and legal readers can follow the findings clearly;
+3. Implement any formal checks/models needed, run the full verification suite cleanly, and prepare the changes for review.
 ```
 
-Or on Linux / WSL2 directly:
+---
 
-```sh
-lake build
-lake exe cnlaw-audit
-```
+## License & Disclaimer
 
-*Disclaimer: This project is for legislative research, legal scholarship, and technical verification only; it does not constitute formal legal or tax advice.*
+- Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
+- **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.
