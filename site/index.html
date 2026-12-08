@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>法衡 lean-cn-law — 中国法律体系形式化建模与立法验证</title>
-  <meta name="description" content="法衡（lean-cn-law）致力于构建覆盖中国完整法律体系的形式化建模与立法验证基础设施，在线阅读各期专题报告、白皮书、修法建议草案与演进路线图。">
+  <title>LEAN CN LAW — 中国法律体系形式化建模与立法验证</title>
+  <meta name="description" content="lean-cn-law 致力于构建覆盖中国完整法律体系的形式化建模与立法验证基础设施，在线阅读各期专题报告、白皮书、修法建议草案与演进路线图。">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,21 +17,14 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand-link" href="index.html" aria-label="法衡首页">
-        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-          <line class="scale-axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
-          <line class="scale-axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
-          <g class="scale-beam">
-            <line class="beam-bar" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
-            <circle class="node-pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
-            <circle class="node-ousia" cx="29.5" cy="14.5" r="2.7"/>
-          </g>
-          <polygon class="fulcrum-diamond" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+      <a class="brand-link" href="index.html" aria-label="LEAN CN LAW 门户首页">
+        <svg class="brand-wordmark-svg" viewBox="0 0 264 36" aria-hidden="true">
+          <polygon class="wm-ink wm-left" points="14,5 19.5,5 10.5,31 5,31"/>
+          <polygon class="wm-cobalt wm-right" points="22.5,5 28,5 37,31 31.5,31"/>
+          <rect class="wm-gold" x="9.5" y="18.2" width="23" height="2.4" rx="0.6"/>
+          <polygon class="wm-cyan" points="21,8.5 23.4,11.6 21,14.7 18.6,11.6"/>
+          <text x="52" y="25.5" class="wm-text wm-ink">LEAN <tspan class="wm-cobalt">CN</tspan> LAW</text>
         </svg>
-        <span class="brand-wordmark">
-          <span class="brand-cn">法衡</span>
-          <span class="brand-en">lean-cn-law</span>
-        </span>
       </a>
       <nav class="header-nav" aria-label="主导航">
         <a href="index.html" aria-current="page">门户</a>
@@ -48,12 +41,12 @@
   </header>
 
   <main class="portal-shell">
-    <!-- Asymmetric Anthropic-style Editorial Hero -->
+    <!-- Asymmetric Editorial Hero -->
     <section class="portal-hero">
       <div>
         <h1>中国法律体系形式化建模与立法验证</h1>
         <p class="portal-lead">
-          法衡（lean-cn-law）是一项面向中国法律体系的长期开源形式化研究计划。我们以国家法律法规数据库现行逐字文本为基准，借助 Lean 4 数学证明器构建可机检的法律逻辑与算式模型，用于在法律适用与修订之前识别隐蔽的计算断崖、规范空白与逻辑冲突，并对修法草案进行严格的前置验证。
+          lean-cn-law 是一项面向中国法律体系的长期开源研究计划。我们逐字对照国家法律法规数据库现行文本，用计算机数学证明工具检验法律条文中的计算公式、先后顺位与逻辑衔接，在法律适用和修订之前找出隐蔽的计算断崖与规则盲区，并提前检验修法方案是否严密。
         </p>
         <div class="portal-actions">
           <a class="action-primary" href="reports/phase-1.html">阅读第一期专题报告 →</a>
@@ -76,9 +69,9 @@
         <a class="entry-row" href="reports/phase-1.html">
           <div class="entry-meta">第一期 / 2026年12月</div>
           <div>
-            <h3 class="entry-title">劳动合同法、个人所得税法与民法典继承编的形式化验证与立法技术检视</h3>
+            <h3 class="entry-title">劳动合同法、个人所得税法与民法典继承编的数学验证与立法检视</h3>
             <p class="entry-summary">
-              覆盖 6 部现行法律、行政法规与司法解释共 284 条原文，核验全部 90 处体内交叉引用并证成 91 条形式化定理。系统呈现经济补偿双封顶断崖、年终奖六大临界倒挂、同时死亡推定盲区与同日抵触遗嘱僵局，并给出通过单调性证明的修法路径对比。
+              覆盖 6 部现行法律、行政法规与司法解释共 284 条原文，逐一核验全部 90 处法条互引并完成 91 项数学证明。结合职场、报税与家庭继承中的真实算例，剖析多赚 1 元反亏 24 万的经济补偿断崖、年终奖六大税后倒挂点、同时遇难顺序推定盲区与同日多份遗嘱冲突，并对比已通过数学验证的修法路径。
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -87,9 +80,9 @@
         <a class="entry-row is-upcoming" href="docs/roadmap.html">
           <div class="entry-meta">第二期 / 规划中</div>
           <div>
-            <h3 class="entry-title">民法典全编、公司法、破产法与刑法总则骨架接入及语义验证</h3>
+            <h3 class="entry-title">民法典全编、公司法、破产法与刑法总则的条文检验与规则验证</h3>
             <p class="entry-summary">
-              将形式化骨架由继承编扩展至《民法典》全 7 编 1,260 条，并推进《公司法》表决与出资期限状态机、《企业破产法》清偿顺位及《刑法》总则数罪并罚与追诉时效的形式化建模。
+              将核验范围由继承编扩展至《民法典》全部 7 编 1,260 条，并逐步纳入《公司法》表决与出资期限、《企业破产法》清偿顺位以及《刑法》总则数罪并罚与追诉时效等重点规则。
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -109,7 +102,7 @@
             <span>中国现行法律形式化验证白皮书</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">逐部法规的结构核验统计、11 项经数学证明的重点发现、法条原文引述与日常量化算例。</p>
+          <p class="doc-item-desc">6 部法规的逐条结构核验统计、11 项经数学证明的重点发现、法条原文与日常数字算例。</p>
         </a>
 
         <a class="doc-item" href="docs/amendments.html">
@@ -117,23 +110,23 @@
             <span>修法与司法解释建议草案对照表</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">现行条文原文、立法技术建议修改稿、不同政策选项权衡及 Lean 4 补丁消除证明对照。</p>
+          <p class="doc-item-desc">现行法条原文、建议修改草案、不同政策选项的利弊权衡，以及修法后不再倒挂的验证结论。</p>
         </a>
 
         <a class="doc-item" href="docs/legal-mapping.html">
           <h3 class="doc-item-title">
-            <span>法条与形式化声明映射索引</span>
+            <span>法条与验证结论对照索引</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">按法规条款项检索对应骨架模块、语义建模符号与形式化定理的双向对照表。</p>
+          <p class="doc-item-desc">按法规条文逐一查对“哪一条法律对应哪一项数学验证”，方便法学与实务检索。</p>
         </a>
 
         <a class="doc-item" href="docs/audit-log.html">
           <h3 class="doc-item-title">
-            <span>独立交叉核验与收敛记录</span>
+            <span>多轮独立复核与修订记录</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">围绕法条原文忠实度、数学工程严谨性与立法技术规范开展的四轮独立核验与修订记录。</p>
+          <p class="doc-item-desc">发布前围绕法条原文忠实度、计算准确度与立法规范开展的四轮独立核验与修订明细。</p>
         </a>
 
         <a class="doc-item" href="docs/roadmap.html">
@@ -141,7 +134,7 @@
             <span>中国法律体系全量形式化演进路线图</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">从第一期三部民生法闭环试点走向全法典骨架、历史修正案追溯与立法草案预编译体检的长期规划。</p>
+          <p class="doc-item-desc">从第一期三部民生法试点走向覆盖全法典、历史修订追溯与立法草案前置体检的长期规划。</p>
         </a>
 
         <a class="doc-item" href="docs/contributing.html">
@@ -149,7 +142,7 @@
             <span>参与共建与线索提交指南</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">向项目提交疑似法条漏洞线索、法学忠实性复核意见、提名新法规或借助 AI 助手参与补充的方式。</p>
+          <p class="doc-item-desc">提交疑似法条漏洞或生活算例、反馈法学复核意见、提名下一部法规，或借助 AI 助手参与补充。</p>
         </a>
       </div>
     </section>

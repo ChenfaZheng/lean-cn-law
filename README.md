@@ -1,4 +1,6 @@
-<h1><img src="site/assets/logo.svg" width="32" height="32" align="absmiddle" alt="法衡 logo">&nbsp;法衡（lean-cn-law）：中国法律体系形式化建模与立法验证</h1>
+<p><img src="site/assets/logo.svg" height="40" alt="LEAN CN LAW"></p>
+
+# 中国法律体系形式化建模与立法验证
 
 [**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**第一期专题报告**](https://www.yykspace.com/lean-cn-law/reports/phase-1.html) | [**形式化验证白皮书**](https://www.yykspace.com/lean-cn-law/docs/findings.html) | [**修法建议草案对照表**](https://www.yykspace.com/lean-cn-law/docs/amendments.html) | [**English**](README_EN.md)
 

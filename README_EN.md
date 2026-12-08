@@ -1,4 +1,6 @@
-<h1><img src="site/assets/logo.svg" width="32" height="32" align="absmiddle" alt="lean-cn-law logo">&nbsp;lean-cn-law: Formal Verification and Legislative Analysis of PRC Law</h1>
+<p><img src="site/assets/logo.svg" height="40" alt="LEAN CN LAW"></p>
+
+# Formal Verification and Legislative Analysis of PRC Law
 
 [**Online Portal (ZH)**](https://www.yykspace.com/lean-cn-law/) | [**Phase-1 Report**](https://www.yykspace.com/lean-cn-law/reports/phase-1.html) | [**Public Whitepaper**](https://www.yykspace.com/lean-cn-law/docs/findings.html) | [**Amendment Proposals**](https://www.yykspace.com/lean-cn-law/docs/amendments.html) | [**简体中文**](README.md)
 

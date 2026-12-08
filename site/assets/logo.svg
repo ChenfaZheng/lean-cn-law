@@ -1,22 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="法衡 lean-cn-law 徽标">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 36" role="img" aria-label="LEAN CN LAW">
   <style>
-    .axis { stroke: #181830; }
-    .beam { stroke: #1854C0; }
-    .pneuma { fill: #F4F8FD; stroke: #24B4CC; }
-    .ousia { fill: #1854C0; }
-    .fulcrum { fill: #B49060; }
+    .ink { fill: #181830; }
+    .cobalt { fill: #1854C0; }
+    .cyan { fill: #24B4CC; }
+    .gold { fill: #B49060; }
+    .word {
+      font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
     @media (prefers-color-scheme: dark) {
-      .axis { stroke: #EFF5FF; }
-      .beam { stroke: #3C94F5; }
-      .pneuma { fill: #0C132A; stroke: #3CCCF0; }
-      .ousia { fill: #3C94F5; }
-      .fulcrum { fill: #DFBD7E; }
+      .ink { fill: #EFF5FF; }
+      .cobalt { fill: #4DA3FF; }
+      .cyan { fill: #3CCCF0; }
+      .gold { fill: #DFBD7E; }
     }
   </style>
-  <line class="axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>
-  <line class="axis" x1="13" y1="29.5" x2="23" y2="29.5" stroke-width="2" stroke-linecap="round"/>
-  <line class="beam" x1="6.5" y1="14.5" x2="29.5" y2="14.5" stroke-width="2" stroke-linecap="round"/>
-  <circle class="pneuma" cx="6.5" cy="14.5" r="2.7" stroke-width="1.8"/>
-  <circle class="ousia" cx="29.5" cy="14.5" r="2.7"/>
-  <polygon class="fulcrum" points="18,10.8 21.7,14.5 18,18.2 14.3,14.5"/>
+
+  <!-- Architectural slanted equilibrium monogram (Anthropic-inspired crisp geometry) -->
+  <polygon class="ink" points="14,5 19.5,5 10.5,31 5,31"/>
+  <polygon class="cobalt" points="22.5,5 28,5 37,31 31.5,31"/>
+  <rect class="gold" x="9.5" y="18.2" width="23" height="2.4" rx="0.6"/>
+  <polygon class="cyan" points="21,8.5 23.4,11.6 21,14.7 18.6,11.6"/>
+
+  <!-- Wide tracked wordmark -->
+  <text x="52" y="25.5" class="word ink">LEAN <tspan class="cobalt">CN</tspan> LAW</text>
 </svg>

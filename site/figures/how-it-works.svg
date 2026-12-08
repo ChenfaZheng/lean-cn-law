@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 196" role="img" aria-label="形式化核验四步闭环示意图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 196" role="img" aria-label="法律条文数学验证四步流程示意图">
   <rect width="840" height="196" fill="#FFFFFF"/>
 
   <!-- Connecting hairline axis -->
   <line x1="120" y1="86" x2="720" y2="86" stroke="#B5CAEC" stroke-width="1.4"/>
 
-  <!-- Diamond flow nodes between steps (Fontaine motif) -->
+  <!-- Diamond flow nodes between steps -->
   <polygon points="222,86 227,81 232,86 227,91" fill="#B49060"/>
   <polygon points="415,86 420,81 425,86 420,91" fill="#B49060"/>
   <polygon points="608,86 613,81 618,86 613,91" fill="#B49060"/>
@@ -19,17 +19,17 @@
   <circle cx="323" cy="86" r="28" fill="#F6F8FC" stroke="#1854C0" stroke-width="1.6"/>
   <text x="323" y="92" text-anchor="middle" font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif" font-size="18" font-weight="600" fill="#1854C0">II</text>
   <text x="323" y="142" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="16" font-weight="600" fill="#181830">精确建模</text>
-  <text x="323" y="166" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#5F6D8B">分币与有理数代数</text>
+  <text x="323" y="166" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#5F6D8B">分币与精确分数</text>
 
   <!-- Step III -->
   <circle cx="517" cy="86" r="28" fill="#FDF6F7" stroke="#B92844" stroke-width="1.6"/>
   <text x="517" y="92" text-anchor="middle" font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif" font-size="18" font-weight="600" fill="#B92844">III</text>
-  <text x="517" y="142" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="16" font-weight="600" fill="#181830">边界证明</text>
-  <text x="517" y="166" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#5F6D8B">反例与守恒定理</text>
+  <text x="517" y="142" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="16" font-weight="600" fill="#181830">数学证明</text>
+  <text x="517" y="166" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#5F6D8B">定位漏洞与守恒</text>
 
   <!-- Step IV -->
   <circle cx="710" cy="86" r="28" fill="#F1F8F9" stroke="#1890B4" stroke-width="1.6"/>
   <text x="710" y="92" text-anchor="middle" font-family="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif" font-size="18" font-weight="600" fill="#1890B4">IV</text>
   <text x="710" y="142" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="16" font-weight="600" fill="#181830">草案复验</text>
-  <text x="710" y="166" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#5F6D8B">修法单调性证成</text>
+  <text x="710" y="166" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="13.5" fill="#5F6D8B">验证修法无断崖</text>
 </svg>
