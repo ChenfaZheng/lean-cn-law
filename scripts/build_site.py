@@ -34,8 +34,8 @@ DOC_SPECS = [
         "src": ROOT / "docs" / "ROADMAP.md",
         "out": DOCS_OUT_DIR / "roadmap.html",
         "nav": "roadmap",
-        "page_title": "中国法律体系全量形式化演进路线图",
-        "description": "从三部民生法第一期试点扩展至《民法典》全编、公司法、企业破产法与刑法总则的长期规划。",
+        "page_title": "中国法律体系形式化演进路线图",
+        "description": "从三部民生法第一期闭环出发，走向《民法典》全编、商刑主干、历次修订全景追溯，直至立法草案事前压力测试与可信法律 AI 规范底座。",
     },
     {
         "src": ROOT / "CONTRIBUTING.md",
@@ -116,6 +116,13 @@ def rewrite_href(href: str, src_path: Path, in_research_page: bool = False) -> s
             return doc_map[clean] + (frag if "#" not in doc_map[clean] else "")
 
     resolved = (src_path.parent / clean).resolve()
+    if resolved == (ROOT / "CONTRIBUTING.md").resolve():
+        return ("../docs/contributing.html" if in_research_page else "contributing.html") + frag
+    try:
+        rel_site = resolved.relative_to(SITE_DIR).as_posix()
+        return f"../{rel_site}{frag}"
+    except ValueError:
+        pass
     try:
         rel = resolved.relative_to(ROOT).as_posix()
         return f"{GITHUB_BLOB}/{rel}{frag}"
@@ -292,6 +299,32 @@ def markdown_to_html(
             out.append(list_html)
             continue
 
+        img_m = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
+        if img_m:
+            alt = img_m.group(1)
+            raw_src = img_m.group(2).strip()
+            resolved = (src_path.parent / raw_src).resolve()
+            try:
+                rel_site = resolved.relative_to(SITE_DIR).as_posix()
+                web_src = "../" + rel_site
+            except ValueError:
+                web_src = raw_src
+            if web_src.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                out.append(
+                    '<div class="editorial-plate">'
+                    f'<img src="{html.escape(web_src, quote=True)}" alt="{html.escape(alt, quote=True)}" loading="lazy">'
+                    "</div>"
+                )
+            else:
+                cap = f'<figcaption class="figure-caption">{html.escape(alt)}</figcaption>' if alt else ""
+                out.append(
+                    '<figure class="figure-block">'
+                    f'<img src="{html.escape(web_src, quote=True)}" alt="{html.escape(alt, quote=True)}">'
+                    f"{cap}</figure>"
+                )
+            i += 1
+            continue
+
         para_lines: list[str] = []
         while i < len(lines):
             cur = lines[i]
@@ -299,6 +332,7 @@ def markdown_to_html(
             if (
                 not s
                 or re.fullmatch(r"-{3,}", s)
+                or re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
                 or s.startswith(("```", "#", ">"))
                 or re.match(r"^(\s*)([-*]|\d+\.)\s+", cur)
                 or ("|" in s and i + 1 < len(lines) and is_table_sep(lines[i + 1]))
