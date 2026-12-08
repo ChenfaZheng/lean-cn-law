@@ -29,15 +29,10 @@ Using pure formal theorem proving (Lean 4) across verbatim statutory texts sourc
 Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
 
 1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](.github/ISSUE_TEMPLATE/legal-loophole.md), [Legal Review Template](.github/ISSUE_TEMPLATE/legal-review.md), or [New Statute Proposal Template](.github/ISSUE_TEMPLATE/new-statute.md).
-2. **Contribute with an AI Workspace Assistant**: If you use an AI assistant (Antigravity, Claude Code, Cursor, Codex, etc.), fill in the bracketed topic and paste the message below—[`AGENTS.md`](AGENTS.md) provides the statutory anti-fabrication rules and verification workflow:
+2. **Contribute via an AI Assistant**: Replace the bracketed note below and send it to your AI assistant (e.g., Antigravity, Claude Code, Cursor, Codex):
 
 ```text
-Please read AGENTS.md at the repository root and follow every rule and verification step in it.
-I would like to contribute the following to lean-cn-law: [DESCRIBE THE PRC STATUTE, LOOPHOLE EXAMPLE, OR REVIEW CORRECTION HERE].
-Please:
-1. Collect and verify verbatim statutory text without fabricating or altering any legal wording;
-2. Update the reader-friendly documentation (whitepaper, amendment proposals, and legal mapping) so general and legal readers can follow the findings clearly;
-3. Implement any formal checks/models needed, run the full verification suite cleanly, and prepare the changes for review.
+Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, loophole example, or review fix]. Please clone the repository, read its AGENTS.md first, follow its workflow and checks, and prepare a PR.
 ```
 
 ---
