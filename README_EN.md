@@ -42,7 +42,8 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ---
 
-## License & Disclaimer
+## Authorship, License & Disclaimer
 
-- Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
+- **Initiator & Lead Author**: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed.
+- **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.

@@ -411,6 +411,7 @@ def render_shell(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — LEAN CN LAW</title>
+  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/{canonical_rel}">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -462,7 +463,7 @@ def render_shell(
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <p><strong>发起与主要作者</strong>：余荫铠（Yin-Kai Yu），期待更多法学、立法、财税与技术同好共同加入。本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
           {EPIGRAPH_CREST}
           <span class="epigraph-text">水之流转，法之衡平。</span>
@@ -595,6 +596,7 @@ def render_phase1_research_report() -> str:
         h1="第一期研究报告：劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议",
         lead_html=lead_html,
         meta_items=[
+            "作者：余荫铠（Yin-Kai Yu）",
             "研究报告系列 第一期（v0.1）",
             "2026年12月",
             "6 部文本 / 284 条 / 90 处互引 / 91 条定理（零 sorry）",

@@ -1,7 +1,8 @@
 /* lean-cn-law Editorial Interactions
    - Reading progress hairline
-   - Silky brand balance-scale settle animation
-   - Pneuma (芒) / Ousia (荒) light/dark reading theme toggle
+   - Scroll-driven morphing wordmark: LEAN-CHINA-LAW <-> LEAN-CN-LAW
+   - Pneuma (芒) / Ousia (荒) light/dark reading theme toggle (desktop + mobile)
+   - Mobile navigation drawer & collapsible mobile article TOC
    - Active section highlight in sticky TOC
    - Quiet Fontaine Easter Egg drawer (Neuvillette & Furina tribute) */
 
@@ -9,14 +10,9 @@
   var root = document.documentElement;
   var THEME_KEY = "lean-cn-law-arkhe";
 
-  function applyTheme(mode) {
-    if (mode === "ousia") {
-      root.setAttribute("data-theme", "ousia");
-    } else {
-      root.removeAttribute("data-theme");
-    }
-    var btn = document.getElementById("themeToggle");
-    if (btn) {
+  function syncThemeButtons(mode) {
+    var btns = document.querySelectorAll(".theme-toggle");
+    Array.prototype.forEach.call(btns, function (btn) {
       var label = btn.querySelector(".arkhe-label");
       if (label) {
         label.textContent = mode === "ousia" ? "荒" : "芒";
@@ -25,7 +21,24 @@
         "aria-label",
         mode === "ousia" ? "切换为日间浅色阅读（芒）" : "切换为夜间深蓝阅读（荒）"
       );
+    });
+  }
+
+  function applyTheme(mode) {
+    if (mode === "ousia") {
+      root.setAttribute("data-theme", "ousia");
+    } else {
+      root.removeAttribute("data-theme");
     }
+    syncThemeButtons(mode);
+  }
+
+  function toggleTheme() {
+    var next = root.getAttribute("data-theme") === "ousia" ? "pneuma" : "ousia";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (e) {}
   }
 
   var saved = null;
@@ -37,21 +50,83 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    applyTheme(root.getAttribute("data-theme") === "ousia" ? "ousia" : "pneuma");
+    var currentMode = root.getAttribute("data-theme") === "ousia" ? "ousia" : "pneuma";
+    var header = document.querySelector(".site-header");
+    var headerInner = header ? header.querySelector(".header-inner") : null;
+    var desktopNav = header ? header.querySelector(".header-nav") : null;
 
-    var toggle = document.getElementById("themeToggle");
-    if (toggle) {
-      toggle.addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "ousia" ? "pneuma" : "ousia";
-        applyTheme(next);
-        try {
-          localStorage.setItem(THEME_KEY, next);
-        } catch (e) {}
+    // Build mobile header controls (theme toggle + minimal 2-line menu drawer)
+    if (header && headerInner && desktopNav) {
+      var controls = document.createElement("div");
+      controls.className = "header-mobile-controls";
+
+      var mobileThemeBtn = document.createElement("button");
+      mobileThemeBtn.className = "theme-toggle";
+      mobileThemeBtn.type = "button";
+      mobileThemeBtn.innerHTML = '<span class="arkhe-dot"></span><span class="arkhe-label">芒</span>';
+      mobileThemeBtn.addEventListener("click", toggleTheme);
+
+      var menuBtn = document.createElement("button");
+      menuBtn.className = "menu-toggle";
+      menuBtn.type = "button";
+      menuBtn.setAttribute("aria-label", "展开导航菜单");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.innerHTML = "<span></span><span></span>";
+
+      controls.appendChild(mobileThemeBtn);
+      controls.appendChild(menuBtn);
+      headerInner.appendChild(controls);
+
+      var drawer = document.createElement("nav");
+      drawer.className = "mobile-nav-drawer";
+      drawer.setAttribute("aria-label", "移动端导航");
+      var drawerInner = document.createElement("div");
+      drawerInner.className = "mobile-nav-inner";
+      Array.prototype.forEach.call(desktopNav.querySelectorAll("a"), function (a) {
+        var clone = a.cloneNode(true);
+        clone.addEventListener("click", function () {
+          header.classList.remove("is-menu-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+        drawerInner.appendChild(clone);
+      });
+      drawer.appendChild(drawerInner);
+      header.appendChild(drawer);
+
+      menuBtn.addEventListener("click", function () {
+        var open = header.classList.toggle("is-menu-open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       });
     }
 
+    // Bind desktop theme toggle and sync labels
+    var desktopToggle = document.getElementById("themeToggle");
+    if (desktopToggle) {
+      desktopToggle.addEventListener("click", toggleTheme);
+    }
+    applyTheme(currentMode);
+
+    // Build collapsible mobile TOC right below article header (visible <= 1024px)
+    var asideToc = document.querySelector(".article-toc .toc-list");
+    var articleHeader = document.querySelector(".article-body .article-header");
+    if (asideToc && articleHeader && asideToc.children.length > 0) {
+      var details = document.createElement("details");
+      details.className = "mobile-toc";
+      var summary = document.createElement("summary");
+      summary.textContent = "本文目录";
+      var ul = asideToc.cloneNode(true);
+      ul.removeAttribute("class");
+      Array.prototype.forEach.call(ul.querySelectorAll("a"), function (a) {
+        a.addEventListener("click", function () {
+          details.removeAttribute("open");
+        });
+      });
+      details.appendChild(summary);
+      details.appendChild(ul);
+      articleHeader.insertAdjacentElement("afterend", details);
+    }
+
     // Scroll-driven header morph: LEAN-CHINA-LAW (top / hover) <-> LEAN-CN-LAW (scrolled)
-    var header = document.querySelector(".site-header");
     var bar = document.getElementById("progressBar");
     function onScrollOrResize() {
       var y = window.scrollY || document.documentElement.scrollTop || 0;
@@ -72,8 +147,8 @@
     window.addEventListener("resize", onScrollOrResize, { passive: true });
     onScrollOrResize();
 
-    // Sticky TOC scrollspy
-    var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc-list a[href^='#']"));
+    // Sticky desktop TOC scrollspy
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".article-toc .toc-list a[href^='#']"));
     if (tocLinks.length > 0 && "IntersectionObserver" in window) {
       var sections = tocLinks
         .map(function (a) {
