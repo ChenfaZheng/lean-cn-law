@@ -5,9 +5,9 @@
   <line x1="420" y1="24" x2="420" y2="306" stroke="#D9E2F0" stroke-width="1.2"/>
 
   <!-- Left: Per-stirpes Subrogation Conservation -->
-  <text x="210" y="42" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#14234B">代位继承份额守恒</text>
+  <text x="210" y="42" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#181830">代位继承份额守恒</text>
 
-  <rect x="148" y="66" width="124" height="34" rx="3" fill="#14234B"/>
+  <rect x="148" y="66" width="124" height="34" rx="3" fill="#181830"/>
   <text x="210" y="88" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#FFFFFF">遗产 1 / 1</text>
 
   <line x1="210" y1="100" x2="210" y2="122" stroke="#9AA9C4" stroke-width="1.4"/>
@@ -16,13 +16,13 @@
   <line x1="204" y1="122" x2="204" y2="146" stroke="#9AA9C4" stroke-width="1.4"/>
   <line x1="332" y1="122" x2="332" y2="146" stroke="#9AA9C4" stroke-width="1.4"/>
 
-  <rect x="38" y="146" width="80" height="48" rx="3" fill="#F6F8FC" stroke="#1E63E9" stroke-width="1.4"/>
-  <text x="78" y="167" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#14234B">配偶</text>
-  <text x="78" y="185" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#1E63E9">1 / 3</text>
+  <rect x="38" y="146" width="80" height="48" rx="3" fill="#F6F8FC" stroke="#1854C0" stroke-width="1.4"/>
+  <text x="78" y="167" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#181830">配偶</text>
+  <text x="78" y="185" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#1854C0">1 / 3</text>
 
-  <rect x="164" y="146" width="80" height="48" rx="3" fill="#F6F8FC" stroke="#1E63E9" stroke-width="1.4"/>
-  <text x="204" y="167" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#14234B">长子</text>
-  <text x="204" y="185" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#1E63E9">1 / 3</text>
+  <rect x="164" y="146" width="80" height="48" rx="3" fill="#F6F8FC" stroke="#1854C0" stroke-width="1.4"/>
+  <text x="204" y="167" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#181830">长子</text>
+  <text x="204" y="185" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" font-weight="600" fill="#1854C0">1 / 3</text>
 
   <rect x="284" y="146" width="96" height="48" rx="3" fill="#FFFFFF" stroke="#8C9AB5" stroke-width="1.4" stroke-dasharray="4 3"/>
   <text x="332" y="167" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#5F6D8B">先亡次子</text>
@@ -33,23 +33,23 @@
   <line x1="286" y1="216" x2="286" y2="236" stroke="#9AA9C4" stroke-width="1.4"/>
   <line x1="376" y1="216" x2="376" y2="236" stroke="#9AA9C4" stroke-width="1.4"/>
 
-  <rect x="252" y="236" width="68" height="46" rx="3" fill="#F1F8F9" stroke="#0E8A98" stroke-width="1.4"/>
-  <text x="286" y="256" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#14234B">孙甲</text>
-  <text x="286" y="274" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="12.5" font-weight="600" fill="#0E8A98">1 / 6</text>
+  <rect x="252" y="236" width="68" height="46" rx="3" fill="#F1F8F9" stroke="#1890B4" stroke-width="1.4"/>
+  <text x="286" y="256" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#181830">孙甲</text>
+  <text x="286" y="274" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="12.5" font-weight="600" fill="#1890B4">1 / 6</text>
 
-  <rect x="342" y="236" width="68" height="46" rx="3" fill="#F1F8F9" stroke="#0E8A98" stroke-width="1.4"/>
-  <text x="376" y="256" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#14234B">孙乙</text>
-  <text x="376" y="274" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="12.5" font-weight="600" fill="#0E8A98">1 / 6</text>
+  <rect x="342" y="236" width="68" height="46" rx="3" fill="#F1F8F9" stroke="#1890B4" stroke-width="1.4"/>
+  <text x="376" y="256" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13" fill="#181830">孙乙</text>
+  <text x="376" y="274" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="12.5" font-weight="600" fill="#1890B4">1 / 6</text>
 
   <!-- Right: Art. 1121(2) Deadlock & Non-transitivity -->
-  <text x="630" y="42" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#14234B">第一千一百二十一条第二款盲区</text>
+  <text x="630" y="42" text-anchor="middle" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="15.5" font-weight="600" fill="#181830">第一千一百二十一条第二款盲区</text>
 
   <!-- Mutual cycle -->
   <circle cx="524" cy="116" r="24" fill="#FDF6F7" stroke="#B92844" stroke-width="1.5"/>
-  <text x="524" y="122" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="14" font-weight="600" fill="#14234B">甲</text>
+  <text x="524" y="122" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="14" font-weight="600" fill="#181830">甲</text>
 
   <circle cx="736" cy="116" r="24" fill="#FDF6F7" stroke="#B92844" stroke-width="1.5"/>
-  <text x="736" y="122" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="14" font-weight="600" fill="#14234B">乙</text>
+  <text x="736" y="122" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="14" font-weight="600" fill="#181830">乙</text>
 
   <path d="M 556 104 Q 630 82 704 104" fill="none" stroke="#B92844" stroke-width="1.6"/>
   <polygon points="704,100 711,106 702,108" fill="#B92844"/>
@@ -62,20 +62,20 @@
   <line x1="468" y1="184" x2="792" y2="184" stroke="#E5ECF5" stroke-width="1"/>
 
   <!-- Non-transitivity chain -->
-  <rect x="468" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#14234B" stroke-width="1.4"/>
-  <text x="505" y="239" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#14234B">丈夫</text>
+  <rect x="468" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#181830" stroke-width="1.4"/>
+  <text x="505" y="239" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#181830">丈夫</text>
 
-  <rect x="593" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#14234B" stroke-width="1.4"/>
-  <text x="630" y="239" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#14234B">妻子</text>
+  <rect x="593" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#181830" stroke-width="1.4"/>
+  <text x="630" y="239" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#181830">妻子</text>
 
-  <rect x="718" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#14234B" stroke-width="1.4"/>
-  <text x="755" y="239" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#14234B">岳母</text>
+  <rect x="718" y="216" width="74" height="36" rx="3" fill="#F6F8FC" stroke="#181830" stroke-width="1.4"/>
+  <text x="755" y="239" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="13.5" fill="#181830">岳母</text>
 
-  <line x1="542" y1="234" x2="593" y2="234" stroke="#0E8A98" stroke-width="2"/>
-  <text x="568" y="226" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="11.5" fill="#0E8A98">互继</text>
+  <line x1="542" y1="234" x2="593" y2="234" stroke="#1890B4" stroke-width="2"/>
+  <text x="568" y="226" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="11.5" fill="#1890B4">互继</text>
 
-  <line x1="667" y1="234" x2="718" y2="234" stroke="#0E8A98" stroke-width="2"/>
-  <text x="693" y="226" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="11.5" fill="#0E8A98">互继</text>
+  <line x1="667" y1="234" x2="718" y2="234" stroke="#1890B4" stroke-width="2"/>
+  <text x="693" y="226" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="11.5" fill="#1890B4">互继</text>
 
   <path d="M 505 258 Q 630 298 755 258" fill="none" stroke="#B92844" stroke-width="1.3" stroke-dasharray="4 4"/>
   <text x="630" y="294" text-anchor="middle" font-family="'Noto Serif SC', Georgia, serif" font-size="12.5" fill="#B92844">一般无直接相互继承关系</text>

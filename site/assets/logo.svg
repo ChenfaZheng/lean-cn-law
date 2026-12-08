@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="法衡 lean-cn-law 徽标">
   <style>
-    .axis { stroke: #14234B; }
-    .beam { stroke: #1E63E9; }
-    .pneuma { fill: #F5F8FD; stroke: #1E63E9; }
-    .ousia { fill: #1E63E9; }
-    .fulcrum { fill: #C89B3C; }
+    .axis { stroke: #181830; }
+    .beam { stroke: #1854C0; }
+    .pneuma { fill: #F4F8FD; stroke: #24B4CC; }
+    .ousia { fill: #1854C0; }
+    .fulcrum { fill: #B49060; }
     @media (prefers-color-scheme: dark) {
-      .axis { stroke: #E8F0FF; }
-      .beam { stroke: #5BA8FF; }
-      .pneuma { fill: #0D1117; stroke: #5BA8FF; }
-      .ousia { fill: #5BA8FF; }
-      .fulcrum { fill: #E8BE5A; }
+      .axis { stroke: #EFF5FF; }
+      .beam { stroke: #3C94F5; }
+      .pneuma { fill: #0C132A; stroke: #3CCCF0; }
+      .ousia { fill: #3C94F5; }
+      .fulcrum { fill: #DFBD7E; }
     }
   </style>
   <line class="axis" x1="18" y1="6.5" x2="18" y2="29.5" stroke-width="2" stroke-linecap="round"/>

@@ -5,22 +5,23 @@
    ========================================================================== */
 
 :root {
-  /* Pneuma (芒性 · 日间) — Neuvillette luminous frost-alabaster, royal navy, Hydro sapphire & gold */
-  --bg: #F5F8FD;
+  /* Pneuma (芒性 · 日间) — Sampled directly from Neuvillette official standing art & namecard */
+  --bg: #F4F8FD;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #E8F0FC;
-  --ink: #14234B;
-  --ink-body: #223052;
-  --ink-muted: #53668E;
-  --border: #CFDCF2;
-  --border-strong: #9CB6E2;
-  --accent: #1E63E9;
-  --accent-hover: #1348B8;
-  --accent-bright: #2B9BF4;
-  --accent-soft: #E1EEFF;
-  --gold: #C89B3C;
+  --bg-subtle: #E6EFFB;
+  --ink: #181830;
+  --ink-body: #232A47;
+  --ink-muted: #526188;
+  --border: #CCD9EF;
+  --border-strong: #96B0DC;
+  --accent: #1854C0;
+  --accent-hover: #0F3E96;
+  --accent-cyan: #24B4CC;
+  --accent-soft: #DFECFE;
+  --gold: #B49060;
+  --lilac: #8A6B9E;
   --crimson: #B92844;
-  --teal: #0E8A98;
+  --teal: #1890B4;
 
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "STFangsong", "FangSong", "SimSun", Georgia, serif;
   --font-display: "Cormorant Garamond", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
@@ -30,22 +31,23 @@
 }
 
 [data-theme="ousia"] {
-  /* Ousia (荒性 · 夜间) — Deep Fontaine opera-house midnight navy, radiant azure & gold */
-  --bg: #0A1229;
-  --bg-surface: #111D3D;
-  --bg-subtle: #182954;
-  --ink: #F0F5FF;
-  --ink-body: #D2DDF2;
+  /* Ousia (荒性 · 夜间) — Neuvillette deep indigo-navy robe, namecard luminous cyan & filigree gold */
+  --bg: #0C132A;
+  --bg-surface: #121C3C;
+  --bg-subtle: #182754;
+  --ink: #EFF5FF;
+  --ink-body: #D0DDF4;
   --ink-muted: #8FA7D4;
-  --border: #23386B;
-  --border-strong: #3959A3;
-  --accent: #4DA3FF;
-  --accent-hover: #82C0FF;
-  --accent-bright: #67C5FF;
-  --accent-soft: #172D5C;
-  --gold: #E8BE5A;
+  --border: #22376B;
+  --border-strong: #3757A2;
+  --accent: #3C94F5;
+  --accent-hover: #67C5FF;
+  --accent-cyan: #3CCCF0;
+  --accent-soft: #162B5C;
+  --gold: #DFBD7E;
+  --lilac: #B89AD0;
   --crimson: #F26B83;
-  --teal: #38C8D4;
+  --teal: #3CCCF0;
 }
 
 *, *::before, *::after {
@@ -69,14 +71,14 @@ body {
   transition: background-color 0.38s var(--ease-silk), color 0.38s var(--ease-silk);
 }
 
-/* Reading progress hairline */
+/* Reading progress hairline (Neuvillette cobalt -> Hydro cyan -> court gold) */
 .progress-bar {
   position: fixed;
   top: 0;
   left: 0;
   width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--gold));
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--gold));
   z-index: 120;
   transition: width 0.08s linear;
 }
@@ -295,12 +297,29 @@ body {
 }
 
 .portal-hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
   gap: 56px;
   align-items: center;
   padding: 76px 0 68px;
   border-bottom: 1px solid var(--border);
+}
+
+[data-theme="ousia"] .portal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -28px 0 -28px;
+  background: url("../figures/neuvillette-crest.png") right center / cover no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 75% 50%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 90% at 75% 50%, #000 10%, transparent 78%);
+}
+
+.portal-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .portal-hero h1 {
@@ -934,6 +953,100 @@ body {
 
 .epigraph-text.is-fading {
   opacity: 0;
+}
+
+/* Opt-in Fontaine Easter Egg Drawer (revealed when clicking the footer star crest) */
+.fontaine-drawer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.55s var(--ease-silk), opacity 0.45s var(--ease-silk), padding 0.45s var(--ease-silk);
+}
+
+.fontaine-drawer.is-open {
+  max-height: 460px;
+  opacity: 1;
+  padding-bottom: 44px;
+}
+
+.fontaine-panel {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.fontaine-art {
+  width: 168px;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.fontaine-crest-strip {
+  height: 6px;
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  background: url("../figures/neuvillette-crest.png") center / cover no-repeat;
+  opacity: 0.9;
+}
+
+.fontaine-quote {
+  font-size: 16.5px;
+  color: var(--ink);
+  margin: 0 0 12px;
+  line-height: 1.75;
+}
+
+.fontaine-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.fontaine-credit {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 768px) {
+  .fontaine-drawer.is-open {
+    max-height: 620px;
+  }
+  .fontaine-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .fontaine-art {
+    width: 136px;
+    height: 136px;
+  }
 }
 
 /* ==========================================================================

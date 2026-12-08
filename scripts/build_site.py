@@ -457,7 +457,7 @@ def render_doc_page(spec: dict) -> str:
     <div class="footer-inner">
       <div>
         <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
-        <button class="epigraph-trigger" id="epigraphTrigger" type="button" title="点击切换题记">
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
           {EPIGRAPH_CREST}
           <span class="epigraph-text">水之流转，法之衡平。</span>
         </button>
