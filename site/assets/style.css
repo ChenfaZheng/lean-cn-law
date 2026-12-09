@@ -497,7 +497,17 @@ main, .site-footer {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.22em;
-  color: var(--ink-muted);
+  background: linear-gradient(90deg, #181830 0%, #1854C0 55%, #1B8CA8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="ousia"] .hero-art-seal {
+  background: linear-gradient(90deg, #EFF5FF 0%, #6BB8FF 55%, #3CCCF0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-art img {
