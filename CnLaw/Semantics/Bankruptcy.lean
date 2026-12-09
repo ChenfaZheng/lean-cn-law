@@ -17,10 +17,12 @@
 7. **第113条第3款董事、监事和高级管理人员工资“按照……平均工资计算”的字面替换**：
    工资低于平均工资者（如职工监事）字面上反而多于实际欠薪；
 8. **第31条、第32条撤销权临界期以“受理日”为锚**：同一行为、同一申请日，
-   仅因受理裁定作出的迟早不同，可撤销性即发生翻转。
+   仅因受理裁定作出的迟早不同，可撤销性即发生翻转；
+9. **第87条第2款第3项普通债权清偿底线**：比较同一普通债权组在重整与清算中的受偿比例，
+   并核验该组依第84条通过草案时的另一条路径。
 
 建模边界：本模块不建模第132条的历史过渡规则（本法公布之日前所欠职工债权相对担保权的优先性）、
-第87条强制批准的各项实质条件以及任何需要人民法院个案裁量的事项。
+第87条强制批准的其余条件以及任何需要人民法院个案裁量的事项。
 -/
 
 namespace CnLaw.Semantics.Bankruptcy
@@ -473,6 +475,49 @@ theorem art84_unanimous_attendees_still_fail :
     countWhere presentYes vs = countWhere (fun v => v.attends) vs ∧
     art84GroupPasses vs = false := by
   decide
+
+/-! ### 第87条第2款第3项：普通债权组的清算比较 -/
+
+/--
+以草案提请批准时的财产及债权为基准。假设普通债权仅设一组，组内适用同一现金清偿比例；
+`ordinaryGroup` 是该组完整的投票名册（含未出席者），`planFen` 是草案给该组的总额。
+两种方案以同一正数债权总额为分母，可直接比较分子，保留一分钱的差额。
+普通债权总额为零或名册总额与清算输入不符时返回 `none`。此函数只判断第（三）项。
+-/
+def art87OrdinaryCondition (assetsAtSubmissionFen : Nat) (claims : ClaimClasses)
+    (ordinaryGroup : List Voter) (planFen : Nat) : Option Bool :=
+  if claims.ordinaryFen = 0 ∨ amountWhere (fun _ => true) ordinaryGroup ≠ claims.ordinaryFen then
+    none
+  else
+    some (art84GroupPasses ordinaryGroup ||
+      decide ((liquidate assetsAtSubmissionFen claims).ordinaryFen ≤ planFen))
+
+/-- 该组未通过时，本项恰好要求方案给普通债权的总额达到提请批准时的清算基准。 -/
+theorem art87_dissenting_group_iff (assets planFen : Nat) (c : ClaimClasses) (vs : List Voter)
+    (hpos : 0 < c.ordinaryFen) (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hvote : art84GroupPasses vs = false) :
+    art87OrdinaryCondition assets c vs planFen = some true ↔
+      (liquidate assets c).ordinaryFen ≤ planFen := by
+  simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, htotal, hvote]
+
+/-- 该组未通过且清算可获正数时，等额达标，少一分即不达标。 -/
+theorem art87_one_fen_boundary (assets : Nat) (c : ClaimClasses) (vs : List Voter)
+    (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hvote : art84GroupPasses vs = false) (hfloor : 0 < (liquidate assets c).ordinaryFen) :
+    let floorFen := (liquidate assets c).ordinaryFen
+    art87OrdinaryCondition assets c vs floorFen = some true ∧
+      art87OrdinaryCondition assets c vs (floorFen - 1) = some false := by
+  have hcap := (liquidate_no_overpayment assets c).2.2.2.2
+  have hpos : c.ordinaryFen ≠ 0 := by omega
+  have hshort : ¬ (liquidate assets c).ordinaryFen ≤ (liquidate assets c).ordinaryFen - 1 := by omega
+  simp [art87OrdinaryCondition, hpos, htotal, hvote, hshort]
+
+/-- 该组依第84条通过时，即使方案给付低于清算基准，也满足第（三）项。 -/
+theorem art87_assenting_group (assets planFen : Nat) (c : ClaimClasses) (vs : List Voter)
+    (hpos : 0 < c.ordinaryFen) (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hvote : art84GroupPasses vs = true) :
+    art87OrdinaryCondition assets c vs planFen = some true := by
+  simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, htotal, hvote]
 
 /-! ## 六、第113条第3款：董事、监事和高级管理人员工资 -/
 

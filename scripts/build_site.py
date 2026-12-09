@@ -935,7 +935,7 @@ def render_phase2_research_zh() -> str:
       <section id="audit">
         <h2>五、纯内核公理审计与多视角独立复核</h2>
         <p>
-          本专题新增 <strong>38 条公开定理</strong>（包括 <code>CnLaw/Semantics/Bankruptcy.lean</code> 中的 <strong>36 条语义建模定理</strong>与 <code>CnLaw/Generated/SkeletonProofs.lean</code> 中的 <strong>2 条结构骨架定理</strong>；连同第一期 91 条基线，全库现累计 <strong>129 条公开定理</strong>），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过编译与类型检查，19 个形式化源码文件保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 7 份官方语料在校验流水线中执行 SHA-256 指纹核对，破产财产分配与按比例受偿均采用整数“分”表达，消除浮点舍入误差。
+          本专题新增 <strong>41 条公开定理</strong>（包括 <code>CnLaw/Semantics/Bankruptcy.lean</code> 中的 <strong>39 条语义建模定理</strong>与 <code>CnLaw/Generated/SkeletonProofs.lean</code> 中的 <strong>2 条结构骨架定理</strong>；连同第一期 91 条基线，全库现累计 <strong>132 条公开定理</strong>），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过编译与类型检查，19 个形式化源码文件保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 7 份官方语料在校验流水线中执行 SHA-256 指纹核对，破产财产分配与按比例受偿均采用整数“分”表达，消除浮点舍入误差。
         </p>
         <p>
           《企业破产法》模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong> 发起建模并提交，经维护者团队组织多视角独立对抗性复核与迭代完善后合入（审查明细见<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；第二期后续覆盖《民法典》全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
@@ -944,7 +944,7 @@ def render_phase2_research_zh() -> str:
     """
 
     lead_html = (
-        '<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已率先完成路线图规划支柱法律之一《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）的形式化建模、38 条 Lean 4.36.0 新增公开定理（36 条语义定理 + 2 条骨架定理）证明与 4 项重点发现甄别；《民法典》其余各编、《公司法》与《刑法》总则正在持续推进中。</p>'
+        '<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已率先完成路线图规划支柱法律之一《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）的形式化建模、41 条 Lean 4.36.0 新增公开定理（39 条语义定理 + 2 条骨架定理）证明与 4 项重点发现甄别；《民法典》其余各编、《公司法》与《刑法》总则正在持续推进中。</p>'
         '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
     )
 
@@ -961,7 +961,7 @@ def render_phase2_research_zh() -> str:
             "贡献作者：Zhen Fan (Zhen1999) / 维护与复核：余荫铠（Yin-Kai Yu）",
             "研究报告系列 第二期（v0.2 进行中）",
             "2026年12月",
-            "v0.2 新增：1 部文本 / 136 条 / 49 处互引 / 38 条定理（36 语义 + 2 骨架；全库累计 7 部 / 420 条 / 129 条定理，零 sorry）",
+            "v0.2 新增：1 部文本 / 136 条 / 49 处互引 / 41 条定理（39 语义 + 2 骨架；全库累计 7 部 / 420 条 / 132 条定理，零 sorry）",
         ],
         toc=toc,
         body_html=body_html,
@@ -1023,7 +1023,7 @@ def render_phase2_research_en() -> str:
       <section id="audit">
         <h2>V. Pure Kernel Axiom Audit &amp; Multi-Perspective Reviews</h2>
         <p>
-          This increment adds <strong>38 new public theorems</strong> (comprising <strong>36 semantic theorems</strong> in <code>CnLaw/Semantics/Bankruptcy.lean</code> and <strong>2 structural skeleton theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>; combined with the 91 Phase-1 baseline theorems, the repository now totals <strong>129 public theorems</strong> across 19 Lean 4 files), all compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies are strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>. Every statutory corpus file passes SHA-256 digest verification prior to every build, and all bankruptcy estate distributions and pro rata calculations use exact integer cents (fen), eliminating floating-point rounding error.
+          This increment adds <strong>41 new public theorems</strong> (comprising <strong>39 semantic theorems</strong> in <code>CnLaw/Semantics/Bankruptcy.lean</code> and <strong>2 structural skeleton theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>; combined with the 91 Phase-1 baseline theorems, the repository now totals <strong>132 public theorems</strong> across 19 Lean 4 files), all compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies are strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>. Every statutory corpus file passes SHA-256 digest verification prior to every build, and all bankruptcy estate distributions and pro rata calculations use exact integer cents (fen), eliminating floating-point rounding error.
         </p>
         <p>
           The <em>Enterprise Bankruptcy Law</em> module was authored by contributor <strong>Zhen Fan (Zhen1999)</strong> and refined through multi-round independent adversarial review prior to merge (see the <a href="../docs/audit-log.html">Multi-Round Audit &amp; Convergence Log</a>). The completed Phase-1 pilot (6 texts, 284 articles, 11 findings, 91 theorems) remains archived intact in the <a href="phase-1.html">Phase-1 Research Report</a>; ongoing Stage II coverage of the full <em>Civil Code</em>, <em>Company Law</em>, and <em>Criminal Law</em> General Provisions is tracked in the <a href="../docs/roadmap.html">Evolution Roadmap</a>.
@@ -1032,7 +1032,7 @@ def render_phase2_research_en() -> str:
     """
 
     lead_html = (
-        '<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Its first completed pillar is the <em>Enterprise Bankruptcy Law of the People\'s Republic of China</em> currently in force (2006 text: 136 articles, 231 paragraphs, 105 items, 49 in-corpus cross-references), featuring 38 new Lean 4.36.0 public theorems (36 semantic + 2 skeleton) and 4 formally proved findings; work on the remaining Books of the <em>Civil Code</em>, the <em>Company Law</em>, and the General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
+        '<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Its first completed pillar is the <em>Enterprise Bankruptcy Law of the People\'s Republic of China</em> currently in force (2006 text: 136 articles, 231 paragraphs, 105 items, 49 in-corpus cross-references), featuring 41 new Lean 4.36.0 public theorems (39 semantic + 2 skeleton) and 4 formally proved findings; work on the remaining Books of the <em>Civil Code</em>, the <em>Company Law</em>, and the General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
         '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
     )
 
@@ -1049,7 +1049,7 @@ def render_phase2_research_en() -> str:
             "Contributor: Zhen Fan (Zhen1999) / Maintainer Review: Yin-Kai Yu (余荫铠)",
             "Research Reports Series — Phase 2 (v0.2 In Progress)",
             "December 2026",
-            "v0.2 Increment: 1 Text / 136 Articles / 49 Refs / 38 Theorems (36 Semantic + 2 Skeleton; Cumulative: 7 Texts / 420 Articles / 129 Theorems, 0 sorry)",
+            "v0.2 Increment: 1 Text / 136 Articles / 49 Refs / 41 Theorems (39 Semantic + 2 Skeleton; Cumulative: 7 Texts / 420 Articles / 132 Theorems, 0 sorry)",
         ],
         toc=toc,
         body_html=body_html,

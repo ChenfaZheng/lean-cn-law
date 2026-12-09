@@ -116,6 +116,17 @@ def main : IO Unit := do
     , { claimFen := 400_000_000, secured := false, attends := true, votesYes := false } ]
   IO.println s!"    - 第64条第1款分子口径分裂（3 户担保债权人同意、2 户无担保债权人反对）:"
   IO.println s!"      * 字面口径通过={art64Passes .allYesVoters voters}, 限缩口径通过={art64Passes .unsecuredYesOnly voters}, 同口径补丁通过={art64PatchedPasses voters}"
+  let ordinaryGroup := voters.filter (fun v => !v.secured)
+  let assentingGroup := ordinaryGroup.map (fun v => { v with votesYes := true })
+  let floorFen := dist.ordinaryFen
+  let itemResult := fun group planFen =>
+    match art87OrdinaryCondition estate classes group planFen with
+    | some true => "满足"
+    | some false => "不满足"
+    | none => "无法比较"
+  IO.println s!"    - 第87条第2款第3项（提请批准时普通债权清算可获 {formatFen floorFen}）"
+  IO.println s!"      * 普通债权组未通过，等额{itemResult ordinaryGroup floorFen}，少一分{itemResult ordinaryGroup (floorFen - 1)}"
+  IO.println s!"      * 普通债权组已通过，少一分{itemResult assentingGroup (floorFen - 1)}"
   IO.println s!"    - 第113条第3款（职工监事月薪 4,000 元、平均工资 6,000 元、欠薪 6 个月）: 实欠 {formatFen (6 * 400_000)}, 字面口径 {formatFen (execWageLiteralFen 6 600_000)}, 补丁口径 {formatFen (execWagePriorityFen 6 400_000 600_000)}"
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println "======================================================================"
