@@ -102,15 +102,33 @@
         "severityThreshold": 2
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "enterprise_bankruptcy_law",
+      "title_zh": "中华人民共和国企业破产法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/企业破产法",
+      "articles": 136,
+      "paragraphs": 231,
+      "items": 105,
+      "open_texture_articles": 51,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 2,
+        "discretionaryMay": 44,
+        "publicOrderGoodMorals": 1,
+        "indeterminateStandard": 1,
+        "reasonableScope": 5
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 6,
-    "articles": 284,
-    "paragraphs": 410,
-    "items": 199,
-    "open_texture_articles": 85,
-    "in_scope_resolved_refs": 90,
+    "corpora_count": 7,
+    "articles": 420,
+    "paragraphs": 641,
+    "items": 304,
+    "open_texture_articles": 136,
+    "in_scope_resolved_refs": 139,
     "external_refs": 1,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,

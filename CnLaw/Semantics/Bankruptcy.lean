@@ -1,0 +1,607 @@
+/-!
+# CnLaw.Semantics.Bankruptcy — 《企业破产法》语义建模、守恒证明与漏洞证明
+
+本模块对《中华人民共和国企业破产法》（2006年8月27日通过，2007年6月1日起施行）中
+高度确定性的清偿顺位、按比例分配与表决门槛规则进行形式化建模
+（统一以 **分** 为货币计量单位，`1 元 = 100 分`；日期以“日序号”自然数表示）：
+
+1. **别除权与不足受偿部分转普通债权**（第109条、第110条）：担保物价值的守恒拆分；
+2. **清偿顺位瀑布**（第43条、第113条第1款）：破产费用 → 共益债务 → 职工债权 →
+   社保与税款 → 普通破产债权；证明**分配总额守恒**与**严格顺位**（后顺位受偿则前顺位必已足额）；
+3. **同一顺序按比例分配**（第43条第3款、第113条第2款）：证明不超额受偿、不超发、同额同偿；
+4. **第43条“随时清偿”与“先行清偿破产费用”的路径依赖**：同一组费用、同一笔财产，
+   仅因发生先后不同，破产费用的受偿额即不同；
+5. **第64条第1款表决门槛的分子口径分裂**（结合第59条第3款）：担保债权人对多数事项享有表决权，
+   但债权额门槛的分母仅为“无财产担保债权总额”，字面解读下无担保债权人全体反对的决议仍可通过；
+6. **第84条第2款分组表决的“隐含出席门槛”**：人数按“出席”计、债权额按“该组债权总额”计；
+7. **第113条第3款董事、监事和高级管理人员工资“按照……平均工资计算”的字面替换**：
+   工资低于平均工资者（如职工监事）字面上反而多于实际欠薪；
+8. **第31条、第32条撤销权临界期以“受理日”为锚**：同一行为、同一申请日，
+   仅因受理裁定作出的迟早不同，可撤销性即发生翻转。
+
+建模边界：本模块不建模第132条的历史过渡规则（本法公布之日前所欠职工债权相对担保权的优先性）、
+第87条强制批准的各项实质条件以及任何需要人民法院个案裁量的事项。
+-/
+
+namespace CnLaw.Semantics.Bankruptcy
+
+/-! ## 〇、基础：金额求和 -/
+
+/-- 金额列表求和（单位：分）。 -/
+def sumFen : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + sumFen xs
+
+/-- 同分母整除的次可加性：`a / t + b / t ≤ (a + b) / t`（向下取整不会多发）。 -/
+theorem div_add_div_le_add_div (a b t : Nat) : a / t + b / t ≤ (a + b) / t := by
+  cases Nat.eq_zero_or_pos t with
+  | inl h0 => subst h0; simp
+  | inr hpos =>
+    apply (Nat.le_div_iff_mul_le hpos).mpr
+    rw [Nat.add_mul]
+    exact Nat.add_le_add (Nat.div_mul_le_self a t) (Nat.div_mul_le_self b t)
+
+/-! ## 一、别除权（第109条、第110条） -/
+
+/-- 担保权人就特定财产优先受偿的数额（第109条）：不超过担保物变价款，也不超过债权额。 -/
+def securedRecoveryFen (collateralFen claimFen : Nat) : Nat := min collateralFen claimFen
+
+/-- 行使优先受偿权未能完全受偿的部分，作为普通债权（第110条）。 -/
+def securedDeficiencyFen (collateralFen claimFen : Nat) : Nat :=
+  claimFen - securedRecoveryFen collateralFen claimFen
+
+/-- 担保物变价款清偿担保债权后的余额，归入可供分配的破产财产。 -/
+def collateralSurplusFen (collateralFen claimFen : Nat) : Nat :=
+  collateralFen - securedRecoveryFen collateralFen claimFen
+
+/-- 担保债权 = 优先受偿额 + 转入普通债权的不足额（第110条不凭空增减债权）。 -/
+theorem secured_claim_split_conserved (collateralFen claimFen : Nat) :
+    securedRecoveryFen collateralFen claimFen + securedDeficiencyFen collateralFen claimFen
+      = claimFen := by
+  unfold securedDeficiencyFen securedRecoveryFen
+  omega
+
+/-- 担保物变价款 = 优先受偿额 + 归入破产财产的余额。 -/
+theorem collateral_value_split_conserved (collateralFen claimFen : Nat) :
+    securedRecoveryFen collateralFen claimFen + collateralSurplusFen collateralFen claimFen
+      = collateralFen := by
+  unfold collateralSurplusFen securedRecoveryFen
+  omega
+
+/-! ## 二、清偿顺位瀑布（第43条、第113条第1款） -/
+
+/--
+按顺位依次清偿的通用“瀑布”函数：`claims` 按清偿顺位由先到后排列，
+每一顺位取“剩余财产”与“该顺位债权总额”的较小者。
+-/
+def waterfall : Nat → List Nat → List Nat
+  | _, [] => []
+  | assets, c :: cs => min assets c :: waterfall (assets - min assets c) cs
+
+/-- **分配守恒**：各顺位受偿总额恰等于“可供分配财产”与“债权总额”的较小者，既不超发也不截留。 -/
+theorem waterfall_conserved (assets : Nat) (claims : List Nat) :
+    sumFen (waterfall assets claims) = min assets (sumFen claims) := by
+  induction claims generalizing assets with
+  | nil => simp only [waterfall, sumFen]; omega
+  | cons c cs ih =>
+    simp only [waterfall, sumFen]
+    rw [ih]
+    omega
+
+/-- **严格顺位**：只要某一顺位未获足额清偿，其后所有顺位的受偿总额为零。 -/
+theorem waterfall_strict_priority (assets c : Nat) (later : List Nat) (hshort : assets < c) :
+    sumFen (waterfall (assets - min assets c) later) = 0 := by
+  rw [waterfall_conserved]
+  omega
+
+/-- 破产清算中各顺位的债权总额（单位：分）。 -/
+structure ClaimClasses where
+  feesFen : Nat           -- 破产费用（第41条）
+  commonBenefitFen : Nat  -- 共益债务（第42条）
+  employeeFen : Nat       -- 第113条第1款第（一）项：职工债权
+  taxSocialFen : Nat      -- 第113条第1款第（二）项：其他社会保险费用和税款
+  ordinaryFen : Nat       -- 第113条第1款第（三）项：普通破产债权（含第110条转入部分）
+  deriving DecidableEq, Repr
+
+/-- 各顺位实际受偿额（单位：分）。 -/
+structure Distribution where
+  feesFen : Nat
+  commonBenefitFen : Nat
+  employeeFen : Nat
+  taxSocialFen : Nat
+  ordinaryFen : Nat
+  deriving DecidableEq, Repr
+
+def ClaimClasses.totalFen (c : ClaimClasses) : Nat :=
+  c.feesFen + c.commonBenefitFen + c.employeeFen + c.taxSocialFen + c.ordinaryFen
+
+def Distribution.totalFen (d : Distribution) : Nat :=
+  d.feesFen + d.commonBenefitFen + d.employeeFen + d.taxSocialFen + d.ordinaryFen
+
+/--
+破产清算分配（第43条第1款、第2款与第113条第1款的静态顺位）：
+破产费用 → 共益债务 → 职工债权 → 社保与税款 → 普通破产债权。
+-/
+def liquidate (assetsFen : Nat) (c : ClaimClasses) : Distribution :=
+  let p1 := min assetsFen c.feesFen
+  let r1 := assetsFen - p1
+  let p2 := min r1 c.commonBenefitFen
+  let r2 := r1 - p2
+  let p3 := min r2 c.employeeFen
+  let r3 := r2 - p3
+  let p4 := min r3 c.taxSocialFen
+  let r4 := r3 - p4
+  { feesFen := p1, commonBenefitFen := p2, employeeFen := p3, taxSocialFen := p4
+    ordinaryFen := min r4 c.ordinaryFen }
+
+/-- **第113条分配守恒**：受偿总额 = min(破产财产, 债权总额)。 -/
+theorem liquidate_conserved (assetsFen : Nat) (c : ClaimClasses) :
+    (liquidate assetsFen c).totalFen = min assetsFen c.totalFen := by
+  simp only [liquidate, Distribution.totalFen, ClaimClasses.totalFen]
+  omega
+
+/-- 任何顺位的受偿额均不超过其债权额（不存在超额受偿）。 -/
+theorem liquidate_no_overpayment (assetsFen : Nat) (c : ClaimClasses) :
+    (liquidate assetsFen c).feesFen ≤ c.feesFen ∧
+    (liquidate assetsFen c).commonBenefitFen ≤ c.commonBenefitFen ∧
+    (liquidate assetsFen c).employeeFen ≤ c.employeeFen ∧
+    (liquidate assetsFen c).taxSocialFen ≤ c.taxSocialFen ∧
+    (liquidate assetsFen c).ordinaryFen ≤ c.ordinaryFen := by
+  simp only [liquidate]
+  omega
+
+/-- **第113条严格顺位（无清偿倒挂）**：普通破产债权只要受偿一分钱，其前各顺位必已全额清偿。 -/
+theorem liquidate_ordinary_paid_implies_senior_full (assetsFen : Nat) (c : ClaimClasses)
+    (h : 0 < (liquidate assetsFen c).ordinaryFen) :
+    (liquidate assetsFen c).feesFen = c.feesFen ∧
+    (liquidate assetsFen c).commonBenefitFen = c.commonBenefitFen ∧
+    (liquidate assetsFen c).employeeFen = c.employeeFen ∧
+    (liquidate assetsFen c).taxSocialFen = c.taxSocialFen := by
+  simp only [liquidate] at h ⊢
+  omega
+
+/-- 社保与税款只要受偿一分钱，职工债权（及破产费用、共益债务）必已全额清偿。 -/
+theorem liquidate_tax_paid_implies_employee_full (assetsFen : Nat) (c : ClaimClasses)
+    (h : 0 < (liquidate assetsFen c).taxSocialFen) :
+    (liquidate assetsFen c).feesFen = c.feesFen ∧
+    (liquidate assetsFen c).commonBenefitFen = c.commonBenefitFen ∧
+    (liquidate assetsFen c).employeeFen = c.employeeFen := by
+  simp only [liquidate] at h ⊢
+  omega
+
+/-- 破产财产增加时，每一顺位的受偿额均不减少（分配关于财产单调）。 -/
+theorem liquidate_monotone_assets (a₁ a₂ : Nat) (c : ClaimClasses) (h : a₁ ≤ a₂) :
+    (liquidate a₁ c).feesFen ≤ (liquidate a₂ c).feesFen ∧
+    (liquidate a₁ c).commonBenefitFen ≤ (liquidate a₂ c).commonBenefitFen ∧
+    (liquidate a₁ c).employeeFen ≤ (liquidate a₂ c).employeeFen ∧
+    (liquidate a₁ c).taxSocialFen ≤ (liquidate a₂ c).taxSocialFen ∧
+    (liquidate a₁ c).ordinaryFen ≤ (liquidate a₂ c).ordinaryFen := by
+  simp only [liquidate]
+  omega
+
+/-! ## 三、同一顺序按比例分配（第43条第3款、第113条第2款） -/
+
+/-- 同一顺序内单个债权人的按比例受偿额：`可分配额 × 本人债权 ÷ 本顺序债权总额`（向下取整到分）。 -/
+def proRataFen (poolFen totalFen claimFen : Nat) : Nat := poolFen * claimFen / totalFen
+
+/-- 同一顺序内全体债权人的按比例受偿额。 -/
+def proRataAll (poolFen : Nat) (claims : List Nat) : List Nat :=
+  claims.map (proRataFen poolFen (sumFen claims))
+
+/-- 可分配额不超过本顺序债权总额时，任何债权人的受偿额不超过其债权额。 -/
+theorem proRata_le_claim (poolFen totalFen claimFen : Nat) (h : poolFen ≤ totalFen) :
+    proRataFen poolFen totalFen claimFen ≤ claimFen := by
+  unfold proRataFen
+  exact Nat.div_le_of_le_mul (Nat.mul_le_mul_right claimFen h)
+
+/-- 同一顺序内债权额较大者受偿额不低于较小者（同额必同偿，体现“按照比例分配”的平等性）。 -/
+theorem proRata_monotone_claim (poolFen totalFen c₁ c₂ : Nat) (h : c₁ ≤ c₂) :
+    proRataFen poolFen totalFen c₁ ≤ proRataFen poolFen totalFen c₂ := by
+  unfold proRataFen
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left poolFen h)
+
+/-- 按任意分母 `t` 逐笔向下取整后的合计，不超过对合计数一次取整的结果。 -/
+theorem proRata_sum_le_div (poolFen t : Nat) (claims : List Nat) :
+    sumFen (claims.map (proRataFen poolFen t)) ≤ poolFen * sumFen claims / t := by
+  induction claims with
+  | nil => simp [sumFen]
+  | cons c cs ih =>
+    simp only [List.map, sumFen, proRataFen] at ih ⊢
+    calc poolFen * c / t + sumFen (List.map (proRataFen poolFen t) cs)
+        ≤ poolFen * c / t + poolFen * sumFen cs / t := Nat.add_le_add_left ih _
+      _ ≤ (poolFen * c + poolFen * sumFen cs) / t := div_add_div_le_add_div _ _ _
+      _ = poolFen * (c + sumFen cs) / t := by rw [Nat.mul_add]
+
+/-- **按比例分配不超发**：同一顺序全体债权人受偿额之和不超过该顺序的可分配额（尾差至多留存，不会透支）。 -/
+theorem proRata_total_le_pool (poolFen : Nat) (claims : List Nat) :
+    sumFen (proRataAll poolFen claims) ≤ poolFen := by
+  unfold proRataAll
+  refine Nat.le_trans (proRata_sum_le_div poolFen (sumFen claims) claims) ?_
+  exact Nat.div_le_of_le_mul (Nat.le_of_eq (Nat.mul_comm _ _))
+
+/-! ## 四、第43条：“随时清偿”与“先行清偿破产费用”的路径依赖 -/
+
+/-- 受理破产申请后发生的两类优先支出。 -/
+inductive ExpenseKind where
+  | fee            -- 破产费用（第41条）
+  | commonBenefit  -- 共益债务（第42条）
+  deriving DecidableEq, Repr
+
+/-- 一笔按发生（到期）先后排列的支出。 -/
+structure ExpenseEvent where
+  kind : ExpenseKind
+  amountFen : Nat
+  deriving DecidableEq, Repr
+
+/-- 两类支出的受偿结果（单位：分）。 -/
+structure ExpensePaid where
+  feesFen : Nat
+  commonBenefitFen : Nat
+  deriving DecidableEq, Repr
+
+/--
+第43条第1款“随时清偿”的字面执行：按到期先后，以当时剩余的债务人财产逐笔清偿，
+已清偿的不再追回。
+-/
+def payAsYouGo : Nat → List ExpenseEvent → ExpensePaid
+  | _, [] => { feesFen := 0, commonBenefitFen := 0 }
+  | assets, e :: es =>
+    let pay := min assets e.amountFen
+    let rest := payAsYouGo (assets - pay) es
+    match e.kind with
+    | .fee => { rest with feesFen := rest.feesFen + pay }
+    | .commonBenefit => { rest with commonBenefitFen := rest.commonBenefitFen + pay }
+
+/-- 某一类支出的发生总额。 -/
+def expenseTotalFen (k : ExpenseKind) : List ExpenseEvent → Nat
+  | [] => 0
+  | e :: es => (if e.kind = k then e.amountFen else 0) + expenseTotalFen k es
+
+/--
+第43条第2款的静态顺位（亦为本模块建议的统一口径）：不问发生先后，
+先以全部财产清偿破产费用总额，余额再清偿共益债务总额。
+-/
+def expensesByPriority (assets : Nat) (es : List ExpenseEvent) : ExpensePaid :=
+  let fees := min assets (expenseTotalFen .fee es)
+  { feesFen := fees
+    commonBenefitFen := min (assets - fees) (expenseTotalFen .commonBenefit es) }
+
+/--
+**发现（第43条第1款 vs 第2款的路径依赖）**：债务人财产 100 万元，先后发生共益债务 60 万元
+与破产费用 80 万元（合计 140 万元，财产不足）。
+- 共益债务先到期并已“随时清偿”：破产费用仅受偿 40 万元、共益债务受偿 60 万元；
+- 破产费用先到期：破产费用受偿 80 万元、共益债务受偿 20 万元；
+- 第2款“先行清偿破产费用”的静态结果：破产费用 80 万元、共益债务 20 万元。
+同一组债务、同一笔财产，仅因到期先后不同，破产费用少受偿 40 万元；
+条文未规定已随时清偿的共益债务应否追回。
+-/
+theorem art43_pay_as_you_go_path_dependence :
+    let cb : ExpenseEvent := { kind := .commonBenefit, amountFen := 60_000_000 }
+    let fee : ExpenseEvent := { kind := .fee, amountFen := 80_000_000 }
+    let assets := 100_000_000
+    payAsYouGo assets [cb, fee] = { feesFen := 40_000_000, commonBenefitFen := 60_000_000 } ∧
+    payAsYouGo assets [fee, cb] = { feesFen := 80_000_000, commonBenefitFen := 20_000_000 } ∧
+    expensesByPriority assets [cb, fee] = { feesFen := 80_000_000, commonBenefitFen := 20_000_000 } ∧
+    payAsYouGo assets [cb, fee] ≠ expensesByPriority assets [cb, fee] := by
+  decide
+
+/-- 补丁证明（一）：静态顺位口径与发生先后无关（任意相邻两笔支出对调，结果不变）。 -/
+theorem art43_patched_order_independent (assets : Nat) (e₁ e₂ : ExpenseEvent)
+    (rest : List ExpenseEvent) :
+    expensesByPriority assets (e₁ :: e₂ :: rest) = expensesByPriority assets (e₂ :: e₁ :: rest) := by
+  have swap : ∀ k, expenseTotalFen k (e₁ :: e₂ :: rest) = expenseTotalFen k (e₂ :: e₁ :: rest) := by
+    intro k
+    simp only [expenseTotalFen]
+    omega
+  simp only [expensesByPriority, swap]
+
+/-- 补丁证明（二）：静态顺位口径下，共益债务只要受偿一分钱，破产费用必已全额清偿。 -/
+theorem art43_patched_fees_first (assets : Nat) (es : List ExpenseEvent)
+    (h : 0 < (expensesByPriority assets es).commonBenefitFen) :
+    (expensesByPriority assets es).feesFen = expenseTotalFen .fee es := by
+  simp only [expensesByPriority] at h ⊢
+  omega
+
+/-! ## 五、债权人会议表决（第59条、第64条、第84条） -/
+
+/-- 债权人会议成员及其对某一议案的表决情况。 -/
+structure Voter where
+  claimFen : Nat
+  /-- 对债务人的特定财产享有担保权且未放弃优先受偿权利（第59条第3款）。 -/
+  secured : Bool
+  attends : Bool
+  votesYes : Bool
+  deriving DecidableEq, Repr
+
+/-- 满足条件 `p` 的债权人人数。 -/
+def countWhere (p : Voter → Bool) : List Voter → Nat
+  | [] => 0
+  | v :: vs => (if p v then 1 else 0) + countWhere p vs
+
+/-- 满足条件 `p` 的债权人所代表的债权额合计。 -/
+def amountWhere (p : Voter → Bool) : List Voter → Nat
+  | [] => 0
+  | v :: vs => (if p v then v.claimFen else 0) + amountWhere p vs
+
+/-- 条件越宽，合计债权额越大。 -/
+theorem amountWhere_mono (p q : Voter → Bool) (vs : List Voter)
+    (h : ∀ v, p v = true → q v = true) : amountWhere p vs ≤ amountWhere q vs := by
+  induction vs with
+  | nil => simp [amountWhere]
+  | cons v vs ih =>
+    simp only [amountWhere]
+    cases hp : p v with
+    | false => simp only [Bool.false_eq_true, ↓reduceIte]; omega
+    | true => simp only [h v hp, ↓reduceIte]; omega
+
+/-- 两个条件在名单内每个债权人身上取值相同，则合计债权额相同。 -/
+theorem amountWhere_congr (p q : Voter → Bool) (vs : List Voter)
+    (h : ∀ v ∈ vs, p v = q v) : amountWhere p vs = amountWhere q vs := by
+  induction vs with
+  | nil => rfl
+  | cons v vs ih =>
+    simp only [amountWhere]
+    rw [h v (List.mem_cons_self), ih (fun w hw => h w (List.mem_cons_of_mem v hw))]
+
+/-- 出席会议并同意。 -/
+def presentYes (v : Voter) : Bool := v.attends && v.votesYes
+
+/-- 第64条第1款债权额门槛中“其所代表的债权额”（分子）的两种解读。 -/
+inductive Art64AmountReading where
+  /-- 字面口径：全部出席并同意的有表决权债权人（含担保债权人）所代表的债权额。 -/
+  | allYesVoters
+  /-- 限缩口径：仅计入出席并同意的无财产担保债权人所代表的债权额，与分母同口径。 -/
+  | unsecuredYesOnly
+  deriving DecidableEq, Repr
+
+/-- 第64条第1款债权额门槛的分子。 -/
+def art64YesAmountFen (r : Art64AmountReading) (vs : List Voter) : Nat :=
+  match r with
+  | .allYesVoters => amountWhere presentYes vs
+  | .unsecuredYesOnly => amountWhere (fun v => presentYes v && !v.secured) vs
+
+/-- 第64条第1款债权额门槛的分母：无财产担保债权总额（不问是否出席）。 -/
+def unsecuredTotalFen (vs : List Voter) : Nat := amountWhere (fun v => !v.secured) vs
+
+/--
+第64条第1款一般决议的通过条件（适用于担保债权人同样享有表决权的事项，
+即第61条第1款第七项、第十项以外的事项）：
+1. 出席会议的有表决权的债权人**过半数**同意（人数，严格大于二分之一）；
+2. 其所代表的债权额占无财产担保债权总额的**二分之一以上**（含本数）。
+-/
+def art64Passes (r : Art64AmountReading) (vs : List Voter) : Bool :=
+  decide (countWhere (fun v => v.attends) vs < 2 * countWhere presentYes vs) &&
+  decide (unsecuredTotalFen vs ≤ 2 * art64YesAmountFen r vs)
+
+/--
+**发现（第64条第1款分子口径分裂）**：三户担保债权人（各 500 万元）一致同意某项财产变价方案，
+两户无担保债权人（600 万元、400 万元）一致反对，五户全部出席。
+- 人数：3/5 过半数；
+- 字面口径：同意方债权额 1,500 万元，对“无财产担保债权总额”1,000 万元之比为 150%，决议**通过**
+  ——无担保债权人无一同意，且“所占比例”超过了 100%；
+- 限缩口径：同意方无担保债权额为 0，决议**不通过**。
+同一表决结果在两种均有文义依据的解读下结论相反。
+-/
+theorem art64_secured_voter_amount_divergence :
+    let vs : List Voter :=
+      [ { claimFen := 500_000_000, secured := true, attends := true, votesYes := true }
+      , { claimFen := 500_000_000, secured := true, attends := true, votesYes := true }
+      , { claimFen := 500_000_000, secured := true, attends := true, votesYes := true }
+      , { claimFen := 600_000_000, secured := false, attends := true, votesYes := false }
+      , { claimFen := 400_000_000, secured := false, attends := true, votesYes := false } ]
+    art64Passes .allYesVoters vs = true ∧
+    art64Passes .unsecuredYesOnly vs = false ∧
+    unsecuredTotalFen vs < art64YesAmountFen .allYesVoters vs ∧
+    art64YesAmountFen .unsecuredYesOnly vs = 0 := by
+  decide
+
+/-- 限缩口径下，分子恒不超过分母（“所占比例”不会超过 100%）。 -/
+theorem art64_unsecured_only_ratio_le_one (vs : List Voter) :
+    art64YesAmountFen .unsecuredYesOnly vs ≤ unsecuredTotalFen vs := by
+  unfold art64YesAmountFen unsecuredTotalFen
+  apply amountWhere_mono
+  intro v hv
+  simp only [Bool.and_eq_true] at hv
+  exact hv.2
+
+/--
+**修法补丁模型（第64条第1款）**：分子、分母同口径——
+以“对该事项有表决权的债权总额”为分母，以其中出席并同意者所代表的债权额为分子。
+-/
+def art64PatchedPasses (vs : List Voter) : Bool :=
+  decide (countWhere (fun v => v.attends) vs < 2 * countWhere presentYes vs) &&
+  decide (amountWhere (fun _ => true) vs ≤ 2 * amountWhere presentYes vs)
+
+/-- 补丁证明（一）：同口径后，同意方债权额恒不超过分母（比例不会超过 100%）。 -/
+theorem art64_patched_ratio_le_one (vs : List Voter) :
+    amountWhere presentYes vs ≤ amountWhere (fun _ => true) vs :=
+  amountWhere_mono _ _ vs (fun _ _ => rfl)
+
+/-- 补丁证明（二）：没有担保债权人参与表决时，补丁与现行规定的两种解读结论完全一致（不改变通常情形）。 -/
+theorem art64_patched_agrees_when_no_secured (vs : List Voter)
+    (h : ∀ v ∈ vs, v.secured = false) (r : Art64AmountReading) :
+    art64PatchedPasses vs = art64Passes r vs := by
+  have hden : amountWhere (fun _ => true) vs = unsecuredTotalFen vs := by
+    unfold unsecuredTotalFen
+    apply amountWhere_congr
+    intro v hv
+    simp [h v hv]
+  have hnum : amountWhere presentYes vs = art64YesAmountFen r vs := by
+    cases r with
+    | allYesVoters => rfl
+    | unsecuredYesOnly =>
+      unfold art64YesAmountFen
+      apply amountWhere_congr
+      intro v hv
+      simp [h v hv]
+  unfold art64PatchedPasses art64Passes
+  rw [hden, hnum]
+
+/--
+第84条第2款重整计划草案的分组表决：出席会议的同一表决组的债权人**过半数**同意，
+并且其所代表的债权额占**该组债权总额**的三分之二以上（`vs` 为同一表决组的全体债权人）。
+-/
+def art84GroupPasses (vs : List Voter) : Bool :=
+  decide (countWhere (fun v => v.attends) vs < 2 * countWhere presentYes vs) &&
+  decide (2 * amountWhere (fun _ => true) vs ≤ 3 * amountWhere presentYes vs)
+
+/--
+**第84条第2款的隐含出席门槛**：人数门槛按“出席”计，债权额门槛按“该组债权总额”计。
+只要出席债权人所代表的债权额不足该组债权总额的三分之二，
+即使出席者**全体一致同意**，该组也不可能通过重整计划草案。
+-/
+theorem art84_fails_when_attendance_below_two_thirds (vs : List Voter)
+    (h : 3 * amountWhere (fun v => v.attends) vs < 2 * amountWhere (fun _ => true) vs) :
+    art84GroupPasses vs = false := by
+  have hle : amountWhere presentYes vs ≤ amountWhere (fun v => v.attends) vs := by
+    apply amountWhere_mono
+    intro v hv
+    simp only [presentYes, Bool.and_eq_true] at hv
+    exact hv.1
+  unfold art84GroupPasses
+  have hfalse : decide (2 * amountWhere (fun _ => true) vs ≤ 3 * amountWhere presentYes vs) = false := by
+    apply decide_eq_false
+    omega
+  rw [hfalse, Bool.and_false]
+
+/-- 具体算例：某组债权总额 900 万元，仅 500 万元债权出席且全票同意（出席率 55.6%），该组仍未通过。 -/
+theorem art84_unanimous_attendees_still_fail :
+    let vs : List Voter :=
+      [ { claimFen := 300_000_000, secured := false, attends := true, votesYes := true }
+      , { claimFen := 200_000_000, secured := false, attends := true, votesYes := true }
+      , { claimFen := 400_000_000, secured := false, attends := false, votesYes := false } ]
+    countWhere presentYes vs = countWhere (fun v => v.attends) vs ∧
+    art84GroupPasses vs = false := by
+  decide
+
+/-! ## 六、第113条第3款：董事、监事和高级管理人员工资 -/
+
+/-- 字面口径：董事、监事和高级管理人员被拖欠的工资一律“按照该企业职工的平均工资计算”。 -/
+def execWageLiteralFen (months avgWageFen : Nat) : Nat := months * avgWageFen
+
+/--
+修法补丁模型（第113条第3款）：平均工资仅作为**上限**——
+计入第113条第1款第（一）项顺位的数额为 `月数 × min(本人月工资, 职工月平均工资)`。
+-/
+def execWagePriorityFen (months wageFen avgWageFen : Nat) : Nat :=
+  months * min wageFen avgWageFen
+
+/-- 修法补丁模型：高出职工平均工资的部分不消灭，作为普通破产债权。 -/
+def execWageOrdinaryFen (months wageFen avgWageFen : Nat) : Nat :=
+  months * (wageFen - min wageFen avgWageFen)
+
+/--
+**发现（第113条第3款字面替换）**：条文写的是“按照……平均工资计算”而非“不得高于”。
+对月工资**低于**企业职工平均工资的董事、监事和高级管理人员（典型如职工监事），
+字面计算的工资债权**严格大于**企业实际拖欠的工资，多出的部分将挤占同顺位及后顺位债权人的受偿。
+-/
+theorem art113_exec_wage_literal_exceeds_actual_debt (months wageFen avgWageFen : Nat)
+    (hm : 0 < months) (hlow : wageFen < avgWageFen) :
+    months * wageFen < execWageLiteralFen months avgWageFen := by
+  unfold execWageLiteralFen
+  have h : months * (wageFen + 1) ≤ months * avgWageFen := Nat.mul_le_mul_left months hlow
+  rw [Nat.mul_add, Nat.mul_one] at h
+  omega
+
+/-- 具体算例：职工监事月工资 4,000 元、企业职工月平均工资 6,000 元、被拖欠 6 个月：
+实际欠薪 24,000 元，字面口径却为 36,000 元（多出 12,000 元）；补丁口径为 24,000 元。 -/
+theorem art113_exec_wage_concrete_supervisor :
+    6 * 400_000 = 2_400_000 ∧
+    execWageLiteralFen 6 600_000 = 3_600_000 ∧
+    execWagePriorityFen 6 400_000 600_000 = 2_400_000 ∧
+    execWageOrdinaryFen 6 400_000 600_000 = 0 := by
+  decide
+
+/-- 补丁证明（一）：优先顺位数额永不超过实际欠薪。 -/
+theorem exec_wage_patched_le_actual (months wageFen avgWageFen : Nat) :
+    execWagePriorityFen months wageFen avgWageFen ≤ months * wageFen := by
+  unfold execWagePriorityFen
+  exact Nat.mul_le_mul_left months (Nat.min_le_left _ _)
+
+/-- 补丁证明（二）：优先顺位部分 + 普通债权部分 = 实际欠薪（债权既不虚增也不消灭）。 -/
+theorem exec_wage_patched_split_conserved (months wageFen avgWageFen : Nat) :
+    execWagePriorityFen months wageFen avgWageFen + execWageOrdinaryFen months wageFen avgWageFen
+      = months * wageFen := by
+  unfold execWagePriorityFen execWageOrdinaryFen
+  rw [← Nat.mul_add]
+  congr 1
+  omega
+
+/-- 补丁证明（三）：工资不低于平均工资时，补丁口径的优先顺位数额与字面口径完全一致。 -/
+theorem exec_wage_patched_eq_literal_when_high (months wageFen avgWageFen : Nat)
+    (h : avgWageFen ≤ wageFen) :
+    execWagePriorityFen months wageFen avgWageFen = execWageLiteralFen months avgWageFen := by
+  unfold execWagePriorityFen execWageLiteralFen
+  rw [Nat.min_eq_right h]
+
+/-- 补丁证明（四）：优先顺位数额关于本人工资单调不减。 -/
+theorem exec_wage_patched_monotone (months w₁ w₂ avgWageFen : Nat) (h : w₁ ≤ w₂) :
+    execWagePriorityFen months w₁ avgWageFen ≤ execWagePriorityFen months w₂ avgWageFen := by
+  unfold execWagePriorityFen
+  apply Nat.mul_le_mul_left
+  omega
+
+/-! ## 七、第31条、第32条：撤销权临界期以“受理日”为锚 -/
+
+/--
+临界期判断（日期以日序号表示）：行为发生在人民法院受理破产申请之前，
+且距受理日不超过 `windowDays` 日。第31条的“一年内”、第32条的“六个月内”
+均以**受理破产申请**之日而非**提出破产申请**之日向前回溯。
+-/
+def withinAvoidanceWindow (windowDays actDay acceptDay : Nat) : Bool :=
+  decide (actDay ≤ acceptDay) && decide (acceptDay - actDay ≤ windowDays)
+
+/-- 受理越晚，行为越容易落到临界期之外：可撤销性关于受理日只会丧失、不会恢复。 -/
+theorem avoidance_window_antitone_in_acceptance (w actDay d₁ d₂ : Nat)
+    (hact : actDay ≤ d₁) (h : d₁ ≤ d₂) (hin : withinAvoidanceWindow w actDay d₂ = true) :
+    withinAvoidanceWindow w actDay d₁ = true := by
+  simp only [withinAvoidanceWindow, Bool.and_eq_true, decide_eq_true_eq] at hin ⊢
+  omega
+
+/--
+**发现（第31条、第32条临界期的受理日依赖）**：对任意临界期长度 `w` 与任意在申请日仍处于
+临界期内的行为，只要受理裁定比申请日晚 `w - (applyDay - actDay) + 1` 日作出，
+该行为即落到临界期之外。距临界期届满越近的行为，所需的拖延越短。
+-/
+theorem avoidance_lost_by_acceptance_delay (w actDay applyDay : Nat)
+    (h1 : actDay ≤ applyDay) (h2 : applyDay - actDay ≤ w) :
+    withinAvoidanceWindow w actDay applyDay = true ∧
+    withinAvoidanceWindow w actDay (applyDay + (w - (applyDay - actDay)) + 1) = false := by
+  constructor
+  · simp only [withinAvoidanceWindow, Bool.and_eq_true, decide_eq_true_eq]
+    omega
+  · simp only [withinAvoidanceWindow, Bool.and_eq_false_iff, decide_eq_false_iff_not]
+    omega
+
+/--
+具体算例（第31条，一年按 365 日计）：债务人于第 0 日无偿转让财产，第 350 日债权人提出破产申请。
+- 人民法院于第 360 日裁定受理：距行为 360 日，可撤销；
+- 人民法院于第 370 日裁定受理：距行为 370 日，不可依第31条撤销。
+同一行为、同一申请日，受理裁定相差 10 日，结论相反。
+-/
+theorem art31_window_concrete_acceptance_delay :
+    withinAvoidanceWindow 365 0 360 = true ∧
+    withinAvoidanceWindow 365 0 370 = false := by
+  decide
+
+/-- 修法补丁模型：临界期自**提出破产申请之日**向前回溯，并连续延伸至**受理破产申请之日**（不留审查期空白）。 -/
+def withinAvoidanceWindowPatched (windowDays actDay applyDay acceptDay : Nat) : Bool :=
+  decide (actDay ≤ acceptDay) &&
+  (decide (applyDay ≤ actDay) || decide (applyDay - actDay ≤ windowDays))
+
+/-- 补丁证明（一）：对提出破产申请前发生的行为，以申请日为起算锚点后，只要该申请最终获受理，可撤销性与受理裁定作出的迟早无关。 -/
+theorem avoidance_patched_independent_of_acceptance (w actDay applyDay accept₁ accept₂ : Nat)
+    (hact : actDay ≤ applyDay) (h1 : applyDay ≤ accept₁) (h2 : applyDay ≤ accept₂) :
+    withinAvoidanceWindowPatched w actDay applyDay accept₁ =
+    withinAvoidanceWindowPatched w actDay applyDay accept₂ := by
+  have ha1 : actDay ≤ accept₁ := Nat.le_trans hact h1
+  have ha2 : actDay ≤ accept₂ := Nat.le_trans hact h2
+  simp [withinAvoidanceWindowPatched, ha1, ha2]
+
+/-- 补丁证明（二）：在提出破产申请后至人民法院受理破产申请的审查期间（`applyDay ≤ actDay ≤ acceptDay`）发生的行为均落入可撤销窗口，不出现空白。 -/
+theorem avoidance_patched_covers_review_period (w actDay applyDay acceptDay : Nat)
+    (h1 : applyDay ≤ actDay) (h2 : actDay ≤ acceptDay) :
+    withinAvoidanceWindowPatched w actDay applyDay acceptDay = true := by
+  simp [withinAvoidanceWindowPatched, h1, h2]
+
+end CnLaw.Semantics.Bankruptcy
