@@ -16,12 +16,16 @@ where
   go : List Sec → Bool
     | [] => true
     | [_] => true
-    | a :: b :: rest => (a.articleNo < b.articleNo) && go (b :: rest)
+    | a :: b :: rest => a.articleId.before b.articleId && go (b :: rest)
 
 /-- 检查条文序号是否从 `expectedStart` 起逐条连续（无跳号）。 -/
 def articlesContiguousFrom (expected : Nat) : List Sec → Bool
   | [] => true
-  | s :: rest => (s.articleNo == expected) && articlesContiguousFrom (expected + 1) rest
+  | s :: rest => s.articleId == ⟨expected, 0⟩ && go s.articleId rest
+where
+  go (previous : ArticleId) : List Sec → Bool
+    | [] => true
+    | s :: rest => previous.followedBy s.articleId && go s.articleId rest
 
 /-- 校验一部法律非空且条文编号既连续又严格递增。 -/
 def statuteNumberingOk (st : Statute) : Bool :=

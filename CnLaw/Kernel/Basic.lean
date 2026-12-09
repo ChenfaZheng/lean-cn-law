@@ -94,6 +94,30 @@ def labelZh : OpenTextureTag → String
 
 end OpenTextureTag
 
+/-- 官方条号。普通条的后缀为 0，例如第十七条之一为 ⟨17, 1⟩。 -/
+structure ArticleId where
+  base : Nat
+  suffix : Nat := 0
+  deriving DecidableEq, Repr, Inhabited
+
+namespace ArticleId
+
+def before (a b : ArticleId) : Bool :=
+  decide (a.base < b.base ∨ (a.base = b.base ∧ a.suffix < b.suffix))
+
+/-- 下一条可以是本条的下一个增设号，也可以是下一基本条号。 -/
+def followedBy (a b : ArticleId) : Bool :=
+  decide ((b.base = a.base ∧ b.suffix = a.suffix + 1) ∨
+          (b.base = a.base + 1 ∧ b.suffix = 0))
+
+theorem followedBy_before {a b : ArticleId} (h : a.followedBy b = true) :
+    a.before b = true := by
+  simp [followedBy] at h
+  simp [before]
+  omega
+
+end ArticleId
+
 /--
 单条法律条文（Section）。
 `subs` 记录每一款的路径（如 `"1"` 表示第一款，`"2"` 表示第二款，依此类推，遵循《立法技术规范》将“项”归并入所属“款”）及其效力状态。
@@ -107,9 +131,12 @@ structure Sec where
   openTexture : List OpenTextureTag := []
   sourceFile : String := ""
   lineNo : Nat := 0
+  articleSuffix : Nat := 0
   deriving DecidableEq, Repr, Inhabited
 
 namespace Sec
+
+def articleId (s : Sec) : ArticleId := ⟨s.articleNo, s.articleSuffix⟩
 
 /-- 路径 `path` 是否存在（`""` 表示条文自身）。 -/
 def has (s : Sec) (path : String) : Bool :=

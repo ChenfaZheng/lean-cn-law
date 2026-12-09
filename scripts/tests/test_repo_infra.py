@@ -31,6 +31,23 @@ class RepoInfraTests(unittest.TestCase):
         self.assertIn("resolvedRefs_chunk_0", skel)
         self.assertIn("allRefsOk_append", skel)
 
+    def test_phase2_reports_match_current_criminal_and_total_coverage(self) -> None:
+        metrics = build_site.compute_repo_metrics()
+        for lang, render in (
+            ("zh", build_site.render_phase2_research_zh),
+            ("en", build_site.render_phase2_research_en),
+        ):
+            with self.subTest(lang=lang):
+                page = render()
+                skeleton = page.split('<section id="skeleton">', 1)[1].split("</section>", 1)[0]
+                total = f'{metrics["total_articles"]:,} (+{metrics["total_unnumbered"]} 批复)'
+                self.assertIn(f"<strong>{total}</strong>", skeleton)
+                count = metrics["criminal_articles"]
+                self.assertIn(f"{count} 个条号", page)
+                if metrics["criminal_semantic"]:
+                    theorems = metrics["criminal_semantic"]
+                    self.assertIn(f"{theorems} 条刑法语义定理", page)
+
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (
             "docs/developer-guide.md",

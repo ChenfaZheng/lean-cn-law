@@ -267,3 +267,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryYears_antitone_and_piecewise
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.deathCompensationBaseline_bounds
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryAgeCutoffs
+#print axioms CnLaw.ArticleId.followedBy_before
+#print axioms CnLaw.Generated.criminal_law_general_numbering_ok
+#print axioms CnLaw.Generated.criminal_law_general_increasing_ok

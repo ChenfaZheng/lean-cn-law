@@ -102,3 +102,9 @@
 ## 七、民法典配套及相关司法解释增补（`CnLaw/Semantics/CivilProcedureAndCompensation.lean`，第二阶段 v0.2 增量）
 
 在继承编既有基础上新增 26 件民法典配套及相关民事司法解释与规定（以官方正式版本及修正重刊文本固定 SHA-256，纳入 `all_resolved_refs_sound` 全库跨条文引用验证与 `CnLaw/Semantics/CivilProcedureAndCompensation.lean` 边界核验模块，含 25 条公开定理），覆盖民法典时间效力与建工/道交/人身损害过渡边界、建工价款与动产价款超级优先权登记顺位、交通事故实际受偿上限与追偿及人身损害赔偿年限边界。完整 26 件语料清单、版本边界与规则说明见 [民法典配套及相关司法解释](civil-judicial-interpretations.md)。
+
+## 八、刑法总则的条文定位
+
+[官方刊本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)对应 `corpus/criminal_law_general.md`。第一编有 103 个条号，包括第 1 至 101 条及第 17 条之一、第 37 条之一。增设条号使用独立标识，例如 `criminal_law_general#art17_1`。`CnLaw.Generated.criminal_law_general_numbering_ok` 和 `criminal_law_general_increasing_ok` 核验条序，生成器另逐项比对这 103 个条号。
+
+第 70、71 条对第 69 条的引用可在总则内定位。第 37 条之一第 2 款指向分则第 313 条，列入范围外引用。引用统计仅涵盖提取器识别的写法，例如第 12 条的章、节引用和第 17 条的“前三款”尚未展开。

@@ -102,3 +102,9 @@ Following the Phase-1 pilot, 6 judicial interpretations and replies on labor and
 ## VII. Supplement for *Civil Code* & Related Civil Judicial Interpretations (`CnLaw/Semantics/CivilProcedureAndCompensation.lean`, Stage II v0.2 Increment)
 
 Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 25 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.
+
+## 八、刑法总则的条文定位
+
+[官方刊本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)对应 `corpus/criminal_law_general.md`。第一编有 103 个条号，包括第 1 至 101 条及第 17 条之一、第 37 条之一。增设条号使用独立标识，例如 `criminal_law_general#art17_1`。`CnLaw.Generated.criminal_law_general_numbering_ok` 和 `criminal_law_general_increasing_ok` 核验条序，生成器另逐项比对这 103 个条号。
+
+第 70、71 条对第 69 条的引用可在总则内定位。第 37 条之一第 2 款指向分则第 313 条，列入范围外引用。引用统计仅涵盖提取器识别的写法，例如第 12 条的章、节引用和第 17 条的“前三款”尚未展开。

@@ -128,17 +128,19 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
 Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, and 26 *Civil Code* and related civil judicial interpretations (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+本次新增刑法第一编的 103 个条号，其中两条为增设条文。
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
 | *Enterprise Bankruptcy Law of the People's Republic of China* (2006) | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
 | Labor & Public-Institution Judicial Interpretations (6 instruments, incl. 1 unnumbered reply) | Judicial Interpretation | 96 (+1 reply) | 142 | 88 | 27 (+1 node) | 0 |
 | *Civil Code* & Related Civil Judicial Interpretations (26 instruments) | Judicial Interpretation | 753 | 1,194 | 315 | 249 (33.1%) | 0 |
-| **v0.2 Increment Subtotal (33 texts)** | — | **985 (+1 reply)** | **1,567** | **508** | **327 (+1 node)** | **0** |
-| **Repository Cumulative Total (39 texts)** | — | **1,269 (+1 reply)** | **1,977** | **707** | **412 (+1 node)** | **0** |
+| 《中华人民共和国刑法》第一编（2023 年修正本） | 法律 | 103 | 169 | 52 | 33 (32.0%) | 0 |
+| **v0.2 增量小计（34 部）** | — | **1,088 (+1 批复)** | **1,736** | **560** | **360 (+1 节点)** | **0** |
+| **全库累计（40 部）** | — | **1,372 (+1 批复)** | **2,146** | **759** | **445 (+1 节点)** | **0** |
 
-- **Cross-Reference Integrity**: Across the three Stage II increments, **184** live unique in-corpus cross-references were extracted (49 in the *Enterprise Bankruptcy Law*, 32 in labor judicial interpretations, and 103 in civil judicial interpretations), bringing the repository cumulative total to **274** live in-corpus references all proved valid by `all_resolved_refs_sound`, alongside **1** repealed-provision historical reference proved locatable by `all_historical_refs_sound` (plus 329 external references to uningested Books of the *Civil Code*), with zero numbering or delimiter errors.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **327** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial and administrative discretion rather than mechanical binarization.
+- Lean 内核已核验全部 290 处抽取到的、现行有效的库内引用，其中 16 处来自刑法总则。另有 1 处历史引用可定位，330 处引用超出收录范围（民法典 329 处、刑法分则第 313 条 1 处）。条号和括号检查均已通过。
+- **诚实标记“开放纹理”**：v0.2 增量中共有 **360 条**编号条文与 1 个无条号批复节点含“可以”“及时”“公平”等开放纹理表述，照例标记并保留给人民法院与管理人个案裁量，不做机械二值化。
 
 ---
 

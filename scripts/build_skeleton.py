@@ -21,7 +21,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
+    ArticleNumber,
     ExtractedRef,
+    article_label,
+    article_parts,
     check_parentheses_balance,
     extract_refs_for_corpus,
     parse_china_law_dir,
@@ -38,6 +41,7 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
+    "criminal_law_general": "CriminalLawGeneral",
     "labor_dispute_interp1": "LaborDisputeInterp1",
     "labor_dispute_interp2": "LaborDisputeInterp2",
     "public_institution_service_reply": "PublicInstitutionServiceReply",
@@ -324,7 +328,7 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 
 def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     mod = MODULE_NAMES[meta["id"]]
-    numbered = sum(a.article_no > 0 for a in articles)
+    numbered = sum(a.article_no != 0 for a in articles)
     scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
     alignment = (
         f"（对照 `lexifina/china-law`: `{meta['china_law_path']}`）"
@@ -348,8 +352,9 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
 
     repealed = {(row["article"], row["paragraph"]) for row in meta.get("repealed_paragraphs", [])}
     sec_names: List[str] = []
-    seen_art_nos: Dict[int, int] = {}
+    seen_art_nos: Dict[ArticleNumber, int] = {}
     for art in articles:
+        base, suffix = article_parts(art.article_no)
         occ = seen_art_nos.get(art.article_no, 0)
         seen_art_nos[art.article_no] = occ + 1
         sname = f"sec_{art.article_no}" if occ == 0 else f"sec_{art.article_no}_dup{occ}"
@@ -366,7 +371,8 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
                 f"def {sname} : Sec :=",
                 f'  {{ id := {lean_str(meta["id"] + ("#body" if art.article_no == 0 else f"#art{art.article_no}"))}',
                 f'    lawId := {lean_str(meta["id"])}',
-                f"    articleNo := {art.article_no}",
+                f"    articleNo := {base}",
+                *([f"    articleSuffix := {suffix}"] if suffix else []),
                 f"    status := Status.{sec_status}",
                 f"    subs := [{subs_str}]",
                 f"    openTexture := [{ot_str}]",
@@ -398,7 +404,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     return "\n".join(lines)
 
 
-def loc_expr(art_map: Dict[str, Dict[int, Article]], law_id: str, art_no: int, para_no: int | None) -> str:
+def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_no: ArticleNumber, para_no: int | None) -> str:
     mod = MODULE_NAMES[law_id]
     sec_ref = f"CnLaw.Generated.{mod}.sec_{art_no}"
     if para_no is None:
@@ -410,7 +416,7 @@ def loc_expr(art_map: Dict[str, Dict[int, Article]], law_id: str, art_no: int, p
 
 def render_skeleton_proofs(
     corpora: List[Dict[str, Any]],
-    statutes: Dict[str, Dict[int, Article]],
+    statutes: Dict[str, Dict[ArticleNumber, Article]],
     resolved_refs: List[ExtractedRef],
     historical_refs: List[ExtractedRef],
 ) -> str:
@@ -611,6 +617,23 @@ def render_results_schema() -> str:
 """
 
 
+def label_for_report_key(key: str) -> str:
+    """将 17_1 等审计标识转换为法条引用，如“第17条之1”。"""
+    base, _, suffix = key.partition("_")
+    return f"第{base}条之{suffix}" if suffix else f"第{base}条"
+
+
+def check_criminal_general_inventory(articles: List[Article]) -> None:
+    # 逐对检查条号会漏掉缺失的增设条或末条，因此还须对照官方条号清单。
+    official_ids = []
+    for base in range(1, 102):
+        official_ids.append((base, 0))
+        if base in (17, 37):
+            official_ids.append((base, 1))
+    if [article_parts(a.article_no) for a in articles] != official_ids:
+        raise ValueError("刑法总则条号与官方文本的 103 个条号不一致")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
     parser.add_argument("--check", action="store_true", help="Verify generated files match corpus without modifying disk.")
@@ -619,7 +642,7 @@ def main() -> int:
     manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
     corpora: List[Dict[str, Any]] = manifest["corpora"]
 
-    statutes: Dict[str, Dict[int, Article]] = {}
+    statutes: Dict[str, Dict[ArticleNumber, Article]] = {}
     parsed_articles: Dict[str, List[Article]] = {}
     corpus_stats: List[Dict[str, Any]] = []
     paren_issues_all: List[Dict[str, str]] = []
@@ -645,18 +668,28 @@ def main() -> int:
             arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
+        if c["id"] == "criminal_law_general":
+            check_criminal_general_inventory(arts)
         parsed_articles[c["id"]] = arts
         statutes[c["id"]] = {a.article_no: a for a in arts}
 
         p_issues = check_parentheses_balance(arts)
         paren_issues_all.extend(p_issues)
 
-        expected = c["expected_start_article"]
-        for idx, art in enumerate(arts):
-            if art.article_no != expected + idx:
+        previous_base, previous_suffix = c["expected_start_article"] - 1, 0
+        for art in arts:
+            base, suffix = article_parts(art.article_no)
+            if suffix and base == previous_base:
+                expected_id = (previous_base, previous_suffix + 1)
+            else:
+                expected_id = (previous_base + 1, 0)
+            if (base, suffix) != expected_id:
+                expected_base, expected_suffix = expected_id
+                expected_key = f"{expected_base}_{expected_suffix}" if expected_suffix else str(expected_base)
                 numbering_issues_all.append(
-                    {"law_id": c["id"], "expected": str(expected + idx), "actual": str(art.article_no)}
+                    {"law_id": c["id"], "expected": expected_key, "actual": str(art.article_no)}
                 )
+            previous_base, previous_suffix = base, suffix
 
         ot_counts: Dict[str, int] = {}
         for art in arts:
@@ -669,11 +702,11 @@ def main() -> int:
                 "title_zh": c["title_zh"],
                 "norm_level": c["norm_level"],
                 "china_law_path": c["china_law_path"],
-                "articles": sum(a.article_no > 0 for a in arts),
+                "articles": sum(a.article_no != 0 for a in arts),
                 **({"unnumbered_sections": len(arts)} if c.get("format") == "unnumbered_reply" else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
-                "open_texture_articles": sum(a.article_no > 0 and bool(a.open_texture) for a in arts),
+                "open_texture_articles": sum(a.article_no != 0 and bool(a.open_texture) for a in arts),
                 **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
                    if c.get("format") == "unnumbered_reply" else {}),
                 "open_texture_breakdown": ot_counts,
@@ -720,10 +753,10 @@ def main() -> int:
                 "kind": "dangling-ref",
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
-                "citation_zh": f"{ur.source_law_id}第{ur.source_article}条第{ur.source_para}款",
+                "citation_zh": f"{ur.source_law_id}{article_label(ur.source_article)}第{ur.source_para}款",
                 "provision_id": f"/cn/{src_prefix}/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
                 "words": ur.words,
-                "target_citation": f"{ur.target_law_id}第{ur.target_article}条",
+                "target_citation": f"{ur.target_law_id}{article_label(ur.target_article)}",
                 "explanation_zh": ur.resolution_note,
                 "explanation_en": ur.resolution_note,
                 "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
@@ -733,6 +766,8 @@ def main() -> int:
         )
     for ni in numbering_issues_all:
         lid = ni["law_id"]
+        expected_label = label_for_report_key(ni["expected"])
+        actual_label = label_for_report_key(ni["actual"])
         src_prefix = level_path_prefix.get(norm_level_by_id.get(lid, ""), "law")
         mechanical_faults.append(
             {
@@ -741,11 +776,11 @@ def main() -> int:
                 "kind": "skipped-designation",
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
-                "citation_zh": f"{lid}第{ni['actual']}条",
+                "citation_zh": f"{lid}{actual_label}",
                 "provision_id": f"/cn/{src_prefix}/{lid}/art{ni['actual']}",
-                "words": f"预期第{ni['expected']}条，实为第{ni['actual']}条",
+                "words": f"预期{expected_label}，实为{actual_label}",
                 "target_citation": "",
-                "explanation_zh": f"{lid}条文编号不连续（预期第{ni['expected']}条，实际第{ni['actual']}条）。",
+                "explanation_zh": f"{lid}条文编号不连续（预期{expected_label}，实际{actual_label}）。",
                 "explanation_en": f"Article numbering discontinuity in {lid}: expected {ni['expected']}, found {ni['actual']}.",
                 "lean_decl": f"CnLaw.Generated.{lid}_numbering_ok",
                 "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
@@ -754,6 +789,7 @@ def main() -> int:
         )
     for pi in paren_issues_all:
         lid = pi["law_id"]
+        label = label_for_report_key(pi["article"])
         src_prefix = level_path_prefix.get(norm_level_by_id.get(lid, ""), "law")
         mechanical_faults.append(
             {
@@ -762,11 +798,11 @@ def main() -> int:
                 "kind": "unbalanced-parens",
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
-                "citation_zh": f"{lid}第{pi['article']}条",
+                "citation_zh": f"{lid}{label}",
                 "provision_id": f"/cn/{src_prefix}/{lid}/art{pi['article']}",
                 "words": f"{pi['pair']} ({pi['counts']})",
                 "target_citation": "",
-                "explanation_zh": f"{lid}第{pi['article']}条存在未闭合括号/书名号 {pi['pair']}（数量比 {pi['counts']}）。",
+                "explanation_zh": f"{lid}{label}存在未闭合括号/书名号 {pi['pair']}（数量比 {pi['counts']}）。",
                 "explanation_en": f"Unbalanced delimiter {pi['pair']} in {lid} article {pi['article']} ({pi['counts']}).",
                 "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
                 "lean_file": "CnLaw/Generated/SkeletonProofs.lean",

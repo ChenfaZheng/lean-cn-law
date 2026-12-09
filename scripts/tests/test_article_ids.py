@@ -1,0 +1,84 @@
+"""检验增设条号在语料导入、索引及引用解析中保持一致。"""
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from parsers import ArticleId, extract_refs_for_corpus, parse_china_law_dir, parse_single_markdown
+from build_skeleton import check_criminal_general_inventory
+
+
+class ArticleIdTests(unittest.TestCase):
+    def test_official_inventory_detects_a_missing_inserted_or_final_article(self):
+        path = ROOT / "corpus" / "criminal_law_general.md"
+        articles = parse_single_markdown("criminal_law_general", path, path.name)
+        check_criminal_general_inventory(articles)
+        for missing in (ArticleId(17, 1), ArticleId(37, 1), 101):
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "官方文本的 103 个条号"):
+                check_criminal_general_inventory([a for a in articles if a.article_no != missing])
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.directory = Path(directory.name)
+
+    def parse(self, text, law_id="criminal_law_general"):
+        path = self.directory / f"{law_id}.md"
+        path.write_text(text, encoding="utf-8")
+        return {a.article_no: a for a in parse_single_markdown(law_id, path, path.name)}
+
+    def test_inserted_headings_and_named_paragraph_references(self):
+        law = self.parse(
+            "第十七条 基本条。\n## 第十七条之一\n增设条第一款。\n增设条第二款。\n"
+            "第十八条 参见《中华人民共和国刑法》第十七条之一第一款、第二款和第十七条之二。"
+        )
+        inserted = ArticleId(17, 1)
+        self.assertEqual(list(law), [17, inserted, 18])
+        self.assertEqual(law[17].full_text, "基本条。")
+        self.assertEqual(law[inserted].header_raw, "第十七条之一")
+        refs = extract_refs_for_corpus({"criminal_law_general": law})
+        self.assertEqual(
+            [(r.target_article, r.target_para, r.resolved) for r in refs],
+            [(inserted, 1, True), (inserted, 2, True), (ArticleId(17, 2), None, False)],
+        )
+        self.assertEqual(refs[0].words, "《中华人民共和国刑法》第十七条之一第一款、第二款和第十七条之二")
+
+    def test_inserted_articles_in_ranges_and_relative_citations(self):
+        law = self.parse(
+            "第十七条 参见本法第十七条至第十八条。\n"
+            "第十七条之一 参见前条。\n参见本条第一款。\n"
+            "第十七条之二 参见前条第二款。\n"
+            "第十八条 参见前条和本法第十七条之一至第十七条之二。"
+        )
+        refs = extract_refs_for_corpus({"criminal_law_general": law})
+        one, two = ArticleId(17, 1), ArticleId(17, 2)
+        self.assertEqual([r.target_article for r in refs if r.source_article == 17], [17, one, two, 18])
+        self.assertEqual([(r.target_article, r.target_para) for r in refs if r.source_article == one], [(17, None), (one, 1)])
+        self.assertEqual([(r.target_article, r.target_para) for r in refs if r.source_article == two], [(one, 2)])
+        self.assertEqual({r.target_article for r in refs if r.source_article == 18}, {one, two})
+        self.assertTrue(all(r.resolved for r in refs))
+
+    def test_out_of_scope_and_unresolved_are_distinct(self):
+        law = self.parse(
+            "第十七条 参见本法第一百二十条之一、本法第十七条之一。\n"
+            "第十八条 参见本编第一百二十条之一。"
+        )
+        refs = extract_refs_for_corpus({"criminal_law_general": law})
+        self.assertEqual(
+            [(r.target_article, r.is_external, r.resolved) for r in refs],
+            [(ArticleId(120, 1), True, True), (ArticleId(17, 1), False, False),
+             (ArticleId(120, 1), False, False)],
+        )
+
+    def test_directory_parser_sorts_numeric_suffixes_and_preserves_heading(self):
+        for label in ("第018条", "第017条之十", "第017条之二", "第017条", "第017条之一"):
+            (self.directory / f"{label}.md").write_text(f"# {label}\n测试正文。\n", encoding="utf-8")
+        articles = parse_china_law_dir("test", self.directory)
+        self.assertEqual(
+            [a.article_no for a in articles],
+            [17, ArticleId(17, 1), ArticleId(17, 2), ArticleId(17, 10), 18],
+        )
+        self.assertEqual(articles[1].header_raw, "第017条之一")
