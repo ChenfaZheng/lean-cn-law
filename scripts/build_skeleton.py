@@ -257,14 +257,20 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 
 def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     mod = MODULE_NAMES[meta["id"]]
+    numbered = sum(a.article_no > 0 for a in articles)
+    scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
+    alignment = (
+        f"（对照 `lexifina/china-law`: `{meta['china_law_path']}`）"
+        if meta["china_law_path"] else ""
+    )
     lines: List[str] = [
         "import CnLaw.Kernel.Basic",
         "",
         "/-!",
         f"# CnLaw.Generated.{mod} — {meta['title_zh']}（自动生成结构骨架）",
         "",
-        f"来源：`{meta['local_file']}`（对照 `lexifina/china-law`: `{meta['china_law_path']}`）",
-        f"共 {len(articles)} 条，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
+        f"来源：`{meta['local_file']}`{alignment}",
+        f"共 {scope}，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
         "请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。",
         "-/",
         "",
@@ -546,10 +552,13 @@ def main() -> int:
                 "title_zh": c["title_zh"],
                 "norm_level": c["norm_level"],
                 "china_law_path": c["china_law_path"],
-                "articles": len(arts),
+                "articles": sum(a.article_no > 0 for a in arts),
+                **({"unnumbered_sections": len(arts)} if c.get("format") == "unnumbered_reply" else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
-                "open_texture_articles": sum(1 for a in arts if a.open_texture),
+                "open_texture_articles": sum(a.article_no > 0 and bool(a.open_texture) for a in arts),
+                **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
+                   if c.get("format") == "unnumbered_reply" else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }
@@ -663,9 +672,11 @@ def main() -> int:
         "totals": {
             "corpora_count": len(corpus_stats),
             "articles": sum(x["articles"] for x in corpus_stats),
+            "unnumbered_sections": sum(x.get("unnumbered_sections", 0) for x in corpus_stats),
             "paragraphs": sum(x["paragraphs"] for x in corpus_stats),
             "items": sum(x["items"] for x in corpus_stats),
             "open_texture_articles": sum(x["open_texture_articles"] for x in corpus_stats),
+            "open_texture_unnumbered_sections": sum(x.get("open_texture_unnumbered_sections", 0) for x in corpus_stats),
             "in_scope_resolved_refs": len(in_scope_resolved),
             "located_historical_refs": len(historical_refs),
             "external_refs": len(external_refs),

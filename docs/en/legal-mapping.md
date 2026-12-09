@@ -2,6 +2,8 @@
 
 This index provides bidirectional lookup between currently effective PRC statutory texts (`corpus/*.md`) and the Lean 4 modules, structured representations, executable functions, and proved theorems in this repository, enabling legal reviewers to verify exactly which statutory provision corresponds to which piece of code and theorem.
 
+The table here records the original Phase-1 pilot. The [labor and public-institution judicial interpretation supplement](labor-judicial-interpretations.md) lists the additional sources, version boundaries and bounded Lean rules.
+
 ---
 
 ## I. Corpus-Wide Structural Skeleton Layer (Automated Extraction & Kernel Verification)

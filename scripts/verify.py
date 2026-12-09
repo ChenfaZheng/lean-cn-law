@@ -261,6 +261,7 @@ def verify_axiom_output_allowlist(audit_out: str) -> None:
 def main() -> int:
     verify_corpus_checksums()
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))

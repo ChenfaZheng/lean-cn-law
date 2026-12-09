@@ -169,13 +169,24 @@ def workInjuryResponsibility (path : WorkInjuryPath) : WorkInjuryResponsible :=
   | .unlawfulTransferToIneligibleParty => .transferringHiringUnit
   | .individualUsingAnotherUnitsName => .nameLendingUnit
 
+inductive WorkInjuryPotentialRecoveryClaimant where
+  | payingUnit (unit : WorkInjuryResponsible)
+  | socialInsuranceAgency
+  deriving DecidableEq, Repr
+
+/-- Separate the possible claimants for portions they actually paid; this does
+not grant duplicate recovery or decide the liable third party or exact amount. -/
 def workInjuryRecovery (path : WorkInjuryPath) (unitBoreLiability fundPaid : Bool) :
-    Option WorkInjuryResponsible :=
-  if unitBoreLiability || fundPaid then some (workInjuryResponsibility path) else none
+    List WorkInjuryPotentialRecoveryClaimant :=
+  (if unitBoreLiability then [.payingUnit (workInjuryResponsibility path)] else []) ++
+  (if fundPaid then [.socialInsuranceAgency] else [])
 
 theorem work_injury_liability_does_not_imply_automatic_recovery :
-    workInjuryRecovery .unlawfulTransferToIneligibleParty false false = none ∧
-    workInjuryRecovery .unlawfulTransferToIneligibleParty true false = some .transferringHiringUnit ∧
-    workInjuryRecovery .individualUsingAnotherUnitsName false true = some .nameLendingUnit := by decide
+    workInjuryRecovery .unlawfulTransferToIneligibleParty false false = [] ∧
+    workInjuryRecovery .unlawfulTransferToIneligibleParty true false =
+      [.payingUnit .transferringHiringUnit] ∧
+    workInjuryResponsibility .individualUsingAnotherUnitsName = .nameLendingUnit ∧
+    workInjuryRecovery .individualUsingAnotherUnitsName false true =
+      [.socialInsuranceAgency] := by decide
 
 end CnLaw.Semantics.LaborDispute

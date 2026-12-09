@@ -21,16 +21,23 @@ def main : IO Unit := do
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
 
-  let totalArts := allStatutes.foldl (fun acc st => acc + st.sections.length) 0
-  let totalOpenTex := allStatutes.foldl (fun acc st => acc + countOpenTextureSections st.sections) 0
+  let allSections := allStatutes.flatMap (·.sections)
+  let numbered := allSections.filter (·.articleNo > 0)
+  let unnumbered := allSections.filter (·.articleNo == 0)
+  let totalArts := numbered.length
+  let totalOpenTex := countOpenTextureSections numbered
   IO.println s!"[1] 规范骨架覆盖与内核证明（Skeleton Layer）"
   IO.println s!"    - 收录法规/解释数量: {allStatutes.length} 部"
-  IO.println s!"    - 收录并验证条文总数: {totalArts} 条"
-  IO.println s!"    - 内核已证明有效的交叉引用: {resolvedRefs.length} 处（allRefsOk = {allRefsOk resolvedRefs}）"
+  IO.println s!"    - 条文总数: {totalArts} 条；无条号正文: {unnumbered.length} 个"
+  IO.println s!"    - 快照有效、可定位的交叉引用: {resolvedRefs.length} 处（allRefsOk = {allRefsOk resolvedRefs}）"
+  IO.println s!"    - 可定位但涉及已废止条款的历史引用: {historicalRefs.length} 处"
   IO.println s!"    - 开放纹理/人类裁量条款数: {totalOpenTex} / {totalArts} 条"
   for st in allStatutes do
     let ot := countOpenTextureSections st.sections
-    IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 条, 编号连续={statuteNumberingOk st}, 开放纹理={ot} 条"
+    if st.expectedStartArticle == 0 then
+      IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 个无条号正文，含开放纹理节点 {ot} 个"
+    else
+      IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 条, 编号连续={statuteNumberingOk st}, 开放纹理={ot} 条"
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"

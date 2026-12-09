@@ -1,0 +1,85 @@
+"""Offline checks of source scoping and legal version regression boundaries."""
+import hashlib
+import json
+import pathlib
+import unittest
+
+from court_sources import OfficialSource, extract_official_text
+from fetch_corpus import SPECS
+from parsers import parse_single_markdown, parse_unnumbered_reply
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class CourtSourceTests(unittest.TestCase):
+    def test_scoped_content(self):
+        raw = (
+            '<p>第一条 本页为新闻稿。</p><div class="txt_txt">'
+            '<p>为准确审理案件。</p><p><b>第一条</b>依法&nbsp;审理。</p>'
+            '<p>第二条 不改变［括号］。</p><p>下一案</p><p>第一条 下一案正文。</p>'
+            '</div>'
+        )
+        source = OfficialSource("https://www.court.gov.cn/test", "为准确",
+                                "第二条不改变")
+        self.assertEqual(
+            extract_official_text(source, raw),
+            "为准确审理案件。\n\n第一条 依法 审理。\n\n第二条 不改变［括号］。\n",
+        )
+        ambiguous = OfficialSource("https://www.court.gov.cn/test", "第一条", "第二条")
+        with self.assertRaisesRegex(ValueError, "matches 2"):
+            extract_official_text(ambiguous, raw)
+        drift = OfficialSource("https://www.court.gov.cn/test", "为准确", "第二条",
+                               expected_text_sha256="0" * 64)
+        with self.assertRaisesRegex(ValueError, "text drift"):
+            extract_official_text(drift, raw)
+
+
+class LaborSnapshotTests(unittest.TestCase):
+    counts = {
+        "labor_dispute_interp1": 54,
+        "labor_dispute_interp2": 21,
+        "public_institution_service_reply": 0,
+        "trade_union_law_interp": 8,
+        "work_injury_admin_interp": 10,
+        "public_institution_personnel_interp": 3,
+    }
+
+    def test_pinned_official_bodies_and_numbering(self):
+        manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
+        specs = {s.id: s for s in SPECS}
+        ids = set()
+        for record in manifest["corpora"]:
+            id_ = record["id"]
+            if id_ not in self.counts:
+                continue
+            ids.add(id_)
+            spec = specs[id_]
+            local = ROOT / record["local_file"]
+            _, body = local.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)
+            self.assertEqual(record["source_url"], spec.official_source.url)
+            self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                             spec.official_source.expected_text_sha256)
+            if self.counts[id_]:
+                parsed = parse_single_markdown(id_, local, record["local_file"])
+                self.assertEqual([a.article_no for a in parsed], list(range(1, self.counts[id_]+1)))
+            else:
+                (body_section,) = parse_unnumbered_reply(id_, local, record["local_file"])
+                self.assertEqual(body_section.article_no, 0)
+                self.assertEqual([p.text.partition("、")[0] for p in body_section.paragraphs],
+                                 ["一", "二"])
+        self.assertEqual(ids, set(self.counts))
+
+    def test_partial_repeal_is_structural_and_historical(self):
+        snapshot = json.loads((ROOT / "reports/skeleton_audit.json").read_text(encoding="utf-8"))
+        expected = {"law_id": "labor_dispute_interp1", "article": 32, "paragraph": 1,
+                    "effective_date": "2025-09-01", "authority_id": "labor_dispute_interp2",
+                    "authority_article": 21}
+        self.assertIn(expected, snapshot["repealed_paragraphs"])
+        self.assertFalse(any(r["law_id"] == expected["law_id"] and r["article"] == 32
+                             and r["paragraph"] != 1 for r in snapshot["repealed_paragraphs"]))
+        self.assertIn(("labor_dispute_interp2#art21p1", "labor_dispute_interp1#art32p1"),
+                      [(r["source"], r["target"]) for r in snapshot["historical_ref_details"]])
+
+
+if __name__ == "__main__":
+    unittest.main()

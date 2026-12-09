@@ -13,6 +13,8 @@ LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory 
 
 The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See the [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md)) for the full-system expansion plan.
 
+The post-pilot corpus also includes [six judicial interpretations on labor and public-institution disputes](docs/en/labor-judicial-interpretations.md), with source and version checks and bounded Lean examples.
+
 ---
 
 ## What Is Lean & Legal Formalization—and Why Now?

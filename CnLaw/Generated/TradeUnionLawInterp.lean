@@ -3,7 +3,7 @@ import CnLaw.Kernel.Basic
 /-!
 # CnLaw.Generated.TradeUnionLawInterp — 最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释（自动生成结构骨架）
 
-来源：`corpus/trade_union_law_interp.md`（对照 `lexifina/china-law`: `司法解释/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释`）
+来源：`corpus/trade_union_law_interp.md`（对照 `lexifina/china-law`: `司法解释/最高人民法院/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释`）
 共 8 条，10 款，0 项。
 请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
 -/
@@ -101,7 +101,7 @@ def statute : Statute :=
     level := NormLevel.judicialInterpretation
     enactedDate := "2003-06-25"
     effectiveDate := "2021-01-01"
-    chinaLawPath := "司法解释/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释"
+    chinaLawPath := "司法解释/最高人民法院/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释"
     expectedStartArticle := 1
     sections := sections }
 

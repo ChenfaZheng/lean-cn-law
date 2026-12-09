@@ -3,7 +3,7 @@ import CnLaw.Kernel.Basic
 /-!
 # CnLaw.Generated.LaborDisputeInterp1 — 最高人民法院关于审理劳动争议案件适用法律问题的解释（一）（自动生成结构骨架）
 
-来源：`corpus/labor_dispute_interp1.md`（对照 `lexifina/china-law`: `司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）`）
+来源：`corpus/labor_dispute_interp1.md`（对照 `lexifina/china-law`: `司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）`）
 共 54 条，81 款，44 项。
 请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
 -/
@@ -561,7 +561,7 @@ def statute : Statute :=
     level := NormLevel.judicialInterpretation
     enactedDate := "2020-12-29"
     effectiveDate := "2021-01-01"
-    chinaLawPath := "司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）"
+    chinaLawPath := "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）"
     expectedStartArticle := 1
     sections := sections }
 

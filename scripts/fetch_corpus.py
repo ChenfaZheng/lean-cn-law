@@ -146,7 +146,7 @@ SPECS: List[CorpusSpec] = [
         id="labor_dispute_interp1",
         local_file="labor_dispute_interp1.md",
         lawrefbook_path="司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）(2020-12-29).md",
-        china_law_path="司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+        china_law_path="司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
         title_zh="最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
         title_en="SPC Interpretation (I) on the Application of Law in Labor Disputes",
         norm_level="judicialInterpretation",
@@ -168,7 +168,7 @@ SPECS: List[CorpusSpec] = [
         id="labor_dispute_interp2",
         local_file="labor_dispute_interp2.md",
         lawrefbook_path="司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）(2025-07-31).md",
-        china_law_path="司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+        china_law_path="司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
         title_zh="最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
         title_en="SPC Interpretation (II) on the Application of Law in Labor Disputes",
         norm_level="judicialInterpretation",
@@ -189,7 +189,7 @@ SPECS: List[CorpusSpec] = [
         id="public_institution_service_reply",
         local_file="public_institution_service_reply.md",
         lawrefbook_path="",
-        china_law_path="",
+        china_law_path="司法解释/最高人民法院/最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
         title_zh="最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
         title_en="SPC Reply on Public Institution Staff Breaching Full-time Study Service Period Agreements",
         norm_level="judicialInterpretation",
@@ -211,7 +211,7 @@ SPECS: List[CorpusSpec] = [
         id="trade_union_law_interp",
         local_file="trade_union_law_interp.md",
         lawrefbook_path="司法解释/最高人民法院关于在民事审判工作中适用《工会法》若干问题的解释(2020-12-29).md",
-        china_law_path="司法解释/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+        china_law_path="司法解释/最高人民法院/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
         title_zh="最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
         title_en="SPC Interpretation on the Application of the Trade Union Law in Civil Trials (2020 Revision)",
         norm_level="judicialInterpretation",
@@ -231,7 +231,7 @@ SPECS: List[CorpusSpec] = [
         id="work_injury_admin_interp",
         local_file="work_injury_admin_interp.md",
         lawrefbook_path="司法解释/最高人民法院关于审理工伤保险行政案件若干问题的规定(2014-06-18).md",
-        china_law_path="司法解释/最高人民法院关于审理工伤保险行政案件若干问题的规定",
+        china_law_path="司法解释/最高人民法院/最高人民法院关于审理工伤保险行政案件若干问题的规定",
         title_zh="最高人民法院关于审理工伤保险行政案件若干问题的规定",
         title_en="SPC Provisions on Administrative Cases Concerning Work Injury Insurance",
         norm_level="judicialInterpretation",
@@ -251,7 +251,7 @@ SPECS: List[CorpusSpec] = [
         id="public_institution_personnel_interp",
         local_file="public_institution_personnel_interp.md",
         lawrefbook_path="司法解释/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定(2003-08-27).md",
-        china_law_path="司法解释/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+        china_law_path="司法解释/最高人民法院/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
         title_zh="最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
         title_en="SPC Provisions on Personnel Disputes Involving Public Institutions",
         norm_level="judicialInterpretation",
@@ -327,7 +327,7 @@ def main() -> None:
             text = (
                 f"# {spec.title_zh}\n\n"
                 f"来源：{source_url}\n\n"
-                f"文号：{spec.document_number or '见官方原文'}；公布/版本日期：{spec.amended_date}；"
+                f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
                 f"生效日期：{spec.effective_date}。\n\n"
                 f"<!-- INFO END -->\n\n{body}"
             )

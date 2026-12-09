@@ -32,6 +32,15 @@ GITHUB_BLOB = "https://github.com/YinkaiYu/lean-cn-law/blob/main"
 
 ZH_DOC_SPECS = [
     {
+        "src": ROOT / "docs" / "labor-judicial-interpretations.md",
+        "out": SITE_DIR / "docs" / "labor-judicial-interpretations.html",
+        "nav": "research",
+        "lang": "zh",
+        "lang_switch_href": "../en/docs/labor-judicial-interpretations.html",
+        "page_title": "劳动与人事争议：司法解释增补",
+        "description": "六份司法解释的官方原文、版本边界与可核验的适用条件。",
+    },
+    {
         "src": ROOT / "docs" / "ROADMAP.md",
         "out": SITE_DIR / "docs" / "roadmap.html",
         "nav": "roadmap",
@@ -61,6 +70,15 @@ ZH_DOC_SPECS = [
 ]
 
 EN_DOC_SPECS = [
+    {
+        "src": ROOT / "docs" / "en" / "labor-judicial-interpretations.md",
+        "out": EN_SITE_DIR / "docs" / "labor-judicial-interpretations.html",
+        "nav": "research",
+        "lang": "en",
+        "lang_switch_href": "../../docs/labor-judicial-interpretations.html",
+        "page_title": "Labor and Public-Institution Disputes: Additional Judicial Interpretations",
+        "description": "Official sources, version boundaries and bounded formal rules for six judicial interpretations.",
+    },
     {
         "src": ROOT / "docs" / "en" / "ROADMAP.md",
         "out": EN_SITE_DIR / "docs" / "roadmap.html",
@@ -120,6 +138,7 @@ def rewrite_href(href: str, src_path: Path, lang: str, in_research_page: bool = 
 
     if in_research_page:
         research_map = {
+            "labor-judicial-interpretations.md": "../docs/labor-judicial-interpretations.html",
             "amendment-proposals.md": "#amendments",
             "docs/amendment-proposals.md": "#amendments",
             "docs/en/amendment-proposals.md": "#amendments",

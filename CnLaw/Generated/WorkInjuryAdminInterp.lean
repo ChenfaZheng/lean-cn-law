@@ -3,7 +3,7 @@ import CnLaw.Kernel.Basic
 /-!
 # CnLaw.Generated.WorkInjuryAdminInterp — 最高人民法院关于审理工伤保险行政案件若干问题的规定（自动生成结构骨架）
 
-来源：`corpus/work_injury_admin_interp.md`（对照 `lexifina/china-law`: `司法解释/最高人民法院关于审理工伤保险行政案件若干问题的规定`）
+来源：`corpus/work_injury_admin_interp.md`（对照 `lexifina/china-law`: `司法解释/最高人民法院/最高人民法院关于审理工伤保险行政案件若干问题的规定`）
 共 10 条，18 款，21 项。
 请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
 -/
@@ -121,7 +121,7 @@ def statute : Statute :=
     level := NormLevel.judicialInterpretation
     enactedDate := "2014-06-18"
     effectiveDate := "2014-09-01"
-    chinaLawPath := "司法解释/最高人民法院关于审理工伤保险行政案件若干问题的规定"
+    chinaLawPath := "司法解释/最高人民法院/最高人民法院关于审理工伤保险行政案件若干问题的规定"
     expectedStartArticle := 1
     sections := sections }
 
