@@ -90,8 +90,34 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ---
 
-## 六、署名、版权协议与免责声明
+## 六、贡献者、版权协议与免责声明
 
-- **发起与主要作者**：余荫铠（Yin-Kai Yu）。本项目长期开放共建，热忱期待更多法学研究者、立法与司法实务工作者、财税/人力从业者及技术同好共同加入。
+本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核与法规清单核对的贡献者（完整动态名单见 [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors)）：
+
+<table>
+  <tr>
+    <td align="center" width="175">
+      <a href="https://github.com/YinkaiYu">
+        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
+        <sub><b>余荫铠 (YinkaiYu)</b></sub>
+      </a><br />
+      <sub>v0.1 三部民生法建模与维护</sub>
+    </td>
+    <td align="center" width="175">
+      <a href="https://github.com/Zhen1999">
+        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
+        <sub><b>Zhen Fan (Zhen1999)</b></sub>
+      </a><br />
+      <sub>v0.2《企业破产法》建模（PR #4）</sub>
+    </td>
+    <td align="center" width="175">
+      <a href="https://github.com/crazywoola">
+        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
+        <sub><b>Crazywoola</b></sub>
+      </a><br />
+      <sub>劳动法与民法典司法解释清单（Issue #2、#3）</sub>
+    </td>
+  </tr>
+</table>
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。
 - **免责声明**：本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，**不构成任何具体案件、劳动争议、遗产分配或税务申报的正式法律意见、律师建议、税务筹划方案或司法裁判依据**。现实个案请结合全部证据材料、最新有效规定与专业律师、税务师意见处理。
