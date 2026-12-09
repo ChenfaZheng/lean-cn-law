@@ -53,15 +53,6 @@ Using pure formal theorem proving (Lean 4.36.0, zero external math dependencies,
 
 ---
 
-## Related Open-Source Projects
-
-- **[`lexifina/china-law`](https://github.com/lexifina/china-law)**: Preserves historical revisions of PRC statutes in Git, with its bug-detection directory still marked unrun.
-- **`lexifina/lean-us-law`**: Formalizes U.S. federal statutory law in Lean 4.
-- **[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling)**: Focuses on abstract mathematical jurisprudence built on Mathlib alongside legal-practice AI tooling.
-- **LEAN-CHINA-LAW (this project)**: Focuses on **lightweight pure Lean 4 (zero Mathlib) verbatim auditing of active PRC statutes, concrete defect and pre-enactment amendment proofs, and dual-track Public & Research Reports**, while remaining data-compatible with `china-law` for expansion across the full Civil Code, Company Law, Bankruptcy Law, and Criminal Law.
-
----
-
 ## How to Contribute
 
 Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
@@ -72,6 +63,15 @@ Legal scholars, lawmakers, practitioners, and interested readers can contribute 
 ```text
 Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, loophole example, or review fix]. Please clone the repository, read its AGENTS.md first, follow its workflow and checks, and prepare a PR.
 ```
+
+---
+
+## Related Open-Source Projects
+
+- **[`lexifina/china-law`](https://github.com/lexifina/china-law)**: Preserves historical revisions of PRC statutes in Git, with its bug-detection directory still marked unrun.
+- **`lexifina/lean-us-law`**: Formalizes U.S. federal statutory law in Lean 4.
+- **[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling)**: Focuses on abstract mathematical jurisprudence built on Mathlib alongside legal-practice AI tooling.
+- **LEAN-CHINA-LAW (this project)**: Focuses on **lightweight pure Lean 4 (zero Mathlib) verbatim auditing of active PRC statutes, concrete defect and pre-enactment amendment proofs, and dual-track Public & Research Reports**, while remaining data-compatible with `china-law` for expansion across the full Civil Code, Company Law, Bankruptcy Law, and Criminal Law.
 
 ---
 
