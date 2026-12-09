@@ -18,6 +18,8 @@ import CnLaw
 #print axioms CnLaw.allRefsOk_sound
 
 -- Generated skeleton & citation proofs
+#print axioms CnLaw.Generated.civil_code_property_numbering_ok
+#print axioms CnLaw.Generated.civil_code_property_increasing_ok
 #print axioms CnLaw.Generated.civil_code_contracts_numbering_ok
 #print axioms CnLaw.Generated.civil_code_contracts_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_numbering_ok
@@ -168,3 +170,24 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_fractional_cent_preserved
 #print axioms CnLaw.Semantics.ContractDeposit.excess_not_doubled
 #print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal
+
+-- Civil Code owners' collective voting: numerical thresholds, not resolution validity
+#print axioms CnLaw.Semantics.OwnersVoting.enhanced_matters_iff
+#print axioms CnLaw.Semantics.OwnersVoting.numerical_result_true_iff
+#print axioms CnLaw.Semantics.OwnersVoting.invalid_input_returns_none
+#print axioms CnLaw.Semantics.OwnersVoting.quorum_requires_positive_participation
+#print axioms CnLaw.Semantics.OwnersVoting.acceptance_requires_both_quorums
+#print axioms CnLaw.Semantics.OwnersVoting.enhanced_consent_implies_ordinary
+#print axioms CnLaw.Semantics.OwnersVoting.enhanced_thresholds_imply_ordinary
+#print axioms CnLaw.Semantics.OwnersVoting.approvals_monotone
+#print axioms CnLaw.Semantics.OwnersVoting.quorum_includes_two_thirds
+#print axioms CnLaw.Semantics.OwnersVoting.ordinary_excludes_one_half
+#print axioms CnLaw.Semantics.OwnersVoting.enhanced_includes_three_quarters
+#print axioms CnLaw.Semantics.OwnersVoting.use_and_raise_funds_differ
+#print axioms CnLaw.Semantics.OwnersVoting.consent_boundary_examples
+#print axioms CnLaw.Semantics.OwnersVoting.participation_boundary_examples
+#print axioms CnLaw.Semantics.OwnersVoting.total_denominator_rejects_eligible_votes
+#print axioms CnLaw.Semantics.OwnersVoting.owners_only_check_is_insufficient
+#print axioms CnLaw.Semantics.OwnersVoting.area_only_check_is_insufficient
+#print axioms CnLaw.Semantics.OwnersVoting.increased_participation_can_change_result
+#print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples

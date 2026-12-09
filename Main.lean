@@ -7,6 +7,7 @@ open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.ContractDeposit
+open CnLaw.Semantics.OwnersVoting
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -133,4 +134,11 @@ def main : IO Unit := do
   IO.println s!"    - 可赔损失2500元、可支持违约金3000元，分别选择的净救济（不含本金返还）:"
   IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
   IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
+  IO.println ""
+  IO.println "[7] 专题六：《民法典》第278条业主共同决定的数量门槛"
+  let ownersVote := uniformBallot 120 80 45
+  IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
+  IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
+  IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
+  IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
   IO.println "======================================================================"

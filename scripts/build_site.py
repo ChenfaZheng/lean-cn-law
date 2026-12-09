@@ -938,7 +938,7 @@ def render_phase2_research_zh() -> str:
       <section id="audit">
         <h2>五、纯内核公理审计与多视角独立复核</h2>
         <p>
-          全部公开定理在纯 <strong>Lean 4.36.0</strong> 下接受编译、类型检查与 <code>CnLaw/AxiomAudit.lean</code> 全量审计，禁用 <code>sorry</code>、<code>admit</code>、自定义 <code>axiom</code> 以及未经内核归约的计算公理；公理依赖仅限标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。所有官方语料执行 SHA-256 指纹核对。破产分配以整数分计算，合同定金以五分之一分精确保留20%上限，不将尾差结算方式暗含为法定规则。具体统计与定理索引见本页语料表和映射表。
+          全部公开定理在纯 <strong>Lean 4.36.0</strong> 下接受编译、类型检查与 <code>CnLaw/AxiomAudit.lean</code> 全量审计，禁用 <code>sorry</code>、<code>admit</code>、自定义 <code>axiom</code> 以及未经内核归约的计算公理；公理依赖仅限标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。所有官方语料执行 SHA-256 指纹核对。破产分配以整数分计算，合同定金以五分之一分精确保留20%上限，不将尾差结算方式暗含为法定规则。业主共同决定以共同精确整数面积单位和人数交叉相乘比较门槛，不使用浮点比例或取整。具体统计与定理索引见本页语料表和映射表。
         </p>
         <p>
           《企业破产法》模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong> 发起建模并提交，经维护者团队组织多视角独立对抗性复核与迭代完善后合入（审查明细见<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；第二期后续覆盖《民法典》全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
@@ -947,19 +947,19 @@ def render_phase2_research_zh() -> str:
     """
 
     lead_html = (
-        '<p class="article-lead">本报告汇集第二阶段（v0.2）的《企业破产法》清偿顺位与边界发现，以及新增《民法典》合同编526条正文骨架和第586—588条定金规则核验。定金专题证明20%上限、本金拆分与救济择一的计算性质，不新增立法缺陷，也不替代法律适用与事实认定。</p>'
-        '<p class="article-lead">定金算例的通俗说明见<a href="../public/phase-2.html">第二期公众报告增量 →</a>。</p>'
+        '<p class="article-lead">本报告汇集第二阶段（v0.2）的《企业破产法》清偿顺位与边界发现，以及《民法典》合同编526条、物权编258条正文骨架。第586—588条定金专题证明20%上限、本金拆分与救济择一；第278条业主表决专题核验面积和人数的双重参与、同意门槛。这两项民法典专题不新增立法缺陷，也不替代法律适用、事实认定或决议效力判断。</p>'
+        '<p class="article-lead">定金和业主表决算例的通俗说明见<a href="../public/phase-2.html">第二期公众报告增量 →</a>。</p>'
         '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
     )
 
     return render_shell(
         lang="zh",
-        title="第二期研究报告（v0.2 进行中）：破产清偿与合同定金规则验证",
-        description="第二期研究报告：《企业破产法》清偿顺位证明与边界发现、《民法典》合同编526条结构核验及定金20%上限、本金拆分和救济择一的精确证明。",
+        title="第二期研究报告（v0.2 进行中）：破产清偿、合同定金与业主表决规则验证",
+        description="第二期研究报告：《企业破产法》清偿顺位证明与边界发现、《民法典》合同编526条与物权编258条结构核验，及定金规则、业主表决门槛的精确证明。",
         canonical_rel="research/phase-2.html",
         nav_active="research",
         lang_switch_href="../en/research/phase-2.html",
-        h1="第二期研究报告（v0.2 进行中）：破产清偿与合同定金规则验证",
+        h1="第二期研究报告（v0.2 进行中）：破产清偿、合同定金与业主表决规则验证",
         lead_html=lead_html,
         meta_items=[
             "贡献作者：Zhen Fan (Zhen1999) 及社区贡献者 / 维护与复核：余荫铠（Yin-Kai Yu）",
@@ -1028,7 +1028,7 @@ def render_phase2_research_en() -> str:
       <section id="audit">
         <h2>V. Pure Kernel Axiom Audit &amp; Multi-Perspective Reviews</h2>
         <p>
-          Every public theorem is compiled and type-checked under pure <strong>Lean 4.36.0</strong> and registered in <code>CnLaw/AxiomAudit.lean</code>. The pipeline rejects <code>sorry</code>, <code>admit</code>, custom <code>axiom</code> declarations and computation axioms outside kernel reduction; dependencies are restricted to <code>{{propext, Classical.choice, Quot.sound}}</code>. All official texts undergo SHA-256 verification. Bankruptcy distributions use integer fen; deposit calculations use fifths of a fen to preserve the exact 20% cap without implying a settlement-rounding rule. Current statistics and theorem names appear in the corpus and mapping tables above.
+          Every public theorem is compiled and type-checked under pure <strong>Lean 4.36.0</strong> and registered in <code>CnLaw/AxiomAudit.lean</code>. The pipeline rejects <code>sorry</code>, <code>admit</code>, custom <code>axiom</code> declarations and computation axioms outside kernel reduction; dependencies are restricted to <code>{{propext, Classical.choice, Quot.sound}}</code>. All official texts undergo SHA-256 verification. Bankruptcy distributions use integer fen; deposit calculations use fifths of a fen to preserve the exact 20% cap without implying a settlement-rounding rule. Owners’ collective decisions use exact integer area units and headcounts with cross multiplication, without floating-point ratios or rounding. Current statistics and theorem names appear in the corpus and mapping tables above.
         </p>
         <p>
           The <em>Enterprise Bankruptcy Law</em> module was authored by contributor <strong>Zhen Fan (Zhen1999)</strong> and refined through multi-round independent adversarial review prior to merge (see the <a href="../docs/audit-log.html">Multi-Round Audit &amp; Convergence Log</a>). The completed Phase-1 pilot (6 texts, 284 articles, 11 findings, 91 theorems) remains archived intact in the <a href="phase-1.html">Phase-1 Research Report</a>; ongoing Stage II coverage of the full <em>Civil Code</em>, <em>Company Law</em>, and <em>Criminal Law</em> General Provisions is tracked in the <a href="../docs/roadmap.html">Evolution Roadmap</a>.
@@ -1037,19 +1037,19 @@ def render_phase2_research_en() -> str:
     """
 
     lead_html = (
-        '<p class="article-lead">This Stage II (v0.2) report brings together bankruptcy distribution proofs and findings with the newly ingested 526-article Civil Code Contracts Book and verification of deposit rules in Articles 586–588. The deposit topic verifies the 20% cap, principal separation and remedy choice; it adds no legislative-defect finding and does not replace legal or factual determinations.</p>'
-        '<p class="article-lead">For a reader-oriented explanation of the deposit examples, see the <a href="../public/phase-2.html">Phase-2 public-report increment →</a>.</p>'
+        '<p class="article-lead">This Stage II (v0.2) report brings together bankruptcy distribution proofs and findings with the 526-article Civil Code Contracts Book and the 258-article Real Rights Book. Articles 586–588 verify the deposit cap, principal separation and remedy choice; Article 278 verifies dual area-and-headcount participation and consent thresholds. These Civil Code topics add no legislative-defect findings and do not replace legal, factual or resolution-validity determinations.</p>'
+        '<p class="article-lead">For a reader-oriented explanation of the deposit and owners’ voting examples, see the <a href="../public/phase-2.html">Phase-2 public-report increment →</a>.</p>'
         '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
     )
 
     return render_shell(
         lang="en",
-        title="Phase-2 Research Report: Bankruptcy Distribution and Contract Deposit Rules",
-        description="Stage II verification of bankruptcy distribution and findings, the 526-article Civil Code Contracts Book, and exact deposit caps, principal separation and remedy choice.",
+        title="Phase-2 Research Report: Bankruptcy Distribution, Deposits and Owners’ Voting",
+        description="Stage II bankruptcy findings, Civil Code Contracts and Real Rights Books, and exact deposit rules and owners’ voting thresholds.",
         canonical_rel="en/research/phase-2.html",
         nav_active="research",
         lang_switch_href="../../research/phase-2.html",
-        h1="Phase-2 Research Report: Bankruptcy Distribution and Contract Deposit Rules",
+        h1="Phase-2 Research Report: Bankruptcy Distribution, Deposits and Owners’ Voting",
         lead_html=lead_html,
         meta_items=[
             "Contributors: Zhen Fan (Zhen1999) and the community / Maintainer Review: Yin-Kai Yu (余荫铠)",
@@ -1065,7 +1065,7 @@ def render_phase2_research_en() -> str:
 
 
 def render_phase2_public(lang: str) -> str:
-    """Render the deposit topic from the same Markdown used in the research report."""
+    """Render Civil Code topics from research Markdown, preserving deposit anchors."""
     is_en = lang == "en"
     src = ROOT / "docs" / ("en/findings-for-public.md" if is_en else "findings-for-public.md")
     _, incremental_md = split_by_phase(src.read_text(encoding="utf-8"))
@@ -1076,6 +1076,13 @@ def render_phase2_public(lang: str) -> str:
     _, separator, topic = incremental_md.partition(heading)
     if not separator:
         raise ValueError(f"Missing deposit public-report topic in {src}")
+    owners_heading = (
+        "## VI. Stage II (v0.2): Owners' Collective Voting Thresholds under Civil Code Article 278"
+        if is_en else "## 六、第二阶段（v0.2）新增专题：《民法典》第278条业主共同决定的表决门槛"
+    )
+    topic, separator, owners_topic = topic.partition(owners_heading)
+    if not separator:
+        raise ValueError(f"Missing owners-voting public-report topic in {src}")
     topic = strip_trailing_next_step(topic).strip()
     topic = re.sub(r"\n---\s*$", "", topic)
     # The research source links to this public page; avoid linking the page to itself.
@@ -1088,28 +1095,37 @@ def render_phase2_public(lang: str) -> str:
     _, body_html, toc = markdown_to_html(
         topic, src, lang, heading_shift=-1, in_research_page=True, id_prefix="deposit"
     )
+    owners_topic = strip_trailing_next_step(owners_topic).strip()
+    owners_topic = re.sub(r"\n---\s*$", "", owners_topic)
+    _, owners_html, owners_toc = markdown_to_html(
+        owners_topic, src, lang, heading_shift=-1, in_research_page=True, id_prefix="owners"
+    )
+    owners_title = "Owners' collective voting thresholds" if is_en else "业主共同决定的数量门槛"
+    body_html += f'\n<section id="owners"><h2>{owners_title}</h2>\n{owners_html}\n</section>'
+    toc += [("owners", owners_title)] + owners_toc
     title = (
-        "Phase-2 Public Report Increment: Deposit Caps and Double Return"
-        if is_en else "第二期公众报告增量：定金上限与双倍返还怎么算"
+        "Phase-2 Public Report: Deposits and Owners' Voting"
+        if is_en else "第二期公众报告：定金计算与业主共同表决"
     )
     lead = (
         'When RMB 30,000 is delivered on a RMB 100,000 contract, how much has deposit effect? '
-        'Why does double return include principal? This increment explains the arithmetic, '
+        'Why does double return include principal? Can the same vote meet the threshold for using maintenance funds but not raising them? '
+        'This increment explains the arithmetic, '
         'with the full corpus and theorem index in the <a href="../research/phase-2.html">Phase-2 research report</a>.'
-        if is_en else '10万元合同实际交付3万元，多少具有定金效力？双倍返还中有多少是本金？'
+        if is_en else '10万元合同实际交付3万元，多少具有定金效力？同一组业主表决，为什么可能满足使用维修资金的数量门槛，却不满足筹集资金的门槛？'
         '本增量用日常算例说明计算边界，完整语料统计和定理映射见<a href="../research/phase-2.html">第二期研究报告</a>。'
     )
     return render_shell(
         lang=lang,
         title=title,
-        description=("Exact Civil Code deposit calculations, principal separation and remedy choice."
-                     if is_en else "用算例说明民法典定金20%上限、双倍返还的本金拆分与违约金择一适用。"),
+        description=("Exact Civil Code deposit calculations and owners' dual area-and-headcount voting thresholds."
+                     if is_en else "用算例说明民法典定金计算与业主共同决定的面积、人数双重表决门槛。"),
         canonical_rel=("en/public/phase-2.html" if is_en else "public/phase-2.html"),
         nav_active="public",
         lang_switch_href=("../../public/phase-2.html" if is_en else "../en/public/phase-2.html"),
         h1=title,
         lead_html=f'<p class="article-lead">{lead}</p>',
-        meta_items=["v0.2 · Civil Code Arts. 586–588" if is_en else "v0.2 · 民法典第586—588条"],
+        meta_items=["v0.2 · Civil Code Arts. 278, 586–588" if is_en else "v0.2 · 民法典第278、586—588条"],
         toc=toc,
         body_html=body_html,
         author_meta="LEAN-CHINA-LAW contributors",

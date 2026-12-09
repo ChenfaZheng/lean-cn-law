@@ -71,6 +71,25 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "civil_code_property",
+      "title_zh": "中华人民共和国民法典（第二编 物权）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 258,
+      "paragraphs": 333,
+      "items": 97,
+      "open_texture_articles": 81,
+      "open_texture_breakdown": {
+        "discretionaryMay": 60,
+        "reasonableScope": 21,
+        "publicOrderGoodMorals": 2,
+        "fairnessOrGoodFaith": 1,
+        "indeterminateStandard": 3,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "civil_code_contracts",
       "title_zh": "中华人民共和国民法典（第三编 合同）",
       "norm_level": "nationalLaw",
@@ -142,12 +161,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 8,
-    "articles": 946,
-    "paragraphs": 1368,
-    "items": 405,
-    "open_texture_articles": 368,
-    "in_scope_resolved_refs": 204,
+    "corpora_count": 9,
+    "articles": 1204,
+    "paragraphs": 1701,
+    "items": 502,
+    "open_texture_articles": 449,
+    "in_scope_resolved_refs": 223,
     "external_refs": 6,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,

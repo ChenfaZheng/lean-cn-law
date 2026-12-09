@@ -127,17 +127,17 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) structurally audits the *Enterprise Bankruptcy Law of the People's Republic of China* and Book III (Contracts) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) first added the *Enterprise Bankruptcy Law of the People's Republic of China* and Book III (Contracts) of the *Civil Code*. The figures below preserve that increment's structural totals. For current totals after adding Property Rights, see Section VI, [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean).
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
 | *Enterprise Bankruptcy Law of the People's Republic of China* (2006) | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
 | *Civil Code of the PRC*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
 | **v0.2 Increment Subtotal (2 texts)** | — | **662** | **958** | **206** | **283 (42.7%)** | **0** |
-| **Repository Cumulative Total (8 texts)** | — | **946** | **1368** | **405** | **368 (38.9%)** | **0** |
+| **Cumulative Total After That Increment (8 texts)** | — | **946** | **1368** | **405** | **368 (38.9%)** | **0** |
 
-- **Cross-Reference Integrity**: The repository has **204 resolved in-corpus references** verified by `all_resolved_refs_sound` and **6 external references** to the uncollected General Provisions Book. Internal Contracts references and cross-book Civil Code references are routed by target article number. There are no unresolved references, numbering errors or bracket errors.
-- **Honest Marking of Open Texture**: **232 Contracts articles** (44.1%) contain open-textured language. Across the corpus, 368 articles retain such tags; factual and discretionary determinations are not replaced by the amount model.
+- **Cross-Reference Integrity**: After that increment, the repository had **204 resolved in-corpus references** verified by `all_resolved_refs_sound` and **6 external references** to the uncollected General Provisions Book. Internal Contracts references and cross-book Civil Code references are routed by target article number. There were no unresolved references, numbering errors or bracket errors.
+- **Honest Marking of Open Texture**: **232 Contracts articles** (44.1%) contain open-textured language. Together with the other texts then included, 368 articles retained such tags; factual and discretionary determinations are not replaced by the amount model.
 
 ---
 
@@ -230,6 +230,45 @@ Where Article 588(2)'s requirements are satisfied, the loss has been legally det
 The model covers ordinary default earnest money under a valid principal contract where the penalty applies to the whole contract. Legal and factual determinations supply the deposit's nature, frustration of the contractual purpose by breach, and supportable loss and liquidated-damages amounts. It does not classify advances, security deposits or funds lacking an agreed earnest-money nature, or cover contract-formation or withdrawal deposits, ordinary proportionate treatment of partial performance, or exclusions such as purpose-defeating breaches by both parties or force majeure. A merely minor breach does not by itself defeat the claim; applicability must be determined under the relevant law.
 
 These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized. A reader-oriented example is available in the [Phase-2 public-report increment](../../site/en/public/phase-2.html).
+
+---
+
+## VI. Stage II (v0.2): Owners' Collective Voting Thresholds under Civil Code Article 278
+
+This increment ingests all of Book II (Real Rights) of the *Civil Code of the PRC* (Articles 205–462, 258 articles), with semantic modeling limited to Article 278's numerical conditions. It helps check whether voting software uses the wrong denominator, omits the area requirement or confuses thresholds for different matters. **It identifies no legislative defect and adds neither a defect finding nor an amendment proposal.** See the [verbatim corpus](../../corpus/civil_code_property.md) and [`OwnersVoting.lean`](../../CnLaw/Semantics/OwnersVoting.lean).
+
+| Structural audit scope | Articles | Paragraphs | Items | Open-textured articles | Bracket / numbering errors |
+|---|---:|---:|---:|---:|---:|
+| Property Rights increment | 258 | 333 | 97 | 81 (31.4%) | 0 |
+| **Current repository total (9 texts)** | **1204** | **1701** | **502** | **449 (37.3%)** | **0** |
+
+The repository now has 223 resolved in-corpus references, 6 out-of-scope references and no unresolved references. The existing 15 defect findings remain unchanged. Open texture remains tagged for interpretation and discretion rather than replaced by the numerical model.
+
+### 1. Check Participation Before Approval, Using Both Area and Headcount
+
+Article 278(2) sets two stages of numerical requirements. Both stages check the area of exclusively owned parts and the number of owners:
+
+| Numerical condition | Area requirement | Headcount requirement |
+|---|---|---|
+| Participation | Participants represent at least 2/3 of the total area | Participants are at least 2/3 of the total owner count |
+| Approval for Paragraph 1, Items 6–8: raising maintenance funds; reconstructing or rebuilding buildings and ancillary facilities; changing the use of common parts or using them for business | Approvers represent at least 3/4 of participating area | Approvers are at least 3/4 of participating owners |
+| Approval for other matters, including using maintenance funds and selecting or dismissing property service providers or other managers | Approvers represent more than 1/2 of participating area | Approvers are more than 1/2 of participating owners |
+
+The area total is the sum of all owners' exclusive-part areas, without adding common-part area; participating and approving areas sum the corresponding owners' exclusive parts. Thus participation uses **total quantities** as denominators, while approval uses **participating quantities**. Exactly 2/3 or 3/4 satisfies the corresponding inclusive threshold; exactly one half does not satisfy a strict majority. Counting approving owners alone, or relying only on approving area, cannot replace the dual requirements.
+
+### 2. With 80 Participants and 45 Approvers, Using and Raising Maintenance Funds Differ
+
+Suppose the legally established owner count is 120, each owner corresponds to the same area of exclusively owned property, 80 validly participate and 45 approve. Participation reaches exactly 2/3 on both measures. For the ordinary matter of using maintenance funds, 45 exceeds half of 80 (40), and the area proportion also exceeds one half: **the numerical conditions are met**. Raising maintenance funds requires at least 3/4 of participants (60 owners) and the corresponding area; 45 is insufficient: **the numerical conditions are not met**. This difference is an existing institutional design, not a legislative defect.
+
+The model also checks examples where a wrong denominator or an omitted area condition changes the result. With participation fixed, increasing approving headcount and area cannot undo satisfaction of a threshold, provided the data remain valid. This does not mean that greater participation always helps approval: if approvers remain unchanged while participation grows, the approval proportion may fall. Participation and approval must be recorded separately.
+
+### 3. Exact Numerical Checks Do Not Determine Facts or Overall Resolution Validity
+
+Headcounts must be legally established and deduplicated. All area inputs use one common integer unit that represents them exactly; ratios are compared by integer multiplication, without floating point or preliminary truncation. Total owner count and total area must be positive, approval must not exceed participation, and participation must not exceed the total.
+
+Owner eligibility, counting unsold or undelivered developer units and multiple units held by the same buyer, area sources, valid participation, proxies and ballot validity, classification of the matter and meeting procedure are external legal and factual determinations. The area and headcount boundaries refer to [Articles 8–9 of the Supreme People's Court interpretation on building condominium ownership disputes](https://www.court.gov.cn/zixun/xiangqing/282621.html). This topic cites that interpretation as a scope source without ingesting it again, and does not automatically treat delivery of a notice as valid participation.
+
+The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
 ---
 

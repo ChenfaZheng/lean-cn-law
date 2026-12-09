@@ -62,3 +62,16 @@ This deposit topic verifies the amount boundaries established by current law. It
 | Truncating the sub-fen portion of the 20% threshold through integer division | Preserve the statutory ratio exactly and leave settlement precision to separately determined rules | A one-fifth-fen representation with no floating point or implicit rounding policy |
 
 See [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean), the [public explanation](findings-for-public.md), and [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) for the scope concerning valid contracts, deposit nature, partial performance, bilateral breach, force majeure and discretion. These are implementation requirements for existing law, not proposed normative provisions.
+
+## VI. Civil Code Article 278: Numerical Voting Checks, No New Amendment Proposal
+
+The distinctions between participation and approval, headcount and area, and ordinary matters and Paragraph 1, Items 6–8 come from existing law. This topic does not classify those differences as legislative defects or invent amendment proposals for software mistakes.
+
+| Implementation mistake to avoid | Requirement under existing rules | Formal verification and boundary |
+|---|---|---|
+| Using total headcount or area for approval, or participating quantities for the participation threshold | The dual 2/3 participation threshold uses totals; the dual strict-majority or 3/4 approval threshold uses participating quantities | Wrong-denominator examples and exact ratio comparisons |
+| Checking only approving headcount while omitting area or participation | Participation and approval must each meet both area and headcount conditions | Both measures are necessary; approval ≤ participation ≤ total, with positive totals |
+| Treating exactly one half as a strict majority, or requiring more than rather than at least 3/4 | Ordinary matters require more than one half; Items 6–8 require at least 3/4; participation requires at least 2/3 | Strict versus inclusive boundaries and examples distinguishing use from raising of maintenance funds |
+| Rounding area proportions or treating numerical success as overall resolution validity | Compare using one exact integer area unit; determine facts, procedure and protection of rights separately | No floating point or preliminary truncation; no replacement for Article 279 unanimity, Article 281 emergency repairs or other applicability decisions |
+
+See [`OwnersVoting.lean`](../../CnLaw/Semantics/OwnersVoting.lean) and the [public explanation](findings-for-public.md) for factual boundaries and judicial-interpretation sources. Approval monotonicity with participation fixed does not imply that increasing participation always makes approval easier. A changing denominator is an institutional effect, not a new defect finding.

@@ -1,6 +1,6 @@
 # AGENTS.md — AI Agent 协作与仓库维护指南
 
-本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（已完成 **v0.1 第一期试点**：6 部文本、284 条；正在推进 **v0.2 第二阶段增量**，现已纳入《企业破产法》及《民法典》合同编，全库累计 8 份文本、946 条）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
+本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（已完成 **v0.1 第一期试点**：6 部文本、284 条；正在推进 **v0.2 第二阶段增量**，现已纳入《企业破产法》及《民法典》合同编、物权编，全库累计 9 份文本、1,204 条）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
 
 ---
 
@@ -25,7 +25,7 @@ lean-cn-law/
 ├── CnLaw/
 │   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index），对齐 lexifina/lean-us-law
 │   ├── Generated/          # scripts/build_skeleton.py 自动生成，严禁手改！
-│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（LaborContract, IncomeTax, Succession, Bankruptcy, ContractDeposit）
+│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（LaborContract, IncomeTax, Succession, Bankruptcy, ContractDeposit, OwnersVoting）
 │   └── AxiomAudit.lean     # 全量核心定理 #print axioms 审计文件
 ├── scripts/
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单

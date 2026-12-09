@@ -35,6 +35,8 @@ Our answer is an unambiguous yes:
 
 ---
 
+<!-- phase:v0.2 -->
+
 ## III. Stage II (`v0.2`, Near-Term): Unifying the Full Civil Code and Core Commercial & Criminal Law
 
 With the methodology validated in Phase I, Stage II delivers our first major leap in scale and real-world impact—extending mathematical inspection from individual employment and family estates into the central arteries of the market economy and criminal justice:
@@ -42,6 +44,7 @@ With the methodology validated in Phase I, Stage II delivers our first major lea
 - **Planned: Full 7-Book Unification of the Civil Code of the PRC (1,260 Articles)**
   - Expand from the completed Book VI (Succession) across General Provisions, Property Rights, Contracts, Personality Rights, Marriage and Family, and Tort Liability, linking every cross-book reference (resolving the out-of-scope pointer to Article 48 of the General Provisions flagged in Phase I).
   - **Underway: Contracts.** All 526 articles of Book III (Articles 463–988) are ingested. Exact models and boundary proofs cover Articles 586–588: the 20% cap, changed amounts through actual delivery, principal separated from double return, and the choice of deposit relief or liquidated damages. This verifies implementation of existing rules without adding a legislative-defect finding; deeper semantics for the remaining contract provisions are still planned. See the [Phase-2 public-report increment](../../site/en/public/phase-2.html).
+  - **Underway: Real Rights.** All 258 articles of Book II (Articles 205–462) are ingested. The Article 278 owners' collective-voting model checks both area and headcount for participation and approval, distinguishes using from raising maintenance funds, and preserves strict-majority and inclusive 2/3 and 3/4 boundaries. It determines only numerical conditions on confirmed inputs, leaving owner counting, area sources, valid participation, meeting procedure and overall resolution validity to legal and factual review, without adding a legislative-defect finding.
   - Focus on the hardest calculation and ordering puzzles in judicial practice: **competing priority of security interests** (interactions among mortgages, pledges, statutory liens, and purchase-money super-priority over movables), **limitation-of-action vs. peremptory-period boundaries**, and **the choice between liquidated damages and earnest-money relief, including supplementary loss compensation**.
 - **Planned: Deep Formalization of Three High-Impact, Rule-Dense Pillar Statutes**
   - **Company Law of the PRC (2023 Revision)**: Exhaustively verify the "five-year subscribed capital contribution deadline" affecting tens of millions of enterprises, the shareholder capital-call and forfeiture state machine, look-through voting-rights arithmetic, and shareholder/board resolution thresholds to detect logical clashes between corporate charters and statutory boundaries early.

@@ -340,6 +340,7 @@ SELF_SCOPE_MAP = {
     "labor_contract_law_impl": "本条例",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
+    "civil_code_property": "本编",
     "civil_code_contracts": "本编",
     "civil_code_succession": "本编",
     "civil_code_succession_interp1": "本解释",
