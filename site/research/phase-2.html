@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第二期研究报告（v0.2 进行中）：《企业破产法》形式化验证与修法建议 — LEAN-CHINA-LAW</title>
-  <meta name="author" content="Zhen Fan (Zhen1999), 余荫铠 (Yin-Kai Yu)">
-  <meta name="description" content="LEAN-CHINA-LAW 第二期（v0.2）研究报告增量：现行《企业破产法》136 条结构核验、清偿顺位守恒证明、4 项经 Lean 4 证明的发现、修法草案对比与法条映射索引。">
+  <title>第二期研究报告（v0.2 进行中）：企业破产法与劳动司法解释形式化验证 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Zhen Fan (Zhen1999), Albert, 余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="LEAN-CHINA-LAW 第二期（v0.2）研究报告增量：现行《企业破产法》136 条与 6 份劳动人事争议司法解释形式化验证、多轮独立审查与法条映射索引。">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/research/phase-2.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,9 +59,9 @@
 
     <article class="article-body">
       <header class="article-header">
-        <h1>第二期研究报告（v0.2 进行中）：企业破产法的形式化验证与修法建议</h1>
-        <p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已率先完成路线图规划支柱法律之一《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）的形式化建模、38 条 Lean 4.36.0 新增公开定理（36 条语义定理 + 2 条骨架定理）证明与 4 项重点发现甄别；《民法典》其余各编、《公司法》与《刑法》总则正在持续推进中。</p><p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>
-        <div class="article-meta-line"><span>贡献作者：Zhen Fan (Zhen1999) / 维护与复核：余荫铠（Yin-Kai Yu）</span><span>研究报告系列 第二期（v0.2 进行中）</span><span>2026年12月</span><span>v0.2 新增：1 部文本 / 136 条 / 49 处互引 / 38 条定理（36 语义 + 2 骨架；全库累计 7 部 / 420 条 / 129 条定理，零 sorry）</span></div>
+        <h1>第二期研究报告（v0.2 进行中）：企业破产法与劳动司法解释形式化验证</h1>
+        <p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已先后完成《中华人民共和国企业破产法》（现行 2006 年文本：136 条、49 处体内互引、38 条定理与 4 项重点发现）与 6 份劳动及人事争议司法解释增补（96 条编号条文 + 1 份无条号批复、32 处新增体内互引 + 1 处历史废止条款定位、18 条语义定理 + 16 条骨架定理）；《民法典》其余各编、《公司法》与《刑法》总则正在持续推进中。</p><p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>
+        <div class="article-meta-line"><span>贡献者：Zhen Fan (Zhen1999)、Albert、余荫铠（Yin-Kai Yu）</span><span>研究报告系列 第二期（v0.2 进行中）</span><span>2026年12月</span><span>v0.2 累计增量：7 部文本 / 232 条+1批复 / 81+1 互引 / 72 条定理（全库累计 13 部 / 516 条+1批复 / 163 条定理，零 sorry）</span></div>
       </header>
       
       <section id="skeleton">
@@ -108,15 +108,18 @@
 <h4>2. 语义建模与证明映射</h4>
 <div class="table-scroll"><table><thead><tr><th>法定条款项</th><th>规范主题</th><th>Lean 4 建模符号</th><th>核心证明定理</th></tr></thead><tbody><tr><td>《企业破产法》第109条、第110条</td><td>别除权优先受偿与不足额转普通债权</td><td><code>securedRecoveryFen</code>, <code>securedDeficiencyFen</code>, <code>collateralSurplusFen</code></td><td><code>secured_claim_split_conserved</code>, <code>collateral_value_split_conserved</code></td></tr><tr><td>《企业破产法》第43条第1–2款、第113条第1款</td><td>破产费用 → 共益债务 → 职工债权 → 社保与税款 → 普通破产债权的清偿顺位</td><td><code>waterfall</code>, <code>ClaimClasses</code>, <code>Distribution</code>, <code>liquidate</code></td><td><code>waterfall_conserved</code>, <code>waterfall_strict_priority</code>, <code>liquidate_conserved</code>, <code>liquidate_no_overpayment</code>, <code>liquidate_ordinary_paid_implies_senior_full</code>, <code>liquidate_tax_paid_implies_employee_full</code>, <code>liquidate_monotone_assets</code></td></tr><tr><td>《企业破产法》第43条第3款、第113条第2款</td><td>同一顺序按比例分配（向下取整到分）</td><td><code>proRataFen</code>, <code>proRataAll</code></td><td><code>proRata_le_claim</code>, <code>proRata_monotone_claim</code>, <code>proRata_sum_le_div</code>, <code>proRata_total_le_pool</code>, <code>div_add_div_le_add_div</code></td></tr><tr><td>《企业破产法》第41条、第42条、第43条第1款 vs 第2款（及补丁）</td><td>“随时清偿”与“先行清偿破产费用”的到期先后依赖</td><td><code>ExpenseEvent</code>, <code>payAsYouGo</code>, <code>expensesByPriority</code></td><td><code>art43_pay_as_you_go_path_dependence</code>, <code>art43_patched_order_independent</code>, <code>art43_patched_fees_first</code></td></tr><tr><td>《企业破产法》第59条第3款、第61条第1款、第64条第1款（及补丁）</td><td>一般决议双重门槛与债权额分子口径分裂</td><td><code>Voter</code>, <code>Art64AmountReading</code>, <code>art64Passes</code>, <code>art64PatchedPasses</code></td><td><code>art64_secured_voter_amount_divergence</code>, <code>art64_unsecured_only_ratio_le_one</code>, <code>art64_patched_ratio_le_one</code>, <code>art64_patched_agrees_when_no_secured</code>, <code>amountWhere_mono</code>, <code>amountWhere_congr</code></td></tr><tr><td>《企业破产法》第84条第2款</td><td>重整计划草案分组表决（出席人数过半 + 该组债权总额三分之二）与隐含出席门槛</td><td><code>art84GroupPasses</code></td><td><code>art84_fails_when_attendance_below_two_thirds</code>, <code>art84_unanimous_attendees_still_fail</code></td></tr><tr><td>《企业破产法》第113条第3款（及补丁）</td><td>董事、监事和高级管理人员工资“按照平均工资计算”的字面替换与封顶补丁</td><td><code>execWageLiteralFen</code>, <code>execWagePriorityFen</code>, <code>execWageOrdinaryFen</code></td><td><code>art113_exec_wage_literal_exceeds_actual_debt</code>, <code>art113_exec_wage_concrete_supervisor</code>, <code>exec_wage_patched_le_actual</code>, <code>exec_wage_patched_split_conserved</code>, <code>exec_wage_patched_eq_literal_when_high</code>, <code>exec_wage_patched_monotone</code></td></tr><tr><td>《企业破产法》第31条、第32条（及政策备选）</td><td>撤销权临界期以受理日为锚</td><td><code>withinAvoidanceWindow</code>, <code>withinAvoidanceWindowPatched</code></td><td><code>avoidance_window_antitone_in_acceptance</code>, <code>avoidance_lost_by_acceptance_delay</code>, <code>art31_window_concrete_acceptance_delay</code>, <code>avoidance_patched_independent_of_acceptance</code>, <code>avoidance_patched_covers_review_period</code></td></tr></tbody></table></div>
 <p>未建模事项：第132条历史过渡规则、第87条强制批准的实质条件、第18条待履行合同的解除期限，以及一切需要人民法院个案裁量的事项。</p>
+<hr>
+<h3>劳动与人事争议司法解释增补（<code>CnLaw/Semantics/LaborDispute.lean</code>，第二阶段 v0.2 增量）</h3>
+<p>第一期试点之后新增 6 份劳动与人事争议司法解释及批复（共 96 条编号条文 + 1 份保留原分段的无条号批复），涵盖《劳动争议司法解释（一）》第 32 条第 1 款自 2025-09-01 废止的局部时效追溯与历史引用定位，以及《劳动争议司法解释（二）》第 18–20 条、事业单位全日制学历教育服务期批复（法释〔2026〕14 号）、《工伤保险行政案件规定》第 3 条的小范围规则模型（18 条公开定理）。完整语料来源、版本边界与核心规则说明见 <a href="../docs/labor-judicial-interpretations.html">劳动与人事争议：司法解释增补</a>。</p>
       </section>
 
       <section id="audit">
         <h2>五、纯内核公理审计与多视角独立复核</h2>
         <p>
-          本专题新增 <strong>38 条公开定理</strong>（包括 <code>CnLaw/Semantics/Bankruptcy.lean</code> 中的 <strong>36 条语义建模定理</strong>与 <code>CnLaw/Generated/SkeletonProofs.lean</code> 中的 <strong>2 条结构骨架定理</strong>；连同第一期 91 条基线，全库现累计 <strong>129 条公开定理</strong>），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过编译与类型检查，19 个形式化源码文件保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{propext, Classical.choice, Quot.sound}</code>。全部 7 份官方语料在校验流水线中执行 SHA-256 指纹核对，破产财产分配与按比例受偿均采用整数“分”表达，消除浮点舍入误差。
+          第二阶段（v0.2）现已合入两大增量模块：其一为《企业破产法》专题（<strong>38 条公开定理</strong>，含 36 条语义定理与 2 条骨架定理）；其二为 6 份劳动与人事争议司法解释增补（<strong>34 条公开定理</strong>，含 <code>CnLaw/Semantics/LaborDispute.lean</code> 中的 <strong>18 条语义定理</strong>与 <code>CnLaw/Generated/SkeletonProofs.lean</code> 中的 <strong>16 条骨架及历史引用定理</strong>）。连同第一期 91 条基线，全库现累计 <strong>163 条公开定理</strong>（13 部官方规范文本、516 条编号条文与 1 份无条号批复正文、171 处现行有效体内互引及 1 处已废止条款历史定位），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过 26 个 <code>.lean</code> 源码文件全量编译，保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{propext, Classical.choice, Quot.sound}</code>。全部 13 份官方语料均执行 SHA-256 指纹核对，金额计算均采用整数“分”表达。
         </p>
         <p>
-          《企业破产法》模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong> 发起建模并提交，经维护者团队组织多视角独立对抗性复核与迭代完善后合入（审查明细见<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；第二期后续覆盖《民法典》全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
+          上述增量模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong>、<strong>Albert</strong> 等提交，并由多位独立只读子智能体从法定原文忠实度、形式化与工程严谨性、立法技术与双语站点三路完成多轮对抗性交叉审查后合入（详见<a href="../docs/labor-judicial-interpretations.html">《劳动与人事争议：司法解释增补》</a>及<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；后续覆盖《民法典》全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
         </p>
       </section>
     

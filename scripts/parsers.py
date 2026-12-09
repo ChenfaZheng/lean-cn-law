@@ -371,9 +371,13 @@ SELF_SCOPE_MAP = {
     "enterprise_bankruptcy_law": "本法",
     "labor_dispute_interp1": "本解释",
     "labor_dispute_interp2": "本解释",
+    "trade_union_law_interp": "本解释",
+    "work_injury_admin_interp": "本规定",
+    "public_institution_personnel_interp": "本规定",
 }
 
 CROSS_STATUTE_PREFIXES = {
+    "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
     "民法典": "civil_code_succession",
@@ -381,7 +385,7 @@ CROSS_STATUTE_PREFIXES = {
 }
 
 CLAUSE_GROUP_RE = re.compile(
-    r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|劳动合同法|个人所得税法|民法典|最高人民法院关于审理劳动争议案件适用法律问题的解释（一）)》?(?:（法释〔[0-9]{4}〕[0-9]+号）)?"
+    r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|本规定|劳动合同法实施条例|劳动合同法|个人所得税法|民法典|最高人民法院关于审理劳动争议案件适用法律问题的解释（一）)》?(?:（法释〔[0-9]{4}〕[0-9]+号）)?"
     r"(?P<body1>第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?)"
     r"(?P<tail>(?:(?:、|和|或者|以及)(?:第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?|第[零〇一二三四五六七八九十]+款))*)"
 )
@@ -429,7 +433,7 @@ def extract_refs_for_corpus(
                 for m in CLAUSE_GROUP_RE.finditer(para_text):
                     statute_kw = m.group("statute")
                     scope_mismatch = False
-                    if statute_kw in ("本法", "本条例", "本编", "本解释"):
+                    if statute_kw in ("本法", "本条例", "本编", "本解释", "本规定"):
                         target_law = law_id
                         if expected_self_kw is not None and statute_kw != expected_self_kw:
                             scope_mismatch = True

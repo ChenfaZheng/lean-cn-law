@@ -179,6 +179,7 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_50, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_4, path := "", idx := none }, words := "劳动合同法第四条" },
   { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_3, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_3, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_42, path := "", idx := none }, words := "劳动合同法第四十二条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLawImpl.sec_17, path := "", idx := none }, words := "劳动合同法实施条例第十七条" },
   { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "3", idx := some 2 }, words := "劳动合同法第十四条第三款" },
   { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_10, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "2", idx := some 1 }, words := "劳动合同法第十四条第二款" },
   { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_12, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_38, path := "", idx := none }, words := "劳动合同法第三十八条" },
@@ -285,6 +286,13 @@ theorem public_institution_personnel_interp_increasing_ok :
 theorem all_historical_refs_locate :
     historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide
 
+theorem all_historical_refs_sound :
+    ∀ r ∈ historicalRefs, r.site.sec.has r.site.path = true ∧ r.target.sec.has r.target.path = true ∧ r.ok = false := by
+  intro r hr
+  have hall := List.all_eq_true.mp all_historical_refs_locate r hr
+  simp only [Bool.and_eq_true, Bool.not_eq_true'] at hall
+  exact ⟨Loc.valid_has hall.1.1, Loc.valid_has hall.1.2, hall.2⟩
+
 theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide
 
 theorem all_resolved_refs_sound :
@@ -293,6 +301,12 @@ theorem all_resolved_refs_sound :
 
 theorem labor_hierarchy_ok :
     hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborContractLawImpl.statute = true := by decide
+
+theorem labor_interp1_hierarchy_ok :
+    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp1.statute = true := by decide
+
+theorem labor_interp2_hierarchy_ok :
+    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp2.statute = true := by decide
 
 theorem tax_hierarchy_ok :
     hierarchyConsistent CnLaw.Generated.IncomeTaxLaw.statute CnLaw.Generated.IncomeTaxImpl.statute = true := by decide
