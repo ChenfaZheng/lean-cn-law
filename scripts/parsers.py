@@ -370,6 +370,7 @@ SELF_SCOPE_MAP = {
     "income_tax_impl": "本条例",
     "civil_code_succession": "本编",
     "civil_code_succession_interp1": "本解释",
+    "enterprise_bankruptcy_law": "本法",
     "labor_dispute_interp1": "本解释",
     "labor_dispute_interp2": "本解释",
 }

@@ -104,6 +104,24 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "enterprise_bankruptcy_law",
+      "title_zh": "中华人民共和国企业破产法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/企业破产法",
+      "articles": 136,
+      "paragraphs": 231,
+      "items": 105,
+      "open_texture_articles": 51,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 2,
+        "discretionaryMay": 44,
+        "publicOrderGoodMorals": 1,
+        "indeterminateStandard": 1,
+        "reasonableScope": 5
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_dispute_interp1",
       "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
       "norm_level": "judicialInterpretation",
@@ -608,14 +626,14 @@
     }
   ],
   "totals": {
-    "corpora_count": 38,
-    "articles": 1133,
+    "corpora_count": 39,
+    "articles": 1269,
     "unnumbered_sections": 1,
-    "paragraphs": 1746,
-    "items": 602,
-    "open_texture_articles": 361,
+    "paragraphs": 1977,
+    "items": 707,
+    "open_texture_articles": 412,
     "open_texture_unnumbered_sections": 1,
-    "in_scope_resolved_refs": 219,
+    "in_scope_resolved_refs": 268,
     "located_historical_refs": 1,
     "external_refs": 329,
     "unresolved_refs": 0,
