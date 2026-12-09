@@ -50,3 +50,33 @@
 - **多视角独立审查与迭代整改**：维护者合并前由三路独立子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）先后执行三轮对抗性审查与收敛复核，确认语料与上游 SHA-256 逐字节一致、全部破产法语义定理边界完备且零 `sorry`/自定义 `axiom`，并完成以下闭环修改：
   1. **双语站点数期分离**：在 `docs/*.md` 与 `docs/en/*.md` 中以 `<!-- phase:v0.2 -->` 隔离增量内容，使 `site/research/phase-1.html` 保持第一期归档不变，同时生成 `site/research/phase-2.html` 与 `site/en/research/phase-2.html`、消除嵌套标题编号冲突、在 `<meta name="author">` 中补充贡献者署名并显式对齐定理增量计数（`91 + 38 = 129`）。
   2. **法条、建模与立法技术细节校准**：依官方文本精确限定《破产法司法解释（二）》第 24 条第 3 款中仅针对第 24 条第 1 款第（二）项工资性非正常收入的分拆适用并补齐“可以”措辞；在 `scripts/build_skeleton.py` 补全第 32 条但书原文；修正第 64 条中文断句；完善第 31–32 条以申请日为锚的政策备选草案与补丁模型 `withinAvoidanceWindowPatched`（新增 `avoidance_patched_covers_review_period` 定理，确保从“提出之日前一年/六个月”至“受理之日”连续覆盖、不留审查期间撤销权空白），并统一 `scripts/build_site.py` 的 LF 换行规范。
+
+---
+
+## 第二阶段（v0.2）PR #5 增补审查记录（6 份劳动与人事争议司法解释）
+
+- **背景与核验范围**：社区贡献者 `Albert` 通过 PR #5 收录 6 份最高人民法院劳动及人事争议司法解释、规定与批复（共 96 条编号条文 + 1 份保留“一、”“二、”分段的无条号批复 `法释〔2026〕14号`，全库累计 13 部文本、516 条编号条文与 1 份无条号批复、163 条公开定理），建立 `CnLaw/Semantics/LaborDispute.lean`（18 条公开定理）及 `Status.repealed` 局部废止与历史引用定位机制。
+- **多视角独立审查与迭代整改**：合并前由三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）开展对抗性审查，完成以下闭环修改并确认全部收敛：
+  1. **法定原文忠实度与语义精校**：严格依《劳动争议司法解释（二）》第 19 条第 2 款“有前款规定情形”补全 `socialContributionCompensationReturn` 须具备第 1 款解除与经济补偿请求前提并独立拆出 `employerPaidContributionCompensation` 字段；将第 18 条双方过错与第 20 条一/二审新证据例外分别模型化为显式结果分支与阶段输入（`ContinuationWageResult`、`LimitationDefenseQuery`）；将《劳动争议司法解释（一）》第 32 条施行前日期统一返回 `none`（避免混用 `Status.reserved`）；补充《事业单位人事管理条例》第 23 条对照说明并逐项加强全称量化定理。
+  2. **交叉引用提取与工程核验**：在 `scripts/parsers.py` 补全 `劳动合同法实施条例` 跨法引用映射（纳入 `labor_dispute_interp2` 第 8 条第 2 项对《实施条例》第 17 条的引用，使体内有效互引由 170 处增至 171 处）及 `本规定` 自指作用域；在 `SkeletonProofs.lean` 补充 `all_historical_refs_sound`、`labor_interp1_hierarchy_ok`、`labor_interp2_hierarchy_ok`，在 `Main.lean` 增加专题五运行时审计输出，并扩充 `scripts/test_labor_corpus.py` 覆盖 URL/重定向/HTML 解析异常分支。
+  3. **第一期归档隔离与双语站点同步**：将 `docs/legal-mapping.md`（及英文版）中 PR #5 链接移至 `<!-- phase:v0.2 -->` 下方（使 `site/research/phase-1.html` 与 `site/en/research/phase-1.html` 对 `main` 保持零差异），修复 `scripts/build_site.py` 的 `strip_leading_section_number(..., flags=re.M)` 多标题剥离与 `doc_map` 链接映射，同步第二期研究报告与门户首页累计统计及中英工作伤害追偿/第 32 条/第 19 条译文一致性。
+
+---
+
+## 第二阶段（v0.2）PR #6 增补审查记录（26 件民法典配套及相关民事司法解释）
+
+- **背景与核验范围**：社区贡献者 `Albert` 通过 PR #6 收录 26 件已正式公布的民法典配套及相关民事司法解释与规定（753 条编号条文，不重复收录既有继承编解释（一），亦不将继承编解释（二）征求意见稿列为有效解释；全库累计 39 部文本、1,269 条编号条文与 1 份无条号批复、240 条公开定理、53 个 `.lean` 文件），并建立 `CnLaw/Semantics/CivilProcedureAndCompensation.lean`（经审查加强至 25 条公开定理）。
+- **多视角独立审查与迭代整改**：合并前由三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）执行对抗性审查，完成以下闭环修改并确认全部收敛：
+  1. **交叉引用提取补全**：在 `scripts/parsers.py` 补全《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》及《最高人民法院关于审理人身损害赔偿案件适用法律问题的解释》跨解释引用（纳入合同编通则解释第 28、30 条及道交（二）第 7 条共 5 处引用边，使体内有效互引由 269 处增至 274 处，另含 1 处历史废止定位与 329 处《民法典》跨编外部引用）。
+  2. **时序边界、全称定理与单元测试加固**：在 `ordinaryTimeBasis` 中补全再审终审日早于事实结束日（`retrialFinal < factEnd`）时返回 `needsReview` 的时间顺序防御；为时间效力与过渡截止边界、价款超级优先权十日登记门槛与登记先后、道交实际受偿封顶及人身损害赔偿年限与死亡赔偿基数补充 12 条全称量化定理（合并原有 13 条共 25 条公开定理）；在 `scripts/civil_sources.py` 中对缺失条目改抛明确 `ValueError`，并在 `scripts/tests/test_court_sources.py` 补充 `verify_civil_corpus` 与多关键词自指作用域单元测试（两套回归测试合计 10 项全部通过），`set_option maxRecDepth 4096 in` 严格局限于 `all_resolved_refs_ok` 且仍经纯内核 `by decide` 与公理审计通过。
+  3. **第一期归档纯度与双语门户同步**：恢复 `docs/legal-mapping.md`（及英文版）`<!-- phase:v0.2 -->` 以上原文（确保 `site/research/phase-1.html` 及英文版对 `main` 零差异），将 26 件民事解释映射与摘要置于 `<!-- phase:v0.2 -->` 之后，完善 `scripts/build_site.py` 链接映射与中文摘要表述，并在第二期研究报告、`docs/findings-for-public.md`（仅 v0.2 部分）、门户首页及 `AGENTS.md` 全面同步 39 部语料与 240 条公开定理累计统计。
+
+---
+
+## 第二阶段（v0.2）PR #9 增补审查记录（《企业破产法》第87条第2款第3项普通债权清偿底线）
+
+- **背景与核验范围**：社区贡献者 `Xinyuan (weartem13)` 通过 PR #9 在 `CnLaw/Semantics/Bankruptcy.lean` 中基于既有的 `art84GroupPasses`（第84条第2款分组表决）与 `liquidate`（第113条清算顺位）新增《企业破产法》第87条第2款第3项普通债权清偿底线核验函数 `art87OrdinaryCondition`、配套定理及 `Main.lean` 算例演示（经审查加固后共新增 5 条全称量化定理：《企业破产法》专题增至 43 条公开定理 = 41 条语义定理 + 2 条骨架定理；第二阶段 v0.2 累计增量 154 条，全库累计 245 条公开定理，仍保持 53 个 `.lean` 文件、零 `sorry`/自定义 `axiom`）。
+- **多视角独立审查与迭代整改**：合并前同步最新 `main` 解决冲突，并由三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）开展对抗性审查，完成以下闭环修改并确认全部收敛：
+  1. **表决组类别隔离与防御性输入校验**：针对初版 `art87OrdinaryCondition` 仅校核名册总额而未拦截未放弃优先受偿权的担保债权人（`v.secured = true`，依第82条第1款第1项应归入担保债权组）及零债权额条目（`v.claimFen = 0`）的问题，补全 `none` 防御分支并在全部正分支定理中显式要求 `∀ v ∈ vs, v.secured = false` 与 `∀ v ∈ vs, 0 < v.claimFen`。
+  2. **边界定理完备化**：新增全称定理 `art87_none_iff`（完整刻画四类非法输入返回 `none` 的充要条件）与 `art87_zero_liquidation_floor`（显式刻画清算可得为 0 分时字面口径 `0% ≥ 0%` 边界），并与 `art87_dissenting_group_iff`、`art87_one_fen_boundary`、`art87_assenting_group` 一并纳入 `CnLaw/AxiomAudit.lean` 公理审计。
+  3. **法定原文引用、边界说明与双语站点同步**：在 `docs/findings-for-public.md`（及英文版）补全第87条第2款第3项逐字原文、零底线及第86条/第87条适用衔接说明，将小节标题统一为专题四下级 `####`；在 `docs/legal-mapping.md`（及英文版）补全全部 5 条定理映射与第82条第2款小额债权组/延期非现金估值未建模边界；在 `scripts/build_site.py`、第二期研究报告与中英门户首页同步更新 43 / 154 / 245 定理计数及平等贡献者墙，且保持第一期研究报告归档纯度零改动。

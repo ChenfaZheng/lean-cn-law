@@ -127,16 +127,18 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) begins with the structural static audit of the *Enterprise Bankruptcy Law of the People's Republic of China* currently in force (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, and 26 *Civil Code* and related civil judicial interpretations (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
 | *Enterprise Bankruptcy Law of the People's Republic of China* (2006) | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
-| **v0.2 Increment Subtotal (1 text)** | — | **136** | **231** | **105** | **51 (37.5%)** | **0** |
-| **Repository Cumulative Total (7 texts)** | — | **420** | **641** | **304** | **136 (32.4%)** | **0** |
+| Labor & Public-Institution Judicial Interpretations (6 instruments, incl. 1 unnumbered reply) | Judicial Interpretation | 96 (+1 reply) | 142 | 88 | 27 (+1 node) | 0 |
+| *Civil Code* & Related Civil Judicial Interpretations (26 instruments) | Judicial Interpretation | 753 | 1,194 | 315 | 249 (33.1%) | 0 |
+| **v0.2 Increment Subtotal (33 texts)** | — | **985 (+1 reply)** | **1,567** | **508** | **327 (+1 node)** | **0** |
+| **Repository Cumulative Total (39 texts)** | — | **1,269 (+1 reply)** | **1,977** | **707** | **412 (+1 node)** | **0** |
 
-- **Cross-Reference Integrity**: The newly ingested *Enterprise Bankruptcy Law* yields **49** unique, deduplicated in-corpus cross-references, all proved to exist and remain valid by `all_resolved_refs_sound` (bringing the repository cumulative total to **139** in-corpus references plus 1 external cross-Book *Civil Code* reference), with zero article numbering or bracket anomalies.
-- **Honest Marking of "Open Texture"**: **51 articles** (37.5%) contain open-textured terms such as "may," "promptly," or "fair," which remain tagged and reserved for case-by-case discretion by the people's court and the bankruptcy administrator.
+- **Cross-Reference Integrity**: Across the three Stage II increments, **184** live unique in-corpus cross-references were extracted (49 in the *Enterprise Bankruptcy Law*, 32 in labor judicial interpretations, and 103 in civil judicial interpretations), bringing the repository cumulative total to **274** live in-corpus references all proved valid by `all_resolved_refs_sound`, alongside **1** repealed-provision historical reference proved locatable by `all_historical_refs_sound` (plus 329 external references to uningested Books of the *Civil Code*), with zero numbering or delimiter errors.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **327** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial and administrative discretion rather than mechanical binarization.
 
 ---
 
@@ -198,17 +200,20 @@ Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries t
 > 💡 **Note: The Implicit Attendance Threshold in Article 84(2)**  
 > Article 84(2) provides: "Where more than half of the creditors of the same voting group present at the meeting agree to the draft reorganization plan, and the claims they represent account for two thirds or more of the total claims of that group, the group shall be deemed to have adopted the draft reorganization plan." Headcount is measured against those "present," while the amount is measured against "the total claims of that group." We proved that whenever the claims represented by attending creditors fall below two thirds of the group's total claims, the group cannot adopt the plan even if every attendee votes in favour ([`art84_fails_when_attendance_below_two_thirds`](../../CnLaw/Semantics/Bankruptcy.lean)). This is a structural feature of the text and is not listed as a defect, but conveners and creditors should know that absence counts as opposition on the amount prong.
 
-### Can ordinary creditors accept one fen less than liquidation would pay?
+#### Can Ordinary Creditors Accept One Fen Less Than Liquidation Would Pay? (Article 87(2)(3))
 
-Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recovery available when the draft plan is submitted for approval. Suppose one ordinary voting group holds RMB 10 million in claims, all payable in cash at a uniform rate. If the group would receive RMB 1.2 million under the Article 113 ranking, its liquidation recovery rate is 12%.
+- **Statutory Text** (*Enterprise Bankruptcy Law*, Article 87(2)(3)):
+  > "(3) Under the draft reorganization plan, the repayment ratio obtained by ordinary claims is not lower than the repayment ratio they could obtain under bankruptcy liquidation procedures at the time the draft reorganization plan is submitted for approval, or that voting group has already adopted the draft reorganization plan;"
+
+Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recovery available when the draft plan is submitted for approval. Suppose one ordinary voting group holds RMB 10 million in claims (excluding secured creditors who have not waived priority rights and any zero-claim entries), all payable in cash at a uniform rate. If the group would receive RMB 1.2 million under the Article 113 ranking, its liquidation recovery rate is 12%.
 
 | Ordinary group vote under Article 84 | Total cash offered to the group | Article 87(2)(3) |
 |---|---:|---|
 | Did not adopt | RMB 1,200,000.00 | Satisfied at the liquidation rate |
 | Did not adopt | RMB 1,199,999.99 | Falls short by one fen |
-| Adopted | RMB 1,199,999.99 | Satisfied by the group vote |
+| Adopted (when another group dissents and Article 87 cramdown applies) | RMB 1,199,999.99 | Satisfied by the group vote |
 
-Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide. The court must still examine the remaining conditions, including equal treatment within the group, distribution priority and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
+Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide; if liquidation yields zero fen to ordinary creditors, any non-negative plan payout (including zero) literally satisfies `0% ≥ 0%`. Where all voting groups adopt the draft plan, Article 86 applies directly without entering Article 87 review; even when Item (3) is satisfied, the court must still examine the remaining conditions under Article 87(2), including equal treatment within the group, distribution priority, and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
 
 ---
 

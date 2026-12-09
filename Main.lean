@@ -6,6 +6,8 @@ open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.Bankruptcy
+open CnLaw.Semantics.LaborDispute
+open CnLaw.Semantics.CivilProcedureAndCompensation
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -22,16 +24,23 @@ def main : IO Unit := do
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
 
-  let totalArts := allStatutes.foldl (fun acc st => acc + st.sections.length) 0
-  let totalOpenTex := allStatutes.foldl (fun acc st => acc + countOpenTextureSections st.sections) 0
+  let allSections := allStatutes.flatMap (·.sections)
+  let numbered := allSections.filter (·.articleNo > 0)
+  let unnumbered := allSections.filter (·.articleNo == 0)
+  let totalArts := numbered.length
+  let totalOpenTex := countOpenTextureSections numbered
   IO.println s!"[1] 规范骨架覆盖与内核证明（Skeleton Layer）"
   IO.println s!"    - 收录法规/解释数量: {allStatutes.length} 部"
-  IO.println s!"    - 收录并验证条文总数: {totalArts} 条"
-  IO.println s!"    - 内核已证明有效的交叉引用: {resolvedRefs.length} 处（allRefsOk = {allRefsOk resolvedRefs}）"
+  IO.println s!"    - 条文总数: {totalArts} 条；无条号正文: {unnumbered.length} 个"
+  IO.println s!"    - 快照有效、可定位的交叉引用: {resolvedRefs.length} 处（allRefsOk = {allRefsOk resolvedRefs}）"
+  IO.println s!"    - 可定位但涉及已废止条款的历史引用: {historicalRefs.length} 处"
   IO.println s!"    - 开放纹理/人类裁量条款数: {totalOpenTex} / {totalArts} 条"
   for st in allStatutes do
     let ot := countOpenTextureSections st.sections
-    IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 条, 编号连续={statuteNumberingOk st}, 开放纹理={ot} 条"
+    if st.expectedStartArticle == 0 then
+      IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 个无条号正文，含开放纹理节点 {ot} 个"
+    else
+      IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 条, 编号连续={statuteNumberingOk st}, 开放纹理={ot} 条"
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
@@ -124,9 +133,21 @@ def main : IO Unit := do
     | some true => "满足"
     | some false => "不满足"
     | none => "无法比较"
-  IO.println s!"    - 第87条第2款第3项（提请批准时普通债权清算可获 {formatFen floorFen}）"
+  IO.println s!"    - 第87条第2款第3项（提请批准时普通债权清算可获 {formatFen floorFen}）:"
   IO.println s!"      * 普通债权组未通过，等额{itemResult ordinaryGroup floorFen}，少一分{itemResult ordinaryGroup (floorFen - 1)}"
   IO.println s!"      * 普通债权组已通过，少一分{itemResult assentingGroup (floorFen - 1)}"
   IO.println s!"    - 第113条第3款（职工监事月薪 4,000 元、平均工资 6,000 元、欠薪 6 个月）: 实欠 {formatFen (6 * 400_000)}, 字面口径 {formatFen (execWageLiteralFen 6 600_000)}, 补丁口径 {formatFen (execWagePriorityFen 6 400_000 600_000)}"
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
+  IO.println ""
+  IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
+  IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
+  IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
+  IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"
+  IO.println s!"    - 法释〔2026〕14号事业单位全日制学历教育服务期（费用上限抗辩 vs 违约金酌减）: {repr (publicEducationService true .educationIsTrainingClaimingFeeCap)} vs {repr (publicEducationService true .clearlyDisproportionatePenaltyReduction)}"
+  IO.println ""
+  IO.println "[7] 民事司法解释：过渡与赔偿示例（限定场景）"
+  IO.println s!"    - 2026-06-29 已受理的建工一审，建工（二）过渡条款匹配：{constructionIIArt23 20260629}；道交（二）尚未终审的案件匹配：{trafficIIArt12 none}"
+  IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
+  IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
+  IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
   IO.println "======================================================================"

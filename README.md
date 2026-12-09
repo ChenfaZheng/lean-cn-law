@@ -13,6 +13,8 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 目前已完成第一期试点（v0.1），覆盖《劳动合同法》《个人所得税法》《中华人民共和国民法典（继承编）》及配套行政法规、司法解释共 **6 部权威文本、284 条**；长期全法典扩展路线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
+试点之后，已增补[劳动与人事争议相关六份司法解释](docs/labor-judicial-interpretations.md)及 [26 件民法典配套及相关司法解释](docs/civil-judicial-interpretations.md)，包括来源版本核对及范围明确的 Lean 边界规则算例。
+
 ---
 
 ## 一、什么是 Lean 与法律形式化？为什么这件事至关重要？
@@ -94,28 +96,38 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 <table>
   <tr>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
         <sub><b>余荫铠 (YinkaiYu)</b></sub>
-      </a><br />
-      <sub>v0.1 三部民生法建模与维护</sub>
+      </a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
         <sub><b>Zhen Fan (Zhen1999)</b></sub>
-      </a><br />
-      <sub>v0.2《企业破产法》建模（PR #4）</sub>
+      </a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
         <sub><b>Crazywoola</b></sub>
-      </a><br />
-      <sub>劳动法与民法典司法解释清单（Issue #2、#3）</sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/messyqokee">
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>aLdi (messyqokee)</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/weartem13">
+        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&s=96" width="64" height="64" alt="weartem13" /><br />
+        <sub><b>Xinyuan (weartem13)</b></sub>
+      </a>
     </td>
   </tr>
 </table>
+
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。
 - **免责声明**：本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，**不构成任何具体案件、劳动争议、遗产分配或税务申报的正式法律意见、律师建议、税务筹划方案或司法裁判依据**。现实个案请结合全部证据材料、最新有效规定与专业律师、税务师意见处理。

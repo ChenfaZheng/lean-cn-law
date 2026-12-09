@@ -18,6 +18,7 @@ from typing import Any, Dict, List
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ExtractedRef,
@@ -25,6 +26,7 @@ from parsers import (  # noqa: E402
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
+    parse_unnumbered_reply,
 )
 
 
@@ -36,8 +38,15 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
+    "labor_dispute_interp1": "LaborDisputeInterp1",
+    "labor_dispute_interp2": "LaborDisputeInterp2",
+    "public_institution_service_reply": "PublicInstitutionServiceReply",
+    "trade_union_law_interp": "TradeUnionLawInterp",
+    "work_injury_admin_interp": "WorkInjuryAdminInterp",
+    "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
 }
 
+MODULE_NAMES.update(civil_modules())
 
 # Curated semantic & legislative faults proved in CnLaw/Semantics/*.lean.
 # Every lean_decl and lean_file here MUST correspond to a compiled Lean declaration.
@@ -315,14 +324,20 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 
 def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     mod = MODULE_NAMES[meta["id"]]
+    numbered = sum(a.article_no > 0 for a in articles)
+    scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
+    alignment = (
+        f"（对照 `lexifina/china-law`: `{meta['china_law_path']}`）"
+        if meta["china_law_path"] else ""
+    )
     lines: List[str] = [
         "import CnLaw.Kernel.Basic",
         "",
         "/-!",
         f"# CnLaw.Generated.{mod} — {meta['title_zh']}（自动生成结构骨架）",
         "",
-        f"来源：`{meta['local_file']}`（对照 `lexifina/china-law`: `{meta['china_law_path']}`）",
-        f"共 {len(articles)} 条，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
+        f"来源：`{meta['local_file']}`{alignment}",
+        f"共 {scope}，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
         "请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。",
         "-/",
         "",
@@ -331,6 +346,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         "",
     ]
 
+    repealed = {(row["article"], row["paragraph"]) for row in meta.get("repealed_paragraphs", [])}
     sec_names: List[str] = []
     seen_art_nos: Dict[int, int] = {}
     for art in articles:
@@ -338,15 +354,20 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         seen_art_nos[art.article_no] = occ + 1
         sname = f"sec_{art.article_no}" if occ == 0 else f"sec_{art.article_no}_dup{occ}"
         sec_names.append(sname)
-        subs_str = ", ".join(f'("{p.para_no}", Status.inForce)' for p in art.paragraphs)
+        subs_str = ", ".join(
+            f'("{p.para_no}", Status.{"repealed" if (art.article_no, p.para_no) in repealed else "inForce"})'
+            for p in art.paragraphs
+        )
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
+        all_subs_repealed = bool(art.paragraphs) and all((art.article_no, p.para_no) in repealed for p in art.paragraphs)
+        sec_status = "repealed" if all_subs_repealed else "inForce"
         lines.extend(
             [
                 f"def {sname} : Sec :=",
-                f'  {{ id := {lean_str(f"{meta['id']}#art{art.article_no}")}',
+                f'  {{ id := {lean_str(meta["id"] + ("#body" if art.article_no == 0 else f"#art{art.article_no}"))}',
                 f'    lawId := {lean_str(meta["id"])}',
                 f"    articleNo := {art.article_no}",
-                "    status := Status.inForce",
+                f"    status := Status.{sec_status}",
                 f"    subs := [{subs_str}]",
                 f"    openTexture := [{ot_str}]",
                 f'    sourceFile := {lean_str(art.source_file)}',
@@ -391,6 +412,7 @@ def render_skeleton_proofs(
     corpora: List[Dict[str, Any]],
     statutes: Dict[str, Dict[int, Article]],
     resolved_refs: List[ExtractedRef],
+    historical_refs: List[ExtractedRef],
 ) -> str:
     imports = "\n".join(f"import CnLaw.Generated.{MODULE_NAMES[c['id']]}" for c in corpora)
     lines: List[str] = [
@@ -419,6 +441,17 @@ def render_skeleton_proofs(
         [
             "]",
             "",
+            "def historicalRefs : List Ref := [",
+        ]
+    )
+    for r in historical_refs:
+        site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
+        tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+        lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
+    lines.extend(
+        [
+            "]",
+            "",
             "def allStatutes : List Statute := [",
             "  " + ", ".join(f"CnLaw.Generated.{MODULE_NAMES[c['id']]}.statute" for c in corpora),
             "]",
@@ -441,6 +474,18 @@ def render_skeleton_proofs(
 
     lines.extend(
         [
+            "theorem all_historical_refs_locate :",
+            "    historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide",
+            "",
+            "theorem all_historical_refs_sound :",
+            "    ∀ r ∈ historicalRefs, r.site.sec.has r.site.path = true ∧ r.target.sec.has r.target.path = true ∧ r.ok = false := by",
+            "  intro r hr",
+            "  have hall := List.all_eq_true.mp all_historical_refs_locate r hr",
+            "  simp only [Bool.and_eq_true, Bool.not_eq_true'] at hall",
+            "  exact ⟨Loc.valid_has hall.1.1, Loc.valid_has hall.1.2, hall.2⟩",
+            "",
+            "-- This aggregate checks all corpus references with the same kernel proof.",
+            "set_option maxRecDepth 4096 in",
             "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
             "",
             "theorem all_resolved_refs_sound :",
@@ -449,6 +494,12 @@ def render_skeleton_proofs(
             "",
             "theorem labor_hierarchy_ok :",
             "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborContractLawImpl.statute = true := by decide",
+            "",
+            "theorem labor_interp1_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp1.statute = true := by decide",
+            "",
+            "theorem labor_interp2_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp2.statute = true := by decide",
             "",
             "theorem tax_hierarchy_ok :",
             "    hierarchyConsistent CnLaw.Generated.IncomeTaxLaw.statute CnLaw.Generated.IncomeTaxImpl.statute = true := by decide",
@@ -554,11 +605,16 @@ def main() -> int:
         "normativeDocument": "norm",
     }
 
+    civil_counts = civil_article_counts()
     for c in corpora:
         if c.get("format", "single_md") == "per_article_dir":
             arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
+        elif c.get("format") == "unnumbered_reply":
+            arts = parse_unnumbered_reply(c["id"], ROOT / c["local_file"], c["local_file"])
         else:
             arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
+            raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         parsed_articles[c["id"]] = arts
         statutes[c["id"]] = {a.article_no: a for a in arts}
 
@@ -583,17 +639,44 @@ def main() -> int:
                 "title_zh": c["title_zh"],
                 "norm_level": c["norm_level"],
                 "china_law_path": c["china_law_path"],
-                "articles": len(arts),
+                "articles": sum(a.article_no > 0 for a in arts),
+                **({"unnumbered_sections": len(arts)} if c.get("format") == "unnumbered_reply" else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
-                "open_texture_articles": sum(1 for a in arts if a.open_texture),
+                "open_texture_articles": sum(a.article_no > 0 and bool(a.open_texture) for a in arts),
+                **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
+                   if c.get("format") == "unnumbered_reply" else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }
         )
 
+    # Snapshot liveness is not the same thing as locating a historical reference.
+    repeal_rows = []
+    repealed_locations = set()
+    for c in corpora:
+        for row in c.get("repealed_paragraphs", []):
+            article, paragraph = row["article"], row["paragraph"]
+            location = (c["id"], article, paragraph)
+            if location in repealed_locations or not any(
+                p.para_no == paragraph for p in statutes[c["id"]][article].paragraphs
+            ):
+                raise ValueError(f"Bad/duplicate paragraph repeal location: {location}")
+            if row["authority_article"] not in statutes[row["authority_id"]]:
+                raise ValueError(f"Missing authority article for repeal: {row}")
+            repealed_locations.add(location)
+            repeal_rows.append({"law_id": c["id"], **row})
+
+    def has_repealed_endpoint(r: ExtractedRef) -> bool:
+        return (
+            (r.source_law_id, r.source_article, r.source_para) in repealed_locations
+            or (r.target_law_id, r.target_article, r.target_para) in repealed_locations
+        )
+
     all_refs = extract_refs_for_corpus(statutes)
-    in_scope_resolved = [r for r in all_refs if not r.is_external and r.resolved]
+    existing_refs = [r for r in all_refs if not r.is_external and r.resolved]
+    in_scope_resolved = [r for r in existing_refs if not has_repealed_endpoint(r)]
+    historical_refs = [r for r in existing_refs if has_repealed_endpoint(r)]
     external_refs = [r for r in all_refs if r.is_external]
     unresolved_refs = [r for r in all_refs if not r.is_external and not r.resolved]
 
@@ -667,7 +750,7 @@ def main() -> int:
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
-        corpora, statutes, in_scope_resolved
+        corpora, statutes, in_scope_resolved, historical_refs
     )
 
     audit_report = {
@@ -676,15 +759,29 @@ def main() -> int:
         "totals": {
             "corpora_count": len(corpus_stats),
             "articles": sum(x["articles"] for x in corpus_stats),
+            "unnumbered_sections": sum(x.get("unnumbered_sections", 0) for x in corpus_stats),
             "paragraphs": sum(x["paragraphs"] for x in corpus_stats),
             "items": sum(x["items"] for x in corpus_stats),
             "open_texture_articles": sum(x["open_texture_articles"] for x in corpus_stats),
+            "open_texture_unnumbered_sections": sum(x.get("open_texture_unnumbered_sections", 0) for x in corpus_stats),
+            "resolved_refs": len(in_scope_resolved),
             "in_scope_resolved_refs": len(in_scope_resolved),
+            "located_historical_refs": len(historical_refs),
             "external_refs": len(external_refs),
             "unresolved_refs": len(unresolved_refs),
             "parenthesis_issues": len(paren_issues_all),
             "numbering_issues": len(numbering_issues_all),
         },
+        "repealed_paragraphs": repeal_rows,
+        "historical_ref_details": [
+            {
+                "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
+                "target": f"{r.target_law_id}#art{r.target_article}"
+                          + (f"p{r.target_para}" if r.target_para is not None else ""),
+                "words": r.words,
+            }
+            for r in historical_refs
+        ],
         "external_ref_details": [
             {
                 "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
