@@ -233,4 +233,34 @@ These boundaries follow [Articles 67–68 of the Supreme People's Court's Contra
 
 ---
 
+## VI. Stage II (v0.2): Exact Verification of Civil Code Payment Allocation
+
+When a payment cannot discharge every obligation, which balances should decrease? Based on the ingested [Civil Code Contracts Book, Articles 560–561](../../corpus/civil_code_contracts.md), this topic separately models allocation between two debts in [`ContractDebtAllocation.lean`](../../CnLaw/Semantics/ContractDebtAllocation.lean) and allocation within one debt between costs, interest and principal in [`ContractPayment.lean`](../../CnLaw/Semantics/ContractPayment.lean). This is **verification of the calculation implementing existing rules**. It adds no legal-defect record or proposed statutory amendment.
+
+### 1. Paying RMB 1,000 Does Not Necessarily Reduce Principal by RMB 1,000
+
+For an ordinary voluntary payment, with no different agreement and legally established recovery costs and interest, Article 561 applies payment first to the relevant costs of enforcing the claim, then interest, then principal. With costs of RMB 100, interest of RMB 200 and principal of RMB 10,000, a payment of RMB 1,000 reduces those components by RMB 100, RMB 200 and RMB 700 respectively. **Remaining principal is RMB 9,300.** Deducting the whole payment directly from principal would incorrectly record RMB 9,000.
+
+The model records amounts applied, remaining debt and payment unapplied to this debt separately. Its checks address component caps, conservation of payment and the requirement to exhaust an earlier component before paying a later one. Comparing split payments with a single combined payment assumes that no additional interest, costs or other debt changes arise between payments; it does not imply that actual payment timing cannot affect interest.
+
+### 2. Input Order Must Not Decide Which of Two Debts Is Paid First
+
+Article 560 first respects the parties' agreement; in the absence of a different agreement, the debtor's legally effective designation at payment takes precedence over the statutory order. This model covers only **two monetary debts of the same kind owed to the same creditor**. Its statutory-order branch further assumes that both debts are already due and that the relative security, burden on the debtor and order of maturity have been independently established. It first compares the absence or lesser degree of security, then the heavier burden where security is equal, then earlier maturity where the burden is equal; equal conditions lead to proportional allocation.
+
+An unmodeled agreement, an unconfirmed designation or ranking fact, or a case outside that maturity scope requires legal assessment rather than an assumed order. Designating one debt does not automatically authorize applying payment beyond its balance to the other debt; this version returns an allocation only when payment does not exceed the designated balance. Otherwise the entire request is returned for assessment, without an automatic partial allocation. Different outcomes under a valid designation and the statutory order reflect the choice of applicable rule, not a legislative defect. This module is not a complete ranking engine for an arbitrary number of debts.
+
+### 3. Preserve Exact Amounts in Proportional Allocation
+
+For two legally equal-ranking debts with balances of RMB 6,000 and RMB 4,000, a payment of RMB 3,000 is allocated as RMB 1,800 and RMB 1,200. Checks address conservation, the cap at each debt's balance, and symmetry: exchanging the debts' positions in the input exchanges their corresponding results.
+
+Inputs are in fen; proportional outputs retain an exact value through integer numerators and a shared positive denominator. For equal-ranking balances of one fen and two fen, payment of one fen yields **one third of a fen and two thirds of a fen**. The program neither rounds both amounts down to zero nor invents a rule awarding the remaining fen to either debt. Actual payment precision and settlement of remainders need an independently established basis; preserving sub-fen mathematical values is not itself a settlement policy.
+
+### 4. Separate Models with External Legal and Factual Premises
+
+Allocation between two debts and allocation within a single debt are modeled separately. This does not establish a unique combined algorithm for every multi-debt principal-and-interest case under Articles 560 and 561. The existence and balances of debts, effect of agreements and designations, comparison of security and burdens, and legally recoverable costs and interest are external inputs, not facts inferred from amounts.
+
+[Article 56 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) permits courts to refer to these provisions in the corresponding disputes about set-off order. It is cited here to delimit scope, without automatically extending ordinary payment calculations to all set-off cases. Additional interest for delayed performance in compulsory enforcement is also outside this topic.
+
+---
+
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

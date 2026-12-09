@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phase-2 Public Report Increment: Deposit Caps and Double Return — LEAN-CHINA-LAW</title>
+  <title>Phase-2 Public Report: Deposits and Payment Allocation — LEAN-CHINA-LAW</title>
   <meta name="author" content="LEAN-CHINA-LAW contributors">
-  <meta name="description" content="Exact Civil Code deposit calculations, principal separation and remedy choice.">
+  <meta name="description" content="Exact Civil Code deposit rules and allocation of payments between debts and to expenses, interest and principal.">
   <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/en/public/phase-2.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css?v=20261209e">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261210a">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -53,14 +53,19 @@
           <li><a href="#deposit-2">2. Double Return Includes Principal, Not Two Units of Additional Compensation</a></li>
           <li><a href="#deposit-3">3. Choose One Remedy; Supplement Only Loss Beyond the Deposit</a></li>
           <li><a href="#deposit-4">4. Legal Applicability Must Be Established Before Using the Arithmetic</a></li>
+          <li><a href="#payment">Payment allocation</a></li>
+          <li><a href="#payment-1">1. Paying RMB 1,000 Does Not Necessarily Reduce Principal by RMB 1,000</a></li>
+          <li><a href="#payment-2">2. Input Order Must Not Decide Which of Two Debts Is Paid First</a></li>
+          <li><a href="#payment-3">3. Preserve Exact Amounts in Proportional Allocation</a></li>
+          <li><a href="#payment-4">4. Separate Models with External Legal and Factual Premises</a></li>
       </ul>
     </aside>
 
     <article class="article-body">
       <header class="article-header">
-        <h1>Phase-2 Public Report Increment: Deposit Caps and Double Return</h1>
-        <p class="article-lead">When RMB 30,000 is delivered on a RMB 100,000 contract, how much has deposit effect? Why does double return include principal? This increment explains the arithmetic, with the full corpus and theorem index in the <a href="../research/phase-2.html">Phase-2 research report</a>.</p>
-        <div class="article-meta-line"><span>v0.2 · Civil Code Arts. 586–588</span></div>
+        <h1>Phase-2 Public Report: Deposits and Payment Allocation</h1>
+        <p class="article-lead">When RMB 30,000 is delivered on a RMB 100,000 contract, how much has deposit effect? Why does double return include principal, and how much principal does a partial repayment reduce? This increment explains the arithmetic, with the full corpus and theorem index in the <a href="../research/phase-2.html">Phase-2 research report</a>.</p>
+        <div class="article-meta-line"><span>v0.2 · Civil Code Arts. 560–561, 586–588</span></div>
       </header>
       <p>This increment ingests all of Book III (Contracts) of the <em>Civil Code of the PRC</em> (Articles 463–988, 526 articles), with semantic modeling focused on Articles 586–588. It checks implementation boundaries of existing rules; <strong>it introduces no legislative-defect finding and does not increase the defect count</strong>. See the <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">verbatim corpus</a> and <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/ContractDeposit.lean" target="_blank" rel="noopener"><code>ContractDeposit.lean</code></a>.</p>
 <h2 id="deposit-1">1. The 20% Cap Limits Deposit Effect; Actual Delivery Can Change the Agreed Amount</h2>
@@ -76,13 +81,35 @@
 <h2 id="deposit-4">4. Legal Applicability Must Be Established Before Using the Arithmetic</h2>
 <p>The model covers ordinary default earnest money under a valid principal contract where the penalty applies to the whole contract. Legal and factual determinations supply the deposit's nature, frustration of the contractual purpose by breach, and supportable loss and liquidated-damages amounts. It does not classify advances, security deposits or funds lacking an agreed earnest-money nature, or cover contract-formation or withdrawal deposits, ordinary proportionate treatment of partial performance, or exclusions such as purpose-defeating breaches by both parties or force majeure. A merely minor breach does not by itself defeat the claim; applicability must be determined under the relevant law.</p>
 <p>These boundaries follow <a href="https://www.court.gov.cn/zixun/xiangqing/419382.html" target="_blank" rel="noopener">Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation</a>. The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized.</p>
+<section id="payment"><h2>Payment allocation</h2>
+<p>When a payment cannot discharge every obligation, which balances should decrease? Based on the ingested <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">Civil Code Contracts Book, Articles 560–561</a>, this topic separately models allocation between two debts in <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/ContractDebtAllocation.lean" target="_blank" rel="noopener"><code>ContractDebtAllocation.lean</code></a> and allocation within one debt between costs, interest and principal in <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/ContractPayment.lean" target="_blank" rel="noopener"><code>ContractPayment.lean</code></a>. This is <strong>verification of the calculation implementing existing rules</strong>. It adds no legal-defect record or proposed statutory amendment.</p>
+<h2 id="payment-1">1. Paying RMB 1,000 Does Not Necessarily Reduce Principal by RMB 1,000</h2>
+<p>For an ordinary voluntary payment, with no different agreement and legally established recovery costs and interest, Article 561 applies payment first to the relevant costs of enforcing the claim, then interest, then principal. With costs of RMB 100, interest of RMB 200 and principal of RMB 10,000, a payment of RMB 1,000 reduces those components by RMB 100, RMB 200 and RMB 700 respectively. <strong>Remaining principal is RMB 9,300.</strong> Deducting the whole payment directly from principal would incorrectly record RMB 9,000.</p>
+<p>The model records amounts applied, remaining debt and payment unapplied to this debt separately. Its checks address component caps, conservation of payment and the requirement to exhaust an earlier component before paying a later one. Comparing split payments with a single combined payment assumes that no additional interest, costs or other debt changes arise between payments; it does not imply that actual payment timing cannot affect interest.</p>
+<h2 id="payment-2">2. Input Order Must Not Decide Which of Two Debts Is Paid First</h2>
+<p>Article 560 first respects the parties' agreement; in the absence of a different agreement, the debtor's legally effective designation at payment takes precedence over the statutory order. This model covers only <strong>two monetary debts of the same kind owed to the same creditor</strong>. Its statutory-order branch further assumes that both debts are already due and that the relative security, burden on the debtor and order of maturity have been independently established. It first compares the absence or lesser degree of security, then the heavier burden where security is equal, then earlier maturity where the burden is equal; equal conditions lead to proportional allocation.</p>
+<p>An unmodeled agreement, an unconfirmed designation or ranking fact, or a case outside that maturity scope requires legal assessment rather than an assumed order. Designating one debt does not automatically authorize applying payment beyond its balance to the other debt; this version returns an allocation only when payment does not exceed the designated balance. Otherwise the entire request is returned for assessment, without an automatic partial allocation. Different outcomes under a valid designation and the statutory order reflect the choice of applicable rule, not a legislative defect. This module is not a complete ranking engine for an arbitrary number of debts.</p>
+<h2 id="payment-3">3. Preserve Exact Amounts in Proportional Allocation</h2>
+<p>For two legally equal-ranking debts with balances of RMB 6,000 and RMB 4,000, a payment of RMB 3,000 is allocated as RMB 1,800 and RMB 1,200. Checks address conservation, the cap at each debt's balance, and symmetry: exchanging the debts' positions in the input exchanges their corresponding results.</p>
+<p>Inputs are in fen; proportional outputs retain an exact value through integer numerators and a shared positive denominator. For equal-ranking balances of one fen and two fen, payment of one fen yields <strong>one third of a fen and two thirds of a fen</strong>. The program neither rounds both amounts down to zero nor invents a rule awarding the remaining fen to either debt. Actual payment precision and settlement of remainders need an independently established basis; preserving sub-fen mathematical values is not itself a settlement policy.</p>
+<h2 id="payment-4">4. Separate Models with External Legal and Factual Premises</h2>
+<p>Allocation between two debts and allocation within a single debt are modeled separately. This does not establish a unique combined algorithm for every multi-debt principal-and-interest case under Articles 560 and 561. The existence and balances of debts, effect of agreements and designations, comparison of security and burdens, and legally recoverable costs and interest are external inputs, not facts inferred from amounts.</p>
+<p><a href="https://www.court.gov.cn/zixun/xiangqing/419382.html" target="_blank" rel="noopener">Article 56 of the Supreme People's Court's Contracts General Provisions Interpretation</a> permits courts to refer to these provisions in the corresponding disputes about set-off order. It is cited here to delimit scope, without automatically extending ordinary payment calculations to all set-off cases. Additional interest for delayed performance in compulsory enforcement is also outside this topic.</p>
+</section>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p><strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed. All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" aria-label="Contributors">
+          <a class="contributor-chip" href="https://github.com/YinkaiYu" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=64" alt="YinkaiYu" width="24" height="24" loading="lazy"><span>Yin-Kai Yu (YinkaiYu)</span></a>
+          <a class="contributor-chip" href="https://github.com/Zhen1999" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=64" alt="Zhen1999" width="24" height="24" loading="lazy"><span>Zhen Fan (Zhen1999)</span></a>
+          <a class="contributor-chip" href="https://github.com/crazywoola" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=64" alt="crazywoola" width="24" height="24" loading="lazy"><span>Crazywoola</span></a>
+          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
           <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
   <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>

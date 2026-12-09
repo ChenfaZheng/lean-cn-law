@@ -16,3 +16,5 @@ import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ContractDeposit
+import CnLaw.Semantics.ContractDebtAllocation
+import CnLaw.Semantics.ContractPayment

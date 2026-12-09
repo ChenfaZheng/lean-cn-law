@@ -62,3 +62,15 @@ This deposit topic verifies the amount boundaries established by current law. It
 | Truncating the sub-fen portion of the 20% threshold through integer division | Preserve the statutory ratio exactly and leave settlement precision to separately determined rules | A one-fifth-fen representation with no floating point or implicit rounding policy |
 
 See [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean), the [public explanation](findings-for-public.md), and [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) for the scope concerning valid contracts, deposit nature, partial performance, bilateral breach, force majeure and discretion. These are implementation requirements for existing law, not proposed normative provisions.
+
+## VI. Civil Code Articles 560–561: Payment-Allocation Implementation Constraints, No New Amendment Proposal
+
+This topic verifies calculations implementing existing payment-allocation rules. Incorrect ordering, reductions or implicit rounding policies are not recorded as legislative defects, and no interpretive-gap or institutional-design finding is added. The following requirements check implementation; they do not propose changes to statutory wording.
+
+| Implementation mistake to avoid | Requirement under existing rules | Verification scope |
+|---|---|---|
+| Ignoring a different agreement or valid designation and using input order | Establish the applicable agreement and designation under Article 560(1) before using the statutory order in Paragraph 2; do not automatically redirect payment exceeding the designated debt's balance | Two monetary debts of the same kind; statutory ranking requires both to be due and the comparison facts to be confirmed; unallocated amounts are retained or require further assessment |
+| Deducting all payment from principal while costs or interest remain unpaid | Article 561 orders the relevant costs, interest and principal; a different agreement requires separate treatment | Per-component caps, priority and conservation within one debt; remaining debt and unapplied payment recorded separately |
+| Rounding each proportional result down or inventing who receives a remainder | Preserve the exact proportional value under Article 560(2); actual settlement needs a separate basis | Integer numerators and a shared positive denominator, without a default sub-fen settlement policy |
+
+Debts, agreements, designations, relative security and burdens, and legally supportable costs, interest and principal require external determination. The two articles are modeled separately, without claiming coverage of every combined multi-debt case. Set-off by reference under [Article 56 of the Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) and compulsory enforcement are not automatically included. See the [public explanation](findings-for-public.md), [`ContractDebtAllocation.lean`](../../CnLaw/Semantics/ContractDebtAllocation.lean) and [`ContractPayment.lean`](../../CnLaw/Semantics/ContractPayment.lean).

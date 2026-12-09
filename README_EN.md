@@ -15,6 +15,8 @@ The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labo
 
 Stage II (`v0.2`) additionally ingests the *Enterprise Bankruptcy Law* and Civil Code Book III (Contracts). The deposit topic verifies the 20% cap, the principal component of double return, and the choice between deposit relief and liquidated damages, helping legal calculation tools avoid double counting. See the [Phase-2 public-report increment](site/en/public/phase-2.html) and [Phase-2 research report](site/en/research/phase-2.html).
 
+The payment-allocation topic checks the order and proportional allocation of payments between two debts, and the allocation to expenses, interest and principal within one debt. For example, a RMB 1,000 payment reduces principal by only RMB 700 after covering RMB 100 of expenses and RMB 200 of interest. Amounts remain exact; legal applicability and the lawful amounts of each component must be established independently.
+
 ---
 
 ## What Is Lean & Legal Formalization—and Why Now?
