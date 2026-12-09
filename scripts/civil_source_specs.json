@@ -1,0 +1,474 @@
+[
+  {
+    "id": "civil_code_time_effect",
+    "module": "CivilCodeTimeEffect",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+    "title_en": "SPC Temporal Effect of the Civil Code",
+    "enacted_date": "2020-12-14",
+    "amended_date": "2020-12-14",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕15号",
+    "expected_articles": 28,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/shenpan/xiangqing/282051.html",
+      "start_marker": "根据《中华人民共和国立法法》《中华人民共和国民法典》等法律规定，就人民法院在审理民事纠纷案件中有关适用民法典时间效力问题作出如下规定。",
+      "end_marker": "本规定施行后，人民法院尚未审结的一审、二审案件适用本规定。",
+      "expected_text_sha256": "2d33da2fc3e1964fd65af106302710106623e38780006a9b65998de0d4aab0d7"
+    }
+  },
+  {
+    "id": "civil_code_general_interp",
+    "module": "CivilCodeGeneralInterp",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释",
+    "title_en": "SPC Interpretation on the General Part of the Civil Code",
+    "enacted_date": "2021-12-30",
+    "amended_date": "2021-12-30",
+    "effective_date": "2022-03-01",
+    "document_number": "法释〔2022〕6号",
+    "expected_articles": 39,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/347221.html",
+      "start_marker": "为正确审理民事案件，依法保护民事主体的合法权益，维护社会和经济秩序，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "民法典施行后的法律事实引起的民事案件，本解释施行后尚未终审的，适用本解释；本解释施行前已经终审，当事人申请再审或者按照审判监督程序决定再审的，不适用本解释。",
+      "expected_text_sha256": "2278cff25fb04508b41e040c79aaf891546cc96e3bf3ba0c2aae4aca40cd86c1"
+    }
+  },
+  {
+    "id": "civil_code_property_interp1",
+    "module": "CivilCodePropertyInterp1",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）",
+    "title_en": "SPC Interpretation I on Property Rights",
+    "enacted_date": "2020-12-25",
+    "amended_date": "2020-12-25",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕24号",
+    "expected_articles": 21,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282101.html",
+      "start_marker": "为正确审理物权纠纷案件，根据《中华人民共和国民法典》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "第二十一条本解释自2021年1月1日起施行。",
+      "expected_text_sha256": "ab699cba1edad298845aab5f9c7f45b53b42b4b91b3023f6d71e823b9f2b0061"
+    }
+  },
+  {
+    "id": "civil_code_security_interp",
+    "module": "CivilCodeSecurityInterp",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释",
+    "title_en": "SPC Interpretation on Civil Code Security Interests and Guarantees",
+    "enacted_date": "2020-12-25",
+    "amended_date": "2020-12-25",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕28号",
+    "expected_articles": 71,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282721.html",
+      "start_marker": "为正确适用《中华人民共和国民法典》有关担保制度的规定，结合民事审判实践，制定本解释。",
+      "end_marker": "第七十一条本解释自2021年1月1日起施行。",
+      "expected_text_sha256": "9dcaedb82c0866f64867522767ed5184c719e5b2b1730692577340a911791b96"
+    }
+  },
+  {
+    "id": "civil_code_contract_general_interp",
+    "module": "CivilCodeContractGeneralInterp",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+    "title_en": "SPC Interpretation on Civil Code General Contract Rules",
+    "enacted_date": "2023-05-23",
+    "amended_date": "2023-05-23",
+    "effective_date": "2023-12-05",
+    "document_number": "法释〔2023〕13号",
+    "expected_articles": 69,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/419382.html",
+      "start_marker": "为正确审理合同纠纷案件以及非因合同产生的债权债务关系纠纷案件，依法保护当事人的合法权益，根据《中华人民共和国民法典》、《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "民法典施行后的法律事实引起的民事案件，本解释施行后尚未终审的，适用本解释；本解释施行前已经终审，当事人申请再审或者按照审判监督程序决定再审的，不适用本解释。",
+      "expected_text_sha256": "9e2a4a88014ea51516f8afd9563cc145c333bfe95305a087f9161ce502484c95"
+    }
+  },
+  {
+    "id": "civil_code_family_interp2",
+    "module": "CivilCodeFamilyInterp2",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）",
+    "title_en": "SPC Interpretation II on Marriage and Family",
+    "enacted_date": "2024-11-25",
+    "amended_date": "2024-11-25",
+    "effective_date": "2025-02-01",
+    "document_number": "法释〔2025〕1号",
+    "expected_articles": 23,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/452771.html",
+      "start_marker": "为正确审理婚姻家庭纠纷案件，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "第二十三条 本解释自2025年2月1日起施行。",
+      "expected_text_sha256": "fb38bc2031f67c5b31e4c480cbed1cc0cfbc555088c47024aec7d50826a7c4de"
+    }
+  },
+  {
+    "id": "civil_code_family_interp1",
+    "module": "CivilCodeFamilyInterp1",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（一）",
+    "title_en": "SPC Interpretation I on Marriage and Family",
+    "enacted_date": "2020-12-25",
+    "amended_date": "2020-12-25",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕22号",
+    "expected_articles": 91,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282071.html",
+      "start_marker": "为正确审理婚姻家庭纠纷案件，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "第九十一条本解释自2021年1月1日起施行。",
+      "expected_text_sha256": "411932fcf0ce2fb31d997ab05d954ff3e9612d1964e2b7683c0bc92b71af82d2"
+    }
+  },
+  {
+    "id": "civil_code_tort_interp1",
+    "module": "CivilCodeTortInterp1",
+    "title_zh": "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）",
+    "title_en": "SPC Interpretation I on Tort Liability",
+    "enacted_date": "2023-12-18",
+    "amended_date": "2023-12-18",
+    "effective_date": "2024-09-27",
+    "document_number": "法释〔2024〕12号",
+    "expected_articles": 26,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/fabu/xiangqing/443891.html",
+      "start_marker": "为正确审理侵权责任纠纷案件，根据《中华人民共和国民法典》、《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本解释。",
+      "end_marker": "本解释施行后，人民法院尚未审结的一审、二审案件适用本解释。本解释施行前已经终审，当事人申请再审或者按照审判监督程序决定再审的，适用当时的法律、司法解释规定。",
+      "expected_text_sha256": "c46a283fb996c1042d477a5672b0472625703cc2868eece67e37b1058a17717f"
+    }
+  },
+  {
+    "id": "civil_criminal_overlap",
+    "module": "CivilCriminalOverlap",
+    "title_zh": "最高人民法院关于审理涉及刑事犯罪的民事纠纷案件若干问题的规定",
+    "title_en": "SPC Rules on Civil Disputes Involving Crime",
+    "enacted_date": "2025-08-25",
+    "amended_date": "2025-08-25",
+    "effective_date": "2026-09-22",
+    "document_number": "法释〔2026〕19号",
+    "expected_articles": 24,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/fabu/xiangqing/512441.html",
+      "start_marker": "为正确审理涉及刑事犯罪的民事纠纷案件，维护当事人合法权益，根据《中华人民共和国民法典》《中华人民共和国刑法》《中华人民共和国民事诉讼法》《中华人民共和国刑事诉讼法》等法律规定，结合审判实践，制定本规定。",
+      "end_marker": "最高人民法院此前发布的司法解释与本规定不一致的，以本规定为准。",
+      "expected_text_sha256": "7de2b6a59493b9675577b06a94966b349881cfb030776c8ff3258d5ac5bdf5b3"
+    }
+  },
+  {
+    "id": "ecological_tort_interp",
+    "module": "EcologicalTortInterp",
+    "title_zh": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+    "title_en": "SPC Interpretation on Liability in Ecological and Environmental Tort Disputes (2026 Revision)",
+    "enacted_date": "2023-06-05",
+    "amended_date": "2026-07-27",
+    "effective_date": "2026-08-15",
+    "document_number": "法释〔2026〕16号（修改决定）",
+    "expected_articles": 29,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/fabu/xiangqing/508041.html",
+      "start_marker": "为正确审理生态环境侵权责任纠纷案件，依法保护当事人合法权益，根据《中华人民共和国生态环境法典》《中华人民共和国民法典》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本解释。",
+      "end_marker": "本解释公布施行后，《最高人民法院关于审理环境侵权责任纠纷案件适用法律若干问题的解释》（法释〔2015〕12号）同时废止。",
+      "expected_text_sha256": "4eaac7caa250a720f27102bec256234d35e8a40a1fca05747a28d473d56f6ea3"
+    }
+  },
+  {
+    "id": "ecological_punitive_interp",
+    "module": "EcologicalPunitiveInterp",
+    "title_zh": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+    "title_en": "SPC Interpretation on Punitive Damages in Ecological and Environmental Torts (2026 Revision)",
+    "enacted_date": "2021-12-27",
+    "amended_date": "2026-07-27",
+    "effective_date": "2026-08-15",
+    "document_number": "法释〔2026〕16号（修改决定）",
+    "expected_articles": 13,
+    "self_scope": [
+      "本规定",
+      "本解释"
+    ],
+    "official_source": {
+      "url": "https://www.court.gov.cn/fabu/xiangqing/508041.html",
+      "start_marker": "为妥善审理生态环境侵权纠纷案件，全面加强生态环境保护，正确适用惩罚性赔偿，根据《中华人民共和国生态环境法典》《中华人民共和国民法典》《中华人民共和国民事诉讼法》等相关法律规定,结合审判实践,制定本解释。",
+      "end_marker": "第十三条 本规定自2022年1月20日起施行。",
+      "expected_text_sha256": "fcff809088f82ac88ebba42a0883487dd3de42bb84121b52483eacf0c6424190"
+    }
+  },
+  {
+    "id": "construction_contract_interp2",
+    "module": "ConstructionContractInterp2",
+    "title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
+    "title_en": "SPC Interpretation II on Construction Contract Disputes",
+    "enacted_date": "2026-03-17",
+    "amended_date": "2026-03-17",
+    "effective_date": "2026-06-30",
+    "document_number": "法释〔2026〕12号",
+    "expected_articles": 23,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/504221.html",
+      "start_marker": "为正确审理建设工程施工合同纠纷案件，依法保护当事人合法权益，维护建筑市场秩序，促进建筑业高质量发展，根据《中华人民共和国民法典》《中华人民共和国建筑法》《中华人民共和国招标投标法》《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "本解释施行后，最高人民法院以前发布的司法解释与本解释不一致的，以本解释为准。",
+      "expected_text_sha256": "6560a4ebbd6036f6454e857ad37c8baff180ed89a908b52b06f40a1eb6ee1ed2"
+    }
+  },
+  {
+    "id": "traffic_accident_interp2",
+    "module": "TrafficAccidentInterp2",
+    "title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+    "title_en": "SPC Interpretation II on Road Traffic Accident Damages",
+    "enacted_date": "2025-12-23",
+    "amended_date": "2025-12-23",
+    "effective_date": "2026-06-30",
+    "document_number": "法释〔2026〕9号",
+    "expected_articles": 12,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/499051.html",
+      "start_marker": "为正确审理道路交通事故损害赔偿案件，根据《中华人民共和国民法典》、《中华人民共和国道路交通安全法》、《中华人民共和国保险法》、《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本解释。",
+      "end_marker": "本解释施行后尚未终审的案件，适用本解释；本解释施行前已经终审，当事人申请再审或者按照审判监督程序决定再审的案件，不适用本解释。",
+      "expected_text_sha256": "a8dde969d3f7d463849605003d0e0cfad0e37bd291aa40f67d395c5f28f6a135"
+    }
+  },
+  {
+    "id": "ip_punitive_interp",
+    "module": "IpPunitiveInterp",
+    "title_zh": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+    "title_en": "SPC Interpretation on Punitive Damages for Civil Intellectual Property Infringement",
+    "enacted_date": "2026-04-07",
+    "amended_date": "2026-04-07",
+    "effective_date": "2026-05-01",
+    "document_number": "法释〔2026〕7号",
+    "expected_articles": 14,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/497911.html",
+      "start_marker": "为依法惩处严重侵害知识产权行为，严格落实知识产权惩罚性赔偿制度，根据《中华人民共和国民法典》、《中华人民共和国著作权法》、《中华人民共和国商标法》、《中华人民共和国专利法》、《中华人民共和国反不正当竞争法》、《中华人民共和国种子法》、《中华人民共和国民事诉讼法》等有关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "本解释施行前已经作出生效裁判的案件，本解释施行后，当事人申请再审或者按照审判监督程序决定再审的，不适用本解释。",
+      "expected_text_sha256": "2d82eb65f24a4424744b9da83e651f4b9fe6aa012dec924e70a1c5a60ab0a588"
+    }
+  },
+  {
+    "id": "mineral_resources_interp",
+    "module": "MineralResourcesInterp",
+    "title_zh": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+    "title_en": "SPC Interpretation on Mineral Resources Disputes",
+    "enacted_date": "2025-12-13",
+    "amended_date": "2025-12-13",
+    "effective_date": "2026-02-01",
+    "document_number": "法释〔2026〕2号",
+    "expected_articles": 23,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/487001.html",
+      "start_marker": "为正确审理矿产资源纠纷案件，加强矿产资源和生态环境保护，依法保护当事人合法权益，维护市场秩序和交易安全，根据《中华人民共和国民法典》、《中华人民共和国矿产资源法》等法律的规定，结合审判实际，制定本解释。",
+      "end_marker": "本解释自2026年2月1日起施行。《最高人民法院关于审理矿业权纠纷案件适用法律若干问题的解释》（法释〔2017〕12号）同时废止。",
+      "expected_text_sha256": "64494ff69753639ab8d3dae7693a79fe90bd6d251420c0b4414a304f15dcc510"
+    }
+  },
+  {
+    "id": "bride_price_rules",
+    "module": "BridePriceRules",
+    "title_zh": "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定",
+    "title_en": "SPC Rules on Bride Price Disputes",
+    "enacted_date": "2023-11-13",
+    "amended_date": "2023-11-13",
+    "effective_date": "2024-02-01",
+    "document_number": "法释〔2024〕1号",
+    "expected_articles": 7,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/423442.html",
+      "start_marker": "为正确审理涉彩礼纠纷案件，根据《中华人民共和国民法典》、《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本规定。",
+      "end_marker": "本规定施行后，人民法院尚未审结的一审、二审案件适用本规定。本规定施行前已经终审、施行后当事人申请再审或者按照审判监督程序决定再审的案件，不适用本规定。",
+      "expected_text_sha256": "a00aa765a4b6a9e6f598d82a8c9dd6bfede6edfe3c3b0fce626269e961f76018"
+    }
+  },
+  {
+    "id": "personal_injury_interp",
+    "module": "PersonalInjuryInterp",
+    "title_zh": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+    "title_en": "SPC Interpretation on Personal Injury Damages (2022 Revision)",
+    "enacted_date": "2003-12-04",
+    "amended_date": "2022-02-15",
+    "effective_date": "2022-05-01",
+    "document_number": "法释〔2022〕14号（修改决定）",
+    "expected_articles": 24,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/357071.html",
+      "start_marker": "为正确审理人身损害赔偿案件，依法保护当事人的合法权益，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》等有关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "本院以前发布的司法解释与本解释不一致的，以本解释为准。",
+      "expected_text_sha256": "41438914f0c17b731da7bfca78f14054b85b0a5ede7b83d0c1da221800527458"
+    }
+  },
+  {
+    "id": "online_consumer_interp1",
+    "module": "OnlineConsumerInterp1",
+    "title_zh": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+    "title_en": "SPC Rules I on Online Consumer Disputes",
+    "enacted_date": "2022-02-15",
+    "amended_date": "2022-02-15",
+    "effective_date": "2022-03-15",
+    "document_number": "法释〔2022〕8号",
+    "expected_articles": 20,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/348031.html",
+      "start_marker": "为正确审理网络消费纠纷案件，依法保护消费者合法权益，促进网络经济健康持续发展，根据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》《中华人民共和国电子商务法》《中华人民共和国民事诉讼法》等法律规定，结合审判实践，制定本规定。",
+      "end_marker": "第二十条本规定自2022年3月15日起施行。",
+      "expected_text_sha256": "c833631d911e917474dd954f431ad20c77d60cd9080f34bbae3d49e538a1a910"
+    }
+  },
+  {
+    "id": "facial_recognition_rules",
+    "module": "FacialRecognitionRules",
+    "title_zh": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+    "title_en": "SPC Rules on Civil Cases Involving Personal Information and Facial Recognition",
+    "enacted_date": "2021-06-08",
+    "amended_date": "2021-06-08",
+    "effective_date": "2021-08-01",
+    "document_number": "法释〔2021〕15号",
+    "expected_articles": 16,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/fabu/xiangqing/315851.html",
+      "start_marker": "为正确审理使用人脸识别技术处理个人信息相关民事案件，保护当事人合法权益，促进数字经济健康发展，根据《中华人民共和国民法典》《中华人民共和国网络安全法》《中华人民共和国消费者权益保护法》《中华人民共和国电子商务法》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本规定。",
+      "end_marker": "信息处理者使用人脸识别技术处理人脸信息、处理基于人脸识别技术生成的人脸信息的行为发生在本规定施行前的，不适用本规定。",
+      "expected_text_sha256": "6ba57444150ce857416a278d68472ec57b52a175f4f62725000bae6c35809297"
+    }
+  },
+  {
+    "id": "construction_contract_interp1",
+    "module": "ConstructionContractInterp1",
+    "title_zh": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+    "title_en": "SPC Interpretation I on Construction Contract Disputes",
+    "enacted_date": "2020-12-25",
+    "amended_date": "2020-12-25",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕25号",
+    "expected_articles": 45,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282111.html",
+      "start_marker": "为正确审理建设工程施工合同纠纷案件，依法保护当事人合法权益，维护建筑市场秩序，促进建筑市场健康发展，根据《中华人民共和国民法典》《中华人民共和国建筑法》《中华人民共和国招标投标法》《中华人民共和国民事诉讼法》等相关法律规定，结合审判实践，制定本解释。",
+      "end_marker": "第四十五条本解释自2021年1月1日起施行。",
+      "expected_text_sha256": "ea3708e4ef91b9f132efa1755fe89e34632f33bd7652b96d6de976aa37f78069"
+    }
+  },
+  {
+    "id": "civil_limitation_interp",
+    "module": "CivilLimitationInterp",
+    "title_zh": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+    "title_en": "SPC Rules on Limitation Periods in Civil Cases (2020 Revision)",
+    "enacted_date": "2008-08-11",
+    "amended_date": "2020-12-23",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕17号（修改决定）",
+    "expected_articles": 21,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282621.html",
+      "start_marker": "为正确适用法律关于诉讼时效制度的规定，保护当事人的合法权益，依照《中华人民共和国民法典》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本规定。",
+      "end_marker": "第二十一条本规定施行前本院作出的有关司法解释与本规定相抵触的，以本规定为准。",
+      "expected_text_sha256": "1b8dd2ea211e074ddef5d542220ab1773d2fab0e258ea4c6d87e57542d060183"
+    }
+  },
+  {
+    "id": "sale_contract_interp",
+    "module": "SaleContractInterp",
+    "title_zh": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+    "title_en": "SPC Interpretation on Sale Contract Disputes (2020 Revision)",
+    "enacted_date": "2012-03-31",
+    "amended_date": "2020-12-23",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕17号（修改决定）",
+    "expected_articles": 33,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282621.html",
+      "start_marker": "为正确审理买卖合同纠纷案件，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本解释。",
+      "end_marker": "本解释施行后尚未终审的买卖合同纠纷案件，适用本解释；本解释施行前已经终审，当事人申请再审或者按照审判监督程序决定再审的，不适用本解释。",
+      "expected_text_sha256": "ec785f3feb8ea3798f9b6da228007b2296dea47684a7f338e92bf023ae05594e"
+    }
+  },
+  {
+    "id": "private_lending_interp",
+    "module": "PrivateLendingInterp",
+    "title_zh": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+    "title_en": "SPC Rules on Private Lending Disputes (Second 2020 Revision)",
+    "enacted_date": "2015-06-23",
+    "amended_date": "2020-12-23",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕17号（修改决定）",
+    "expected_articles": 31,
+    "self_scope": "本规定",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282621.html",
+      "start_marker": "为正确审理民间借贷纠纷案件，根据《中华人民共和国民法典》《中华人民共和国民事诉讼法》《中华人民共和国刑事诉讼法》等相关法律之规定，结合审判实践，制定本规定。",
+      "end_marker": "本规定施行后，最高人民法院以前作出的相关司法解释与本规定不一致的，以本规定为准。",
+      "expected_text_sha256": "8a939a031bc3d04685a7295af39f1a68e866470621118cae573306f7a2a259cd"
+    }
+  },
+  {
+    "id": "condominium_ownership_interp",
+    "module": "CondominiumOwnershipInterp",
+    "title_zh": "最高人民法院关于审理建筑物区分所有权纠纷案件适用法律若干问题的解释",
+    "title_en": "SPC Interpretation on Condominium Ownership Disputes (2020 Revision)",
+    "enacted_date": "2009-03-23",
+    "amended_date": "2020-12-23",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕17号（修改决定）",
+    "expected_articles": 19,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282621.html",
+      "start_marker": "为正确审理建筑物区分所有权纠纷案件，依法保护当事人的合法权益，根据《中华人民共和国民法典》等法律的规定，结合民事审判实践，制定本解释。",
+      "end_marker": "本解释施行前已经终审，本解释施行后当事人申请再审或者按照审判监督程序决定再审的案件，不适用本解释。",
+      "end_occurrence": 1,
+      "expected_text_sha256": "0862ee953a3743a8c6baf7da8aad657adf11a3a9eba5c053fad16e535083f74d"
+    }
+  },
+  {
+    "id": "property_service_interp",
+    "module": "PropertyServiceInterp",
+    "title_zh": "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
+    "title_en": "SPC Interpretation on Property Service Disputes (2020 Revision)",
+    "enacted_date": "2009-04-20",
+    "amended_date": "2020-12-23",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕17号（修改决定）",
+    "expected_articles": 5,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282621.html",
+      "start_marker": "为正确审理物业服务纠纷案件，依法保护当事人的合法权益，根据《中华人民共和国民法典》等法律规定，结合民事审判实践，制定本解释。",
+      "end_marker": "本解释施行前已经终审，本解释施行后当事人申请再审或者按照审判监督程序决定再审的案件，不适用本解释。",
+      "expected_text_sha256": "4278db912836d0867a8ae46f1e2020fb77206b73ac5509746c0e563722ee83f6"
+    }
+  },
+  {
+    "id": "traffic_accident_interp1",
+    "module": "TrafficAccidentInterp1",
+    "title_zh": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+    "title_en": "SPC Interpretation on Road Traffic Accident Damages (2020 Revision)",
+    "enacted_date": "2012-09-17",
+    "amended_date": "2020-12-23",
+    "effective_date": "2021-01-01",
+    "document_number": "法释〔2020〕17号（修改决定）",
+    "expected_articles": 26,
+    "self_scope": "本解释",
+    "official_source": {
+      "url": "https://www.court.gov.cn/zixun/xiangqing/282621.html",
+      "start_marker": "为正确审理道路交通事故损害赔偿案件，根据《中华人民共和国民法典》《中华人民共和国道路交通安全法》《中华人民共和国保险法》《中华人民共和国民事诉讼法》等法律的规定，结合审判实践，制定本解释。",
+      "end_marker": "第二十六条本解释施行后尚未终审的案件，适用本解释；本解释施行前已经终审，当事人申请再审或者按照审判监督程序决定再审的案件，不适用本解释。",
+      "expected_text_sha256": "33244711ef0f2fee6d821625ac0b86edf75d2540344cfaf3dbe0f2f4f230ef42"
+    }
+  }
+]

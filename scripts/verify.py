@@ -135,6 +135,9 @@ def verify_corpus_checksums() -> None:
                 f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
             )
     print(f"Verified SHA-256 checksums for {len(corpora)} corpus files.")
+    from civil_sources import verify_civil_corpus
+
+    verify_civil_corpus(ROOT, corpora)
 
 
 def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
@@ -260,6 +263,7 @@ def verify_axiom_output_allowlist(audit_out: str) -> None:
 
 def main() -> int:
     verify_corpus_checksums()
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()

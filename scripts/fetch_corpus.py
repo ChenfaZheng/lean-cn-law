@@ -19,6 +19,7 @@ import urllib.request
 from dataclasses import asdict, dataclass
 from typing import List
 
+from civil_sources import civil_specs
 from court_sources import OfficialSource, extract_official_text, fetch_official_text
 
 
@@ -283,6 +284,8 @@ SPECS: List[CorpusSpec] = [
     ),
 ]
 
+
+SPECS.extend(civil_specs(CorpusSpec))
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")

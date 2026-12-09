@@ -1,6 +1,6 @@
 # AGENTS.md — AI Agent 协作与仓库维护指南
 
-本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（已完成 **v0.1 第一期试点**：6 部文本、284 条；正在推进 **v0.2 第二阶段增量**，现已纳入《企业破产法》及 6 份劳动与人事争议司法解释/批复，全库累计 13 部文本、516 条编号条文 + 1 份无条号批复）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
+本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（已完成 **v0.1 第一期试点**：6 部文本、284 条；正在推进 **v0.2 第二阶段增量**，现已纳入《企业破产法》、6 份劳动与人事争议司法解释/批复及 26 件民法典配套及相关民事司法解释，全库累计 39 部文本、1,269 条编号条文 + 1 份无条号批复）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
 
 ---
 
@@ -25,15 +25,18 @@ lean-cn-law/
 ├── CnLaw/
 │   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index），对齐 lexifina/lean-us-law
 │   ├── Generated/          # scripts/build_skeleton.py 自动生成，严禁手改！
-│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（LaborContract, IncomeTax, Succession, Bankruptcy, LaborDispute）
+│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（LaborContract, IncomeTax, Succession, Bankruptcy, LaborDispute, CivilProcedureAndCompensation）
 │   └── AxiomAudit.lean     # 全量核心定理 #print axioms 审计文件
 ├── scripts/
+│   ├── civil_source_specs.json # 26 件民法典及民事司法解释来源、文号、版本与 SHA-256 锁定配置
+│   ├── civil_sources.py    # 26 件民事司法解释规格加载与 fail-closed 完整性校验
 │   ├── court_sources.py    # 最高法/政府官网限定正文抓取与 SHA-256 锁定器
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
 │   ├── build_skeleton.py   # 生成 Lean 骨架、证明、reports/ 与 results/（含 --check）
 │   ├── build_site.py       # 合成研究报告（site/research/）与在线项目文档（site/docs/）（含 --check）
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
+│   ├── tests/              # 官网正文抽取与民事语料防篡改单元测试（test_court_sources.py）
 │   └── verify.py           # 一键全量校验脚本
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）

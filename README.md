@@ -13,7 +13,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 目前已完成第一期试点（v0.1），覆盖《劳动合同法》《个人所得税法》《中华人民共和国民法典（继承编）》及配套行政法规、司法解释共 **6 部权威文本、284 条**；长期全法典扩展路线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
-试点之后，已增补[劳动与人事争议相关六份司法解释](docs/labor-judicial-interpretations.md)，包括版本核对及范围明确的 Lean 算例。
+试点之后，已增补[劳动与人事争议相关六份司法解释](docs/labor-judicial-interpretations.md)及 [26 件民法典配套及相关司法解释](docs/civil-judicial-interpretations.md)，包括来源版本核对及范围明确的 Lean 边界规则算例。
 
 ---
 
