@@ -33,22 +33,23 @@ lean-cn-law/
 │   ├── court_sources.py    # 最高法/政府官网限定正文抓取与 SHA-256 锁定器
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
-│   ├── build_skeleton.py   # 生成 Lean 骨架、证明、reports/ 与 results/（含 --check）
-│   ├── build_site.py       # 合成研究报告（site/research/）与在线项目文档（site/docs/）（含 --check）
+│   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
+│   ├── build_site.py       # 合成研究报告（实时计算定理与语料指标）与在线项目文档（含 --check）
+│   ├── sync_contributors.py # 汇总 Commit/PR/非 Bot Issue 作者，自动更新 contributors.json 与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
-│   ├── tests/              # 官网正文抽取与民事语料防篡改单元测试（test_court_sources.py）
-│   └── verify.py           # 一键全量校验脚本
+│   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试（test_court_sources.py, test_sync_contributors.py, test_repo_infra.py）
+│   └── verify.py           # 一键全量校验脚本（含禁止 sorry/admit/native_decide/axiom 与 sync_contributors --check）
 ├── reports/                # 骨架审计统计 JSON（自动生成）
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
-├── docs/                   # 中英双语研究文档（docs/*.md 与 docs/en/*.md）
-├── site/                   # 中英双语在线门户（index.html 与 en/）、分期公众报告、分期研究报告、互动科普页（about-lean.html）与插画图表
+├── docs/                   # 中英双语研究文档与维护者手册（maintainer-playbook.md 等，含 docs/en/）
+├── site/                   # 中英双语在线门户（index.html 与 en/）、assets/{app.js, contributors.json}、分期报告、互动科普页（about-lean.html）与插画图表
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
 ├── .gitattributes          # 统一 LF 换行（防止 Windows CRLF 破坏 --check 与 lean-toolchain）
 ├── lakefile.toml           # Lake 构建清单（纯 Lean 4，无外部包依赖）
 ├── lake-manifest.json      # 锁定零外部包依赖清单
-└── .github/                # CI 验证工作流、Pages 部署工作流（pages.yml）与双轨 Issue/PR 模板
+└── .github/                # CI 验证工作流（ci.yml）、Pages 部署工作流（pages.yml）、贡献者自动同步（contributors.yml）与 Issue/PR 模板
 ```
 
 **严禁手改文件**：`CnLaw/Generated/*.lean`、`reports/skeleton_audit.json`、`results/*`。
@@ -69,12 +70,13 @@ python scripts/verify.py
 
 `scripts/verify.py` 会依次执行：
 1. 语料 SHA-256 完整性核验（对比 `corpus/manifest.json`）；
-2. `build_skeleton.py --check`（校验生成代码与 `results/` 同步）；
-3. 平衡词法注释剥离后的全量源码扫描（确认 0 `sorry` / `admit` / 自定义 `axiom`）；
-4. 核对所有公开 `theorem` 与 `SEMANTIC_FAULTS` 声明均已在 `CnLaw/AxiomAudit.lean` 中完成注册审计；
-5. `lake build`（全项目编译）；
-6. `lake exe cnlaw-audit`（运行实务算例演示与结构核验输出）；
-7. `lake env lean CnLaw/AxiomAudit.lean`（断言仅依赖 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx` 与 `Lean.ofReduceBool`）。
+2. `scripts/tests/` 单元测试；
+3. `build_skeleton.py --check` 与 `sync_contributors.py --check`（校验生成代码、`results/` 与贡献者墙同步）；
+4. 平衡词法注释剥离后的全量源码扫描（确认 0 `sorry` / `admit` / `native_decide` / 自定义 `axiom`）；
+5. 核对所有公开 `theorem` 与 `SEMANTIC_FAULTS` 声明均已在 `CnLaw/AxiomAudit.lean` 中完成注册审计；
+6. `lake build`（全项目编译）；
+7. `lake exe cnlaw-audit`（运行实务算例演示与结构核验输出）；
+8. `lake env lean CnLaw/AxiomAudit.lean`（断言仅依赖 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx` 与 `Lean.ofReduceBool`）。
 
 ---
 
@@ -84,4 +86,16 @@ python scripts/verify.py
 2. **生成骨架**：在 `scripts/build_skeleton.py` 的 `MODULE_NAMES` 添加映射并运行 `python scripts/build_skeleton.py`，自动完成条号连续性、括号配对、开放纹理统计及交叉引用证明。
 3. **语义精装（如适用）**：在 `CnLaw/Semantics/<LawName>.lean` 中编写可计算模型、性质定理、发现的漏洞定理以及**经证明消除漏洞的修法草案补丁定理**；用“分（1元=100分）”或自包含 `Frac` 保证 `omega` / `decide` 精确无舍入误差。
 4. **注册报表与入口**：将该模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若发现了可证明的漏洞，将其加入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 后重跑生成器。
-5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `site/public/`（其中第二阶段 v0.2 增量内容统一置于 `docs/*.md` 与 `docs/en/*.md` 中 `<!-- phase:v0.2 -->` 标记之后，以便 `scripts/build_site.py` 将其渲染至 `site/research/phase-2.html` 并保持 `site/research/phase-1.html` 作为第一期归档快照；运行 `python scripts/build_site.py` 同步 `site/research/` 与 `site/docs/`；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，勿填入调试命令），最后运行 `python scripts/verify.py` 与 `python scripts/build_site.py --check`。
+5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `docs/audit-log.md`（其中第二阶段 v0.2 增量内容统一置于 `docs/*.md` 与 `docs/en/*.md` 中 `<!-- phase:v0.2 -->` 标记之后，以便 `scripts/build_site.py` 将其渲染至 `site/research/phase-2.html` 并保持 `site/research/phase-1.html` 作为第一期归档快照；开发 PR 勿混写 `site/public/` 图文公众报告；运行 `python scripts/build_site.py` 同步 `site/research/` 与 `site/docs/`；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，且 `<!-- contributors:start --> ... <!-- contributors:end -->` 由 `sync_contributors.py` 自动维护，勿在其中手写个人贡献说明），最后运行 `python scripts/verify.py`、`python scripts/build_site.py --check` 与 `python scripts/sync_contributors.py --check`。
+
+---
+
+## 五、维护者与 AI Agent 协作铁律
+
+跨会话维护者与辅助 Agent 的完整操作规范详见 **[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)**（英文版：[`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)），核心铁律摘要如下：
+
+1. **三路独立对抗审查收敛制**：除微调错别字外，任何 PR 合入前须由**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**三路独立只读审查逐轮闭环迭代，直至三路均返回 `VERDICT: CONVERGED`。
+2. **Draft PR 与开发/公众分离**：不强行接管或合入 `Draft` PR（先留清晰指引用语等作者转 Ready）；工程开发 PR 不捆绑 `site/public/` 公众报告。
+3. **堆叠 PR 与外部 Fork CI 安全**：有后续 PR 依托先发分支时合入禁止 `--delete-branch`（先 retarget 至 `main`）；外部 Fork PR 显示 `action_required` 时必须先审阅完整 diff 再批准 workflow run。
+4. **可扩展证明与动态指标**：`SkeletonProofs.lean` 的交叉引用证明采用分块 `allRefsOk_append` + 显式右结合括号（严禁依赖全局 `set_option maxRecDepth`）；`build_site.py` 的第二期定理与语料计数从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时计算，贡献者墙通过 `site/assets/contributors.json` + `site/assets/app.js` 全站动态渲染。
+5. **工作区与换行洁癖**：禁止使用 `git add -A`（显式列出变更路径以防误触本地未追踪目录如 `xhs_promo/`）；严格保持 LF（`\n`）换行，且 `README.md`/`README_EN.md` 中 `<!-- contributors:end -->` 与 `</table>` 后务必保留空行以免破坏 GFM 列表渲染。

@@ -38,6 +38,13 @@ theorem allRefsOk_sound {refs : List Ref} (h : allRefsOk refs = true) :
   rw [List.all_eq_true] at h
   exact Ref.ok_sound (h r hr)
 
+/-- 两个已通过引用校验的列表拼接后仍整体通过（用于分块核验，避免单块递归深度膨胀）。 -/
+theorem allRefsOk_append {xs ys : List Ref}
+    (hx : allRefsOk xs = true) (hy : allRefsOk ys = true) :
+    allRefsOk (xs ++ ys) = true := by
+  unfold allRefsOk at hx hy ⊢
+  simp [List.all_append, hx, hy]
+
 /-- 校验下位法（如实施条例、司法解释）的效力位阶严格低于上位法。 -/
 def hierarchyConsistent (upper lower : Statute) : Bool :=
   upper.level.outranks lower.level

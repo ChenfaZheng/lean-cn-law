@@ -16,6 +16,7 @@ import CnLaw
 #print axioms CnLaw.Loc.inForce_live
 #print axioms CnLaw.Ref.ok_sound
 #print axioms CnLaw.allRefsOk_sound
+#print axioms CnLaw.allRefsOk_append
 
 -- Generated skeleton & citation proofs
 #print axioms CnLaw.Generated.labor_contract_law_numbering_ok

@@ -49,7 +49,7 @@ import CnLaw.Generated.TrafficAccidentInterp1
 namespace CnLaw.Generated
 open CnLaw
 
-def resolvedRefs : List Ref := [
+def resolvedRefs_chunk_0 : List Ref := [
   { site := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_39, path := "", idx := none }, words := "本法第三十九条和第四十条" },
   { site := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_40, path := "", idx := none }, words := "本法第三十九条和第四十条" },
   { site := { sec := CnLaw.Generated.LaborContractLaw.sec_17, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_17, path := "1", idx := some 0 }, words := "前款" },
@@ -114,6 +114,9 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.IncomeTaxImpl.sec_12, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.IncomeTaxLaw.sec_4, path := "1", idx := some 0 }, words := "个人所得税法第四条第一款" },
   { site := { sec := CnLaw.Generated.IncomeTaxImpl.sec_13, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.IncomeTaxLaw.sec_6, path := "1", idx := some 0 }, words := "个人所得税法第六条第一款" },
   { site := { sec := CnLaw.Generated.IncomeTaxImpl.sec_14, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.IncomeTaxLaw.sec_6, path := "1", idx := some 0 }, words := "个人所得税法第六条第一款" },
+]
+
+def resolvedRefs_chunk_1 : List Ref := [
   { site := { sec := CnLaw.Generated.IncomeTaxImpl.sec_15, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.IncomeTaxLaw.sec_6, path := "1", idx := some 0 }, words := "个人所得税法第六条第一款" },
   { site := { sec := CnLaw.Generated.IncomeTaxImpl.sec_16, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.IncomeTaxLaw.sec_6, path := "1", idx := some 0 }, words := "个人所得税法第六条第一款" },
   { site := { sec := CnLaw.Generated.IncomeTaxImpl.sec_16, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.IncomeTaxImpl.sec_16, path := "1", idx := some 0 }, words := "前款" },
@@ -178,6 +181,9 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_123, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_43, path := "4", idx := some 3 }, words := "本法第四十三条第四款或者第一百二十条" },
   { site := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_123, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_120, path := "", idx := none }, words := "本法第四十三条第四款或者第一百二十条" },
   { site := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_123, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_31, path := "", idx := none }, words := "本法第三十一条、第三十二条、第三十三条、第三十六条" },
+]
+
+def resolvedRefs_chunk_2 : List Ref := [
   { site := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_123, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_32, path := "", idx := none }, words := "本法第三十一条、第三十二条、第三十三条、第三十六条" },
   { site := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_123, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_33, path := "", idx := none }, words := "本法第三十一条、第三十二条、第三十三条、第三十六条" },
   { site := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_123, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_36, path := "", idx := none }, words := "本法第三十一条、第三十二条、第三十三条、第三十六条" },
@@ -242,6 +248,9 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_11, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_17, path := "", idx := none }, words := "本解释第十七条" },
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_14, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_13, path := "", idx := none }, words := "本解释第十三条" },
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_19, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_17, path := "", idx := none }, words := "本解释第十七条" },
+]
+
+def resolvedRefs_chunk_3 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_30, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_30, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_37, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_37, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_49, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_17, path := "", idx := none }, words := "本解释第十七条" },
@@ -306,6 +315,9 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp2.sec_5, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.TrafficAccidentInterp2.sec_5, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp2.sec_7, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.PersonalInjuryInterp.sec_12, path := "", idx := none }, words := "《最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释》第十二条" },
   { site := { sec := CnLaw.Generated.MineralResourcesInterp.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.MineralResourcesInterp.sec_14, path := "1", idx := some 0 }, words := "前款" },
+]
+
+def resolvedRefs_chunk_4 : List Ref := [
   { site := { sec := CnLaw.Generated.PersonalInjuryInterp.sec_18, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.PersonalInjuryInterp.sec_18, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.OnlineConsumerInterp1.sec_12, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.OnlineConsumerInterp1.sec_12, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.FacialRecognitionRules.sec_6, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.FacialRecognitionRules.sec_5, path := "", idx := none }, words := "本规定第五条" },
@@ -325,6 +337,8 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_14, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_20, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_20, path := "2", idx := some 1 }, words := "前款" },
 ]
+
+def resolvedRefs : List Ref := resolvedRefs_chunk_0 ++ (resolvedRefs_chunk_1 ++ (resolvedRefs_chunk_2 ++ (resolvedRefs_chunk_3 ++ resolvedRefs_chunk_4)))
 
 def historicalRefs : List Ref := [
   { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_21, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_32, path := "1", idx := some 0 }, words := "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款" },
@@ -578,9 +592,14 @@ theorem all_historical_refs_sound :
   simp only [Bool.and_eq_true, Bool.not_eq_true'] at hall
   exact ⟨Loc.valid_has hall.1.1, Loc.valid_has hall.1.2, hall.2⟩
 
--- This aggregate checks all corpus references with the same kernel proof.
-set_option maxRecDepth 4096 in
-theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide
+theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by
+  unfold resolvedRefs
+  have h0 : allRefsOk resolvedRefs_chunk_0 = true := by decide
+  have h1 : allRefsOk resolvedRefs_chunk_1 = true := by decide
+  have h2 : allRefsOk resolvedRefs_chunk_2 = true := by decide
+  have h3 : allRefsOk resolvedRefs_chunk_3 = true := by decide
+  have h4 : allRefsOk resolvedRefs_chunk_4 = true := by decide
+  exact allRefsOk_append h0 (allRefsOk_append h1 (allRefsOk_append h2 (allRefsOk_append h3 (h4))))
 
 theorem all_resolved_refs_sound :
     ∀ r ∈ resolvedRefs, r.site.sec.live r.site.path = true ∧ r.target.sec.live r.target.path = true :=

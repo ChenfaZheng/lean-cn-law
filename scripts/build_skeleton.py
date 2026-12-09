@@ -415,6 +415,11 @@ def render_skeleton_proofs(
     historical_refs: List[ExtractedRef],
 ) -> str:
     imports = "\n".join(f"import CnLaw.Generated.{MODULE_NAMES[c['id']]}" for c in corpora)
+    chunk_size = 64
+    chunks = [
+        resolved_refs[i : i + chunk_size]
+        for i in range(0, len(resolved_refs), chunk_size)
+    ]
     lines: List[str] = [
         "import CnLaw.Kernel.Index",
         "import CnLaw.Kernel.Fault",
@@ -429,17 +434,28 @@ def render_skeleton_proofs(
         "namespace CnLaw.Generated",
         "open CnLaw",
         "",
-        "def resolvedRefs : List Ref := [",
     ]
 
-    for r in resolved_refs:
-        site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
-        tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
-        lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
+    for cidx, chunk in enumerate(chunks):
+        lines.append(f"def resolvedRefs_chunk_{cidx} : List Ref := [")
+        for r in chunk:
+            site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
+            tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+            lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
+        lines.extend(["]", ""])
+
+    if not chunks:
+        chunk_expr = "[]"
+    else:
+        chunk_expr = f"resolvedRefs_chunk_{len(chunks) - 1}"
+        for cidx in range(len(chunks) - 2, -1, -1):
+            chunk_expr = f"(resolvedRefs_chunk_{cidx} ++ {chunk_expr})"
+        if chunk_expr.startswith("(") and chunk_expr.endswith(")"):
+            chunk_expr = chunk_expr[1:-1]
 
     lines.extend(
         [
-            "]",
+            f"def resolvedRefs : List Ref := {chunk_expr}",
             "",
             "def historicalRefs : List Ref := [",
         ]
@@ -484,9 +500,23 @@ def render_skeleton_proofs(
             "  simp only [Bool.and_eq_true, Bool.not_eq_true'] at hall",
             "  exact ⟨Loc.valid_has hall.1.1, Loc.valid_has hall.1.2, hall.2⟩",
             "",
-            "-- This aggregate checks all corpus references with the same kernel proof.",
-            "set_option maxRecDepth 4096 in",
-            "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
+        ]
+    )
+
+    if len(chunks) <= 1:
+        lines.append("theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide")
+    else:
+        lines.append("theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by")
+        lines.append("  unfold resolvedRefs")
+        for cidx in range(len(chunks)):
+            lines.append(f"  have h{cidx} : allRefsOk resolvedRefs_chunk_{cidx} = true := by decide")
+        expr = f"h{len(chunks) - 1}"
+        for cidx in range(len(chunks) - 2, -1, -1):
+            expr = f"allRefsOk_append h{cidx} ({expr})"
+        lines.append(f"  exact {expr}")
+
+    lines.extend(
+        [
             "",
             "theorem all_resolved_refs_sound :",
             "    ∀ r ∈ resolvedRefs, r.site.sec.live r.site.path = true ∧ r.target.sec.live r.target.path = true :=",
