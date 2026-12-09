@@ -13,11 +13,9 @@ LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory 
 
 The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See the [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md)) for the full-system expansion plan.
 
-The post-pilot corpus also includes [six judicial interpretations on labor and public-institution disputes](docs/en/labor-judicial-interpretations.md), with source and version checks and bounded Lean examples.
+The post-pilot corpus also includes [six judicial interpretations on labor and public-institution disputes](docs/en/labor-judicial-interpretations.md) and [twenty-six *Civil Code* and related civil judicial interpretations](docs/en/civil-judicial-interpretations.md), with pinned official editions, version checks, and bounded Lean examples.
 
 ---
-
-See [the civil judicial interpretation corpus and verification scope](docs/en/civil-judicial-interpretations.md).
 
 ## What Is Lean & Legal Formalization—and Why Now?
 
@@ -79,8 +77,34 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ---
 
-## Authorship, License & Disclaimer
+## Contributors, License & Disclaimer
 
-- **Initiator & Lead Author**: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed.
+This project is co-built equally by the open-source community. We sincerely thank every contributor to formal modeling, doctrinal review, and statutory curation (see [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live list):
+
+<table>
+  <tr>
+    <td align="center" width="180">
+      <a href="https://github.com/YinkaiYu">
+        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
+        <sub><b>Yin-Kai Yu (YinkaiYu)</b></sub>
+      </a><br />
+      <sub>Phase-1 statutes &amp; maintenance</sub>
+    </td>
+    <td align="center" width="180">
+      <a href="https://github.com/Zhen1999">
+        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
+        <sub><b>Zhen Fan (Zhen1999)</b></sub>
+      </a><br />
+      <sub>Enterprise Bankruptcy Law (PR #4)</sub>
+    </td>
+    <td align="center" width="180">
+      <a href="https://github.com/crazywoola">
+        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
+        <sub><b>Crazywoola</b></sub>
+      </a><br />
+      <sub>Labor &amp; Civil Code JI checklists (Issues #2–#3)</sub>
+    </td>
+  </tr>
+</table>
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.

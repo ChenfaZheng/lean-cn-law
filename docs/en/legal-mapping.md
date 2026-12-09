@@ -2,13 +2,9 @@
 
 This index provides bidirectional lookup between currently effective PRC statutory texts (`corpus/*.md`) and the Lean 4 modules, structured representations, executable functions, and proved theorems in this repository, enabling legal reviewers to verify exactly which statutory provision corresponds to which piece of code and theorem.
 
-The table here records the original Phase-1 pilot. The [labor and public-institution judicial interpretation supplement](labor-judicial-interpretations.md) lists the additional sources, version boundaries and bounded Lean rules.
-
 ---
 
-See the [provision-to-model mapping for civil judicial interpretations](civil-judicial-interpretations.md).
-
-## I. Phase-1 Structural Skeleton Layer (Automated Extraction & Kernel Verification)
+## I. Corpus-Wide Structural Skeleton Layer (Automated Extraction & Kernel Verification)
 
 | Official Text File | `lexifina/china-law` Source Path | Lean 4 Skeleton Module | Articles | Paragraphs | Numbering Continuity Theorem |
 |---|---|---|---:|---:|---|
@@ -93,3 +89,15 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 | *Enterprise Bankruptcy Law* Arts. 31, 32 (and Policy Alternative) | Avoidance look-back periods anchored on the acceptance date | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
 
 Not modeled: the transitional rule in Article 132, the substantive conditions for court-imposed approval under Article 87, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
+
+---
+
+## VI. Supplement for Judicial Interpretations on Labor & Public-Institution Disputes (`CnLaw/Semantics/LaborDispute.lean`, Stage II v0.2 Increment)
+
+Following the Phase-1 pilot, 6 judicial interpretations and replies on labor and public-institution personnel disputes were added (96 numbered articles plus 1 unnumbered reply preserving its original section numbering). This increment tracks the partial repeal of Article 32(1) of *Labor Dispute Interpretation (I)* effective `2025-09-01` via historical reference location, together with bounded rule models (18 public theorems) for Articles 18–20 of *Labor Dispute Interpretation (II)*, *Fa Shi [2026] No. 14* on full-time academic education service periods, and Article 3 of the *Work Injury Administrative Cases Provisions*. See [Labor and Public-Institution Disputes: Additional Judicial Interpretations](labor-judicial-interpretations.md) for official sources, version boundaries, and modeled-rule summaries.
+
+---
+
+## VII. Supplement for *Civil Code* & Related Civil Judicial Interpretations (`CnLaw/Semantics/CivilProcedureAndCompensation.lean`, Stage II v0.2 Increment)
+
+Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 25 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.

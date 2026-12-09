@@ -2,13 +2,9 @@
 
 本索引提供中国现行法律条文（`corpus/*.md`）与仓库内 Lean 4 模块、结构化数据、可执行函数及证明定理的双向检索，方便法学审阅者核对“哪一条法条对应哪一段代码与定理”。
 
-此处表格记录第一期试点。[劳动与人事争议司法解释增补](labor-judicial-interpretations.md)另列来源、版本及 Lean 条款边界，含部分废止的历史引用。
-
 ---
 
-新增专题见[民法典配套及相关司法解释：法条—模型映射](civil-judicial-interpretations.md)。
-
-## 一、第一期试点骨架层（自动抽取与内核校验）
+## 一、全量骨架层（自动抽取与内核校验）
 
 | 官方文本文件 | `lexifina/china-law` 对应路径 | Lean 4 骨架模块 | 条文数 | 款数 | 编号连续性定理 |
 |---|---|---|---:|---:|---|
@@ -93,3 +89,15 @@
 | 《企业破产法》第31条、第32条（及政策备选） | 撤销权临界期以受理日为锚 | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
 
 未建模事项：第132条历史过渡规则、第87条强制批准的实质条件、第18条待履行合同的解除期限，以及一切需要人民法院个案裁量的事项。
+
+---
+
+## 六、劳动与人事争议司法解释增补（`CnLaw/Semantics/LaborDispute.lean`，第二阶段 v0.2 增量）
+
+第一期试点之后新增 6 份劳动与人事争议司法解释及批复（共 96 条编号条文 + 1 份保留原分段的无条号批复），涵盖《劳动争议司法解释（一）》第 32 条第 1 款自 2025-09-01 废止的局部时效追溯与历史引用定位，以及《劳动争议司法解释（二）》第 18–20 条、事业单位全日制学历教育服务期批复（法释〔2026〕14 号）、《工伤保险行政案件规定》第 3 条的小范围规则模型（18 条公开定理）。完整语料来源、版本边界与核心规则说明见 [劳动与人事争议：司法解释增补](labor-judicial-interpretations.md)。
+
+---
+
+## 七、民法典配套及相关司法解释增补（`CnLaw/Semantics/CivilProcedureAndCompensation.lean`，第二阶段 v0.2 增量）
+
+在继承编既有基础上新增 26 件民法典配套及相关民事司法解释与规定（以官方正式版本及修正重刊文本固定 SHA-256，纳入 `all_resolved_refs_sound` 全库跨条文引用验证与 `CnLaw/Semantics/CivilProcedureAndCompensation.lean` 边界核验模块，含 25 条公开定理），覆盖民法典时间效力与建工/道交/人身损害过渡边界、建工价款与动产价款超级优先权登记顺位、交通事故实际受偿上限与追偿及人身损害赔偿年限边界。完整 26 件语料清单、版本边界与规则说明见 [民法典配套及相关司法解释](civil-judicial-interpretations.md)。

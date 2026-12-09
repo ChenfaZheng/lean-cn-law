@@ -373,20 +373,26 @@ SELF_SCOPE_MAP = {
     "enterprise_bankruptcy_law": "本法",
     "labor_dispute_interp1": "本解释",
     "labor_dispute_interp2": "本解释",
+    "trade_union_law_interp": "本解释",
+    "work_injury_admin_interp": "本规定",
+    "public_institution_personnel_interp": "本规定",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定"}
 
 CROSS_STATUTE_PREFIXES = {
+    "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
     "民法典": "civil_code_succession",
     "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）": "labor_dispute_interp1",
+    "最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释": "civil_code_security_interp",
+    "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释": "personal_injury_interp",
 }
 
 CLAUSE_GROUP_RE = re.compile(
-    r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|本规定|劳动合同法|个人所得税法|民法典|最高人民法院关于审理劳动争议案件适用法律问题的解释（一）)》?(?:（法释〔[0-9]{4}〕[0-9]+号）)?"
+    r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|本规定|劳动合同法实施条例|劳动合同法|个人所得税法|民法典|最高人民法院关于审理劳动争议案件适用法律问题的解释（一）|最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释|最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释)》?(?:（法释〔[0-9]{4}〕[0-9]+号）)?"
     r"(?P<body1>第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?)"
     r"(?P<tail>(?:(?:、|和|或者|以及)(?:第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?|第[零〇一二三四五六七八九十]+款))*)"
 )

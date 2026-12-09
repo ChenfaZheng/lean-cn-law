@@ -97,9 +97,12 @@ import CnLaw
 #print axioms CnLaw.Generated.traffic_accident_interp1_numbering_ok
 #print axioms CnLaw.Generated.traffic_accident_interp1_increasing_ok
 #print axioms CnLaw.Generated.all_historical_refs_locate
+#print axioms CnLaw.Generated.all_historical_refs_sound
 #print axioms CnLaw.Generated.all_resolved_refs_ok
 #print axioms CnLaw.Generated.all_resolved_refs_sound
 #print axioms CnLaw.Generated.labor_hierarchy_ok
+#print axioms CnLaw.Generated.labor_interp1_hierarchy_ok
+#print axioms CnLaw.Generated.labor_interp2_hierarchy_ok
 #print axioms CnLaw.Generated.tax_hierarchy_ok
 #print axioms CnLaw.Generated.succession_hierarchy_ok
 
@@ -216,16 +219,29 @@ import CnLaw
 -- Labor dispute judicial interpretations: bounded rule cases
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
 #print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
+#print axioms CnLaw.Semantics.LaborDispute.repeal_paragraph_one_from_20250901
 #print axioms CnLaw.Semantics.LaborDispute.release_snapshot_marks_only_repealed_paragraph
 #print axioms CnLaw.Semantics.LaborDispute.continuation_does_not_apportion_mutual_fault
+#print axioms CnLaw.Semantics.LaborDispute.continuation_requires_all_statutory_premises
 #print axioms CnLaw.Semantics.LaborDispute.continuation_wages_example
+#print axioms CnLaw.Semantics.LaborDispute.social_waiver_invalid_even_without_return
+#print axioms CnLaw.Semantics.LaborDispute.social_return_requires_prior_paragraph_and_arrears
 #print axioms CnLaw.Semantics.LaborDispute.social_waiver_alone_does_not_grant_return
 #print axioms CnLaw.Semantics.LaborDispute.social_compensation_and_return_are_separate
+#print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_always_supported_in_trial
 #print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_changes_trial_rule
 #print axioms CnLaw.Semantics.LaborDispute.limitation_retrial_has_no_automatic_new_evidence_exception
+#print axioms CnLaw.Semantics.LaborDispute.education_service_outside_scope_all
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
+#print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
 -- Selected civil judicial interpretation rules
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_invalid_order
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_retrial_before_fact_end
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_pre_code_retrial_uses_prior_law
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.constructionIIArt23_iff
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.trafficIIArt12_some_iff
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjury2022Art24_iff
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.earlyAcceptPendingTrafficDiffers
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.cutoffFirstInstanceAndFinality
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.temporalFactsAndRetrialBoundaries
@@ -233,9 +249,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.alternateConstructionStarts
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.constructionMortgageDoesNotExceedPool
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.exhaustedPoolLeavesMortgageUnpaid
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.pricePriorityRegistrationGate_spec
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.pricePriorityRegistrationGate_none
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.purchaseMoneyRegistrationBoundaries
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.pricePriorityOrder_strict
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.earlierPriceRegistrationFirst
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.remainingCappedPayment_le_and_saturated
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.trafficReceiptsRespectCap
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.trafficRecourseOnlyForExcess
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryYearsBounded
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryYears_antitone_and_piecewise
+#print axioms CnLaw.Semantics.CivilProcedureAndCompensation.deathCompensationBaseline_bounds
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryAgeCutoffs

@@ -359,13 +359,15 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
             for p in art.paragraphs
         )
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
+        all_subs_repealed = bool(art.paragraphs) and all((art.article_no, p.para_no) in repealed for p in art.paragraphs)
+        sec_status = "repealed" if all_subs_repealed else "inForce"
         lines.extend(
             [
                 f"def {sname} : Sec :=",
                 f'  {{ id := {lean_str(meta["id"] + ("#body" if art.article_no == 0 else f"#art{art.article_no}"))}',
                 f'    lawId := {lean_str(meta["id"])}',
                 f"    articleNo := {art.article_no}",
-                "    status := Status.inForce",
+                f"    status := Status.{sec_status}",
                 f"    subs := [{subs_str}]",
                 f"    openTexture := [{ot_str}]",
                 f'    sourceFile := {lean_str(art.source_file)}',
@@ -475,6 +477,13 @@ def render_skeleton_proofs(
             "theorem all_historical_refs_locate :",
             "    historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide",
             "",
+            "theorem all_historical_refs_sound :",
+            "    ∀ r ∈ historicalRefs, r.site.sec.has r.site.path = true ∧ r.target.sec.has r.target.path = true ∧ r.ok = false := by",
+            "  intro r hr",
+            "  have hall := List.all_eq_true.mp all_historical_refs_locate r hr",
+            "  simp only [Bool.and_eq_true, Bool.not_eq_true'] at hall",
+            "  exact ⟨Loc.valid_has hall.1.1, Loc.valid_has hall.1.2, hall.2⟩",
+            "",
             "-- This aggregate checks all corpus references with the same kernel proof.",
             "set_option maxRecDepth 4096 in",
             "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
@@ -485,6 +494,12 @@ def render_skeleton_proofs(
             "",
             "theorem labor_hierarchy_ok :",
             "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborContractLawImpl.statute = true := by decide",
+            "",
+            "theorem labor_interp1_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp1.statute = true := by decide",
+            "",
+            "theorem labor_interp2_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp2.statute = true := by decide",
             "",
             "theorem tax_hierarchy_ok :",
             "    hierarchyConsistent CnLaw.Generated.IncomeTaxLaw.statute CnLaw.Generated.IncomeTaxImpl.statute = true := by decide",
@@ -749,6 +764,7 @@ def main() -> int:
             "items": sum(x["items"] for x in corpus_stats),
             "open_texture_articles": sum(x["open_texture_articles"] for x in corpus_stats),
             "open_texture_unnumbered_sections": sum(x.get("open_texture_unnumbered_sections", 0) for x in corpus_stats),
+            "resolved_refs": len(in_scope_resolved),
             "in_scope_resolved_refs": len(in_scope_resolved),
             "located_historical_refs": len(historical_refs),
             "external_refs": len(external_refs),

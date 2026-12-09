@@ -17,14 +17,38 @@ inductive TimeBasis where
 
 /-- Civil Code temporal effect, art. 1 and art. 5 only. Set otherRule when a
     separate provision/exception may control (including arts. 2–4 and specific
-    retroactivity). A date of final judgment here indicates a retrial case. -/
+    retroactivity). A date of final judgment here indicates a retrial case, and
+    consistent timeline ordering requires `factStart ≤ factEnd` and (when
+    supplied) `factEnd ≤ retrialFinal`. -/
 def ordinaryTimeBasis (factStart factEnd : Nat) (retrialFinal : Option Nat)
     (otherRule : Bool) : TimeBasis :=
   if factEnd < factStart then .needsReview
+  else if (retrialFinal.map (fun d => decide (d < factEnd))).getD false then .needsReview
   else if (retrialFinal.map (fun d => decide (d < codeEffective))).getD false then .priorLaw
   else if otherRule then .needsReview
   else if factEnd < codeEffective then .priorLaw
   else .civilCode
+
+theorem ordinaryTimeBasis_invalid_order (factStart factEnd : Nat)
+    (retrialFinal : Option Nat) (otherRule : Bool) (h : factEnd < factStart) :
+    ordinaryTimeBasis factStart factEnd retrialFinal otherRule = .needsReview := by
+  simp [ordinaryTimeBasis, h]
+
+theorem ordinaryTimeBasis_retrial_before_fact_end (factStart factEnd d : Nat)
+    (otherRule : Bool) (h : d < factEnd) :
+    ordinaryTimeBasis factStart factEnd (some d) otherRule = .needsReview := by
+  unfold ordinaryTimeBasis
+  by_cases horder : factEnd < factStart
+  · simp [horder]
+  · simp [horder, h]
+
+theorem ordinaryTimeBasis_pre_code_retrial_uses_prior_law (factStart factEnd d : Nat)
+    (otherRule : Bool) (h1 : factStart ≤ factEnd) (h2 : factEnd ≤ d) (h3 : d < codeEffective) :
+    ordinaryTimeBasis factStart factEnd (some d) otherRule = .priorLaw := by
+  unfold ordinaryTimeBasis
+  have hn1 : ¬ factEnd < factStart := by omega
+  have hn2 : ¬ d < factEnd := by omega
+  simp [hn1, hn2, h3]
 
 /-- Construction II art. 23(2): only qualifying newly accepted first-instance
     construction contract cases from the effective date; a pre-effective first
@@ -32,16 +56,28 @@ def ordinaryTimeBasis (factStart factEnd : Nat) (retrialFinal : Option Nat)
 def constructionIIArt23 (acceptedFirstInstance : Nat) : Bool :=
   decide (june2026Effective ≤ acceptedFirstInstance)
 
+theorem constructionIIArt23_iff (acceptedFirstInstance : Nat) :
+    constructionIIArt23 acceptedFirstInstance = true ↔ june2026Effective ≤ acceptedFirstInstance := by
+  simp [constructionIIArt23]
+
 /-- Traffic II art. 12: no pre-effective final judgment. `none` means the case
     is not yet finally decided. For historical use the caller must verify the
     interpretation has taken effect, case type and the relevant finality facts. -/
 def trafficIIArt12 (finalJudgmentDate : Option Nat) : Bool :=
   (finalJudgmentDate.map (fun d => decide (june2026Effective ≤ d))).getD true
 
+theorem trafficIIArt12_some_iff (finalDate : Nat) :
+    trafficIIArt12 (some finalDate) = true ↔ june2026Effective ≤ finalDate := by
+  simp [trafficIIArt12]
+
 /-- Personal injury 2022 revision, art. 24(1): the relevant date is the tort,
     not its case filing date. -/
 def personalInjury2022Art24 (tortDate : Nat) : Bool :=
   decide (personalInjuryRevisionEffective ≤ tortDate)
+
+theorem personalInjury2022Art24_iff (tortDate : Nat) :
+    personalInjury2022Art24 tortDate = true ↔ personalInjuryRevisionEffective ≤ tortDate := by
+  simp [personalInjury2022Art24]
 
 theorem earlyAcceptPendingTrafficDiffers :
     constructionIIArt23 20260629 = false ∧ trafficIIArt12 none = true := by decide
@@ -56,6 +92,7 @@ theorem temporalFactsAndRetrialBoundaries :
     ordinaryTimeBasis 20201230 20210101 none false = .civilCode ∧
     ordinaryTimeBasis 20210101 20210101 none false = .civilCode ∧
     ordinaryTimeBasis 20201230 20201230 (some 20201231) true = .priorLaw ∧
+    ordinaryTimeBasis 20210102 20210105 (some 20201231) false = .needsReview ∧
     ordinaryTimeBasis 20201230 20201231 none true = .needsReview ∧
     ordinaryTimeBasis 20210102 20210101 none false = .needsReview := by decide
 
@@ -112,6 +149,17 @@ def pricePriorityRegistrationGate (qualifyingCreditor securityAgreed competingIn
   qualifyingCreditor && securityAgreed && competingInterest &&
     (daysAfterDelivery.map (fun days => decide (days ≤ 10))).getD false
 
+theorem pricePriorityRegistrationGate_spec
+    (qualifyingCreditor securityAgreed competingInterest : Bool) (days : Nat) :
+    pricePriorityRegistrationGate qualifyingCreditor securityAgreed competingInterest (some days) = true ↔
+      qualifyingCreditor = true ∧ securityAgreed = true ∧ competingInterest = true ∧ days ≤ 10 := by
+  simp [pricePriorityRegistrationGate, Bool.and_eq_true, and_assoc]
+
+theorem pricePriorityRegistrationGate_none
+    (qualifyingCreditor securityAgreed competingInterest : Bool) :
+    pricePriorityRegistrationGate qualifyingCreditor securityAgreed competingInterest none = false := by
+  simp [pricePriorityRegistrationGate]
+
 theorem purchaseMoneyRegistrationBoundaries :
     pricePriorityRegistrationGate true true true (some 10) = true ∧
     pricePriorityRegistrationGate true true true (some 11) = false ∧
@@ -130,6 +178,22 @@ def pricePriorityOrder (registration1 registration2 : Nat) : Option PriorityFirs
   else if registration2 < registration1 then some .claimant2
   else none
 
+theorem pricePriorityOrder_strict (r1 r2 : Nat) :
+    (pricePriorityOrder r1 r1 = none) ∧
+    (pricePriorityOrder r1 r2 = some .claimant1 ↔ r1 < r2) ∧
+    (pricePriorityOrder r1 r2 = some .claimant2 ↔ r2 < r1) := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [pricePriorityOrder]
+  · unfold pricePriorityOrder
+    by_cases h1 : r1 < r2
+    · simp [h1]
+    · by_cases h2 : r2 < r1 <;> simp [h1, h2]
+  · unfold pricePriorityOrder
+    by_cases h1 : r1 < r2
+    · have hn : ¬ r2 < r1 := by omega
+      simp [h1, hn]
+    · by_cases h2 : r2 < r1 <;> simp [h1, h2]
+
 theorem earlierPriceRegistrationFirst :
     pricePriorityOrder 10 11 = some .claimant1 ∧ pricePriorityOrder 11 10 = some .claimant2 ∧
     pricePriorityOrder 10 10 = none := by decide
@@ -139,6 +203,16 @@ theorem earlierPriceRegistrationFirst :
     bookkeeping only, not a mandated order for potential payers. Units: fen. -/
 def remainingCappedPayment (loss alreadyPaid proposed : Nat) : Nat :=
   min (loss - alreadyPaid) proposed
+
+theorem remainingCappedPayment_le_and_saturated (loss alreadyPaid proposed : Nat) :
+    remainingCappedPayment loss alreadyPaid proposed ≤ proposed ∧
+    (loss ≤ alreadyPaid → remainingCappedPayment loss alreadyPaid proposed = 0) := by
+  unfold remainingCappedPayment
+  constructor
+  · omega
+  · intro h
+    have hz : loss - alreadyPaid = 0 := Nat.sub_eq_zero_of_le h
+    simp [hz]
 
 theorem trafficReceiptsRespectCap (loss alreadyPaid proposed : Nat)
     (h : alreadyPaid ≤ loss) : alreadyPaid + remainingCappedPayment loss alreadyPaid proposed ≤ loss := by
@@ -168,6 +242,24 @@ theorem personalInjuryYearsBounded (age : Nat) :
     5 ≤ personalInjuryYears age ∧ personalInjuryYears age ≤ 20 := by
   unfold personalInjuryYears
   omega
+
+theorem personalInjuryYears_antitone_and_piecewise (a b : Nat) :
+    (a ≤ b → personalInjuryYears b ≤ personalInjuryYears a) ∧
+    (a ≤ 60 → personalInjuryYears a = 20) ∧
+    (75 ≤ a → personalInjuryYears a = 5) := by
+  unfold personalInjuryYears
+  refine ⟨?_, ?_, ?_⟩
+  · intro h; omega
+  · intro h; omega
+  · intro h; omega
+
+theorem deathCompensationBaseline_bounds (annualStandardFen completedAge : Nat) :
+    5 * annualStandardFen ≤ deathCompensationBaseline annualStandardFen completedAge ∧
+    deathCompensationBaseline annualStandardFen completedAge ≤ 20 * annualStandardFen := by
+  unfold deathCompensationBaseline
+  have ⟨hlo, hhi⟩ := personalInjuryYearsBounded completedAge
+  rw [Nat.mul_comm 5 annualStandardFen, Nat.mul_comm 20 annualStandardFen]
+  exact ⟨Nat.mul_le_mul_left annualStandardFen hlo, Nat.mul_le_mul_left annualStandardFen hhi⟩
 
 theorem personalInjuryAgeCutoffs :
     personalInjuryYears 59 = 20 ∧ personalInjuryYears 60 = 20 ∧

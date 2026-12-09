@@ -4,7 +4,7 @@ import json
 import pathlib
 import unittest
 
-from court_sources import OfficialSource, extract_official_text
+from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
 from fetch_corpus import SPECS
 from parsers import parse_single_markdown, parse_unnumbered_reply
 
@@ -32,6 +32,48 @@ class CourtSourceTests(unittest.TestCase):
                                expected_text_sha256="0" * 64)
         with self.assertRaisesRegex(ValueError, "text drift"):
             extract_official_text(drift, raw)
+
+    def test_url_redirect_and_html_edge_cases(self):
+        for bad_url in (
+            "http://www.court.gov.cn/test",
+            "https://example.com/test",
+            "https://www.court.gov.cn:8443/test",
+            "https://user@www.court.gov.cn/test",
+        ):
+            with self.assertRaisesRegex(ValueError, "Unsupported official source URL"):
+                _validate_url(bad_url)
+        handler = _OfficialRedirectHandler()
+        with self.assertRaisesRegex(ValueError, "Unsupported official source URL"):
+            handler.redirect_request(None, None, 302, "Found", {}, "https://evil.example/x")
+
+        with self.assertRaisesRegex(ValueError, "Unclosed body selector"):
+            extract_official_text(
+                OfficialSource("https://www.court.gov.cn/test", "第一条", "第一条"),
+                '<div class="txt_txt"><p>第一条 文本。</p>',
+            )
+        with self.assertRaisesRegex(ValueError, "Non-unique official body selector"):
+            extract_official_text(
+                OfficialSource("https://www.court.gov.cn/test", "第一条", "第一条"),
+                '<div class="txt_txt"><p>第一条 文本。</p></div><div class="txt_txt"><p>二</p></div>',
+            )
+
+        rich_html = (
+            '<div class="txt_txt">'
+            '<script>var x = 1;</script><style>.a{}</style><noscript>skip</noscript>'
+            '<p>一、总则<br/>第一条 甲。</p><p>二、分则</p><p>第二条 乙。</p>'
+            '</div>'
+        )
+        source = OfficialSource(
+            "https://www.court.gov.cn/test",
+            "一、总则",
+            "第二条",
+            start_occurrence=1,
+            end_occurrence=1,
+        )
+        self.assertEqual(
+            extract_official_text(source, rich_html),
+            "## 一、总则\n\n第一条 甲。\n\n## 二、分则\n\n第二条 乙。\n",
+        )
 
 
 class LaborSnapshotTests(unittest.TestCase):
@@ -79,6 +121,7 @@ class LaborSnapshotTests(unittest.TestCase):
                              and r["paragraph"] != 1 for r in snapshot["repealed_paragraphs"]))
         self.assertIn(("labor_dispute_interp2#art21p1", "labor_dispute_interp1#art32p1"),
                       [(r["source"], r["target"]) for r in snapshot["historical_ref_details"]])
+        self.assertGreaterEqual(snapshot["totals"]["in_scope_resolved_refs"], 171)
 
 
 if __name__ == "__main__":

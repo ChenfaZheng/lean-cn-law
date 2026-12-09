@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import shutil
 import sys
+import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from civil_sources import civil_self_scopes, verify_civil_corpus
 from court_sources import OfficialSource, extract_official_text
 
 
@@ -54,6 +58,40 @@ class CourtSourcesTest(unittest.TestCase):
     def test_no_fallback_to_layout_text_when_body_is_missing(self):
         with self.assertRaisesRegex(ValueError, "No official content body"):
             extract_official_text(SOURCE, HTML.replace("txt_txt", "unrelated"))
+
+    def test_civil_self_scopes_allows_multi_keyword_ecological_punitive(self):
+        scopes = civil_self_scopes()
+        self.assertEqual(scopes["ecological_punitive_interp"], ["本规定", "本解释"])
+
+    def test_verify_civil_corpus_fail_closed_guards(self):
+        root = Path(__file__).resolve().parents[2]
+        manifest = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))
+        entries = manifest["corpora"]
+
+        with self.assertRaisesRegex(ValueError, "missing from manifest"):
+            verify_civil_corpus(root, [e for e in entries if e["id"] != "sale_contract_interp"])
+
+        with self.assertRaisesRegex(ValueError, "Duplicate corpus IDs"):
+            verify_civil_corpus(root, entries + [entries[-1]])
+
+        with self.assertRaisesRegex(ValueError, "Succession"):
+            verify_civil_corpus(root, [e for e in entries if e["id"] != "civil_code_succession_interp1"])
+
+        with self.assertRaisesRegex(ValueError, "Succession"):
+            verify_civil_corpus(root, entries + [{**entries[-1], "id": "civil_code_succession_interp2"}])
+
+        mutated = [dict(e) for e in entries]
+        mutated[-1]["effective_date"] = "1999-01-01"
+        with self.assertRaisesRegex(ValueError, "does not match pinned effective_date"):
+            verify_civil_corpus(root, mutated)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            shutil.copytree(root / "corpus", tmp_root / "corpus")
+            target_path = tmp_root / "corpus" / "civil_code_time_effect.md"
+            target_path.write_text("<!-- INFO END -->\n\n第一条 已被修改。\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "pinned official text does not match"):
+                verify_civil_corpus(tmp_root, entries)
 
 
 if __name__ == "__main__":

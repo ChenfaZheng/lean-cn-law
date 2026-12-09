@@ -61,6 +61,8 @@ def verify_civil_corpus(root: Path, manifest_entries: list[dict]) -> None:
     if "civil_code_succession_interp1" not in by_id or "civil_code_succession_interp2" in by_id:
         raise ValueError("Existing Succession I must remain; draft Succession II is not registered")
     for corpus_id, spec in specs.items():
+        if corpus_id not in by_id:
+            raise ValueError(f"{corpus_id}: missing from manifest")
         meta = by_id[corpus_id]
         for key in ("title_zh", "enacted_date", "amended_date", "effective_date", "document_number"):
             if meta[key] != spec[key]:
