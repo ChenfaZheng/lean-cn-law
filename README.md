@@ -92,42 +92,44 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 六、贡献者、版权协议与免责声明
 
-本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核与法规清单核对的贡献者（完整动态名单见 [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors)）：
+本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核、问题反馈与法规清单核对的贡献者（以下按 GitHub 用户名顺序自动同步，完整动态名单见 [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors)）：
 
+<!-- contributors:start -->
 <table>
   <tr>
     <td align="center" width="145">
-      <a href="https://github.com/YinkaiYu">
-        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
-        <sub><b>余荫铠 (YinkaiYu)</b></sub>
-      </a>
-    </td>
-    <td align="center" width="145">
-      <a href="https://github.com/Zhen1999">
-        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
-        <sub><b>Zhen Fan (Zhen1999)</b></sub>
-      </a>
-    </td>
-    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
-        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
-        <sub><b>Crazywoola</b></sub>
+        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
+        <sub><b>@crazywoola</b></sub>
       </a>
     </td>
     <td align="center" width="145">
       <a href="https://github.com/messyqokee">
-        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&s=96" width="64" height="64" alt="messyqokee" /><br />
-        <sub><b>aLdi (messyqokee)</b></sub>
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>@messyqokee</b></sub>
       </a>
     </td>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
-        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&s=96" width="64" height="64" alt="weartem13" /><br />
-        <sub><b>Xinyuan (weartem13)</b></sub>
+        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
+        <sub><b>@weartem13</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/YinkaiYu">
+        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
+        <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Zhen1999">
+        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
+        <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
   </tr>
 </table>
+<!-- contributors:end -->
 
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。
 - **免责声明**：本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，**不构成任何具体案件、劳动争议、遗产分配或税务申报的正式法律意见、律师建议、税务筹划方案或司法裁判依据**。现实个案请结合全部证据材料、最新有效规定与专业律师、税务师意见处理。

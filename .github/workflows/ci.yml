@@ -20,6 +20,9 @@ jobs:
       - name: Verify generated bilingual site pages are synced
         run: python3 scripts/build_site.py --check
 
+      - name: Verify contributor wall is synced with contributors.json
+        run: python3 scripts/sync_contributors.py --check
+
 
       - name: Cache elan & pinned Lean toolchain
         id: cache-elan

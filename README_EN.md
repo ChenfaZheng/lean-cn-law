@@ -79,42 +79,44 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ## Contributors, License & Disclaimer
 
-This project is co-built equally by the open-source community. We sincerely thank every contributor to formal modeling, doctrinal review, and statutory curation (see [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live list):
+This project is co-built equally by the open-source community. We sincerely thank every contributor to formal modeling, doctrinal review, issue reporting, and statutory curation (automatically synced in alphabetical order by GitHub username; see [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live graph):
 
+<!-- contributors:start -->
 <table>
   <tr>
     <td align="center" width="145">
-      <a href="https://github.com/YinkaiYu">
-        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
-        <sub><b>Yin-Kai Yu (YinkaiYu)</b></sub>
-      </a>
-    </td>
-    <td align="center" width="145">
-      <a href="https://github.com/Zhen1999">
-        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
-        <sub><b>Zhen Fan (Zhen1999)</b></sub>
-      </a>
-    </td>
-    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
-        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
-        <sub><b>Crazywoola</b></sub>
+        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
+        <sub><b>@crazywoola</b></sub>
       </a>
     </td>
     <td align="center" width="145">
       <a href="https://github.com/messyqokee">
-        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&s=96" width="64" height="64" alt="messyqokee" /><br />
-        <sub><b>aLdi (messyqokee)</b></sub>
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>@messyqokee</b></sub>
       </a>
     </td>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
-        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&s=96" width="64" height="64" alt="weartem13" /><br />
-        <sub><b>Xinyuan (weartem13)</b></sub>
+        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
+        <sub><b>@weartem13</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/YinkaiYu">
+        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
+        <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Zhen1999">
+        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
+        <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
   </tr>
 </table>
+<!-- contributors:end -->
 
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.

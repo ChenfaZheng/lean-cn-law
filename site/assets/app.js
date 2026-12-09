@@ -274,5 +274,75 @@
         }, 620);
       });
     }
+
+    // Dynamic equal contributor wall (renders from site/assets/contributors.json)
+    var contributorBoxes = document.querySelectorAll(".footer-contributors[data-contributors-root]");
+    if (contributorBoxes.length > 0 && typeof window.fetch === "function") {
+      var contributorsRoot = contributorBoxes[0].getAttribute("data-contributors-root") || "";
+      window
+        .fetch(contributorsRoot + "assets/contributors.json", { cache: "no-cache" })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return resp.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.contributors) || data.contributors.length === 0) return;
+          Array.prototype.forEach.call(contributorBoxes, function (box) {
+            var frag = document.createDocumentFragment();
+            data.contributors.forEach(function (c) {
+              if (!c || typeof c.login !== "string") return;
+              var login = c.login.trim();
+              if (!login) return;
+              var href =
+                typeof c.html_url === "string" && c.html_url.indexOf("https://github.com/") === 0
+                  ? c.html_url
+                  : "https://github.com/" + encodeURIComponent(login);
+              var chip = document.createElement("a");
+              chip.className = "contributor-chip";
+              chip.href = href;
+              chip.target = "_blank";
+              chip.rel = "noopener";
+
+              if (typeof c.avatar_url === "string" && c.avatar_url.indexOf("https://") === 0) {
+                var img = document.createElement("img");
+                var sep = c.avatar_url.indexOf("?") >= 0 ? "&" : "?";
+                img.src = c.avatar_url + sep + "s=64";
+                img.alt = login;
+                img.width = 24;
+                img.height = 24;
+                img.loading = "lazy";
+                chip.appendChild(img);
+              }
+
+              var span = document.createElement("span");
+              span.textContent = "@" + login;
+              chip.appendChild(span);
+              frag.appendChild(chip);
+            });
+
+            var existingAll = box.querySelector(".contributor-all");
+            var allLink;
+            if (existingAll) {
+              allLink = existingAll.cloneNode(true);
+            } else {
+              allLink = document.createElement("a");
+              allLink.className = "contributor-all";
+              allLink.href = "https://github.com/YinkaiYu/lean-cn-law/graphs/contributors";
+              allLink.target = "_blank";
+              allLink.rel = "noopener";
+              allLink.textContent = isEn ? "All contributors →" : "全部贡献者 →";
+            }
+            frag.appendChild(allLink);
+
+            while (box.firstChild) {
+              box.removeChild(box.firstChild);
+            }
+            box.appendChild(frag);
+          });
+        })
+        .catch(function () {
+          // Keep static fallback link on offline / file:// loads
+        });
+    }
   });
 })();

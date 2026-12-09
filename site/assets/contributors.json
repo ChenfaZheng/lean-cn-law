@@ -1,0 +1,44 @@
+{
+  "repo": "YinkaiYu/lean-cn-law",
+  "exclude": [
+    "claude",
+    "codex",
+    "copilot",
+    "dependabot",
+    "github-actions",
+    "renovate",
+    "web-flow"
+  ],
+  "contributors": [
+    {
+      "login": "crazywoola",
+      "avatar_url": "https://avatars.githubusercontent.com/u/100913391?v=4",
+      "html_url": "https://github.com/crazywoola",
+      "id": 100913391
+    },
+    {
+      "login": "messyqokee",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59786486?v=4",
+      "html_url": "https://github.com/messyqokee",
+      "id": 59786486
+    },
+    {
+      "login": "weartem13",
+      "avatar_url": "https://avatars.githubusercontent.com/u/146886523?v=4",
+      "html_url": "https://github.com/weartem13",
+      "id": 146886523
+    },
+    {
+      "login": "YinkaiYu",
+      "avatar_url": "https://avatars.githubusercontent.com/u/104674783?v=4",
+      "html_url": "https://github.com/YinkaiYu",
+      "id": 104674783
+    },
+    {
+      "login": "Zhen1999",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64884652?v=4",
+      "html_url": "https://github.com/Zhen1999",
+      "id": 64884652
+    }
+  ]
+}
