@@ -6,6 +6,12 @@ import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.CivilCodeSuccession
 import CnLaw.Generated.CivilCodeSuccessionInterp1
+import CnLaw.Generated.LaborDisputeInterp1
+import CnLaw.Generated.LaborDisputeInterp2
+import CnLaw.Generated.PublicInstitutionServiceReply
+import CnLaw.Generated.TradeUnionLawInterp
+import CnLaw.Generated.WorkInjuryAdminInterp
+import CnLaw.Generated.PublicInstitutionPersonnelInterp
 
 /-!
 # CnLaw.Generated.SkeletonProofs — 全量语料内核级结构与引用证明
@@ -107,10 +113,45 @@ def resolvedRefs : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeSuccessionInterp1.sec_20, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeSuccession.sec_1131, path := "", idx := none }, words := "民法典第一千一百三十一条" },
   { site := { sec := CnLaw.Generated.CivilCodeSuccessionInterp1.sec_21, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeSuccession.sec_1131, path := "", idx := none }, words := "民法典第一千一百三十一条" },
   { site := { sec := CnLaw.Generated.CivilCodeSuccessionInterp1.sec_41, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeSuccession.sec_1131, path := "", idx := none }, words := "民法典第一千一百三十一条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_1, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_85, path := "", idx := none }, words := "劳动合同法第八十五条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_13, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_30, path := "2", idx := some 1 }, words := "劳动合同法第三十条第二款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_13, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_30, path := "2", idx := some 1 }, words := "劳动合同法第三十条第二款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_34, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "", idx := none }, words := "劳动合同法第十四条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_35, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_35, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_36, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_36, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_41, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_28, path := "", idx := none }, words := "劳动合同法第二十八条、第四十六条、第四十七条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_41, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_46, path := "", idx := none }, words := "劳动合同法第二十八条、第四十六条、第四十七条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_41, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_47, path := "", idx := none }, words := "劳动合同法第二十八条、第四十六条、第四十七条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_46, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_38, path := "", idx := none }, words := "劳动合同法第三十八条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_47, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_39, path := "", idx := none }, words := "劳动合同法第三十九条、第四十条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_47, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_40, path := "", idx := none }, words := "劳动合同法第三十九条、第四十条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_47, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_43, path := "", idx := none }, words := "劳动合同法第四十三条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_50, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_4, path := "", idx := none }, words := "劳动合同法第四条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_3, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_3, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_42, path := "", idx := none }, words := "劳动合同法第四十二条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "3", idx := some 2 }, words := "劳动合同法第十四条第三款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_10, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_14, path := "2", idx := some 1 }, words := "劳动合同法第十四条第二款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_12, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_38, path := "", idx := none }, words := "劳动合同法第三十八条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_16, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_48, path := "", idx := none }, words := "劳动合同法第四十八条" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_19, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_38, path := "1", idx := some 0 }, words := "劳动合同法第三十八条第一款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_19, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_19, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_20, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_20, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.PublicInstitutionServiceReply.sec_0, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_22, path := "", idx := none }, words := "劳动合同法第二十二条、第二十五条" },
+  { site := { sec := CnLaw.Generated.PublicInstitutionServiceReply.sec_0, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_25, path := "", idx := none }, words := "劳动合同法第二十二条、第二十五条" },
+  { site := { sec := CnLaw.Generated.PublicInstitutionServiceReply.sec_0, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_22, path := "", idx := none }, words := "劳动合同法第二十二条" },
+  { site := { sec := CnLaw.Generated.PublicInstitutionServiceReply.sec_0, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_22, path := "2", idx := some 1 }, words := "劳动合同法第二十二条第二款" },
+  { site := { sec := CnLaw.Generated.TradeUnionLawInterp.sec_6, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_46, path := "", idx := none }, words := "劳动合同法第四十六条、第四十七条" },
+  { site := { sec := CnLaw.Generated.TradeUnionLawInterp.sec_6, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_47, path := "", idx := none }, words := "劳动合同法第四十六条、第四十七条" },
+  { site := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_1, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_1, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_3, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_3, path := "1", idx := some 0 }, words := "前款" },
+]
+
+def historicalRefs : List Ref := [
+  { site := { sec := CnLaw.Generated.LaborDisputeInterp2.sec_21, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborDisputeInterp1.sec_32, path := "1", idx := some 0 }, words := "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款" },
 ]
 
 def allStatutes : List Statute := [
-  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute
+  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute
 ]
 
 theorem labor_contract_law_numbering_ok :
@@ -148,6 +189,45 @@ theorem civil_code_succession_interp1_numbering_ok :
 
 theorem civil_code_succession_interp1_increasing_ok :
     articlesStrictlyIncreasing CnLaw.Generated.CivilCodeSuccessionInterp1.sections = true := by decide
+
+theorem labor_dispute_interp1_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.LaborDisputeInterp1.statute = true := by decide
+
+theorem labor_dispute_interp1_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.LaborDisputeInterp1.sections = true := by decide
+
+theorem labor_dispute_interp2_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.LaborDisputeInterp2.statute = true := by decide
+
+theorem labor_dispute_interp2_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.LaborDisputeInterp2.sections = true := by decide
+
+theorem public_institution_service_reply_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PublicInstitutionServiceReply.statute = true := by decide
+
+theorem public_institution_service_reply_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionServiceReply.sections = true := by decide
+
+theorem trade_union_law_interp_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.TradeUnionLawInterp.statute = true := by decide
+
+theorem trade_union_law_interp_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.TradeUnionLawInterp.sections = true := by decide
+
+theorem work_injury_admin_interp_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.WorkInjuryAdminInterp.statute = true := by decide
+
+theorem work_injury_admin_interp_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.WorkInjuryAdminInterp.sections = true := by decide
+
+theorem public_institution_personnel_interp_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.PublicInstitutionPersonnelInterp.statute = true := by decide
+
+theorem public_institution_personnel_interp_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionPersonnelInterp.sections = true := by decide
+
+theorem all_historical_refs_locate :
+    historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide
 
 theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide
 

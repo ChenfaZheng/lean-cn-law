@@ -25,6 +25,7 @@ from parsers import (  # noqa: E402
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
+    parse_unnumbered_reply,
 )
 
 
@@ -35,6 +36,12 @@ MODULE_NAMES: Dict[str, str] = {
     "income_tax_impl": "IncomeTaxImpl",
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
+    "labor_dispute_interp1": "LaborDisputeInterp1",
+    "labor_dispute_interp2": "LaborDisputeInterp2",
+    "public_institution_service_reply": "PublicInstitutionServiceReply",
+    "trade_union_law_interp": "TradeUnionLawInterp",
+    "work_injury_admin_interp": "WorkInjuryAdminInterp",
+    "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
 }
 
 
@@ -266,6 +273,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         "",
     ]
 
+    repealed = {(row["article"], row["paragraph"]) for row in meta.get("repealed_paragraphs", [])}
     sec_names: List[str] = []
     seen_art_nos: Dict[int, int] = {}
     for art in articles:
@@ -273,12 +281,15 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         seen_art_nos[art.article_no] = occ + 1
         sname = f"sec_{art.article_no}" if occ == 0 else f"sec_{art.article_no}_dup{occ}"
         sec_names.append(sname)
-        subs_str = ", ".join(f'("{p.para_no}", Status.inForce)' for p in art.paragraphs)
+        subs_str = ", ".join(
+            f'("{p.para_no}", Status.{"repealed" if (art.article_no, p.para_no) in repealed else "inForce"})'
+            for p in art.paragraphs
+        )
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
         lines.extend(
             [
                 f"def {sname} : Sec :=",
-                f'  {{ id := {lean_str(f"{meta['id']}#art{art.article_no}")}',
+                f'  {{ id := {lean_str(meta["id"] + ("#body" if art.article_no == 0 else f"#art{art.article_no}"))}',
                 f'    lawId := {lean_str(meta["id"])}',
                 f"    articleNo := {art.article_no}",
                 "    status := Status.inForce",
@@ -326,6 +337,7 @@ def render_skeleton_proofs(
     corpora: List[Dict[str, Any]],
     statutes: Dict[str, Dict[int, Article]],
     resolved_refs: List[ExtractedRef],
+    historical_refs: List[ExtractedRef],
 ) -> str:
     imports = "\n".join(f"import CnLaw.Generated.{MODULE_NAMES[c['id']]}" for c in corpora)
     lines: List[str] = [
@@ -354,6 +366,17 @@ def render_skeleton_proofs(
         [
             "]",
             "",
+            "def historicalRefs : List Ref := [",
+        ]
+    )
+    for r in historical_refs:
+        site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
+        tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+        lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
+    lines.extend(
+        [
+            "]",
+            "",
             "def allStatutes : List Statute := [",
             "  " + ", ".join(f"CnLaw.Generated.{MODULE_NAMES[c['id']]}.statute" for c in corpora),
             "]",
@@ -376,6 +399,9 @@ def render_skeleton_proofs(
 
     lines.extend(
         [
+            "theorem all_historical_refs_locate :",
+            "    historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide",
+            "",
             "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
             "",
             "theorem all_resolved_refs_sound :",
@@ -492,6 +518,8 @@ def main() -> int:
     for c in corpora:
         if c.get("format", "single_md") == "per_article_dir":
             arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
+        elif c.get("format") == "unnumbered_reply":
+            arts = parse_unnumbered_reply(c["id"], ROOT / c["local_file"], c["local_file"])
         else:
             arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
         parsed_articles[c["id"]] = arts
@@ -527,8 +555,32 @@ def main() -> int:
             }
         )
 
+    # Snapshot liveness is not the same thing as locating a historical reference.
+    repeal_rows = []
+    repealed_locations = set()
+    for c in corpora:
+        for row in c.get("repealed_paragraphs", []):
+            article, paragraph = row["article"], row["paragraph"]
+            location = (c["id"], article, paragraph)
+            if location in repealed_locations or not any(
+                p.para_no == paragraph for p in statutes[c["id"]][article].paragraphs
+            ):
+                raise ValueError(f"Bad/duplicate paragraph repeal location: {location}")
+            if row["authority_article"] not in statutes[row["authority_id"]]:
+                raise ValueError(f"Missing authority article for repeal: {row}")
+            repealed_locations.add(location)
+            repeal_rows.append({"law_id": c["id"], **row})
+
+    def has_repealed_endpoint(r: ExtractedRef) -> bool:
+        return (
+            (r.source_law_id, r.source_article, r.source_para) in repealed_locations
+            or (r.target_law_id, r.target_article, r.target_para) in repealed_locations
+        )
+
     all_refs = extract_refs_for_corpus(statutes)
-    in_scope_resolved = [r for r in all_refs if not r.is_external and r.resolved]
+    existing_refs = [r for r in all_refs if not r.is_external and r.resolved]
+    in_scope_resolved = [r for r in existing_refs if not has_repealed_endpoint(r)]
+    historical_refs = [r for r in existing_refs if has_repealed_endpoint(r)]
     external_refs = [r for r in all_refs if r.is_external]
     unresolved_refs = [r for r in all_refs if not r.is_external and not r.resolved]
 
@@ -602,7 +654,7 @@ def main() -> int:
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
-        corpora, statutes, in_scope_resolved
+        corpora, statutes, in_scope_resolved, historical_refs
     )
 
     audit_report = {
@@ -615,11 +667,22 @@ def main() -> int:
             "items": sum(x["items"] for x in corpus_stats),
             "open_texture_articles": sum(x["open_texture_articles"] for x in corpus_stats),
             "in_scope_resolved_refs": len(in_scope_resolved),
+            "located_historical_refs": len(historical_refs),
             "external_refs": len(external_refs),
             "unresolved_refs": len(unresolved_refs),
             "parenthesis_issues": len(paren_issues_all),
             "numbering_issues": len(numbering_issues_all),
         },
+        "repealed_paragraphs": repeal_rows,
+        "historical_ref_details": [
+            {
+                "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
+                "target": f"{r.target_law_id}#art{r.target_article}"
+                          + (f"p{r.target_para}" if r.target_para is not None else ""),
+                "words": r.words,
+            }
+            for r in historical_refs
+        ],
         "external_ref_details": [
             {
                 "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",

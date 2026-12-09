@@ -30,6 +30,19 @@ import CnLaw
 #print axioms CnLaw.Generated.civil_code_succession_increasing_ok
 #print axioms CnLaw.Generated.civil_code_succession_interp1_numbering_ok
 #print axioms CnLaw.Generated.civil_code_succession_interp1_increasing_ok
+#print axioms CnLaw.Generated.labor_dispute_interp1_numbering_ok
+#print axioms CnLaw.Generated.labor_dispute_interp1_increasing_ok
+#print axioms CnLaw.Generated.labor_dispute_interp2_numbering_ok
+#print axioms CnLaw.Generated.labor_dispute_interp2_increasing_ok
+#print axioms CnLaw.Generated.public_institution_service_reply_numbering_ok
+#print axioms CnLaw.Generated.public_institution_service_reply_increasing_ok
+#print axioms CnLaw.Generated.trade_union_law_interp_numbering_ok
+#print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
+#print axioms CnLaw.Generated.work_injury_admin_interp_numbering_ok
+#print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
+#print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
+#print axioms CnLaw.Generated.public_institution_personnel_interp_increasing_ok
+#print axioms CnLaw.Generated.all_historical_refs_locate
 #print axioms CnLaw.Generated.all_resolved_refs_ok
 #print axioms CnLaw.Generated.all_resolved_refs_sound
 #print axioms CnLaw.Generated.labor_hierarchy_ok
@@ -107,3 +120,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.Succession.art1142_patched_same_day_conflict_symmetric
 #print axioms CnLaw.Semantics.Succession.art1124_silence_asymmetry
 #print axioms CnLaw.Semantics.Succession.art1128_subrogation_depth_asymmetry
+
+-- Labor dispute judicial interpretations: bounded rule cases
+#print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
+#print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
+#print axioms CnLaw.Semantics.LaborDispute.release_snapshot_marks_only_repealed_paragraph
+#print axioms CnLaw.Semantics.LaborDispute.continuation_does_not_apportion_mutual_fault
+#print axioms CnLaw.Semantics.LaborDispute.continuation_wages_example
+#print axioms CnLaw.Semantics.LaborDispute.social_waiver_alone_does_not_grant_return
+#print axioms CnLaw.Semantics.LaborDispute.social_compensation_and_return_are_separate
+#print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_changes_trial_rule
+#print axioms CnLaw.Semantics.LaborDispute.limitation_retrial_has_no_automatic_new_evidence_exception
+#print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
+#print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
