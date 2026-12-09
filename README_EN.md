@@ -77,6 +77,9 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ## Authorship, License & Disclaimer
 
-- **Initiator & Lead Author**: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed.
+- **Initiator & Contributors**: Initiated by **[Yin-Kai Yu (YinkaiYu)](https://github.com/YinkaiYu)** and co-built openly by the community. We sincerely thank every contributor to formal modeling, doctrinal review, and statutory curation:
+  - **Formalization & Code**: [Yin-Kai Yu (YinkaiYu)](https://github.com/YinkaiYu) (initiator, Phase-1 three everyday statutes & maintenance), [Zhen Fan (Zhen1999)](https://github.com/Zhen1999) (Stage II *Enterprise Bankruptcy Law* skeleton, semantic formalization & 4 findings, PR #4);
+  - **Statutory Proposals & Curation**: [Crazywoola (crazywoola)](https://github.com/crazywoola) (systematic labor-law and Civil Code judicial-interpretation checklists & modeling proposals, Issues #2 & #3).
+  - See [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live list. Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed.
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.

@@ -520,9 +520,13 @@ def render_shell(
         back_label = "← Back to Portal"
         toc_heading = "Contents"
         footer_note = (
-            "<strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, "
-            "lawmakers, practitioners, and engineers are warmly welcomed. All content is strictly for legislative "
-            "research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice."
+            '<strong>Initiator &amp; Contributors</strong>: Initiated by '
+            '<a href="https://github.com/YinkaiYu" target="_blank" rel="noopener">Yin-Kai Yu (余荫铠)</a>, '
+            'with sincere thanks to <a href="https://github.com/Zhen1999" target="_blank" rel="noopener">Zhen Fan (Zhen1999)</a>, '
+            '<a href="https://github.com/crazywoola" target="_blank" rel="noopener">Crazywoola</a>, and all '
+            '<a href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">community contributors</a>. '
+            "All content is strictly for legislative research, scholarship, and public discussion, "
+            "and does not constitute formal legal, tax, or HR advice."
         )
         epigraph_default = "As water flows, so justice holds its balance."
         epigraph_title = "Cycle epigraph and tribute"
@@ -541,7 +545,10 @@ def render_shell(
         back_label = "← 返回门户首页"
         toc_heading = "目录"
         footer_note = (
-            "<strong>发起与主要作者</strong>：余荫铠（Yin-Kai Yu），期待更多法学、立法、财税与技术同好共同加入。"
+            '<strong>项目发起与共建者</strong>：由 <a href="https://github.com/YinkaiYu" target="_blank" rel="noopener">余荫铠（Yin-Kai Yu）</a> 发起，'
+            '衷心感谢 <a href="https://github.com/Zhen1999" target="_blank" rel="noopener">Zhen Fan (Zhen1999)</a>、'
+            '<a href="https://github.com/crazywoola" target="_blank" rel="noopener">Crazywoola</a> 等所有社区'
+            '<a href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">共建贡献者</a>的参与和支持。'
             "本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。"
         )
         epigraph_default = "水之流转，法之衡平。"
