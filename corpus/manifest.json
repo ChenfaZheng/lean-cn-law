@@ -112,6 +112,24 @@
       "lines": 123
     },
     {
+      "id": "enterprise_bankruptcy_law",
+      "local_file": "corpus/enterprise_bankruptcy_law.md",
+      "lawrefbook_path": "民法商法/企业破产法(2006-08-27).md",
+      "china_law_path": "法律/企业破产法",
+      "source_url": "https://raw.githubusercontent.com/LawRefBook/Laws/master/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%BC%81%E4%B8%9A%E7%A0%B4%E4%BA%A7%E6%B3%95%282006-08-27%29.md",
+      "title_zh": "中华人民共和国企业破产法",
+      "title_en": "Enterprise Bankruptcy Law of the People's Republic of China",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2006-08-27",
+      "amended_date": "2006-08-27",
+      "effective_date": "2007-06-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485",
+      "bytes": 44224,
+      "lines": 721
+    },
+    {
       "id": "labor_dispute_interp1",
       "local_file": "corpus/labor_dispute_interp1.md",
       "lawrefbook_path": "司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）(2020-12-29).md",

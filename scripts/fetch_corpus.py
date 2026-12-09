@@ -143,6 +143,20 @@ SPECS: List[CorpusSpec] = [
         parent_law_id="civil_code_succession",
     ),
     CorpusSpec(
+        id="enterprise_bankruptcy_law",
+        local_file="enterprise_bankruptcy_law.md",
+        lawrefbook_path="民法商法/企业破产法(2006-08-27).md",
+        china_law_path="法律/企业破产法",
+        title_zh="中华人民共和国企业破产法",
+        title_en="Enterprise Bankruptcy Law of the People's Republic of China",
+        norm_level="nationalLaw",
+        enacted_date="2006-08-27",
+        amended_date="2006-08-27",
+        effective_date="2007-06-01",
+        expected_start_article=1,
+        parent_law_id=None,
+    ),
+    CorpusSpec(
         id="labor_dispute_interp1",
         local_file="labor_dispute_interp1.md",
         lawrefbook_path="司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）(2020-12-29).md",
@@ -280,11 +294,22 @@ def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
         return data, raw_url
     except Exception:
         api_path = f"repos/LawRefBook/Laws/contents/{encoded}"
-        out = subprocess.check_output(
-            ["gh", "api", "-H", "Accept: application/vnd.github.raw", api_path],
-            timeout=30,
-        )
-        return out.decode("utf-8"), f"https://github.com/LawRefBook/Laws/blob/master/{encoded}"
+        blob_url = f"https://github.com/LawRefBook/Laws/blob/master/{encoded}"
+        try:
+            # raw.githubusercontent.com is unreachable on some networks; the REST API serves the same
+            # bytes, so the canonical raw URL is still recorded as the source.
+            req = urllib.request.Request(
+                f"https://api.github.com/{api_path}",
+                headers={"User-Agent": "lean-cn-law/0.1", "Accept": "application/vnd.github.raw"},
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read().decode("utf-8"), raw_url
+        except Exception:
+            out = subprocess.check_output(
+                ["gh", "api", "-H", "Accept: application/vnd.github.raw", api_path],
+                timeout=30,
+            )
+            return out.decode("utf-8"), blob_url
 
 
 def main() -> None:

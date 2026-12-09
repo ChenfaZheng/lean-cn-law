@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第二期研究报告（v0.2 进行中）：《企业破产法》形式化验证与修法建议 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Zhen Fan (Zhen1999), 余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="LEAN-CHINA-LAW 第二期（v0.2）研究报告增量：现行《企业破产法》136 条结构核验、清偿顺位守恒证明、4 项经 Lean 4 证明的发现、修法草案对比与法条映射索引。">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/research/phase-2.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261209e">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/phase-1.html">公众报告</a>
+        <a href="../research/phase-1.html" aria-current="page">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/research/phase-2.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#skeleton">一、v0.2 新增语料覆盖与结构静态核验</a></li>
+          <li><a href="#findings">二、v0.2 经 Lean 4 证明的核心发现与法学甄别</a></li>
+          <li><a href="#amendments">三、修法与司法解释建议草案对照表</a></li>
+          <li><a href="#mapping">四、法条与 Lean 4 形式化声明双向映射</a></li>
+          <li><a href="#audit">五、纯内核公理审计与多视角独立复核</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>第二期研究报告（v0.2 进行中）：企业破产法的形式化验证与修法建议</h1>
+        <p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已率先完成路线图规划支柱法律之一《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）的形式化建模、38 条 Lean 4.36.0 新增公开定理（36 条语义定理 + 2 条骨架定理）证明与 4 项重点发现甄别；《民法典》其余各编、《公司法》与《刑法》总则正在持续推进中。</p><p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>
+        <div class="article-meta-line"><span>贡献作者：Zhen Fan (Zhen1999) / 维护与复核：余荫铠（Yin-Kai Yu）</span><span>研究报告系列 第二期（v0.2 进行中）</span><span>2026年12月</span><span>v0.2 新增：1 部文本 / 136 条 / 49 处互引 / 38 条定理（36 语义 + 2 骨架；全库累计 7 部 / 420 条 / 129 条定理，零 sorry）</span></div>
+      </header>
+      
+      <section id="skeleton">
+        <h2>一、v0.2 新增语料覆盖与结构静态核验</h2>
+        <p>在第一期 6 部文本（284 条）基础上，第二阶段（v0.2）首先纳入现行《中华人民共和国企业破产法》开展结构静态核验（详见 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/reports/skeleton_audit.json" target="_blank" rel="noopener"><code>reports/skeleton_audit.json</code></a> 与 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Generated/SkeletonProofs.lean" target="_blank" rel="noopener"><code>CnLaw/Generated/SkeletonProofs.lean</code></a>）：</p>
+<div class="table-scroll"><table><thead><tr><th>法律/法规/司法解释</th><th>层级</th><th class="num">条文数</th><th class="num">款数</th><th class="num">项数</th><th class="num">含“开放纹理”条文数</th><th class="num">括号/编号错误</th></tr></thead><tbody><tr><td>《中华人民共和国企业破产法》（2006）</td><td>法律</td><td class="num">136</td><td class="num">231</td><td class="num">105</td><td class="num">51 (37.5%)</td><td class="num">0</td></tr><tr><td><strong>v0.2 增量小计（1 部）</strong></td><td>—</td><td class="num"><strong>136</strong></td><td class="num"><strong>231</strong></td><td class="num"><strong>105</strong></td><td class="num"><strong>51 (37.5%)</strong></td><td class="num"><strong>0</strong></td></tr><tr><td><strong>全库累计（7 部）</strong></td><td>—</td><td class="num"><strong>420</strong></td><td class="num"><strong>641</strong></td><td class="num"><strong>304</strong></td><td class="num"><strong>136 (32.4%)</strong></td><td class="num"><strong>0</strong></td></tr></tbody></table></div>
+<ul><li><strong>交叉引用完整性</strong>：新增《企业破产法》共抽取出 <strong>49 处</strong>体内唯一去重交叉引用，全部经 Lean 4 内核定理 <code>all_resolved_refs_sound</code> 证明真实存在且有效（全库累计 <strong>139 处</strong>体内互引 + 1 处民法典跨编外部引用），条号连续、括号配对零错误。</li><li><strong>诚实标记“开放纹理”</strong>：其中 <strong>51 条</strong>（37.5%）含“可以”“及时”“公平”等开放纹理表述，照例标记并保留给人民法院与管理人个案裁量，不做机械二值化。</li></ul>
+<hr>
+      </section>
+
+      <section id="findings">
+        <h2>二、v0.2 经 Lean 4 证明的核心发现与法学甄别</h2>
+        <blockquote><p><strong>版本说明</strong>：本专题以国家法律法规数据库现行文本——2006 年 8 月 27 日通过、2007 年 6 月 1 日起施行的《中华人民共和国企业破产法》——为对象。该法的修订草案正在全国人大常委会审议过程中（2026 年 8 月二次审议并公开征求意见）；本专题<strong>不对草案文本作任何形式化或评价</strong>，所列问题是否已为草案处理，应以正式公布的文本为准。草案通过后，可按同一流程替换语料并重跑全部证明。</p></blockquote>
+<p>第一期的 11 项发现之外，本专题在 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener"><code>results/faults.json</code></a> 中新增 <strong>4 项</strong>机器验证结果（全库合计 15 项）：<strong>1 项立法技术瑕疵</strong>、<strong>2 项待解释填补的空白</strong>、<strong>1 项制度性阶梯设计</strong>。</p>
+<h3>专题四：《企业破产法》清偿顺位与表决门槛</h3>
+<blockquote><p><strong>先说没有问题的部分（第 113 条清偿顺位，不含第 132 条历史过渡情形）</strong>：我们把“破产费用 → 共益债务 → 职工债权 → 社保与税款 → 普通破产债权”的顺位写成可计算函数，并证明了对<strong>任意</strong>财产数额与<strong>任意</strong>债权结构：分配总额恒等于“破产财产与债权总额的较小者”，既不超发也不截留（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>liquidate_conserved</code></a>）；任何顺位都不会超额受偿（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>liquidate_no_overpayment</code></a>）；普通破产债权只要受偿一分钱，其前各顺位必已全额清偿，不存在清偿倒挂（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>liquidate_ordinary_paid_implies_senior_full</code></a>）。对第 113 条第 2 款“破产财产不足以清偿同一顺序的清偿要求的，按照比例分配。”，证明了逐户向下取整到分后合计不超过可分配额（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>proRata_total_le_pool</code></a>）。对第 109 条、第 110 条，证明了担保债权恰好拆分为“优先受偿额 + 转入普通债权的不足额”（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>secured_claim_split_conserved</code></a>）。</p></blockquote>
+<h4>12. 【司法解释待填补空白】第64条第1款：担保债权人有表决权，债权额门槛却只以无担保债权为分母</h4>
+<ul><li><strong>法条原文</strong>（《企业破产法》第六十四条第一款）：<blockquote><p>“债权人会议的决议，由出席会议的有表决权的债权人过半数通过，并且其所代表的债权额占无财产担保债权总额的二分之一以上。但是，本法另有规定的除外。”</p></blockquote></li><li><strong>关联条文</strong>（第五十九条第三款）：<blockquote><p>“对债务人的特定财产享有担保权的债权人，未放弃优先受偿权利的，对于本法第六十一条第一款第七项、第十项规定的事项不享有表决权。”</p></blockquote></li><li><strong>问题所在</strong>：依第 59 条第 3 款，担保债权人只对“通过和解协议”“通过破产财产的分配方案”两项不享有表决权，对其余事项（例如财产管理方案、变价方案、是否继续营业）照常表决，并计入第 64 条第 1 款的“人数”。但该款的债权额门槛以“<strong>无财产担保债权总额</strong>”为分母，却没有说明“其所代表的债权额”这一分子是否包含担保债权人的债权额。两种读法都有文义依据，结论却可以相反。</li><li><strong>具体算例</strong>：某破产企业有 3 户担保债权人（各 500 万元）与 2 户无担保债权人（600 万元、400 万元），五户全部出席，就一项财产变价方案表决：3 户担保债权人同意，2 户无担保债权人反对。<ul><li>人数：3/5，过半数；</li><li><strong>字面口径</strong>（分子计入全部同意者）：同意方债权额 1,500 万元，对无财产担保债权总额 1,000 万元之比为 <strong>150%</strong>，决议<strong>通过</strong>——无担保债权人无一同意，“所占比例”还超过了 100%；</li><li><strong>限缩口径</strong>（分子只计无担保债权）：同意方无担保债权额为 0，决议<strong>不通过</strong>。</li></ul></li><li><strong>Lean 4 证明</strong>：<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art64_secured_voter_amount_divergence</code></a>；另证明限缩口径下比例恒不超过 100%（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art64_unsecured_only_ratio_le_one</code></a>）。</li></ul>
+<h4>13. 【司法解释待填补空白】第43条：“随时清偿”与“先行清偿破产费用”的先后依赖</h4>
+<ul><li><strong>法条原文</strong>（《企业破产法》第四十三条第一款、第二款）：<blockquote><p>“破产费用和共益债务由债务人财产随时清偿。”</p></blockquote><blockquote><p>“债务人财产不足以清偿所有破产费用和共益债务的，先行清偿破产费用。”</p></blockquote></li><li><strong>问题所在</strong>：第 1 款让两类债务“随时清偿”，第 2 款又规定财产不足时破产费用优先。两款单独看都清楚，合在一起却留下一个空白：如果共益债务先到期并已经随时清偿，之后才发现剩余财产不够支付破产费用，已付出去的共益债务要不要追回？条文没有回答，结果就取决于哪笔债务先到期。</li><li><strong>具体算例</strong>：债务人财产 100 万元。先发生并支付共益债务 60 万元（例如继续履行合同的货款），其后确定破产费用 80 万元。<ul><li>按第 1 款随时清偿：共益债务受偿 60 万元，破产费用只剩 <strong>40 万元</strong>可付；</li><li>按第 2 款静态顺位：破产费用受偿 <strong>80 万元</strong>，共益债务受偿 20 万元；</li><li>若两笔债务到期顺序对调，随时清偿的结果又与静态顺位一致。</li></ul></li><li><strong>Lean 4 证明</strong>：<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art43_pay_as_you_go_path_dependence</code></a>。</li></ul>
+<h4>14. 【立法技术瑕疵】第113条第3款：董监高工资“按照平均工资计算”，低薪者字面上反而多拿</h4>
+<ul><li><strong>法条原文</strong>（《企业破产法》第一百一十三条第三款）：<blockquote><p>“破产企业的董事、监事和高级管理人员的工资按照该企业职工的平均工资计算。”</p></blockquote></li><li><strong>问题所在</strong>：本款的用意是给董事、监事和高级管理人员的工资债权设一个上限，但条文用的是“按照……计算”，没有写“高于平均工资的”这一前提。按字面，凡是董事、监事和高级管理人员，被拖欠的工资一律换算成平均工资——工资本来就低于平均工资的人（典型如由一线职工兼任的职工监事）反而被抬高。此外，高出平均工资的部分是消灭还是转为普通破产债权，本款也没有交代。</li><li><strong>具体算例</strong>：职工监事月工资 4,000 元，企业职工月平均工资 6,000 元，被拖欠 6 个月工资：<ul><li>企业实际拖欠：6 × 4,000 = <strong>24,000 元</strong>；</li><li>字面口径的工资债权：6 × 6,000 = <strong>36,000 元</strong>，多出的 12,000 元将挤占同顺位及后顺位债权人的受偿。</li></ul></li><li><strong>实务现状</strong>：实践中普遍把本款理解为上限规则；《最高人民法院关于适用〈中华人民共和国企业破产法〉若干问题的规定（二）》第二十四条第三款针对“因返还普遍拖欠职工工资情况下获取的工资性收入（第一款第（二）项）”形成的债权，规定按该企业职工平均工资计算的部分作为拖欠职工工资清偿，高出部分可以作为普通破产债权清偿（该司法解释未收录于本仓库语料，具体条文请以官方文本为准）。但无论破产法正文还是该司法解释的“按照该企业职工平均工资计算”表述，均仍有必要在修法时明确限定为封顶规则并写明高出部分的清偿顺位。</li><li><strong>Lean 4 证明</strong>：<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art113_exec_wage_literal_exceeds_actual_debt</code></a>（全称定理：对<strong>任意</strong>欠薪月数与<strong>任意</strong>低于平均工资的月工资均成立）及 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art113_exec_wage_concrete_supervisor</code></a>。</li></ul>
+<h4>15. 【制度性阶梯设计】第31条、第32条：撤销权临界期从“受理日”倒推，受理越晚、可撤销的行为越少</h4>
+<ul><li><strong>法条原文</strong>（《企业破产法》第三十一条、第三十二条）：<blockquote><p>“人民法院受理破产申请前一年内，涉及债务人财产的下列行为，管理人有权请求人民法院予以撤销：……”</p></blockquote><blockquote><p>“人民法院受理破产申请前六个月内，债务人有本法第二条第一款规定的情形，仍对个别债权人进行清偿的，管理人有权请求人民法院予以撤销。但是，个别清偿使债务人财产受益的除外。”</p></blockquote></li><li><strong>性质甄别</strong>：一年、六个月的固定期间属于立法者有意选定的阶梯，本身不是漏洞。需要提示的是期间的<strong>起算锚点</strong>：两条都从“人民法院<strong>受理</strong>破产申请”之日向前倒推，而不是从“<strong>提出</strong>破产申请”之日倒推。</li><li><strong>具体算例</strong>（第 31 条，一年按 365 日计）：债务人在第 0 日无偿转让财产，债权人在第 350 日提出破产申请。<ul><li>法院在第 360 日裁定受理：行为距受理日 360 日，<strong>可撤销</strong>；</li><li>法院在第 370 日裁定受理：行为距受理日 370 日，<strong>不可依第 31 条撤销</strong>。</li></ul><br>同一行为、同一申请日，受理裁定相差 10 日，结论相反。债务人对申请提出异议、补充材料等拖延审查的举动，客观上都会让临近期满的行为脱离撤销范围。</li><li><strong>实务现状</strong>：对行政清理、强制清算转入破产程序的情形，《最高人民法院关于适用〈中华人民共和国企业破产法〉若干问题的规定（二）》第十条已将起算点前移（该司法解释未收录于本仓库语料）；普通破产申请的审查期间则没有类似安排。</li><li><strong>Lean 4 证明</strong>：<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>avoidance_lost_by_acceptance_delay</code></a>（全称定理：对任意临界期长度和任意在申请日仍处于临界期内的行为，都存在使其脱离临界期的受理日）及 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art31_window_concrete_acceptance_delay</code></a>。</li></ul>
+<blockquote><p><strong>附注：第84条第2款的“隐含出席门槛”</strong><br>第 84 条第 2 款规定：“出席会议的同一表决组的债权人过半数同意重整计划草案，并且其所代表的债权额占该组债权总额的三分之二以上的，即为该组通过重整计划草案。”人数按“出席”计，债权额却按“该组债权总额”计。我们证明了：只要出席债权人所代表的债权额不足该组债权总额的三分之二，即使出席者全体一致同意，该组也不可能通过（<a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/Bankruptcy.lean" target="_blank" rel="noopener"><code>art84_fails_when_attendance_below_two_thirds</code></a>）。这是条文自带的结构，未列为缺陷，但召集人和债权人需要知道“不出席”在债权额上等同于反对。</p></blockquote>
+      </section>
+
+      <section id="amendments">
+        <h2>三、修法与司法解释建议草案对照表</h2>
+        <div class="editorial-note">
+          <p><strong>研究草案声明：</strong>以下条文草案均系面向立法与司法研究机关的学术与立法技术建议稿，不具有现行法律效力。对具备明确算术公式或序结构的缺陷，均已在 Lean 4 中完成形式化重写与全称补丁证明；对涉及利益分配与交易安全的价值权衡条款，并列呈现不同政策选项供立法与司法研判。</p>
+        </div>
+        <h3>建议完善《中华人民共和国企业破产法》草案（第二阶段 v0.2 增量）</h3>
+<blockquote><p><strong>版本与窗口期提示</strong>：以下建议针对现行 2006 年文本。该法修订草案正在全国人大常委会审议过程中，本表不评价草案文本；所列问题是否已为草案处理，以正式公布的文本为准。对涉及担保债权人与无担保债权人利益分配、交易安全等价值判断的条款，并列不同选项，Lean 4 只验证各选项的算术与逻辑性质。</p></blockquote>
+<div class="table-scroll"><table><thead><tr><th>现行法条原文</th><th>形式化暴露的问题与实务影响</th><th>建议修改/补充条文草案（拟定稿与备选方案对比）</th><th>Lean 4 补丁证明与建模边界</th></tr></thead><tbody><tr><td><strong>《企业破产法》第六十四条第一款</strong>：<br>“债权人会议的决议，由出席会议的有表决权的债权人过半数通过，并且其所代表的债权额占无财产担保债权总额的二分之一以上。但是，本法另有规定的除外。”<br>（结合第五十九条第三款）</td><td>担保债权人对和解协议、分配方案以外的事项享有表决权，但债权额门槛的分母仅为“无财产担保债权总额”，分子是否计入担保债权额不明。字面计入时，无担保债权人全体反对的决议仍可通过，且比例可超过 100%；不计入时结论相反。<br>详见定理 <code>art64_secured_voter_amount_divergence</code>。</td><td><strong>方案 A（修法，分子分母同口径）</strong>：<br>“债权人会议的决议，由出席会议的有表决权的债权人过半数通过，并且其所代表的债权额占<strong>对该事项享有表决权的债权人所代表的债权总额</strong>的二分之一以上。但是，本法另有规定的除外。”<br><strong>方案 B（司法解释，限缩分子）</strong>：明确第六十四条第一款所称“其所代表的债权额”，仅指出席会议并同意的债权人所代表的<strong>无财产担保债权额</strong>。<br><em>（权衡：方案 A 让担保债权人在与担保物处置相关的事项上有与其债权额相称的分量；方案 B 维持无担保债权人对一般事项的决定权，担保债权人只计人数。）</em></td><td><strong><code>art64_patched_ratio_le_one</code></strong>（方案 A 下比例恒不超过 100%）、<strong><code>art64_patched_agrees_when_no_secured</code></strong>（没有担保债权人参与表决时，方案 A 与现行规定两种读法结论完全一致）、<strong><code>art64_unsecured_only_ratio_le_one</code></strong>（方案 B 下比例恒不超过 100%）。<br><em>边界：未建模债权尚未确定者的临时表决权（第59条第2款）。</em></td></tr><tr><td><strong>《企业破产法》第四十三条第一款、第二款</strong>：<br>“破产费用和共益债务由债务人财产随时清偿。”<br>“债务人财产不足以清偿所有破产费用和共益债务的，先行清偿破产费用。”</td><td>“随时清偿”与“先行清偿破产费用”并存，未规定已随时清偿的共益债务在其后财产不足时应否追回，清偿结果取决于债务到期先后。<br>详见定理 <code>art43_pay_as_you_go_path_dependence</code>。</td><td><strong>建议在破产法司法解释中择一明确</strong>：<br><strong>方案 A（预留规则）</strong>：“管理人依照企业破产法第四十三条第一款随时清偿共益债务的，应当预留足以清偿已经发生和可以合理预见的破产费用的款项。”<br><strong>方案 B（不追回规则）</strong>：“已经依照企业破产法第四十三条第一款随时清偿的破产费用和共益债务，不因其后债务人财产不足而返还；该条第二款、第三款适用于尚未清偿的部分。”<br><em>（权衡：方案 A 以静态顺位为目标，保护破产费用；方案 B 保护与债务人继续交易的相对人的清偿确定性，有利于继续营业。）</em></td><td><strong><code>art43_patched_order_independent</code></strong> 与 <strong><code>art43_patched_fees_first</code></strong> 证明静态顺位口径与到期先后无关、且共益债务受偿时破产费用必已足额，即方案 A 预留充分时所要达到的结果。<br><em>边界：方案 B 是对路径依赖的确认而非消除；两方案的取舍属政策判断，不由证明决定。</em></td></tr><tr><td><strong>《企业破产法》第一百一十三条第三款</strong>：<br>“破产企业的董事、监事和高级管理人员的工资按照该企业职工的平均工资计算。”</td><td>“按照……计算”在字面上是替换而非封顶：工资低于平均工资的董事、监事和高级管理人员（如职工监事）字面债权反而高于实际欠薪；高出平均工资部分的去向未作规定。<br>详见定理 <code>art113_exec_wage_literal_exceeds_actual_debt</code>。</td><td><strong>修法草案建议</strong>：<br>“破产企业的董事、监事和高级管理人员的工资<strong>高于该企业职工的平均工资的，按照该企业职工的平均工资计算；高出部分作为普通破产债权清偿</strong>。”</td><td><strong><code>exec_wage_patched_le_actual</code></strong>（优先顺位数额永不超过实际欠薪）、<strong><code>exec_wage_patched_split_conserved</code></strong>（优先部分 + 普通债权部分 = 实际欠薪）、<strong><code>exec_wage_patched_eq_literal_when_high</code></strong>（工资不低于平均工资时与现行字面结果一致）、<strong><code>exec_wage_patched_monotone</code></strong>。<br><em>边界：按月工资与欠薪月数建模，未区分工资以外的补偿金项目。</em></td></tr><tr><td><strong>《企业破产法》第三十一条、第三十二条</strong>：<br>“人民法院受理破产申请前一年内，涉及债务人财产的下列行为，管理人有权请求人民法院予以撤销：……”<br>“人民法院受理破产申请前六个月内，债务人有本法第二条第一款规定的情形，仍对个别债权人进行清偿的，管理人有权请求人民法院予以撤销。但是，个别清偿使债务人财产受益的除外。”</td><td>临界期自受理日倒推：同一行为、同一申请日，受理裁定迟延即可使行为脱离撤销范围。固定期间属制度性阶梯，起算锚点是否调整属政策选择。<br>详见定理 <code>avoidance_lost_by_acceptance_delay</code>。</td><td><strong>政策备选（不主张必改）</strong>：将两条中的“人民法院受理破产申请前一年内”“人民法院受理破产申请前六个月内”分别改为“<strong>自人民法院裁定受理的破产申请提出之日前一年内至人民法院受理破产申请之日止</strong>”“<strong>自人民法院裁定受理的破产申请提出之日前六个月内至人民法院受理破产申请之日止</strong>”（此前已经被裁定不予受理、驳回或者申请人撤回的申请不作为起算基准，同时确保申请提出后至受理裁定作出前的审查期间不出现撤销权空白）。<br><em>（权衡：以申请日为锚并连续覆盖至受理日，可消除审查期间拖延的影响且不留下审查期空白，但会延长受理后回溯的实际跨度，对交易相对人的安定性有影响；现行司法解释已对行政清理、强制清算转入破产的情形前移起算点。）</em></td><td><strong><code>avoidance_patched_independent_of_acceptance</code></strong> 证明对申请前行为以申请日为锚且最终获受理时，可撤销性与受理裁定作出的迟早无关；<strong><code>avoidance_patched_covers_review_period</code></strong> 证明申请提出后至受理前的审查期间行为仍连续落入可撤销窗口；<strong><code>avoidance_window_antitone_in_acceptance</code></strong> 证明现行规则下受理越晚可撤销范围只减不增。<br><em>边界：日期以日序号建模，“一年”“六个月”的具体日数按期间计算规则确定，不影响结论。</em></td></tr></tbody></table></div>
+      </section>
+
+      <section id="mapping">
+        <h2>四、法条与 Lean 4 形式化声明双向映射</h2>
+        <h3>《企业破产法》骨架与语义映射（<code>CnLaw/Semantics/Bankruptcy.lean</code>，第二阶段 v0.2 增量）</h3>
+<h4>1. 语料骨架与交叉引用验证</h4>
+<div class="table-scroll"><table><thead><tr><th>官方文本文件</th><th><code>lexifina/china-law</code> 对应路径</th><th>Lean 4 骨架模块</th><th class="num">条文数</th><th class="num">款数</th><th>编号连续性定理</th></tr></thead><tbody><tr><td><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/enterprise_bankruptcy_law.md" target="_blank" rel="noopener"><code>corpus/enterprise_bankruptcy_law.md</code></a></td><td><code>法律/企业破产法</code></td><td><code>CnLaw.Generated.EnterpriseBankruptcyLaw</code></td><td class="num">136</td><td class="num">231</td><td><code>enterprise_bankruptcy_law_numbering_ok</code></td></tr></tbody></table></div>
+<ul><li><code>all_resolved_refs_sound</code>（在第一期 90 处基础上新增《企业破产法》49 处体内交叉引用，全库累计 139 处唯一去重目标经证明全部真实存在且现行有效）。</li></ul>
+<h4>2. 语义建模与证明映射</h4>
+<div class="table-scroll"><table><thead><tr><th>法定条款项</th><th>规范主题</th><th>Lean 4 建模符号</th><th>核心证明定理</th></tr></thead><tbody><tr><td>《企业破产法》第109条、第110条</td><td>别除权优先受偿与不足额转普通债权</td><td><code>securedRecoveryFen</code>, <code>securedDeficiencyFen</code>, <code>collateralSurplusFen</code></td><td><code>secured_claim_split_conserved</code>, <code>collateral_value_split_conserved</code></td></tr><tr><td>《企业破产法》第43条第1–2款、第113条第1款</td><td>破产费用 → 共益债务 → 职工债权 → 社保与税款 → 普通破产债权的清偿顺位</td><td><code>waterfall</code>, <code>ClaimClasses</code>, <code>Distribution</code>, <code>liquidate</code></td><td><code>waterfall_conserved</code>, <code>waterfall_strict_priority</code>, <code>liquidate_conserved</code>, <code>liquidate_no_overpayment</code>, <code>liquidate_ordinary_paid_implies_senior_full</code>, <code>liquidate_tax_paid_implies_employee_full</code>, <code>liquidate_monotone_assets</code></td></tr><tr><td>《企业破产法》第43条第3款、第113条第2款</td><td>同一顺序按比例分配（向下取整到分）</td><td><code>proRataFen</code>, <code>proRataAll</code></td><td><code>proRata_le_claim</code>, <code>proRata_monotone_claim</code>, <code>proRata_sum_le_div</code>, <code>proRata_total_le_pool</code>, <code>div_add_div_le_add_div</code></td></tr><tr><td>《企业破产法》第41条、第42条、第43条第1款 vs 第2款（及补丁）</td><td>“随时清偿”与“先行清偿破产费用”的到期先后依赖</td><td><code>ExpenseEvent</code>, <code>payAsYouGo</code>, <code>expensesByPriority</code></td><td><code>art43_pay_as_you_go_path_dependence</code>, <code>art43_patched_order_independent</code>, <code>art43_patched_fees_first</code></td></tr><tr><td>《企业破产法》第59条第3款、第61条第1款、第64条第1款（及补丁）</td><td>一般决议双重门槛与债权额分子口径分裂</td><td><code>Voter</code>, <code>Art64AmountReading</code>, <code>art64Passes</code>, <code>art64PatchedPasses</code></td><td><code>art64_secured_voter_amount_divergence</code>, <code>art64_unsecured_only_ratio_le_one</code>, <code>art64_patched_ratio_le_one</code>, <code>art64_patched_agrees_when_no_secured</code>, <code>amountWhere_mono</code>, <code>amountWhere_congr</code></td></tr><tr><td>《企业破产法》第84条第2款</td><td>重整计划草案分组表决（出席人数过半 + 该组债权总额三分之二）与隐含出席门槛</td><td><code>art84GroupPasses</code></td><td><code>art84_fails_when_attendance_below_two_thirds</code>, <code>art84_unanimous_attendees_still_fail</code></td></tr><tr><td>《企业破产法》第113条第3款（及补丁）</td><td>董事、监事和高级管理人员工资“按照平均工资计算”的字面替换与封顶补丁</td><td><code>execWageLiteralFen</code>, <code>execWagePriorityFen</code>, <code>execWageOrdinaryFen</code></td><td><code>art113_exec_wage_literal_exceeds_actual_debt</code>, <code>art113_exec_wage_concrete_supervisor</code>, <code>exec_wage_patched_le_actual</code>, <code>exec_wage_patched_split_conserved</code>, <code>exec_wage_patched_eq_literal_when_high</code>, <code>exec_wage_patched_monotone</code></td></tr><tr><td>《企业破产法》第31条、第32条（及政策备选）</td><td>撤销权临界期以受理日为锚</td><td><code>withinAvoidanceWindow</code>, <code>withinAvoidanceWindowPatched</code></td><td><code>avoidance_window_antitone_in_acceptance</code>, <code>avoidance_lost_by_acceptance_delay</code>, <code>art31_window_concrete_acceptance_delay</code>, <code>avoidance_patched_independent_of_acceptance</code>, <code>avoidance_patched_covers_review_period</code></td></tr></tbody></table></div>
+<p>未建模事项：第132条历史过渡规则、第87条强制批准的实质条件、第18条待履行合同的解除期限，以及一切需要人民法院个案裁量的事项。</p>
+      </section>
+
+      <section id="audit">
+        <h2>五、纯内核公理审计与多视角独立复核</h2>
+        <p>
+          本专题新增 <strong>38 条公开定理</strong>（包括 <code>CnLaw/Semantics/Bankruptcy.lean</code> 中的 <strong>36 条语义建模定理</strong>与 <code>CnLaw/Generated/SkeletonProofs.lean</code> 中的 <strong>2 条结构骨架定理</strong>；连同第一期 91 条基线，全库现累计 <strong>129 条公开定理</strong>），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过编译与类型检查，19 个形式化源码文件保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{propext, Classical.choice, Quot.sound}</code>。全部 7 份官方语料在校验流水线中执行 SHA-256 指纹核对，破产财产分配与按比例受偿均采用整数“分”表达，消除浮点舍入误差。
+        </p>
+        <p>
+          《企业破产法》模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong> 发起建模并提交，经维护者团队组织多视角独立对抗性复核与迭代完善后合入（审查明细见<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；第二期后续覆盖《民法典》全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
+        </p>
+      </section>
+    
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>发起与主要作者</strong>：余荫铠（Yin-Kai Yu），期待更多法学、立法、财税与技术同好共同加入。本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261209c"></script>
+</body>
+</html>
