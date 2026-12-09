@@ -340,6 +340,7 @@ SELF_SCOPE_MAP = {
     "labor_contract_law_impl": "本条例",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
+    "civil_code_contracts": "本编",
     "civil_code_succession": "本编",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
@@ -348,8 +349,33 @@ SELF_SCOPE_MAP = {
 CROSS_STATUTE_PREFIXES = {
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
-    "民法典": "civil_code_succession",
+    "民法典": "civil_code",
 }
+
+# Civil Code numbering is global across books. A whole-code citation may reach
+# another loaded book, whereas 本编 must remain within the source book. Missing
+# books are external coverage, but missing articles in a loaded book are errors.
+CIVIL_CODE_BOOK_RANGES = {
+    "civil_code_general": (1, 204),
+    "civil_code_property": (205, 462),
+    "civil_code_contracts": (463, 988),
+    "civil_code_personality": (989, 1039),
+    "civil_code_family": (1040, 1118),
+    "civil_code_succession": (1119, 1163),
+    "civil_code_tort": (1164, 1258),
+}
+# Articles 1259-1260 are supplementary provisions, outside the seven books.
+CIVIL_CODE_SUPPLEMENTARY = "civil_code_supplementary"
+
+
+def civil_code_target(article_no: int) -> str:
+    for book_id, (first, last) in CIVIL_CODE_BOOK_RANGES.items():
+        if first <= article_no <= last:
+            return book_id
+    if 1259 <= article_no <= 1260:
+        return CIVIL_CODE_SUPPLEMENTARY
+    return "civil_code"
+
 
 CLAUSE_GROUP_RE = re.compile(
     r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|劳动合同法|个人所得税法|民法典)》?"
@@ -400,14 +426,16 @@ def extract_refs_for_corpus(
                 for m in CLAUSE_GROUP_RE.finditer(para_text):
                     statute_kw = m.group("statute")
                     scope_mismatch = False
+                    whole_code = statute_kw == "民法典" or (
+                        statute_kw == "本法" and law_id in CIVIL_CODE_BOOK_RANGES
+                    )
                     if statute_kw in ("本法", "本条例", "本编", "本解释"):
                         target_law = law_id
-                        if expected_self_kw is not None and statute_kw != expected_self_kw:
+                        if expected_self_kw is not None and statute_kw != expected_self_kw and not whole_code:
                             scope_mismatch = True
                     else:
                         target_law = CROSS_STATUTE_PREFIXES[statute_kw]
 
-                    target_map = statute_articles.get(target_law, {})
                     chain_text = m.group("body1") + m.group("tail")
                     last_art: Optional[int] = None
                     targets: List[Tuple[int, Optional[int]]] = []
@@ -431,12 +459,13 @@ def extract_refs_for_corpus(
                                 targets.append((last_art, t_para))
 
                     for t_art, t_para in targets:
-                        # Civil Code corpus here is Book VI (arts. 1119-1163); e.g. 民法典第四十八条 is external (valid range 1..1260)
+                        if whole_code:
+                            target_law = civil_code_target(t_art)
+                        target_map = statute_articles.get(target_law, {})
                         is_ext = (
-                            target_law == "civil_code_succession"
-                            and t_art not in target_map
+                            whole_code
                             and 1 <= t_art <= 1260
-                            and (t_art < 1119 or t_art > 1163)
+                            and target_law not in statute_articles
                         )
                         resolved = not scope_mismatch
                         note = (
@@ -444,6 +473,11 @@ def extract_refs_for_corpus(
                             if scope_mismatch
                             else ""
                         )
+                        if statute_kw == "本编" and law_id in CIVIL_CODE_BOOK_RANGES:
+                            first, last = CIVIL_CODE_BOOK_RANGES[law_id]
+                            if not first <= t_art <= last:
+                                resolved = False
+                                note = f"本编 target {t_art} outside {law_id} ({first}..{last})"
                         if resolved and not is_ext:
                             if t_art not in target_map:
                                 resolved = False

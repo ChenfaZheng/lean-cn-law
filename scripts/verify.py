@@ -3,6 +3,7 @@
 
 Runs:
 1. Corpus SHA-256 checksum verification against `corpus/manifest.json`
+   and Civil Code book-boundary/citation regression checks
 2. Skeleton & results/ synchronization check (`build_skeleton.py --check`)
 3. Balanced lexer scan for zero `sorry` / `admit` / custom `axiom` declarations
 4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
@@ -260,6 +261,7 @@ def verify_axiom_output_allowlist(audit_out: str) -> None:
 
 def main() -> int:
     verify_corpus_checksums()
+    run_cmd([sys.executable, "scripts/test_contract_corpus.py"])
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)

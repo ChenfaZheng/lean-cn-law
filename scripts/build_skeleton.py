@@ -33,6 +33,7 @@ MODULE_NAMES: Dict[str, str] = {
     "labor_contract_law_impl": "LaborContractLawImpl",
     "income_tax_law": "IncomeTaxLaw",
     "income_tax_impl": "IncomeTaxImpl",
+    "civil_code_contracts": "CivilCodeContracts",
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
@@ -406,6 +407,9 @@ def render_skeleton_proofs(
         "",
         "namespace CnLaw.Generated",
         "open CnLaw",
+        "",
+        "-- 合同编等长篇法典的列表归约超过默认递归深度；仍使用内核 decide 验证。",
+        "set_option maxRecDepth 4096",
         "",
         "def resolvedRefs : List Ref := [",
     ]

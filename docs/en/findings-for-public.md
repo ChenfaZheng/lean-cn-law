@@ -127,16 +127,17 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) begins with the structural static audit of the *Enterprise Bankruptcy Law of the People's Republic of China* currently in force (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) structurally audits the *Enterprise Bankruptcy Law of the People's Republic of China* and Book III (Contracts) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
 | *Enterprise Bankruptcy Law of the People's Republic of China* (2006) | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
-| **v0.2 Increment Subtotal (1 text)** | — | **136** | **231** | **105** | **51 (37.5%)** | **0** |
-| **Repository Cumulative Total (7 texts)** | — | **420** | **641** | **304** | **136 (32.4%)** | **0** |
+| *Civil Code of the PRC*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
+| **v0.2 Increment Subtotal (2 texts)** | — | **662** | **958** | **206** | **283 (42.7%)** | **0** |
+| **Repository Cumulative Total (8 texts)** | — | **946** | **1368** | **405** | **368 (38.9%)** | **0** |
 
-- **Cross-Reference Integrity**: The newly ingested *Enterprise Bankruptcy Law* yields **49** unique, deduplicated in-corpus cross-references, all proved to exist and remain valid by `all_resolved_refs_sound` (bringing the repository cumulative total to **139** in-corpus references plus 1 external cross-Book *Civil Code* reference), with zero article numbering or bracket anomalies.
-- **Honest Marking of "Open Texture"**: **51 articles** (37.5%) contain open-textured terms such as "may," "promptly," or "fair," which remain tagged and reserved for case-by-case discretion by the people's court and the bankruptcy administrator.
+- **Cross-Reference Integrity**: The repository has **204 resolved in-corpus references** verified by `all_resolved_refs_sound` and **6 external references** to the uncollected General Provisions Book. Internal Contracts references and cross-book Civil Code references are routed by target article number. There are no unresolved references, numbering errors or bracket errors.
+- **Honest Marking of Open Texture**: **232 Contracts articles** (44.1%) contain open-textured language. Across the corpus, 368 articles retain such tags; factual and discretionary determinations are not replaced by the amount model.
 
 ---
 
@@ -197,6 +198,38 @@ Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries t
 
 > 💡 **Note: The Implicit Attendance Threshold in Article 84(2)**  
 > Article 84(2) provides: "Where more than half of the creditors of the same voting group present at the meeting agree to the draft reorganization plan, and the claims they represent account for two thirds or more of the total claims of that group, the group shall be deemed to have adopted the draft reorganization plan." Headcount is measured against those "present," while the amount is measured against "the total claims of that group." We proved that whenever the claims represented by attending creditors fall below two thirds of the group's total claims, the group cannot adopt the plan even if every attendee votes in favour ([`art84_fails_when_attendance_below_two_thirds`](../../CnLaw/Semantics/Bankruptcy.lean)). This is a structural feature of the text and is not listed as a defect, but conveners and creditors should know that absence counts as opposition on the amount prong.
+
+---
+
+## V. Stage II (v0.2): Exact Verification of Civil Code Earnest-Money Rules
+
+This increment ingests all of Book III (Contracts) of the *Civil Code of the PRC* (Articles 463–988, 526 articles), with semantic modeling focused on Articles 586–588. It checks implementation boundaries of existing rules; **it introduces no legislative-defect finding and does not increase the defect count**. See the [verbatim corpus](../../corpus/civil_code_contracts.md) and [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean).
+
+### 1. The 20% Cap Limits Deposit Effect; Actual Delivery Can Change the Agreed Amount
+
+Article 586(2) limits the amount having earnest-money effect to 20% of the principal contract amount and treats a larger or smaller actual delivery as changing the agreed amount. For funds already legally identified as earnest money, the model therefore takes the **minimum of actual delivery and 20% of the principal contract amount**, without imposing the original agreed amount as another cap. Any excess above the statutory cap lacks earnest-money effect.
+
+For a principal contract of RMB 100,000, an originally agreed deposit of RMB 10,000 and actual delivery of RMB 15,000 yield an effective deposit of RMB 15,000 under these assumptions. If RMB 30,000 is delivered instead, RMB 20,000 has deposit effect and RMB 10,000 does not. The proofs bound the effective amount by actual delivery and the statutory cap, conserve the split between effective and excess amounts, and show that additional delivery after the cap is reached cannot increase the deposit-penalty base.
+
+**Precision boundary:** Inputs are in fen; internal values use one fifth of a fen to express 20% exactly, without preliminary integer division. For a principal contract of RMB 100.01, the exact cap is RMB 20.002. The model preserves that value; it neither silently truncates it to RMB 20.00 nor prescribes how a court or payment system must settle sub-fen amounts.
+
+### 2. Double Return Includes Principal, Not Two Units of Additional Compensation
+
+Once Article 587's recipient-default rule is legally applicable, an effective deposit of RMB 20,000 entails a double return of RMB 40,000: **RMB 20,000 of effective-deposit principal and RMB 20,000 of penalty**. Restitution or price credit for the additional RMB 10,000 in the earlier example requires an independently established legal basis. The model neither infers automatic restitution merely from lack of deposit effect nor doubles the entire RMB 30,000 delivery.
+
+The model represents effective-deposit principal separately from relief excluding principal, and proves conservation of that split. This prevents returned principal from being mistaken for additional compensation when comparing deposit and liquidated-damages clauses.
+
+### 3. Choose One Remedy; Supplement Only Loss Beyond the Deposit
+
+Article 588(1)'s choice is modeled through two mutually exclusive alternatives: the amount of liquidated damages already determined to be legally supportable, or deposit relief. There is no third branch stacking both penalties, and no automatic rule adjusting stipulated damages to a fixed percentage of loss.
+
+Where Article 588(2)'s requirements are satisfied, the loss has been legally determined and supplementation is claimed, relief excluding principal on the deposit path is **effective deposit + loss beyond that deposit = the greater of effective deposit and loss**. For an effective deposit of RMB 20,000 and determined loss of RMB 35,000, the supplement is RMB 15,000 and net relief is RMB 35,000; return of deposit principal is separate. If loss is RMB 15,000 and supportable liquidated damages are RMB 25,000, net relief on the two paths is RMB 20,000 and RMB 25,000 respectively. Comparing a RMB 40,000 double return directly with RMB 25,000 in liquidated damages would mix principal with relief.
+
+### 4. Legal Applicability Must Be Established Before Using the Arithmetic
+
+The model covers ordinary default earnest money under a valid principal contract where the penalty applies to the whole contract. Legal and factual determinations supply the deposit's nature, frustration of the contractual purpose by breach, and supportable loss and liquidated-damages amounts. It does not classify advances, security deposits or funds lacking an agreed earnest-money nature, or cover contract-formation or withdrawal deposits, ordinary proportionate treatment of partial performance, or exclusions such as purpose-defeating breaches by both parties or force majeure. A merely minor breach does not by itself defeat the claim; applicability must be determined under the relevant law.
+
+These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized. A reader-oriented example is available in the [Phase-2 public-report increment](../../site/en/public/phase-2.html).
 
 ---
 

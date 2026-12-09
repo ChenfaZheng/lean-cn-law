@@ -71,6 +71,25 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "civil_code_contracts",
+      "title_zh": "中华人民共和国民法典（第三编 合同）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 526,
+      "paragraphs": 727,
+      "items": 101,
+      "open_texture_articles": 232,
+      "open_texture_breakdown": {
+        "discretionaryMay": 179,
+        "reasonableScope": 87,
+        "indeterminateStandard": 9,
+        "fairnessOrGoodFaith": 3,
+        "publicOrderGoodMorals": 5,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "civil_code_succession",
       "title_zh": "中华人民共和国民法典（第六编 继承）",
       "norm_level": "nationalLaw",
@@ -123,21 +142,46 @@
     }
   ],
   "totals": {
-    "corpora_count": 7,
-    "articles": 420,
-    "paragraphs": 641,
-    "items": 304,
-    "open_texture_articles": 136,
-    "in_scope_resolved_refs": 139,
-    "external_refs": 1,
+    "corpora_count": 8,
+    "articles": 946,
+    "paragraphs": 1368,
+    "items": 405,
+    "open_texture_articles": 368,
+    "in_scope_resolved_refs": 204,
+    "external_refs": 6,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
   },
   "external_ref_details": [
     {
+      "source": "civil_code_contracts#art466p1",
+      "target": "civil_code_general#art142",
+      "words": "本法第一百四十二条第一款"
+    },
+    {
+      "source": "civil_code_contracts#art474p1",
+      "target": "civil_code_general#art137",
+      "words": "本法第一百三十七条"
+    },
+    {
+      "source": "civil_code_contracts#art475p1",
+      "target": "civil_code_general#art141",
+      "words": "本法第一百四十一条"
+    },
+    {
+      "source": "civil_code_contracts#art484p1",
+      "target": "civil_code_general#art137",
+      "words": "本法第一百三十七条"
+    },
+    {
+      "source": "civil_code_contracts#art485p1",
+      "target": "civil_code_general#art141",
+      "words": "本法第一百四十一条"
+    },
+    {
       "source": "civil_code_succession_interp1#art1p2",
-      "target": "civil_code_succession#art48",
+      "target": "civil_code_general#art48",
       "words": "民法典第四十八条"
     }
   ],

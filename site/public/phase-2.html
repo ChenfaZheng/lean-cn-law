@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第二期公众报告增量：定金上限与双倍返还怎么算 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="LEAN-CHINA-LAW contributors">
+  <meta name="description" content="用算例说明民法典定金20%上限、双倍返还的本金拆分与违约金择一适用。">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/public/phase-2.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261209e">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/phase-2.html" aria-current="page">公众报告</a>
+        <a href="../research/phase-2.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/public/phase-2.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#deposit-1">1. 20% 上限约束有效定金，实际交付额可以改变原约定</a></li>
+          <li><a href="#deposit-2">2. 双倍返还含本金，不能把两倍都当作新增赔偿</a></li>
+          <li><a href="#deposit-3">3. 违约金与定金择一；定金不足弥补损失时只补差额</a></li>
+          <li><a href="#deposit-4">4. 证明以法律适用前提已确认作为边界</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>第二期公众报告增量：定金上限与双倍返还怎么算</h1>
+        <p class="article-lead">10万元合同实际交付3万元，多少具有定金效力？双倍返还中有多少是本金？本增量用日常算例说明计算边界，完整语料统计和定理映射见<a href="../research/phase-2.html">第二期研究报告</a>。</p>
+        <div class="article-meta-line"><span>v0.2 · 民法典第586—588条</span></div>
+      </header>
+      <p>本专题收录《中华人民共和国民法典》第三编合同全文（第 463—988 条，共 526 条），语义建模集中于第 586—588 条。它验证现行规则在计算实现中的边界，<strong>不新增立法缺陷，也不增加缺陷统计</strong>。法条原文见 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener"><code>corpus/civil_code_contracts.md</code></a>，模型与证明见 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/CnLaw/Semantics/ContractDeposit.lean" target="_blank" rel="noopener"><code>ContractDeposit.lean</code></a>。</p>
+<h2 id="deposit-1">1. 20% 上限约束有效定金，实际交付额可以改变原约定</h2>
+<p>《民法典》第 586 条第 2 款以主合同标的额的 20% 限制定金效力，并规定实际交付数额多于或者少于约定数额时视为变更约定。因此，对已依法确认为定金的实交款，模型取“<strong>实际交付额与主合同标的额的 20% 中的较小者</strong>”，不再额外受原约定金额封顶。实际交付多了，超过法定上限的部分仍不产生定金效力。</p>
+<p>例如，主合同标的额 10 万元，原约定定金 1 万元、实际交付 1.5 万元，具备上述前提时有效定金为 1.5 万元；若实交 3 万元，则有效定金为 2 万元，另有 1 万元不具定金效力。模型证明有效部分不超过实交额或法定上限，且有效部分与超额部分之和恒等于实交款；达到法定上限后继续交款，不会继续增加定金罚则的计算基数。</p>
+<p><strong>精度边界</strong>：金额输入以分为单位，内部用“五分之一分”精确表达 20%，不先做自然数除法。例如主合同标的额为 100.01 元时，20% 为 20.002 元；模型保留这一精确值，既不把它偷偷截断为 20.00 元，也不据此规定法院或支付系统如何结算不足一分的金额。</p>
+<h2 id="deposit-2">2. 双倍返还含本金，不能把两倍都当作新增赔偿</h2>
+<p>在已经确认第 587 条收受定金方违约、定金罚则适用的场景，有效定金 2 万元对应的双倍返还为 4 万元，其中 <strong>2 万元是返还有效定金本金，另 2 万元是罚则金额</strong>。前例中不具定金效力的 1 万元如何返还或抵价，需要另行确定法律依据；本模型不从“不具定金效力”直接推导其当然应返还，更不会把全部实交的 3 万元一律翻倍。</p>
+<p>模型把有效定金本金与不含本金的救济额分别表示，并证明拆分守恒。这样，在比较定金条款与违约金条款时，不会把本金归还误算成更高赔偿。</p>
+<h2 id="deposit-3">3. 违约金与定金择一；定金不足弥补损失时只补差额</h2>
+<p>第 588 条第 1 款的选择权以两个互斥分支建模：选择已经依法确定可支持数额的违约金，或者选择定金救济。模型没有同时叠加两种罚则的第三个分支，也不自动把约定违约金调整为损失的某个固定百分比。</p>
+<p>在第 588 条第 2 款的赔偿前提满足、损失已依法确定且请求补足时，定金路径的不含本金救济额为：<strong>有效定金 + 超过有效定金的损失部分 = 有效定金与损失额中的较大者</strong>。例如有效定金 2 万元、认定损失 3.5 万元，补足的是 1.5 万元，净救济为 3.5 万元；有效定金本金的返还另计。若损失只有 1.5 万元、可支持的违约金为 2.5 万元，则两条路径的净救济分别为 2 万元与 2.5 万元，不能用“4 万元双倍返还”与“2.5 万元违约金”直接比较。</p>
+<h2 id="deposit-4">4. 证明以法律适用前提已确认作为边界</h2>
+<p>模型针对有效主合同下的普通违约定金和整体适用罚则的场景。定金性质、是否因违约不能实现合同目的、损失及违约金可支持数额，均由法律适用与事实认定提供。它不自动判断预付款、押金或未约定定金性质的款项，也不覆盖订约、成约、解约定金，一般部分履行的按比例处理，以及双方均有致使合同目的不能实现的违约或不可抗力等排除罚则的情形。仅有轻微违约不当然排除请求权，具体仍应依法认定。</p>
+<p>这些范围依据<a href="https://www.court.gov.cn/zixun/xiangqing/419382.html" target="_blank" rel="noopener">最高人民法院合同编通则司法解释第 67—68 条</a>限定；该解释此处作为适用边界来源，不声称其裁量判断已被形式化。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>发起与主要作者</strong>：余荫铠（Yin-Kai Yu），期待更多法学、立法、财税与技术同好共同加入。本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261209c"></script>
+</body>
+</html>

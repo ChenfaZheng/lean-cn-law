@@ -53,6 +53,7 @@
           <li><a href="#sec-2">第二轮独立多视角审计（Round 2：3 路全新并行）</a></li>
           <li><a href="#sec-3">第三轮独立收敛复审与第四轮确认（Round 3 -&gt; Round 4）</a></li>
           <li><a href="#sec-4">第二阶段（v0.2）PR #4 增补审查记录（《企业破产法》）</a></li>
+          <li><a href="#sec-5">第二阶段（v0.2）《民法典》合同编与定金规则增补核验</a></li>
       </ul>
     </aside>
 
@@ -75,6 +76,9 @@
 <hr>
 <h2 id="sec-4">第二阶段（v0.2）PR #4 增补审查记录（《企业破产法》）</h2>
 <ul><li><strong>背景与核验范围</strong>：社区贡献者 <code>Zhen Fan (Zhen1999)</code> 通过 PR #4 提交《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）、<code>CnLaw/Semantics/Bankruptcy.lean</code>（36 条语义定理 + 2 条骨架定理，全库累计 129 条公开定理）及 4 项登记发现（<code>results/</code> 由 11 项增至 15 项）。</li><li><strong>多视角独立审查与迭代整改</strong>：维护者合并前由三路独立子智能体（<strong>法定原文忠实度</strong>、<strong>形式化与工程严谨性</strong>、<strong>立法技术与双语站点</strong>）先后执行三轮对抗性审查与收敛复核，确认语料与上游 SHA-256 逐字节一致、全部破产法语义定理边界完备且零 <code>sorry</code>/自定义 <code>axiom</code>，并完成以下闭环修改：<ol><li><strong>双语站点数期分离</strong>：在 <code>docs/*.md</code> 与 <code>docs/en/*.md</code> 中以 <code>&lt;!-- phase:v0.2 --&gt;</code> 隔离增量内容，使 <code>site/research/phase-1.html</code> 保持第一期归档不变，同时生成 <code>site/research/phase-2.html</code> 与 <code>site/en/research/phase-2.html</code>、消除嵌套标题编号冲突、在 <code>&lt;meta name=&quot;author&quot;&gt;</code> 中补充贡献者署名并显式对齐定理增量计数（<code>91 + 38 = 129</code>）。</li><li><strong>法条、建模与立法技术细节校准</strong>：依官方文本精确限定《破产法司法解释（二）》第 24 条第 3 款中仅针对第 24 条第 1 款第（二）项工资性非正常收入的分拆适用并补齐“可以”措辞；在 <code>scripts/build_skeleton.py</code> 补全第 32 条但书原文；修正第 64 条中文断句；完善第 31–32 条以申请日为锚的政策备选草案与补丁模型 <code>withinAvoidanceWindowPatched</code>（新增 <code>avoidance_patched_covers_review_period</code> 定理，确保从“提出之日前一年/六个月”至“受理之日”连续覆盖、不留审查期间撤销权空白），并统一 <code>scripts/build_site.py</code> 的 LF 换行规范。</li></ol></li></ul>
+<p>&lt;!-- phase:v0.2 --&gt;</p>
+<h2 id="sec-5">第二阶段（v0.2）《民法典》合同编与定金规则增补核验</h2>
+<ul><li><strong>范围</strong>：收录合同编第463—988条526条正文，增加第586—588条的17条语义定理与2条骨架定理；全库累计8份文本、946条、148条公开定理。此项属于现行规则实现核验，不新增立法缺陷，既有15项登记发现保持不变。</li><li><strong>法律与精度边界</strong>：以官方正文核对实交额变更、20%上限和救济择一，并参照最高人民法院合同编通则解释第67—68条限定适用范围。有效定金用五分之一分精确表示；本金返还、罚则与损失补足分开建模，超额款返还、特殊定金、一般部分履行及裁量事项保留为外部判断。</li><li><strong>独立复核</strong>：只读复核覆盖定金语义及法条忠实性，未发现阻断性问题；按意见明确“五分之一分”单位，避免误解为实际支付精度规定。</li><li><strong>工程核验</strong>：完整 <code>scripts/verify.py</code> 通过，覆盖8份语料SHA-256、生成骨架与报表同步、10项引用解析回归用例、21份Lean源码的占位符扫描、148条公开定理与15项发现的审计注册、全项目构建、可执行算例及公理允许名单审计。长合同编骨架以生成器中的递归深度设置支持内核 <code>decide</code> 证明，未改用外部计算公理。</li><li><strong>文档与站点</strong>：中英文定金说明、实现建议、法条映射和路线图同步；新增第二期公众页面由同一Markdown源生成并纳入站点同步检查。第一期中英文研究报告归档保持逐字节不变。</li></ul>
     </article>
   </main>
 

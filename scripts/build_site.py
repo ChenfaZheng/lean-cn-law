@@ -5,6 +5,7 @@ Site architecture (two serialized publication tracks + cross-phase project pages
   Chinese (site/):
     - site/index.html                Portal homepage (hand-authored)
     - site/public/phase-1.html       Phase-1 Public Report (hand-authored)
+    - site/public/phase-2.html       Phase-2 Deposit Public Report (from findings Markdown)
     - site/docs/about-lean.html      Interactive Lean 4 Primer (hand-authored)
     - site/research/phase-1.html     Phase-1 Research Report (auto-composed from docs/*.md)
     - site/research/phase-2.html     Phase-2 Research Report (v0.2 increments from docs/*.md)
@@ -12,6 +13,7 @@ Site architecture (two serialized publication tracks + cross-phase project pages
   English (site/en/):
     - site/en/index.html             English Portal homepage (hand-authored)
     - site/en/public/phase-1.html    English Phase-1 Public Report (hand-authored)
+    - site/en/public/phase-2.html    English Phase-2 Deposit Public Report (from Markdown)
     - site/en/docs/about-lean.html   English Interactive Lean 4 Primer (hand-authored)
     - site/en/research/phase-1.html  English Phase-1 Research Report (auto-composed from docs/en/*.md)
     - site/en/research/phase-2.html  English Phase-2 Research Report (v0.2 increments from docs/en/*.md)
@@ -491,6 +493,7 @@ def render_shell(
     toc: list[tuple[str, str]],
     body_html: str,
     author_meta: str | None = None,
+    report_phase: int = 1,
 ) -> str:
     is_en = lang == "en"
     asset_root = "../../" if is_en else "../"
@@ -580,8 +583,8 @@ def render_shell(
       <nav class="header-nav" aria-label="Main navigation">
         <a href="../index.html">{nav_labels[0]}</a>
         <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[1]}</a>
-        <a href="../public/phase-1.html"{nav_attr('public')}>{nav_labels[2]}</a>
-        <a href="../research/phase-1.html"{nav_attr('research')}>{nav_labels[3]}</a>
+        <a href="../public/phase-{report_phase}.html"{nav_attr('public')}>{nav_labels[2]}</a>
+        <a href="../research/phase-{report_phase}.html"{nav_attr('research')}>{nav_labels[3]}</a>
         <a href="../docs/roadmap.html"{nav_attr('roadmap')}>{nav_labels[4]}</a>
         <a href="../docs/contributing.html"{nav_attr('contributing')}>{nav_labels[5]}</a>
         {lang_btn}
@@ -924,7 +927,7 @@ def render_phase2_research_zh() -> str:
       <section id="audit">
         <h2>五、纯内核公理审计与多视角独立复核</h2>
         <p>
-          本专题新增 <strong>38 条公开定理</strong>（包括 <code>CnLaw/Semantics/Bankruptcy.lean</code> 中的 <strong>36 条语义建模定理</strong>与 <code>CnLaw/Generated/SkeletonProofs.lean</code> 中的 <strong>2 条结构骨架定理</strong>；连同第一期 91 条基线，全库现累计 <strong>129 条公开定理</strong>），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过编译与类型检查，19 个形式化源码文件保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 7 份官方语料在校验流水线中执行 SHA-256 指纹核对，破产财产分配与按比例受偿均采用整数“分”表达，消除浮点舍入误差。
+          全部公开定理在纯 <strong>Lean 4.36.0</strong> 下接受编译、类型检查与 <code>CnLaw/AxiomAudit.lean</code> 全量审计，禁用 <code>sorry</code>、<code>admit</code>、自定义 <code>axiom</code> 以及未经内核归约的计算公理；公理依赖仅限标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。所有官方语料执行 SHA-256 指纹核对。破产分配以整数分计算，合同定金以五分之一分精确保留20%上限，不将尾差结算方式暗含为法定规则。具体统计与定理索引见本页语料表和映射表。
         </p>
         <p>
           《企业破产法》模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong> 发起建模并提交，经维护者团队组织多视角独立对抗性复核与迭代完善后合入（审查明细见<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；第二期后续覆盖《民法典》全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
@@ -933,28 +936,30 @@ def render_phase2_research_zh() -> str:
     """
 
     lead_html = (
-        '<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已率先完成路线图规划支柱法律之一《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）的形式化建模、38 条 Lean 4.36.0 新增公开定理（36 条语义定理 + 2 条骨架定理）证明与 4 项重点发现甄别；《民法典》其余各编、《公司法》与《刑法》总则正在持续推进中。</p>'
+        '<p class="article-lead">本报告汇集第二阶段（v0.2）的《企业破产法》清偿顺位与边界发现，以及新增《民法典》合同编526条正文骨架和第586—588条定金规则核验。定金专题证明20%上限、本金拆分与救济择一的计算性质，不新增立法缺陷，也不替代法律适用与事实认定。</p>'
+        '<p class="article-lead">定金算例的通俗说明见<a href="../public/phase-2.html">第二期公众报告增量 →</a>。</p>'
         '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
     )
 
     return render_shell(
         lang="zh",
-        title="第二期研究报告（v0.2 进行中）：《企业破产法》形式化验证与修法建议",
-        description="LEAN-CHINA-LAW 第二期（v0.2）研究报告增量：现行《企业破产法》136 条结构核验、清偿顺位守恒证明、4 项经 Lean 4 证明的发现、修法草案对比与法条映射索引。",
+        title="第二期研究报告（v0.2 进行中）：破产清偿与合同定金规则验证",
+        description="第二期研究报告：《企业破产法》清偿顺位证明与边界发现、《民法典》合同编526条结构核验及定金20%上限、本金拆分和救济择一的精确证明。",
         canonical_rel="research/phase-2.html",
         nav_active="research",
         lang_switch_href="../en/research/phase-2.html",
-        h1="第二期研究报告（v0.2 进行中）：企业破产法的形式化验证与修法建议",
+        h1="第二期研究报告（v0.2 进行中）：破产清偿与合同定金规则验证",
         lead_html=lead_html,
         meta_items=[
-            "贡献作者：Zhen Fan (Zhen1999) / 维护与复核：余荫铠（Yin-Kai Yu）",
+            "贡献作者：Zhen Fan (Zhen1999) 及社区贡献者 / 维护与复核：余荫铠（Yin-Kai Yu）",
             "研究报告系列 第二期（v0.2 进行中）",
             "2026年12月",
-            "v0.2 新增：1 部文本 / 136 条 / 49 处互引 / 38 条定理（36 语义 + 2 骨架；全库累计 7 部 / 420 条 / 129 条定理，零 sorry）",
+            "语料覆盖、公开定理与适用边界见下文索引",
         ],
         toc=toc,
         body_html=body_html,
-        author_meta="Zhen Fan (Zhen1999), 余荫铠 (Yin-Kai Yu)",
+        author_meta="Zhen Fan (Zhen1999), 余荫铠 (Yin-Kai Yu), LEAN-CHINA-LAW contributors",
+        report_phase=2,
     )
 
 
@@ -1012,7 +1017,7 @@ def render_phase2_research_en() -> str:
       <section id="audit">
         <h2>V. Pure Kernel Axiom Audit &amp; Multi-Perspective Reviews</h2>
         <p>
-          This increment adds <strong>38 new public theorems</strong> (comprising <strong>36 semantic theorems</strong> in <code>CnLaw/Semantics/Bankruptcy.lean</code> and <strong>2 structural skeleton theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>; combined with the 91 Phase-1 baseline theorems, the repository now totals <strong>129 public theorems</strong> across 19 Lean 4 files), all compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies are strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>. Every statutory corpus file passes SHA-256 digest verification prior to every build, and all bankruptcy estate distributions and pro rata calculations use exact integer cents (fen), eliminating floating-point rounding error.
+          Every public theorem is compiled and type-checked under pure <strong>Lean 4.36.0</strong> and registered in <code>CnLaw/AxiomAudit.lean</code>. The pipeline rejects <code>sorry</code>, <code>admit</code>, custom <code>axiom</code> declarations and computation axioms outside kernel reduction; dependencies are restricted to <code>{{propext, Classical.choice, Quot.sound}}</code>. All official texts undergo SHA-256 verification. Bankruptcy distributions use integer fen; deposit calculations use fifths of a fen to preserve the exact 20% cap without implying a settlement-rounding rule. Current statistics and theorem names appear in the corpus and mapping tables above.
         </p>
         <p>
           The <em>Enterprise Bankruptcy Law</em> module was authored by contributor <strong>Zhen Fan (Zhen1999)</strong> and refined through multi-round independent adversarial review prior to merge (see the <a href="../docs/audit-log.html">Multi-Round Audit &amp; Convergence Log</a>). The completed Phase-1 pilot (6 texts, 284 articles, 11 findings, 91 theorems) remains archived intact in the <a href="phase-1.html">Phase-1 Research Report</a>; ongoing Stage II coverage of the full <em>Civil Code</em>, <em>Company Law</em>, and <em>Criminal Law</em> General Provisions is tracked in the <a href="../docs/roadmap.html">Evolution Roadmap</a>.
@@ -1021,28 +1026,83 @@ def render_phase2_research_en() -> str:
     """
 
     lead_html = (
-        '<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Its first completed pillar is the <em>Enterprise Bankruptcy Law of the People\'s Republic of China</em> currently in force (2006 text: 136 articles, 231 paragraphs, 105 items, 49 in-corpus cross-references), featuring 38 new Lean 4.36.0 public theorems (36 semantic + 2 skeleton) and 4 formally proved findings; work on the remaining Books of the <em>Civil Code</em>, the <em>Company Law</em>, and the General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
+        '<p class="article-lead">This Stage II (v0.2) report brings together bankruptcy distribution proofs and findings with the newly ingested 526-article Civil Code Contracts Book and verification of deposit rules in Articles 586–588. The deposit topic verifies the 20% cap, principal separation and remedy choice; it adds no legislative-defect finding and does not replace legal or factual determinations.</p>'
+        '<p class="article-lead">For a reader-oriented explanation of the deposit examples, see the <a href="../public/phase-2.html">Phase-2 public-report increment →</a>.</p>'
         '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
     )
 
     return render_shell(
         lang="en",
-        title="Phase-2 Research Report (v0.2 In Progress): Enterprise Bankruptcy Law Verification & Proposals",
-        description="Stage II (v0.2) research increment of LEAN-CHINA-LAW covering 136 articles of the PRC Enterprise Bankruptcy Law, distribution-priority conservation proofs, 4 Lean 4 proved findings, amendment drafts, and mapping index.",
+        title="Phase-2 Research Report: Bankruptcy Distribution and Contract Deposit Rules",
+        description="Stage II verification of bankruptcy distribution and findings, the 526-article Civil Code Contracts Book, and exact deposit caps, principal separation and remedy choice.",
         canonical_rel="en/research/phase-2.html",
         nav_active="research",
         lang_switch_href="../../research/phase-2.html",
-        h1="Phase-2 Research Report (v0.2 In Progress): Formal Verification and Proposals for the Enterprise Bankruptcy Law",
+        h1="Phase-2 Research Report: Bankruptcy Distribution and Contract Deposit Rules",
         lead_html=lead_html,
         meta_items=[
-            "Contributor: Zhen Fan (Zhen1999) / Maintainer Review: Yin-Kai Yu (余荫铠)",
+            "Contributors: Zhen Fan (Zhen1999) and the community / Maintainer Review: Yin-Kai Yu (余荫铠)",
             "Research Reports Series — Phase 2 (v0.2 In Progress)",
             "December 2026",
-            "v0.2 Increment: 1 Text / 136 Articles / 49 Refs / 38 Theorems (36 Semantic + 2 Skeleton; Cumulative: 7 Texts / 420 Articles / 129 Theorems, 0 sorry)",
+            "Corpus coverage, public theorems and scope are indexed below",
         ],
         toc=toc,
         body_html=body_html,
-        author_meta="Zhen Fan (Zhen1999), Yin-Kai Yu (余荫铠)",
+        author_meta="Zhen Fan (Zhen1999), Yin-Kai Yu (余荫铠), LEAN-CHINA-LAW contributors",
+        report_phase=2,
+    )
+
+
+def render_phase2_public(lang: str) -> str:
+    """Render the deposit topic from the same Markdown used in the research report."""
+    is_en = lang == "en"
+    src = ROOT / "docs" / ("en/findings-for-public.md" if is_en else "findings-for-public.md")
+    _, incremental_md = split_by_phase(src.read_text(encoding="utf-8"))
+    heading = (
+        "## V. Stage II (v0.2): Exact Verification of Civil Code Earnest-Money Rules"
+        if is_en else "## 五、第二阶段（v0.2）新增专题：《民法典》合同编定金规则的精确核验"
+    )
+    _, separator, topic = incremental_md.partition(heading)
+    if not separator:
+        raise ValueError(f"Missing deposit public-report topic in {src}")
+    topic = strip_trailing_next_step(topic).strip()
+    topic = re.sub(r"\n---\s*$", "", topic)
+    # The research source links to this public page; avoid linking the page to itself.
+    if is_en:
+        topic = topic.replace(
+            " A reader-oriented example is available in the [Phase-2 public-report increment](../../site/en/public/phase-2.html).", ""
+        )
+    else:
+        topic = topic.replace("面向普通读者的算例见[第二期公众报告增量](../site/public/phase-2.html)。", "")
+    _, body_html, toc = markdown_to_html(
+        topic, src, lang, heading_shift=-1, in_research_page=True, id_prefix="deposit"
+    )
+    title = (
+        "Phase-2 Public Report Increment: Deposit Caps and Double Return"
+        if is_en else "第二期公众报告增量：定金上限与双倍返还怎么算"
+    )
+    lead = (
+        'When RMB 30,000 is delivered on a RMB 100,000 contract, how much has deposit effect? '
+        'Why does double return include principal? This increment explains the arithmetic, '
+        'with the full corpus and theorem index in the <a href="../research/phase-2.html">Phase-2 research report</a>.'
+        if is_en else '10万元合同实际交付3万元，多少具有定金效力？双倍返还中有多少是本金？'
+        '本增量用日常算例说明计算边界，完整语料统计和定理映射见<a href="../research/phase-2.html">第二期研究报告</a>。'
+    )
+    return render_shell(
+        lang=lang,
+        title=title,
+        description=("Exact Civil Code deposit calculations, principal separation and remedy choice."
+                     if is_en else "用算例说明民法典定金20%上限、双倍返还的本金拆分与违约金择一适用。"),
+        canonical_rel=("en/public/phase-2.html" if is_en else "public/phase-2.html"),
+        nav_active="public",
+        lang_switch_href=("../../public/phase-2.html" if is_en else "../en/public/phase-2.html"),
+        h1=title,
+        lead_html=f'<p class="article-lead">{lead}</p>',
+        meta_items=["v0.2 · Civil Code Arts. 586–588" if is_en else "v0.2 · 民法典第586—588条"],
+        toc=toc,
+        body_html=body_html,
+        author_meta="LEAN-CHINA-LAW contributors",
+        report_phase=2,
     )
 
 
@@ -1093,12 +1153,16 @@ def main() -> int:
         SITE_DIR / "docs",
         SITE_DIR / "research",
         SITE_DIR / "reports",
+        SITE_DIR / "public",
+        EN_SITE_DIR / "public",
         EN_SITE_DIR / "docs",
         EN_SITE_DIR / "research",
     ]:
         d.mkdir(parents=True, exist_ok=True)
 
     outputs: list[tuple[Path, str]] = [
+        (SITE_DIR / "public" / "phase-2.html", render_phase2_public("zh")),
+        (EN_SITE_DIR / "public" / "phase-2.html", render_phase2_public("en")),
         (SITE_DIR / "research" / "phase-1.html", render_phase1_research_zh()),
         (SITE_DIR / "research" / "phase-2.html", render_phase2_research_zh()),
         (EN_SITE_DIR / "research" / "phase-1.html", render_phase1_research_en()),

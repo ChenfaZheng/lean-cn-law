@@ -89,3 +89,24 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 | *Enterprise Bankruptcy Law* Arts. 31, 32 (and Policy Alternative) | Avoidance look-back periods anchored on the acceptance date | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
 
 Not modeled: the transitional rule in Article 132, the substantive conditions for court-imposed approval under Article 87, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
+
+
+## VI. Civil Code Contracts Skeleton and Deposit Semantics (Stage II v0.2)
+
+### 1. Corpus Skeleton
+
+[`corpus/civil_code_contracts.md`](../../corpus/civil_code_contracts.md) maps to `法律/民法典` in `lexifina/china-law` and to `CnLaw.Generated.CivilCodeContracts`. It contains Articles 463–988: 526 articles, 727 paragraphs and 101 items. `civil_code_contracts_numbering_ok` proves continuous article numbering. Ingested targets in the Contracts and Succession Books are routed by article number; targets in the uncollected General Provisions Book remain external rather than being presented as verified. Repository totals are 204 resolved in-corpus references and 6 external references, with no numbering or bracket errors.
+
+### 2. Semantics and Proofs (`CnLaw/Semantics/ContractDeposit.lean`)
+
+Inputs are in fen; return values named `FifthFen` are in fifths of a fen. This preserves the 20% cap exactly and does not prescribe settlement of sub-fen amounts.
+
+| Provision | Subject | Lean 4 Symbols | Core Theorems |
+|---|---|---|---|
+| *Civil Code* Art. 586(1)–(2) | Actual delivery and the 20% cap; excess lacks deposit effect | `effectiveDepositFifthFen`, `excessFifthFen` | `deposit_split_conserved`, `effective_deposit_bounds`, `effective_deposit_below_cap`, `effective_deposit_saturated`, `effective_deposit_monotone`, `effective_deposit_zero_delivery` |
+| *Civil Code* Art. 586(2) | Delivery above the agreement, one-fen boundaries around the cap, and exact sub-fen values | `effectiveDepositFifthFen`, `excessFifthFen` | `actual_delivery_changes_agreed_amount`, `deposit_cap_one_cent_boundaries`, `deposit_fractional_cent_preserved` |
+| *Civil Code* Art. 587 | Double return upon recipient default: effective-deposit principal plus an equal penalty | `receiverDefaultReturnFifthFen` | `receiver_return_principal_split`, `excess_not_doubled` |
+| *Civil Code* Art. 588(2) | Supplement only the loss beyond the deposit; net relief excludes principal | `depositNetReliefFifthFen` | `deposit_net_relief_eq_max`, `deposit_net_relief_when_loss_covered`, `deposit_net_relief_when_loss_exceeds` |
+| *Civil Code* Art. 588(1), with supportable liquidated damages externally determined under Art. 585 | Choose deposit relief or liquidated damages; separate principal when comparing remedies | `RemedyChoice`, `chosenNetReliefFifthFen` | `remedy_choice_no_stacking`, `liquidated_damages_choice`, `relief_comparison_excludes_principal` |
+
+**Scope:** These 17 theorems prove arithmetic and choice structure, assuming a valid principal contract, ordinary default earnest money, and legally established applicability of the whole-contract penalty. Special deposit types, ordinary partial performance, purpose-defeating breaches by both parties, force majeure, assessment of loss, adjustment of liquidated damages, and the restitution basis for excess payments are not modeled. [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) provide scope guidance only. This topic registers no new `SEMANTIC_FAULTS`.
