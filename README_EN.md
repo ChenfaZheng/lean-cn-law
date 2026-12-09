@@ -17,6 +17,8 @@ The post-pilot corpus also includes [six judicial interpretations on labor and p
 
 ---
 
+See [the civil judicial interpretation corpus and verification scope](docs/en/civil-judicial-interpretations.md).
+
 ## What Is Lean & Legal Formalization—and Why Now?
 
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.

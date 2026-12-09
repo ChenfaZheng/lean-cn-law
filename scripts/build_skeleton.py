@@ -18,6 +18,7 @@ from typing import Any, Dict, List
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ExtractedRef,
@@ -44,6 +45,7 @@ MODULE_NAMES: Dict[str, str] = {
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
 }
 
+MODULE_NAMES.update(civil_modules())
 
 # Curated semantic & legislative faults proved in CnLaw/Semantics/*.lean.
 # Every lean_decl and lean_file here MUST correspond to a compiled Lean declaration.
@@ -521,6 +523,7 @@ def main() -> int:
         "normativeDocument": "norm",
     }
 
+    civil_counts = civil_article_counts()
     for c in corpora:
         if c.get("format", "single_md") == "per_article_dir":
             arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
@@ -528,6 +531,8 @@ def main() -> int:
             arts = parse_unnumbered_reply(c["id"], ROOT / c["local_file"], c["local_file"])
         else:
             arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
+            raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         parsed_articles[c["id"]] = arts
         statutes[c["id"]] = {a.article_no: a for a in arts}
 

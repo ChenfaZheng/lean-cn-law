@@ -102,14 +102,36 @@ theorem exhaustedPoolLeavesMortgageUnpaid (pool construction mortgage : Nat)
     constructionMortgagePayments pool construction mortgage = (pool, 0) := by
   simp [constructionMortgagePayments, Nat.min_eq_left h]
 
+/-- Security Interpretation art. 57(1)–(2): a bounded registration gate for a
+    qualifying purchase-price or lease creditor on the same movable. The
+    underlying transaction, registration and qualifying competing interest
+    are independently established. Day count is supplied under the applicable
+    legal calendar/counting rules, not by subtracting YYYYMMDD keys. -/
+def pricePriorityRegistrationGate (qualifyingCreditor securityAgreed competingInterest : Bool)
+    (daysAfterDelivery : Option Nat) : Bool :=
+  qualifyingCreditor && securityAgreed && competingInterest &&
+    (daysAfterDelivery.map (fun days => decide (days ≤ 10))).getD false
+
+theorem purchaseMoneyRegistrationBoundaries :
+    pricePriorityRegistrationGate true true true (some 10) = true ∧
+    pricePriorityRegistrationGate true true true (some 11) = false ∧
+    pricePriorityRegistrationGate true true true none = false ∧
+    pricePriorityRegistrationGate true true false (some 3) = false := by decide
+
 /-- Security Interpretation art. 57(3): for two already-qualified price
     priorities on the same movable, with verified registration order keys.
     Identical order keys are not used to invent a tiebreaker. -/
-def pricePriorityOrder (registration1 registration2 : Nat) : Option Bool :=
-  if registration1 = registration2 then none else some (decide (registration1 < registration2))
+inductive PriorityFirst where
+  | claimant1 | claimant2
+  deriving DecidableEq, Repr
+
+def pricePriorityOrder (registration1 registration2 : Nat) : Option PriorityFirst :=
+  if registration1 < registration2 then some .claimant1
+  else if registration2 < registration1 then some .claimant2
+  else none
 
 theorem earlierPriceRegistrationFirst :
-    pricePriorityOrder 10 11 = some true ∧ pricePriorityOrder 11 10 = some false ∧
+    pricePriorityOrder 10 11 = some .claimant1 ∧ pricePriorityOrder 11 10 = some .claimant2 ∧
     pricePriorityOrder 10 10 = none := by decide
 
 /-- Road Traffic II art. 1(1): model the ceiling on total actual receipts,

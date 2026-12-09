@@ -44,3 +44,33 @@ def civil_article_counts() -> dict[str, int]:
 
 def civil_self_scopes() -> dict[str, str | list[str]]:
     return {item["id"]: item["self_scope"] for item in _entries()}
+
+
+def verify_civil_corpus(root: Path, manifest_entries: list[dict]) -> None:
+    """Fail closed on lost records, title/version drift or changed official paragraphs."""
+    import hashlib
+
+    entries = _entries()
+    specs = {entry["id"]: entry for entry in entries}
+    if len(entries) != 26 or len(specs) != len(entries):
+        raise ValueError("Issue #3 requires exactly 26 distinct new interpretations")
+    counts = civil_article_counts()
+    by_id = {entry["id"]: entry for entry in manifest_entries}
+    if len(by_id) != len(manifest_entries):
+        raise ValueError("Duplicate corpus IDs in manifest")
+    if "civil_code_succession_interp1" not in by_id or "civil_code_succession_interp2" in by_id:
+        raise ValueError("Existing Succession I must remain; draft Succession II is not registered")
+    for corpus_id, spec in specs.items():
+        meta = by_id[corpus_id]
+        for key in ("title_zh", "enacted_date", "amended_date", "effective_date", "document_number"):
+            if meta[key] != spec[key]:
+                raise ValueError(f"{corpus_id}: manifest does not match pinned {key}")
+        if meta["norm_level"] != "judicialInterpretation" or meta["source_url"] != spec["official_source"]["url"]:
+            raise ValueError(f"{corpus_id}: unexpected normative level or source")
+        if meta["local_file"] != f"corpus/{corpus_id}.md":
+            raise ValueError(f"{corpus_id}: unexpected corpus path")
+        raw = (root / meta["local_file"]).read_text(encoding="utf-8")
+        _info, sep, body = raw.partition("<!-- INFO END -->\n\n")
+        if not sep or hashlib.sha256(body.encode("utf-8")).hexdigest() != spec["official_source"]["expected_text_sha256"]:
+            raise ValueError(f"{corpus_id}: pinned official text does not match")
+    print(f"Verified {len(specs)} civil interpretation editions and pinned source bodies ({sum(counts.values())} articles).")
