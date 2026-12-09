@@ -574,6 +574,7 @@ def render_shell(
             '          <a class="contributor-chip" href="https://github.com/Zhen1999" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=64" alt="Zhen1999" width="24" height="24" loading="lazy"><span>Zhen Fan (Zhen1999)</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/crazywoola" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=64" alt="crazywoola" width="24" height="24" loading="lazy"><span>Crazywoola</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/messyqokee" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=64" alt="messyqokee" width="24" height="24" loading="lazy"><span>aLdi (messyqokee)</span></a>\n'
+            '          <a class="contributor-chip" href="https://github.com/weartem13" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=64" alt="weartem13" width="24" height="24" loading="lazy"><span>Xinyuan (weartem13)</span></a>\n'
             '          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
             "        </div>\n"
             "        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>"
@@ -601,6 +602,7 @@ def render_shell(
             '          <a class="contributor-chip" href="https://github.com/Zhen1999" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=64" alt="Zhen1999" width="24" height="24" loading="lazy"><span>Zhen Fan (Zhen1999)</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/crazywoola" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=64" alt="crazywoola" width="24" height="24" loading="lazy"><span>Crazywoola</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/messyqokee" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=64" alt="messyqokee" width="24" height="24" loading="lazy"><span>aLdi (messyqokee)</span></a>\n'
+            '          <a class="contributor-chip" href="https://github.com/weartem13" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=64" alt="weartem13" width="24" height="24" loading="lazy"><span>Xinyuan (weartem13)</span></a>\n'
             '          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
             "        </div>\n"
             "        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>"
@@ -985,16 +987,16 @@ def render_phase2_research_zh() -> str:
       <section id="audit">
         <h2>五、纯内核公理审计与多视角独立复核</h2>
         <p>
-          第二阶段（v0.2）现已合入三大增量模块：其一为《企业破产法》专题（<strong>38 条公开定理</strong>：36 条语义定理 + 2 条骨架定理）；其二为 6 份劳动与人事争议司法解释增补（<strong>34 条公开定理</strong>：<code>CnLaw/Semantics/LaborDispute.lean</code> 中的 <strong>18 条语义定理</strong> + <strong>16 条骨架及历史引用定理</strong>）；其三为 26 件民法典配套及相关民事司法解释增补（<strong>77 条公开定理</strong>：<code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> 中的 <strong>25 条语义定理</strong> + <strong>52 条骨架编号定理</strong>）。连同第一期 91 条基线，全库现累计 <strong>240 条公开定理</strong>（39 部官方规范文本、1,269 条编号条文与 1 份无条号批复正文、274 处现行有效体内互引、1 处已废止条款历史定位及 329 处《民法典》继承编之外跨编外部引用），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过 53 个 <code>.lean</code> 源码文件全量编译，保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 39 份官方语料均执行 SHA-256 指纹核对，金额计算均采用整数“分”表达。
+          第二阶段（v0.2）现已合入三大增量模块：其一为《企业破产法》专题（<strong>43 条公开定理</strong>：41 条语义定理 + 2 条骨架定理）；其二为 6 份劳动与人事争议司法解释增补（<strong>34 条公开定理</strong>：<code>CnLaw/Semantics/LaborDispute.lean</code> 中的 <strong>18 条语义定理</strong> + <strong>16 条骨架及历史引用定理</strong>）；其三为 26 件民法典配套及相关民事司法解释增补（<strong>77 条公开定理</strong>：<code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> 中的 <strong>25 条语义定理</strong> + <strong>52 条骨架编号定理</strong>）。连同第一期 91 条基线，全库现累计 <strong>245 条公开定理</strong>（39 部官方规范文本、1,269 条编号条文与 1 份无条号批复正文、274 处现行有效体内互引、1 处已废止条款历史定位及 329 处《民法典》继承编之外跨编外部引用），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过 53 个 <code>.lean</code> 源码文件全量编译，保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 39 份官方语料均执行 SHA-256 指纹核对，金额计算均采用整数“分”表达。
         </p>
         <p>
-          上述增量模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong>、<strong>Albert</strong> 等提交，并由多位独立只读子智能体从法定原文忠实度、形式化与工程严谨性、立法技术与双语站点三路完成多轮对抗性交叉审查后合入（详见<a href="../docs/labor-judicial-interpretations.html">《劳动与人事争议：司法解释增补》</a>、<a href="../docs/civil-judicial-interpretations.html">《民法典配套及相关司法解释》</a>及<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；后续覆盖《民法典》语义全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
+          上述增量模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong>、<strong>Xinyuan (weartem13)</strong>、<strong>Albert</strong> 等提交，并由多位独立只读子智能体从法定原文忠实度、形式化与工程严谨性、立法技术与双语站点三路完成多轮对抗性交叉审查后合入（详见<a href="../docs/labor-judicial-interpretations.html">《劳动与人事争议：司法解释增补》</a>、<a href="../docs/civil-judicial-interpretations.html">《民法典配套及相关司法解释》</a>及<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；后续覆盖《民法典》语义全编、《公司法》与《刑法》总则的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
         </p>
       </section>
     """
 
     lead_html = (
-        '<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已先后完成《中华人民共和国企业破产法》（136 条、49 处体内互引、38 条定理与 4 项重点发现）、6 份劳动及人事争议司法解释（96 条编号条文 + 1 份无条号批复、32 处新增体内互引 + 1 处历史废止定位、34 条定理）与 26 件民法典配套及相关民事司法解释（753 条编号条文、103 处新增体内互引、77 条定理）；《民法典》分编深层语义、《公司法》与《刑法》总则正在持续推进中。</p>'
+        '<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已先后完成《中华人民共和国企业破产法》（136 条、49 处体内互引、43 条定理与 4 项重点发现）、6 份劳动及人事争议司法解释（96 条编号条文 + 1 份无条号批复、32 处新增体内互引 + 1 处历史废止定位、34 条定理）与 26 件民法典配套及相关民事司法解释（753 条编号条文、103 处新增体内互引、77 条定理）；《民法典》分编深层语义、《公司法》与《刑法》总则正在持续推进中。</p>'
         '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
     )
 
@@ -1008,14 +1010,14 @@ def render_phase2_research_zh() -> str:
         h1="第二期研究报告（v0.2 进行中）：企业破产法、劳动与民事司法解释形式化验证",
         lead_html=lead_html,
         meta_items=[
-            "贡献者：Zhen Fan (Zhen1999)、Albert、余荫铠（Yin-Kai Yu）",
+            "贡献者：Zhen Fan (Zhen1999)、Xinyuan (weartem13)、Albert、余荫铠（Yin-Kai Yu）",
             "研究报告系列 第二期（v0.2 进行中）",
             "2026年12月",
-            "v0.2 累计增量：33 部文本 / 985 条+1批复 / 184+1 互引 / 149 条定理（全库累计 39 部 / 1,269 条+1批复 / 240 条定理，零 sorry）",
+            "v0.2 累计增量：33 部文本 / 985 条+1批复 / 184+1 互引 / 154 条定理（全库累计 39 部 / 1,269 条+1批复 / 245 条定理，零 sorry）",
         ],
         toc=toc,
         body_html=body_html,
-        author_meta="Zhen Fan (Zhen1999), Albert, 余荫铠 (Yin-Kai Yu)",
+        author_meta="Zhen Fan (Zhen1999), Xinyuan (weartem13), Albert, 余荫铠 (Yin-Kai Yu)",
     )
 
 
@@ -1073,16 +1075,16 @@ def render_phase2_research_en() -> str:
       <section id="audit">
         <h2>V. Pure Kernel Axiom Audit &amp; Multi-Perspective Reviews</h2>
         <p>
-          Stage II (v0.2) now comprises three merged increments: the <em>Enterprise Bankruptcy Law</em> module (<strong>38 new public theorems</strong>: 36 semantic + 2 skeleton), six labor and public-institution judicial interpretations (<strong>34 new public theorems</strong>: <strong>18 semantic theorems</strong> in <code>CnLaw/Semantics/LaborDispute.lean</code> and <strong>16 skeleton/historical-location theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>), and 26 <em>Civil Code</em> and related civil judicial interpretations (<strong>77 new public theorems</strong>: <strong>25 semantic theorems</strong> in <code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> and <strong>52 skeleton theorems</strong>). Combined with the 91 Phase-1 baseline theorems, the repository now totals <strong>240 public theorems</strong> across 53 Lean 4 files covering 39 official instruments (1,269 numbered articles plus 1 unnumbered reply, 274 live in-corpus cross-references, 1 historical repealed-paragraph reference, and 329 external cross-Book <em>Civil Code</em> references), compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies remain strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>, and every corpus file passes SHA-256 verification prior to each build.
+          Stage II (v0.2) now comprises three merged increments: the <em>Enterprise Bankruptcy Law</em> module (<strong>43 new public theorems</strong>: 41 semantic + 2 skeleton), six labor and public-institution judicial interpretations (<strong>34 new public theorems</strong>: <strong>18 semantic theorems</strong> in <code>CnLaw/Semantics/LaborDispute.lean</code> and <strong>16 skeleton/historical-location theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>), and 26 <em>Civil Code</em> and related civil judicial interpretations (<strong>77 new public theorems</strong>: <strong>25 semantic theorems</strong> in <code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> and <strong>52 skeleton theorems</strong>). Combined with the 91 Phase-1 baseline theorems, the repository now totals <strong>245 public theorems</strong> across 53 Lean 4 files covering 39 official instruments (1,269 numbered articles plus 1 unnumbered reply, 274 live in-corpus cross-references, 1 historical repealed-paragraph reference, and 329 external cross-Book <em>Civil Code</em> references), compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies remain strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>, and every corpus file passes SHA-256 verification prior to each build.
         </p>
         <p>
-          These Stage II increments were contributed by community authors including <strong>Zhen Fan (Zhen1999)</strong> and <strong>Albert</strong>, and refined through multi-round independent adversarial audits across statutory fidelity, formal rigor, and bilingual clarity prior to merge (see <a href="../docs/labor-judicial-interpretations.html">Labor &amp; Public-Institution Judicial Interpretations</a>, <a href="../docs/civil-judicial-interpretations.html">Civil Code &amp; Related Judicial Interpretations</a>, and the <a href="../docs/audit-log.html">Multi-Round Audit &amp; Convergence Log</a>). The Phase-1 pilot (6 texts, 284 articles, 11 findings, 91 theorems) remains archived intact in the <a href="phase-1.html">Phase-1 Research Report</a>; upcoming deeper semantic coverage of the <em>Civil Code</em>, <em>Company Law</em>, and <em>Criminal Law</em> General Provisions is tracked in the <a href="../docs/roadmap.html">Evolution Roadmap</a>.
+          These Stage II increments were contributed by community authors including <strong>Zhen Fan (Zhen1999)</strong>, <strong>Xinyuan (weartem13)</strong>, and <strong>Albert</strong>, and refined through multi-round independent adversarial audits across statutory fidelity, formal rigor, and bilingual clarity prior to merge (see <a href="../docs/labor-judicial-interpretations.html">Labor &amp; Public-Institution Judicial Interpretations</a>, <a href="../docs/civil-judicial-interpretations.html">Civil Code &amp; Related Judicial Interpretations</a>, and the <a href="../docs/audit-log.html">Multi-Round Audit &amp; Convergence Log</a>). The Phase-1 pilot (6 texts, 284 articles, 11 findings, 91 theorems) remains archived intact in the <a href="phase-1.html">Phase-1 Research Report</a>; upcoming deeper semantic coverage of the <em>Civil Code</em>, <em>Company Law</em>, and <em>Criminal Law</em> General Provisions is tracked in the <a href="../docs/roadmap.html">Evolution Roadmap</a>.
         </p>
       </section>
     """
 
     lead_html = (
-        '<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Completed increments now include the 2006 <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, 38 theorems, and 4 formally proved findings), six labor and public-institution judicial interpretations (96 numbered articles plus 1 unnumbered reply, 32 additional live in-corpus cross-references plus 1 historical repealed-paragraph location, and 34 theorems), and 26 <em>Civil Code</em> and related civil judicial interpretations (753 numbered articles, 103 live in-corpus cross-references, and 77 theorems); deeper semantic work on the remaining Books of the <em>Civil Code</em>, the <em>Company Law</em>, and the General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
+        '<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Completed increments now include the 2006 <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, 43 theorems, and 4 formally proved findings), six labor and public-institution judicial interpretations (96 numbered articles plus 1 unnumbered reply, 32 additional live in-corpus cross-references plus 1 historical repealed-paragraph location, and 34 theorems), and 26 <em>Civil Code</em> and related civil judicial interpretations (753 numbered articles, 103 live in-corpus cross-references, and 77 theorems); deeper semantic work on the remaining Books of the <em>Civil Code</em>, the <em>Company Law</em>, and the General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
         '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
     )
 
@@ -1096,14 +1098,14 @@ def render_phase2_research_en() -> str:
         h1="Phase-2 Research Report (v0.2 In Progress): Enterprise Bankruptcy Law, Labor & Civil Judicial Interpretations",
         lead_html=lead_html,
         meta_items=[
-            "Contributors: Zhen Fan (Zhen1999), Albert, Yin-Kai Yu (余荫铠)",
+            "Contributors: Zhen Fan (Zhen1999), Xinyuan (weartem13), Albert, Yin-Kai Yu (余荫铠)",
             "Research Reports Series — Phase 2 (v0.2 In Progress)",
             "December 2026",
-            "v0.2 Increment: 33 Texts / 985 Arts + 1 Reply / 184+1 Refs / 149 Theorems (Cumulative: 39 Texts / 1,269 Arts + 1 Reply / 240 Theorems, 0 sorry)",
+            "v0.2 Increment: 33 Texts / 985 Arts + 1 Reply / 184+1 Refs / 154 Theorems (Cumulative: 39 Texts / 1,269 Arts + 1 Reply / 245 Theorems, 0 sorry)",
         ],
         toc=toc,
         body_html=body_html,
-        author_meta="Zhen Fan (Zhen1999), Albert, Yin-Kai Yu (余荫铠)",
+        author_meta="Zhen Fan (Zhen1999), Xinyuan (weartem13), Albert, Yin-Kai Yu (余荫铠)",
     )
 
 

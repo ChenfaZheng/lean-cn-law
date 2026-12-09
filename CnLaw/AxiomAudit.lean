@@ -204,6 +204,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art64_patched_agrees_when_no_secured
 #print axioms CnLaw.Semantics.Bankruptcy.art84_fails_when_attendance_below_two_thirds
 #print axioms CnLaw.Semantics.Bankruptcy.art84_unanimous_attendees_still_fail
+#print axioms CnLaw.Semantics.Bankruptcy.art87_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_dissenting_group_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
+#print axioms CnLaw.Semantics.Bankruptcy.art87_zero_liquidation_floor
+#print axioms CnLaw.Semantics.Bankruptcy.art87_assenting_group
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_concrete_supervisor
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_le_actual

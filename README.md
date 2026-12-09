@@ -96,33 +96,35 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 <table>
   <tr>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
         <sub><b>余荫铠 (YinkaiYu)</b></sub>
-      </a><br />
-      <sub>v0.1 三部民生法建模与维护</sub>
+      </a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
         <sub><b>Zhen Fan (Zhen1999)</b></sub>
-      </a><br />
-      <sub>v0.2《企业破产法》建模（PR #4）</sub>
+      </a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
         <sub><b>Crazywoola</b></sub>
-      </a><br />
-      <sub>劳动法与民法典司法解释清单（Issue #2、#3）</sub>
+      </a>
     </td>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/messyqokee">
         <img src="https://avatars.githubusercontent.com/u/59786486?v=4&s=96" width="64" height="64" alt="messyqokee" /><br />
         <sub><b>aLdi (messyqokee)</b></sub>
-      </a><br />
-      <sub>《民法典》合同编与定金规则（PR #7）</sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/weartem13">
+        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&s=96" width="64" height="64" alt="weartem13" /><br />
+        <sub><b>Xinyuan (weartem13)</b></sub>
+      </a>
     </td>
   </tr>
 </table>
