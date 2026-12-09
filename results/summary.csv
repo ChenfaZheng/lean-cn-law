@@ -1,9 +1,11 @@
 family,kind,basis,count
-logic,ambiguity-or-gap,proved,4
-logic,asymmetric-default,proved,2
+logic,ambiguity-or-gap,proved,7
+logic,asymmetric-default,proved,3
+logic,boundary-gap,proved,1
 logic,cross-statute-mismatch,proved,1
 logic,judicial-split,proved,1
 logic,non-monotone-cliff,proved,2
 logic,option-trap,proved,1
 logic,partial-order-deadlock,proved,2
+logic,penalty-inversion,proved,1
 logic,step-jump,proved,2

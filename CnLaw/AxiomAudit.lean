@@ -17,6 +17,8 @@ import CnLaw
 #print axioms CnLaw.Ref.ok_sound
 #print axioms CnLaw.allRefsOk_sound
 #print axioms CnLaw.allRefsOk_append
+#print axioms CnLaw.articlesContiguousFrom_append
+#print axioms CnLaw.articlesStrictlyIncreasing_of_numbering_ok
 
 -- Generated skeleton & citation proofs
 #print axioms CnLaw.Generated.labor_contract_law_numbering_ok
@@ -33,6 +35,8 @@ import CnLaw
 #print axioms CnLaw.Generated.civil_code_succession_interp1_increasing_ok
 #print axioms CnLaw.Generated.enterprise_bankruptcy_law_numbering_ok
 #print axioms CnLaw.Generated.enterprise_bankruptcy_law_increasing_ok
+#print axioms CnLaw.Generated.company_law_numbering_ok
+#print axioms CnLaw.Generated.company_law_increasing_ok
 #print axioms CnLaw.Generated.labor_dispute_interp1_numbering_ok
 #print axioms CnLaw.Generated.labor_dispute_interp1_increasing_ok
 #print axioms CnLaw.Generated.labor_dispute_interp2_numbering_ok
@@ -267,3 +271,51 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryYears_antitone_and_piecewise
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.deathCompensationBaseline_bounds
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryAgeCutoffs
+
+-- Company Law (2023 Revision) semantics & legislative patch proofs
+#print axioms CnLaw.Semantics.CompanyLaw.art214_conversion_equity_conserved
+#print axioms CnLaw.Semantics.CompanyLaw.art214_max_conversion_bound
+#print axioms CnLaw.Semantics.CompanyLaw.art214_splitting_cannot_exceed_single_round
+#print axioms CnLaw.Semantics.CompanyLaw.art214_arbitrary_rounds_cannot_exceed_single_round
+#print axioms CnLaw.Semantics.CompanyLaw.art214_arbitrary_rounds_equity_conserved
+#print axioms CnLaw.Semantics.CompanyLaw.art142_no_par_conserved
+#print axioms CnLaw.Semantics.CompanyLaw.art236_liquidation_conserved
+#print axioms CnLaw.Semantics.CompanyLaw.art236_shareholders_paid_implies_all_creditors_full
+#print axioms CnLaw.Semantics.CompanyLaw.art236_solvent_liquidation_full_payment
+#print axioms CnLaw.Semantics.CompanyLaw.art237_insolvent_leaves_zero_for_shareholders
+#print axioms CnLaw.Semantics.CompanyLaw.art265_exact_half_excluded
+#print axioms CnLaw.Semantics.CompanyLaw.art265_non_monotone_at_half
+#print axioms CnLaw.Semantics.CompanyLaw.art265_2018_had_no_half_gap
+#print axioms CnLaw.Semantics.CompanyLaw.art265_patched_monotone
+#print axioms CnLaw.Semantics.CompanyLaw.art265_patched_exact_half_semantics
+#print axioms CnLaw.Semantics.CompanyLaw.art265_patched_agrees_away_from_half
+#print axioms CnLaw.Semantics.CompanyLaw.art252_discrete_bounds_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art252_disjoint_penalty_inversion
+#print axioms CnLaw.Semantics.CompanyLaw.art252_ceiling_inversion
+#print axioms CnLaw.Semantics.CompanyLaw.art252_concrete_inversion
+#print axioms CnLaw.Semantics.CompanyLaw.art252_patched_no_inversion
+#print axioms CnLaw.Semantics.CompanyLaw.art252_patched_nonempty
+#print axioms CnLaw.Semantics.CompanyLaw.art252_patched_iff_original_above_4m
+#print axioms CnLaw.Semantics.CompanyLaw.art159_egm_15day_overlaps_freeze_window
+#print axioms CnLaw.Semantics.CompanyLaw.art159_egm_20day_notice_avoids_overlap
+#print axioms CnLaw.Semantics.CompanyLaw.art159_concrete_scheduling_contrast
+#print axioms CnLaw.Semantics.CompanyLaw.art159_patched_no_overlap_before_notice
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_reduction_deadlock_if_unadjusted
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_concrete_deadlock
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_patched_unanimous_passes
+#print axioms CnLaw.Semantics.CompanyLaw.art52_backfill_empty_others_impossible
+#print axioms CnLaw.Semantics.CompanyLaw.art52_raw_ratio_shortfall
+#print axioms CnLaw.Semantics.CompanyLaw.art52_renormalized_rational_conserved
+#print axioms CnLaw.Semantics.CompanyLaw.art52_floor_sum_le_forfeited
+#print axioms CnLaw.Semantics.CompanyLaw.art52_exact_fen_conserved
+#print axioms CnLaw.Semantics.CompanyLaw.art52_exact_fen_pointwise_bracket
+#print axioms CnLaw.Semantics.CompanyLaw.art52_exact_fen_zero_weight_pays_zero
+#print axioms CnLaw.Semantics.CompanyLaw.art52_backfill_concrete
+#print axioms CnLaw.Semantics.CompanyLaw.art15_empty_eligible_impossible
+#print axioms CnLaw.Semantics.CompanyLaw.art15_security_interp_gap_for_one_person_jsc
+#print axioms CnLaw.Semantics.CompanyLaw.art15_patched_unblocks_empty_set
+#print axioms CnLaw.Semantics.CompanyLaw.art15_patched_agrees_when_eligible_pos
+#print axioms CnLaw.Semantics.CompanyLaw.art152_dynamic_two_tranches_dilutes_below_half
+#print axioms CnLaw.Semantics.CompanyLaw.art152_static_preserves_two_thirds_share_ratio
+#print axioms CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes
+#print axioms CnLaw.Semantics.CompanyLaw.art103_founding_meeting_exceeds_quarter
