@@ -18,12 +18,9 @@ We first ran a corpus-wide structural check akin to static compiler analysis acr
 | *Regulation on the Implementation of the Individual Income Tax Law of the People's Republic of China* (2018) | Administrative Regulation | 36 | 52 | 26 | 9 (25.0%) | 0 |
 | *Civil Code of the People's Republic of China*, Book VI: Succession (2020) | National Law | 45 | 71 | 21 | 16 (35.6%) | 0 |
 | *Interpretation (I) of the Supreme People's Court on the Application of Book VI (Succession) of the Civil Code* (2020) | Judicial Interpretation | 45 | 52 | 0 | 17 (37.8%) | 0 |
-| **Phase-1 Total** | — | **284** | **410** | **199** | **85 (29.9%)** | **0** |
-| *Enterprise Bankruptcy Law of the People's Republic of China* (2006) [v0.2 increment] | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
-| **Current Total (7 texts)** | — | **420** | **641** | **304** | **136 (32.4%)** | **0** |
+| **Total** | — | **284** | **410** | **199** | **85 (29.9%)** | **0** |
 
 - **Cross-Reference Integrity**: Across the pilot corpus, we extracted **90** unique, deduplicated internal and cross-statute cross-references (plus 1 external cross-Book reference to Article 48 of Book I [General Provisions] of the *Civil Code*). **All 90 in-corpus references are proved by the Lean 4 kernel theorem `all_resolved_refs_sound` to exist and remain currently effective**, with zero broken references, duplicate numbers, or skipped article numbers.
-- **v0.2 Increment (*Enterprise Bankruptcy Law*)**: The newly ingested 136 articles of the *Enterprise Bankruptcy Law* contribute a further **49** in-corpus cross-references, all likewise proved to exist by `all_resolved_refs_sound` (**139** across the current corpus), with no numbering or bracket anomalies. 51 of its articles (37.5%) contain open-textured terms such as "may," "promptly," or "fair," which remain reserved for the discretion of the people's court and the administrator.
 - **Honest Marking of "Open Texture"**: Approximately **29.9%** (85 / 284 articles) contain open-textured terms such as "reasonable period," "serious circumstances," "may," or "material misunderstanding" that require case-by-case discretion by human judges. Rather than forcing artificial binarization, the system attaches an `OpenTextureTag` to preserve human adjudicative judgment.
 
 ---
@@ -126,7 +123,24 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ---
 
-## III. Stage II (v0.2) Increment: The *Enterprise Bankruptcy Law* (4 New Findings)
+<!-- phase:v0.2 -->
+
+## III. Stage II (v0.2) Incremental Corpus Structural Audit
+
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) begins with the structural static audit of the *Enterprise Bankruptcy Law of the People's Republic of China* currently in force (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+
+| Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
+|---|---|---:|---:|---:|---:|---:|
+| *Enterprise Bankruptcy Law of the People's Republic of China* (2006) | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
+| **v0.2 Increment Subtotal (1 text)** | — | **136** | **231** | **105** | **51 (37.5%)** | **0** |
+| **Repository Cumulative Total (7 texts)** | — | **420** | **641** | **304** | **136 (32.4%)** | **0** |
+
+- **Cross-Reference Integrity**: The newly ingested *Enterprise Bankruptcy Law* yields **49** unique, deduplicated in-corpus cross-references, all proved to exist and remain valid by `all_resolved_refs_sound` (bringing the repository cumulative total to **139** in-corpus references plus 1 external cross-Book *Civil Code* reference), with zero article numbering or bracket anomalies.
+- **Honest Marking of "Open Texture"**: **51 articles** (37.5%) contain open-textured terms such as "may," "promptly," or "fair," which remain tagged and reserved for case-by-case discretion by the people's court and the bankruptcy administrator.
+
+---
+
+## IV. Stage II (v0.2) New Topic: The *Enterprise Bankruptcy Law* (4 New Findings)
 
 > **Version Note**: This topic covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline.
 
@@ -134,7 +148,7 @@ Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries t
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
 
-> ✅ **First, what works (Article 113 distribution priority)**: We encoded the ranking "bankruptcy expenses → common-benefit debts → employee claims → social insurance and taxes → ordinary bankruptcy claims" as a computable function and proved, for **any** estate value and **any** claim structure: total distributions always equal the lesser of the estate and total claims, with nothing over-distributed or withheld ([`liquidate_conserved`](../../CnLaw/Semantics/Bankruptcy.lean)); no rank is ever overpaid ([`liquidate_no_overpayment`](../../CnLaw/Semantics/Bankruptcy.lean)); and once ordinary claims receive a single fen, every senior rank has been paid in full, so no priority inversion can occur ([`liquidate_ordinary_paid_implies_senior_full`](../../CnLaw/Semantics/Bankruptcy.lean)). For Article 113(2) ("Where the bankruptcy estate is insufficient to satisfy the claims of the same rank, it shall be distributed pro rata."), we proved that per-creditor amounts rounded down to the fen never sum to more than the distributable pool ([`proRata_total_le_pool`](../../CnLaw/Semantics/Bankruptcy.lean)). For Articles 109 and 110, we proved that a secured claim splits exactly into the priority recovery plus the deficiency that becomes an ordinary claim ([`secured_claim_split_conserved`](../../CnLaw/Semantics/Bankruptcy.lean)).
+> ✅ **First, what works (Article 113 distribution priority, excluding the transitional rule in Article 132)**: We encoded the ranking "bankruptcy expenses → common-benefit debts → employee claims → social insurance and taxes → ordinary bankruptcy claims" as a computable function and proved, for **any** estate value and **any** claim structure: total distributions always equal the lesser of the estate and total claims, with nothing over-distributed or withheld ([`liquidate_conserved`](../../CnLaw/Semantics/Bankruptcy.lean)); no rank is ever overpaid ([`liquidate_no_overpayment`](../../CnLaw/Semantics/Bankruptcy.lean)); and once ordinary claims receive a single fen, every senior rank has been paid in full, so no priority inversion can occur ([`liquidate_ordinary_paid_implies_senior_full`](../../CnLaw/Semantics/Bankruptcy.lean)). For Article 113(2) ("Where the bankruptcy estate is insufficient to satisfy the claims of the same rank, it shall be distributed pro rata."), we proved that per-creditor amounts rounded down to the fen never sum to more than the distributable pool ([`proRata_total_le_pool`](../../CnLaw/Semantics/Bankruptcy.lean)). For Articles 109 and 110, we proved that a secured claim splits exactly into the priority recovery plus the deficiency that becomes an ordinary claim ([`secured_claim_split_conserved`](../../CnLaw/Semantics/Bankruptcy.lean)).
 
 #### 12. [Interpretive Gap Awaiting Judicial Clarification] Article 64(1): Secured Creditors Vote, Yet the Amount Threshold Is Measured Only Against Unsecured Claims
 - **Statutory Text** (*Enterprise Bankruptcy Law*, Article 64, Paragraph 1):
@@ -166,7 +180,7 @@ Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries t
 - **Worked Example**: An employee supervisor earns 4,000 RMB per month; the enterprise's average monthly wage is 6,000 RMB; 6 months of wages are unpaid.
   - Actual arrears: 6 × 4,000 = **24,000 RMB**;
   - Wage claim on the literal reading: 6 × 6,000 = **36,000 RMB**; the extra 12,000 RMB would crowd out creditors of the same and lower ranks.
-- **Current Practice**: The paragraph is generally applied as a cap. Article 24 of the Supreme People's Court's *Provisions (II) on Several Issues Concerning the Application of the Enterprise Bankruptcy Law* takes the same approach when abnormal income is recovered from directors, supervisors, and senior managers: the portion within the average wage is paid as unpaid employee wages and the excess as an ordinary bankruptcy claim (that interpretation is not part of this repository's corpus; consult the official text). The statutory wording still warrants alignment.
+- **Current Practice**: In practice, this paragraph is generally applied as a cap. Similarly, when addressing claims arising from returning wage-type abnormal income received while employees' wages were generally in arrears (Article 24(1)(2)), Article 24, Paragraph 3 of the Supreme People's Court's *Provisions (II) on Several Issues Concerning the Application of the Enterprise Bankruptcy Law of the People's Republic of China* separates the portion calculated at the enterprise's average employee wage (paid as unpaid employee wages) from the excess above that average (which may be paid as an ordinary bankruptcy claim; that interpretation is not part of this repository's corpus—consult the official text). Still, the "calculated at" phrasing does not explicitly exclude below-average earners, so the statutory text of Article 113(3) warrants an express cap formulation and excess classification.
 - **Lean 4 Proofs**: [`art113_exec_wage_literal_exceeds_actual_debt`](../../CnLaw/Semantics/Bankruptcy.lean) (a universal theorem holding for **any** number of unpaid months and **any** monthly wage below the average) and [`art113_exec_wage_concrete_supervisor`](../../CnLaw/Semantics/Bankruptcy.lean).
 
 #### 15. [Institutional Step Design] Articles 31 and 32: Avoidance Look-Back Periods Run Backward from Acceptance, So Later Acceptance Means Fewer Avoidable Acts

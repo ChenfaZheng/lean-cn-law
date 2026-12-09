@@ -52,6 +52,7 @@
           <li><a href="#sec-1">第一轮独立对抗性审计（Round 1：2 路并行）</a></li>
           <li><a href="#sec-2">第二轮独立多视角审计（Round 2：3 路全新并行）</a></li>
           <li><a href="#sec-3">第三轮独立收敛复审与第四轮确认（Round 3 -&gt; Round 4）</a></li>
+          <li><a href="#sec-4">第二阶段（v0.2）PR #4 增补审查记录（《企业破产法》）</a></li>
       </ul>
     </aside>
 
@@ -71,6 +72,9 @@
 <hr>
 <h2 id="sec-3">第三轮独立收敛复审与第四轮确认（Round 3 -&gt; Round 4）</h2>
 <ol><li><strong>第三轮 3 路全新独立复审结果</strong>：<ul><li><strong>R3 形式化与工程复核员</strong>：检视全部 91 个公开定理、Python 解析/校验管线、跨文档链接与 CI，判定 <strong><code>CONVERGED</code></strong>（0 CRITICAL / 0 MAJOR / 0 实质性 MINOR）。</li><li><strong>R3 法律忠实度复核员</strong>与<strong>R3 立法与公众可读性复核员</strong>：均精准捕捉到 <code>CnLaw/Semantics/Succession.lean:791</code> 遗留的一句“公证优先”旧注释与第 1142 条废除公证遗嘱优先权及第 2 轮文档不符，并提出 5 项文字/公式边界微调（《劳动合同法》第 47 条第 2 款方案 B 适用门槛公式 <code>w &gt; (36/N)A</code>、<code>经济补偿</code> 术语及第 14 条第(三)项末尾“的”字并列、第 1129 条单向性说明、第 1121 条“各相互有继承关系的组”措辞、第 1148 条损害赔偿条款定位及“自实际知悉之日起计算”规范表述）。</li></ul></li><li><strong>第三轮闭环整改与第四轮定向收敛确认</strong>：<ul><li>上述 6 处问题均已逐一修改（Commit <code>9166af7</code>）并重新通过 <code>python -u scripts/verify.py</code>（91 个公开定理全量公理允许名单检验零错误）。</li><li>随后针对第三轮未立即收敛的两路视角启动第四轮全新只读独立复审：<strong>R4 法律忠实度确认员</strong>与 <strong>R4 立法与公众可读性确认员</strong>均正式出具 <strong><code>CONVERGED</code></strong> 结论（0 CRITICAL / 0 MAJOR / 0 实质 MINOR），连同第三轮已收敛的 <strong>R3 形式化与工程复核员</strong>，三方独立视角在 Commit <code>9166af7</code> 上达成一致收敛。</li></ul></li></ol>
+<hr>
+<h2 id="sec-4">第二阶段（v0.2）PR #4 增补审查记录（《企业破产法》）</h2>
+<ul><li><strong>背景与核验范围</strong>：社区贡献者 <code>Zhen Fan (Zhen1999)</code> 通过 PR #4 提交《中华人民共和国企业破产法》（现行 2006 年文本：136 条、231 款、105 项、49 处体内互引）、<code>CnLaw/Semantics/Bankruptcy.lean</code>（36 条语义定理 + 2 条骨架定理，全库累计 129 条公开定理）及 4 项登记发现（<code>results/</code> 由 11 项增至 15 项）。</li><li><strong>多视角独立审查与迭代整改</strong>：维护者合并前由三路独立子智能体（<strong>法定原文忠实度</strong>、<strong>形式化与工程严谨性</strong>、<strong>立法技术与双语站点</strong>）先后执行三轮对抗性审查与收敛复核，确认语料与上游 SHA-256 逐字节一致、全部破产法语义定理边界完备且零 <code>sorry</code>/自定义 <code>axiom</code>，并完成以下闭环修改：<ol><li><strong>双语站点数期分离</strong>：在 <code>docs/*.md</code> 与 <code>docs/en/*.md</code> 中以 <code>&lt;!-- phase:v0.2 --&gt;</code> 隔离增量内容，使 <code>site/research/phase-1.html</code> 保持第一期归档不变，同时生成 <code>site/research/phase-2.html</code> 与 <code>site/en/research/phase-2.html</code>、消除嵌套标题编号冲突、在 <code>&lt;meta name=&quot;author&quot;&gt;</code> 中补充贡献者署名并显式对齐定理增量计数（<code>91 + 38 = 129</code>）。</li><li><strong>法条、建模与立法技术细节校准</strong>：依官方文本精确限定《破产法司法解释（二）》第 24 条第 3 款中仅针对第 24 条第 1 款第（二）项工资性非正常收入的分拆适用并补齐“可以”措辞；在 <code>scripts/build_skeleton.py</code> 补全第 32 条但书原文；修正第 64 条中文断句；完善第 31–32 条以申请日为锚的政策备选草案与补丁模型 <code>withinAvoidanceWindowPatched</code>（新增 <code>avoidance_patched_covers_review_period</code> 定理，确保从“提出之日前一年/六个月”至“受理之日”连续覆盖、不留审查期间撤销权空白），并统一 <code>scripts/build_site.py</code> 的 LF 换行规范。</li></ol></li></ul>
     </article>
   </main>
 

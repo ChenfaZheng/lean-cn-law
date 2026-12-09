@@ -1,6 +1,6 @@
 # AGENTS.md — AI Agent 协作与仓库维护指南
 
-本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（当前已完成 **v0.1 第一期试点**：《劳动合同法》《个人所得税法》《民法典》继承编及配套行政法规、司法解释共 6 部文本、284 条）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
+本仓库 **`lean-cn-law`** 致力于长期构建**覆盖中国完整法律体系的形式化核验基础设施**，并以**现行法律的实用缺陷发现、修法建议验证与科学立法服务**为最高目标；Lean 4 形式化核验是支撑该目标的确定性逻辑引擎（已完成 **v0.1 第一期试点**：6 部文本、284 条；正在推进 **v0.2 第二阶段增量**，现已纳入《企业破产法》，全库累计 7 部文本、420 条）。任何 AI Agent 或自动化工作流在本仓库工作时，必须严格遵守以下规范。
 
 ---
 
@@ -79,4 +79,4 @@ python scripts/verify.py
 2. **生成骨架**：在 `scripts/build_skeleton.py` 的 `MODULE_NAMES` 添加映射并运行 `python scripts/build_skeleton.py`，自动完成条号连续性、括号配对、开放纹理统计及交叉引用证明。
 3. **语义精装（如适用）**：在 `CnLaw/Semantics/<LawName>.lean` 中编写可计算模型、性质定理、发现的漏洞定理以及**经证明消除漏洞的修法草案补丁定理**；用“分（1元=100分）”或自包含 `Frac` 保证 `omega` / `decide` 精确无舍入误差。
 4. **注册报表与入口**：将该模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若发现了可证明的漏洞，将其加入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 后重跑生成器。
-5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `site/public/`（并运行 `python scripts/build_site.py` 同步 `site/research/` 与 `site/docs/`；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，勿填入调试命令），最后运行 `python scripts/verify.py` 与 `python scripts/build_site.py --check`。
+5. **法学化文档与全量核验**：同步更新 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 与 `site/public/`（其中第二阶段 v0.2 增量内容统一置于 `docs/*.md` 与 `docs/en/*.md` 中 `<!-- phase:v0.2 -->` 标记之后，以便 `scripts/build_site.py` 将其渲染至 `site/research/phase-2.html` 并保持 `site/research/phase-1.html` 作为第一期归档快照；运行 `python scripts/build_site.py` 同步 `site/research/` 与 `site/docs/`；注意 `README.md`/`README_EN.md` 保持面向人类读者的无代码可读性，勿填入调试命令），最后运行 `python scripts/verify.py` 与 `python scripts/build_site.py --check`。

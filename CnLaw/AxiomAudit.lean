@@ -146,3 +146,4 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.avoidance_lost_by_acceptance_delay
 #print axioms CnLaw.Semantics.Bankruptcy.art31_window_concrete_acceptance_delay
 #print axioms CnLaw.Semantics.Bankruptcy.avoidance_patched_independent_of_acceptance
+#print axioms CnLaw.Semantics.Bankruptcy.avoidance_patched_covers_review_period

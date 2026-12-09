@@ -584,13 +584,24 @@ theorem art31_window_concrete_acceptance_delay :
     withinAvoidanceWindow 365 0 370 = false := by
   decide
 
-/-- 修法补丁模型：临界期自**提出破产申请之日**向前回溯，受理日不再参与判断。 -/
-def withinAvoidanceWindowPatched (windowDays actDay applyDay _acceptDay : Nat) : Bool :=
-  withinAvoidanceWindow windowDays actDay applyDay
+/-- 修法补丁模型：临界期自**提出破产申请之日**向前回溯，并连续延伸至**受理破产申请之日**（不留审查期空白）。 -/
+def withinAvoidanceWindowPatched (windowDays actDay applyDay acceptDay : Nat) : Bool :=
+  decide (actDay ≤ acceptDay) &&
+  (decide (applyDay ≤ actDay) || decide (applyDay - actDay ≤ windowDays))
 
-/-- 补丁证明：以申请日为锚后，可撤销性与受理裁定作出的迟早无关。 -/
-theorem avoidance_patched_independent_of_acceptance (w actDay applyDay accept₁ accept₂ : Nat) :
+/-- 补丁证明（一）：对提出破产申请前发生的行为，以申请日为起算锚点后，只要该申请最终获受理，可撤销性与受理裁定作出的迟早无关。 -/
+theorem avoidance_patched_independent_of_acceptance (w actDay applyDay accept₁ accept₂ : Nat)
+    (hact : actDay ≤ applyDay) (h1 : applyDay ≤ accept₁) (h2 : applyDay ≤ accept₂) :
     withinAvoidanceWindowPatched w actDay applyDay accept₁ =
-    withinAvoidanceWindowPatched w actDay applyDay accept₂ := rfl
+    withinAvoidanceWindowPatched w actDay applyDay accept₂ := by
+  have ha1 : actDay ≤ accept₁ := Nat.le_trans hact h1
+  have ha2 : actDay ≤ accept₂ := Nat.le_trans hact h2
+  simp [withinAvoidanceWindowPatched, ha1, ha2]
+
+/-- 补丁证明（二）：在提出破产申请后至人民法院受理破产申请的审查期间（`applyDay ≤ actDay ≤ acceptDay`）发生的行为均落入可撤销窗口，不出现空白。 -/
+theorem avoidance_patched_covers_review_period (w actDay applyDay acceptDay : Nat)
+    (h1 : applyDay ≤ actDay) (h2 : actDay ≤ acceptDay) :
+    withinAvoidanceWindowPatched w actDay applyDay acceptDay = true := by
+  simp [withinAvoidanceWindowPatched, h1, h2]
 
 end CnLaw.Semantics.Bankruptcy
