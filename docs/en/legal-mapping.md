@@ -6,9 +6,9 @@ The table here records the original Phase-1 pilot. The [labor and public-institu
 
 ---
 
-See the [provision-to-model mapping for civil judicial interpretations](civil-judicial-interpretations.md#scope-of-the-lean-models).
+See the [provision-to-model mapping for civil judicial interpretations](civil-judicial-interpretations.md).
 
-## I. Corpus-Wide Structural Skeleton Layer (Automated Extraction & Kernel Verification)
+## I. Phase-1 Structural Skeleton Layer (Automated Extraction & Kernel Verification)
 
 | Official Text File | `lexifina/china-law` Source Path | Lean 4 Skeleton Module | Articles | Paragraphs | Numbering Continuity Theorem |
 |---|---|---|---:|---:|---|

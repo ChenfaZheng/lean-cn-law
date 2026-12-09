@@ -32,6 +32,15 @@ GITHUB_BLOB = "https://github.com/YinkaiYu/lean-cn-law/blob/main"
 
 ZH_DOC_SPECS = [
     {
+        "src": ROOT / "docs" / "civil-judicial-interpretations.md",
+        "out": SITE_DIR / "docs" / "civil-judicial-interpretations.html",
+        "nav": "research",
+        "lang": "zh",
+        "lang_switch_href": "../en/docs/civil-judicial-interpretations.html",
+        "page_title": "民法典配套及相关司法解释",
+        "description": "二十六件官方司法解释、版本登记与有限的 Lean 转换规则。",
+    },
+    {
         "src": ROOT / "docs" / "labor-judicial-interpretations.md",
         "out": SITE_DIR / "docs" / "labor-judicial-interpretations.html",
         "nav": "research",
@@ -70,6 +79,15 @@ ZH_DOC_SPECS = [
 ]
 
 EN_DOC_SPECS = [
+    {
+        "src": ROOT / "docs" / "en" / "civil-judicial-interpretations.md",
+        "out": EN_SITE_DIR / "docs" / "civil-judicial-interpretations.html",
+        "nav": "research",
+        "lang": "en",
+        "lang_switch_href": "../../docs/civil-judicial-interpretations.html",
+        "page_title": "Civil Code and Related Judicial Interpretations",
+        "description": "Edition register and bounded Lean checks for twenty-six official judicial interpretations.",
+    },
     {
         "src": ROOT / "docs" / "en" / "labor-judicial-interpretations.md",
         "out": EN_SITE_DIR / "docs" / "labor-judicial-interpretations.html",
@@ -139,6 +157,7 @@ def rewrite_href(href: str, src_path: Path, lang: str, in_research_page: bool = 
     if in_research_page:
         research_map = {
             "labor-judicial-interpretations.md": "../docs/labor-judicial-interpretations.html",
+            "civil-judicial-interpretations.md": "../docs/civil-judicial-interpretations.html",
             "amendment-proposals.md": "#amendments",
             "docs/amendment-proposals.md": "#amendments",
             "docs/en/amendment-proposals.md": "#amendments",
