@@ -1091,7 +1091,7 @@ def render_phase2_research_en() -> str:
         canonical_rel="en/research/phase-2.html",
         nav_active="research",
         lang_switch_href="../../research/phase-2.html",
-        h1="Phase-2 Research Report (v0.2 In Progress): Enterprise Bankruptcy Law, Labor &amp; Civil Judicial Interpretations",
+        h1="Phase-2 Research Report (v0.2 In Progress): Enterprise Bankruptcy Law, Labor & Civil Judicial Interpretations",
         lead_html=lead_html,
         meta_items=[
             "Contributors: Zhen Fan (Zhen1999), Albert, Yin-Kai Yu (余荫铠)",
