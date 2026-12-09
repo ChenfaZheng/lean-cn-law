@@ -270,3 +270,9 @@ import CnLaw
 #print axioms CnLaw.ArticleId.followedBy_before
 #print axioms CnLaw.Generated.criminal_law_general_numbering_ok
 #print axioms CnLaw.Generated.criminal_law_general_increasing_ok
+#print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art69_range_spec
+#print axioms CnLaw.Semantics.CriminalLaw.art69_range_nonempty
+#print axioms CnLaw.Semantics.CriminalLaw.art69_range_perm
+#print axioms CnLaw.Semantics.CriminalLaw.art69_35_year_boundary
+#print axioms CnLaw.Semantics.CriminalLaw.art69_pairwise_cap_loses_total

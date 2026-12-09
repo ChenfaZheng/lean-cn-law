@@ -108,3 +108,9 @@ Building on the existing Book VI (Succession) *Interpretation (I)*, this increme
 [官方刊本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)对应 `corpus/criminal_law_general.md`。第一编有 103 个条号，包括第 1 至 101 条及第 17 条之一、第 37 条之一。增设条号使用独立标识，例如 `criminal_law_general#art17_1`。`CnLaw.Generated.criminal_law_general_numbering_ok` 和 `criminal_law_general_increasing_ok` 核验条序，生成器另逐项比对这 103 个条号。
 
 第 70、71 条对第 69 条的引用可在总则内定位。第 37 条之一第 2 款指向分则第 313 条，列入范围外引用。引用统计仅涵盖提取器识别的写法，例如第 12 条的章、节引用和第 17 条的“前三款”尚未展开。
+
+### 第 69 条第一款 · 同次判决的数项普通有期徒刑
+
+`CnLaw.Semantics.CriminalLaw.art69FixedTermRange` 接受至少两项、以整月计的单项宣告刑，各项限于第 45 条的通常范围（6 至 180 个月）。第 69 条第一款和第 99 条给出包含两个端点的执行刑期区间。不符合这些输入条件时返回 `none`；法院在合法区间内决定实际刑期。
+
+`art69_supported_iff` 刻画输入范围，`art69_range_spec` 刻画上下限，`art69_range_nonempty` 证明区间非空，`art69_range_perm` 证明输入重排保持区间。`art69_35_year_boundary` 验证原始总和 419 与 420 个月的分界，`art69_pairwise_cap_loses_total` 给出逐对取上限丢失原始总和的反例。第 70、71 条所需的裁判及执行时间线另行建模。

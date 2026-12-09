@@ -47,6 +47,9 @@ class RepoInfraTests(unittest.TestCase):
                 if metrics["criminal_semantic"]:
                     theorems = metrics["criminal_semantic"]
                     self.assertIn(f"{theorems} 条刑法语义定理", page)
+                    findings = page.split('<section id="findings">', 1)[1].split("</section>", 1)[0]
+                    self.assertIn("15 至 20 年", findings)
+                    self.assertIn("15 至 25 年", findings)
 
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (

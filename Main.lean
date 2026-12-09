@@ -150,4 +150,11 @@ def main : IO Unit := do
   IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
   IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
   IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
+
+  IO.println ""
+  IO.println "[8] 刑法第69条：同次判决中数项普通有期徒刑的执行区间"
+  for terms in [[180, 120, 119], [180, 120, 120]] do
+    let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
+      | throw (IO.userError "第69条审计算例的单项刑期超出模型范围")
+    IO.println s!"    - 各罪宣告刑 {terms} 个月，合计 {terms.sum} 个月，可选 {r.lowerMonths} 至 {r.upperMonths} 个月"
   IO.println "======================================================================"

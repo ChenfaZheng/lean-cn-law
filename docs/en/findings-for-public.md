@@ -217,6 +217,10 @@ Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recover
 
 Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide; if liquidation yields zero fen to ordinary creditors, any non-negative plan payout (including zero) literally satisfies `0% ≥ 0%`. Where all voting groups adopt the draft plan, Article 86 applies directly without entering Article 87 review; even when Item (3) is satisfied, the court must still examine the remaining conditions under Article 87(2), including equal treatment within the group, distribution priority, and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
 
+## 刑法总则 · 数罪并罚时的 35 年门槛
+
+同次判决的三项有期徒刑分别为 15 年、10 年、9 年 11 个月时，第 69 条给出的执行区间为 15 至 20 年。若第三项增至 10 年，三项正好合计 35 年，区间变为 15 至 25 年。增加五年的是法院可选的上限，具体执行刑期仍由法院依法酌定。
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

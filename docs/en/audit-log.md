@@ -83,3 +83,7 @@ Following Round 1 remediation, three new independent auditors sharing no context
 ## 第二阶段增量 · 刑法总则条号
 
 按 2023 年修正本收录刑法第一编。逐项对照 103 个条号并校验语料 SHA-256。回归用例覆盖增设条文的正文归属、跨条号范围、前条和带款号的引用，以及不存在的增设条号。
+
+### 第 69 条并罚区间
+
+以月为单位检查 419 与 420 个月的边界，验证任意合法输入的闭区间规范、非空性和输入顺序无关性。六项公开定理均注册到 `CnLaw/AxiomAudit.lean`，`cnlaw-audit` 输出门槛两侧的可执行算例。
