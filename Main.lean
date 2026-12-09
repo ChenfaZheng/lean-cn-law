@@ -5,6 +5,7 @@ open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
+open CnLaw.Semantics.Bankruptcy
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -89,4 +90,32 @@ def main : IO Unit := do
   for (who, sh) in out.firstOrderShares do
     IO.println s!"      * {who}: {formatFrac sh}"
   IO.println s!"      * 分配总和: {formatFrac (Frac.sum (out.firstOrderShares.map Prod.snd))}（Lean 4 已证对任意家庭结构恒等于 1/1）"
+
+  IO.println ""
+  IO.println "[5] 专题四：《企业破产法》清偿顺位守恒与表决门槛核验"
+  let classes : ClaimClasses :=
+    { feesFen := 50_000_000, commonBenefitFen := 30_000_000, employeeFen := 120_000_000
+      taxSocialFen := 80_000_000, ordinaryFen := 1_000_000_000 }
+  let estate := 400_000_000
+  let dist := liquidate estate classes
+  IO.println s!"    - 第113条清偿顺位（破产财产 {formatFen estate}，债权总额 {formatFen classes.totalFen}）:"
+  IO.println s!"      * 破产费用 {formatFen dist.feesFen} / 共益债务 {formatFen dist.commonBenefitFen} / 职工债权 {formatFen dist.employeeFen} / 社保与税款 {formatFen dist.taxSocialFen} / 普通债权 {formatFen dist.ordinaryFen}"
+  IO.println s!"      * 分配总额: {formatFen dist.totalFen}（Lean 4 已证恒等于 min(破产财产, 债权总额)，且无清偿倒挂）"
+  let cb : ExpenseEvent := { kind := .commonBenefit, amountFen := 60_000_000 }
+  let fee : ExpenseEvent := { kind := .fee, amountFen := 80_000_000 }
+  let paidGo := payAsYouGo 100_000_000 [cb, fee]
+  let paidRank := expensesByPriority 100_000_000 [cb, fee]
+  IO.println s!"    - 第43条路径依赖（财产 100 万元，共益债务 60 万元先到期，破产费用 80 万元后到期）:"
+  IO.println s!"      * 随时清偿 | 破产费用 {formatFen paidGo.feesFen}, 共益债务 {formatFen paidGo.commonBenefitFen}"
+  IO.println s!"      * 静态顺位 | 破产费用 {formatFen paidRank.feesFen}, 共益债务 {formatFen paidRank.commonBenefitFen}"
+  let voters : List Voter :=
+    [ { claimFen := 500_000_000, secured := true, attends := true, votesYes := true }
+    , { claimFen := 500_000_000, secured := true, attends := true, votesYes := true }
+    , { claimFen := 500_000_000, secured := true, attends := true, votesYes := true }
+    , { claimFen := 600_000_000, secured := false, attends := true, votesYes := false }
+    , { claimFen := 400_000_000, secured := false, attends := true, votesYes := false } ]
+  IO.println s!"    - 第64条第1款分子口径分裂（3 户担保债权人同意、2 户无担保债权人反对）:"
+  IO.println s!"      * 字面口径通过={art64Passes .allYesVoters voters}, 限缩口径通过={art64Passes .unsecuredYesOnly voters}, 同口径补丁通过={art64PatchedPasses voters}"
+  IO.println s!"    - 第113条第3款（职工监事月薪 4,000 元、平均工资 6,000 元、欠薪 6 个月）: 实欠 {formatFen (6 * 400_000)}, 字面口径 {formatFen (execWageLiteralFen 6 600_000)}, 补丁口径 {formatFen (execWagePriorityFen 6 400_000 600_000)}"
+  IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println "======================================================================"

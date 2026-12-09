@@ -14,9 +14,10 @@ This index provides bidirectional lookup between currently effective PRC statuto
 | [`corpus/income_tax_impl.md`](../../corpus/income_tax_impl.md) | `行政法规/中华人民共和国个人所得税法实施条例` | `CnLaw.Generated.IncomeTaxImpl` | 36 | 52 | `income_tax_impl_numbering_ok` |
 | [`corpus/civil_code_succession.md`](../../corpus/civil_code_succession.md) | `法律/民法典` (Arts. 1119–1163) | `CnLaw.Generated.CivilCodeSuccession` | 45 | 71 | `civil_code_succession_numbering_ok` |
 | [`corpus/civil_code_succession_interp1.md`](../../corpus/civil_code_succession_interp1.md) | `司法解释/最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）` | `CnLaw.Generated.CivilCodeSuccessionInterp1` | 45 | 52 | `civil_code_succession_interp1_numbering_ok` |
+| [`corpus/enterprise_bankruptcy_law.md`](../../corpus/enterprise_bankruptcy_law.md) | `法律/企业破产法` | `CnLaw.Generated.EnterpriseBankruptcyLaw` | 136 | 231 | `enterprise_bankruptcy_law_numbering_ok` |
 
 Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean):
-- `all_resolved_refs_sound` (proves that all 90 unique, deduplicated in-corpus cross-reference targets exist and are currently effective)
+- `all_resolved_refs_sound` (proves that all 139 unique, deduplicated in-corpus cross-reference targets exist and are currently effective: 90 from Phase 1 and 49 from the *Enterprise Bankruptcy Law*)
 - `labor_hierarchy_ok`, `tax_hierarchy_ok`, `succession_hierarchy_ok` (proves consistency of upper- and lower-tier legal hierarchy)
 
 ---
@@ -60,3 +61,20 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 | *Civil Code* Arts. 1134–1137, Art. 1142(3) (and Patch) | Will date granularity limited to "year, month, and day," leaving multiple conflicting same-day wills without a unique maximum | `FormalWill`, `dateLater`, `resolveConflictingWillsPatched` | `art1142_same_day_wills_no_unique_latest`, `art1142_patched_strict_later_wins`, `art1142_patched_same_day_conflict_symmetric` |
 | *Civil Code* Art. 1124(1) vs. Art. 1124(2) | Opposite silence deadlines and presumptions: no written renunciation before estate settlement deemed acceptance vs. no declaration within 60 days of knowledge deemed renunciation | `silenceOutcomeAfterDeadline` | `art1124_silence_asymmetry` |
 | *Civil Code* Art. 1128(1) vs. Art. 1128(2) | Unbounded lineal subrogation depth vs. collateral subrogation truncated at generation 1 | `canSubrogateAtDepth` | `art1128_subrogation_depth_asymmetry` |
+
+---
+
+## V. *Enterprise Bankruptcy Law* Mapping (`CnLaw/Semantics/Bankruptcy.lean`, Stage II v0.2 Increment)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Enterprise Bankruptcy Law* Arts. 109, 110 | Priority recovery from collateral and conversion of the deficiency into an ordinary claim | `securedRecoveryFen`, `securedDeficiencyFen`, `collateralSurplusFen` | `secured_claim_split_conserved`, `collateral_value_split_conserved` |
+| *Enterprise Bankruptcy Law* Art. 43(1)–(2), Art. 113(1) | Distribution priority: bankruptcy expenses → common-benefit debts → employee claims → social insurance and taxes → ordinary bankruptcy claims | `waterfall`, `ClaimClasses`, `Distribution`, `liquidate` | `waterfall_conserved`, `waterfall_strict_priority`, `liquidate_conserved`, `liquidate_no_overpayment`, `liquidate_ordinary_paid_implies_senior_full`, `liquidate_tax_paid_implies_employee_full`, `liquidate_monotone_assets` |
+| *Enterprise Bankruptcy Law* Art. 43(3), Art. 113(2) | Pro rata distribution within one rank (rounded down to the fen) | `proRataFen`, `proRataAll` | `proRata_le_claim`, `proRata_monotone_claim`, `proRata_sum_le_div`, `proRata_total_le_pool`, `div_add_div_le_add_div` |
+| *Enterprise Bankruptcy Law* Arts. 41, 42, Art. 43(1) vs. Art. 43(2) (and Patch) | Due-date order dependence between "paid as they fall due" and "bankruptcy expenses first" | `ExpenseEvent`, `payAsYouGo`, `expensesByPriority` | `art43_pay_as_you_go_path_dependence`, `art43_patched_order_independent`, `art43_patched_fees_first` |
+| *Enterprise Bankruptcy Law* Art. 59(3), Art. 61(1), Art. 64(1) (and Patch) | Dual threshold for ordinary resolutions and the split over the amount numerator | `Voter`, `Art64AmountReading`, `art64Passes`, `art64PatchedPasses` | `art64_secured_voter_amount_divergence`, `art64_unsecured_only_ratio_le_one`, `art64_patched_ratio_le_one`, `art64_patched_agrees_when_no_secured`, `amountWhere_mono`, `amountWhere_congr` |
+| *Enterprise Bankruptcy Law* Art. 84(2) | Group voting on a draft reorganization plan (more than half of attendees + two thirds of the group's total claims) and the implicit attendance threshold | `art84GroupPasses` | `art84_fails_when_attendance_below_two_thirds`, `art84_unanimous_attendees_still_fail` |
+| *Enterprise Bankruptcy Law* Art. 113(3) (and Patch) | Literal replacement of executive wages by the average wage, and the cap patch | `execWageLiteralFen`, `execWagePriorityFen`, `execWageOrdinaryFen` | `art113_exec_wage_literal_exceeds_actual_debt`, `art113_exec_wage_concrete_supervisor`, `exec_wage_patched_le_actual`, `exec_wage_patched_split_conserved`, `exec_wage_patched_eq_literal_when_high`, `exec_wage_patched_monotone` |
+| *Enterprise Bankruptcy Law* Arts. 31, 32 (and Policy Alternative) | Avoidance look-back periods anchored on the acceptance date | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance` |
+
+Not modeled: the transitional rule in Article 132, the substantive conditions for court-imposed approval under Article 87, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.

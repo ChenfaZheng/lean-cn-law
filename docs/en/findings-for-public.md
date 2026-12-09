@@ -18,9 +18,12 @@ We first ran a corpus-wide structural check akin to static compiler analysis acr
 | *Regulation on the Implementation of the Individual Income Tax Law of the People's Republic of China* (2018) | Administrative Regulation | 36 | 52 | 26 | 9 (25.0%) | 0 |
 | *Civil Code of the People's Republic of China*, Book VI: Succession (2020) | National Law | 45 | 71 | 21 | 16 (35.6%) | 0 |
 | *Interpretation (I) of the Supreme People's Court on the Application of Book VI (Succession) of the Civil Code* (2020) | Judicial Interpretation | 45 | 52 | 0 | 17 (37.8%) | 0 |
-| **Total** | — | **284** | **410** | **199** | **85 (29.9%)** | **0** |
+| **Phase-1 Total** | — | **284** | **410** | **199** | **85 (29.9%)** | **0** |
+| *Enterprise Bankruptcy Law of the People's Republic of China* (2006) [v0.2 increment] | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
+| **Current Total (7 texts)** | — | **420** | **641** | **304** | **136 (32.4%)** | **0** |
 
 - **Cross-Reference Integrity**: Across the pilot corpus, we extracted **90** unique, deduplicated internal and cross-statute cross-references (plus 1 external cross-Book reference to Article 48 of Book I [General Provisions] of the *Civil Code*). **All 90 in-corpus references are proved by the Lean 4 kernel theorem `all_resolved_refs_sound` to exist and remain currently effective**, with zero broken references, duplicate numbers, or skipped article numbers.
+- **v0.2 Increment (*Enterprise Bankruptcy Law*)**: The newly ingested 136 articles of the *Enterprise Bankruptcy Law* contribute a further **49** in-corpus cross-references, all likewise proved to exist by `all_resolved_refs_sound` (**139** across the current corpus), with no numbering or bracket anomalies. 51 of its articles (37.5%) contain open-textured terms such as "may," "promptly," or "fair," which remain reserved for the discretion of the people's court and the administrator.
 - **Honest Marking of "Open Texture"**: Approximately **29.9%** (85 / 284 articles) contain open-textured terms such as "reasonable period," "serious circumstances," "may," or "material misunderstanding" that require case-by-case discretion by human judges. Rather than forcing artificial binarization, the system attaches an `OpenTextureTag` to preserve human adjudicative judgment.
 
 ---
@@ -120,6 +123,66 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 - **Lean 4 Proof**: [`art1128_subrogation_depth_asymmetry`](../../CnLaw/Semantics/Succession.lean).
 
 > ✅ **Core Positive Theorem Also Proved (Article 1130(1) Equal-Division Baseline)**: Where statutory logic is internally sound, we proved via [`statutory_shares_conserved`](../../CnLaw/Semantics/Succession.lean) and [`subrogation_branch_sum_eq_share`](../../CnLaw/Semantics/Succession.lean) that for **any depth and any number of family members** (under the general equal-division baseline of Article 1130(1) of the *Civil Code*, covering the spouse, unbounded lineal subrogation trees of children, parents, widowed daughters-in-law/sons-in-law fulfilling primary support duties under Article 1129, reserved shares for conceived fetuses under Article 1155, and escheat to the state or collective under Article 1160; excluding discretionary unequal division under Article 1130(2)–(5) or case-specific adjustments under Articles 1131 and 1141), the sum of all statutory distributive shares **identically equals `1/1`**, and the shares received by subrogating descendants in each predeceased child's branch identically sum to that branch's entitlement—never over-distributing or omitting any share.
+
+---
+
+## III. Stage II (v0.2) Increment: The *Enterprise Bankruptcy Law* (4 New Findings)
+
+> **Version Note**: This topic covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline.
+
+Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries to [`results/faults.json`](../../results/faults.json) (15 in total): **1 legislative technical defect**, **2 interpretive gaps**, and **1 institutional step design**.
+
+### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
+
+> ✅ **First, what works (Article 113 distribution priority)**: We encoded the ranking "bankruptcy expenses → common-benefit debts → employee claims → social insurance and taxes → ordinary bankruptcy claims" as a computable function and proved, for **any** estate value and **any** claim structure: total distributions always equal the lesser of the estate and total claims, with nothing over-distributed or withheld ([`liquidate_conserved`](../../CnLaw/Semantics/Bankruptcy.lean)); no rank is ever overpaid ([`liquidate_no_overpayment`](../../CnLaw/Semantics/Bankruptcy.lean)); and once ordinary claims receive a single fen, every senior rank has been paid in full, so no priority inversion can occur ([`liquidate_ordinary_paid_implies_senior_full`](../../CnLaw/Semantics/Bankruptcy.lean)). For Article 113(2) ("Where the bankruptcy estate is insufficient to satisfy the claims of the same rank, it shall be distributed pro rata."), we proved that per-creditor amounts rounded down to the fen never sum to more than the distributable pool ([`proRata_total_le_pool`](../../CnLaw/Semantics/Bankruptcy.lean)). For Articles 109 and 110, we proved that a secured claim splits exactly into the priority recovery plus the deficiency that becomes an ordinary claim ([`secured_claim_split_conserved`](../../CnLaw/Semantics/Bankruptcy.lean)).
+
+#### 12. [Interpretive Gap Awaiting Judicial Clarification] Article 64(1): Secured Creditors Vote, Yet the Amount Threshold Is Measured Only Against Unsecured Claims
+- **Statutory Text** (*Enterprise Bankruptcy Law*, Article 64, Paragraph 1):
+  > "A resolution of the creditors' meeting shall be adopted by more than half of the creditors with voting rights present at the meeting, and the claims they represent shall account for one half or more of the total amount of claims not secured by property, unless otherwise provided in this Law."
+- **Related Provision** (Article 59, Paragraph 3):
+  > "A creditor holding a security interest in specific property of the debtor who has not waived the right to priority repayment has no voting right on the matters specified in Items 7 and 10 of Paragraph 1 of Article 61 of this Law."
+- **Where the Gap Lies**: Under Article 59(3), secured creditors lack voting rights only on "adopting a settlement agreement" and "adopting the distribution plan for the bankruptcy estate." On every other matter (for example the property management plan, the realization plan, or whether to continue the debtor's business) they vote and are counted in the headcount under Article 64(1). The amount threshold, however, takes "**the total amount of claims not secured by property**" as its denominator without saying whether the numerator, "the claims they represent," includes the claims of secured creditors. Both readings have textual support, and they can yield opposite results.
+- **Worked Example**: A bankrupt enterprise has 3 secured creditors (5 million RMB each) and 2 unsecured creditors (6 million and 4 million RMB). All five attend and vote on a property realization plan: the 3 secured creditors vote in favour and the 2 unsecured creditors vote against.
+  - Headcount: 3 of 5, more than half;
+  - **Literal reading** (numerator counts everyone voting in favour): 15 million RMB in favour against 10 million RMB of total unsecured claims is **150%**, so the resolution **passes**, with no unsecured creditor in favour and a "proportion" above 100%;
+  - **Narrow reading** (numerator counts unsecured claims only): unsecured claims in favour are 0, so the resolution **fails**.
+- **Lean 4 Proofs**: [`art64_secured_voter_amount_divergence`](../../CnLaw/Semantics/Bankruptcy.lean); we also proved that under the narrow reading the ratio never exceeds 100% ([`art64_unsecured_only_ratio_le_one`](../../CnLaw/Semantics/Bankruptcy.lean)).
+
+#### 13. [Interpretive Gap Awaiting Judicial Clarification] Article 43: Order Dependence Between "Paid as They Fall Due" and "Bankruptcy Expenses First"
+- **Statutory Text** (*Enterprise Bankruptcy Law*, Article 43, Paragraphs 1 and 2):
+  > "Bankruptcy expenses and common-benefit debts shall be paid out of the debtor's property as they fall due."
+  > "Where the debtor's property is insufficient to pay all bankruptcy expenses and common-benefit debts, bankruptcy expenses shall be paid first."
+- **Where the Gap Lies**: Paragraph 1 has both categories paid as they fall due; Paragraph 2 ranks bankruptcy expenses first when property is insufficient. Each is clear alone, but together they leave a gap: if a common-benefit debt falls due first and has already been paid, and the remaining property later proves insufficient for bankruptcy expenses, must the amount already paid be recovered? The text does not say, so the outcome depends on which debt falls due first.
+- **Worked Example**: The debtor's property is 1,000,000 RMB. A common-benefit debt of 600,000 RMB arises and is paid first (for example the price under a contract the administrator chose to continue); bankruptcy expenses of 800,000 RMB are determined afterwards.
+  - Paid as they fall due under Paragraph 1: the common-benefit debt receives 600,000 RMB, leaving only **400,000 RMB** for bankruptcy expenses;
+  - Static priority under Paragraph 2: bankruptcy expenses receive **800,000 RMB** and the common-benefit debt 200,000 RMB;
+  - If the two debts fall due in the opposite order, paying as they fall due matches the static priority.
+- **Lean 4 Proof**: [`art43_pay_as_you_go_path_dependence`](../../CnLaw/Semantics/Bankruptcy.lean).
+
+#### 14. [Legislative Technical Defect] Article 113(3): Executive Wages "Calculated at the Average Wage" Literally Raise the Claims of Below-Average Earners
+- **Statutory Text** (*Enterprise Bankruptcy Law*, Article 113, Paragraph 3):
+  > "The wages of the directors, supervisors, and senior managers of the bankrupt enterprise shall be calculated at the average wage of the employees of that enterprise."
+- **Where the Defect Lies**: The paragraph is meant to cap the wage claims of directors, supervisors, and senior managers, but it says "calculated at" without the condition "where higher than the average wage." Read literally, every such person's unpaid wages are converted to the average wage, so those who earn less than the average (typically an employee supervisor drawn from the shop floor) are raised to it. The paragraph is also silent on whether the portion above the average wage is extinguished or becomes an ordinary bankruptcy claim.
+- **Worked Example**: An employee supervisor earns 4,000 RMB per month; the enterprise's average monthly wage is 6,000 RMB; 6 months of wages are unpaid.
+  - Actual arrears: 6 × 4,000 = **24,000 RMB**;
+  - Wage claim on the literal reading: 6 × 6,000 = **36,000 RMB**; the extra 12,000 RMB would crowd out creditors of the same and lower ranks.
+- **Current Practice**: The paragraph is generally applied as a cap. Article 24 of the Supreme People's Court's *Provisions (II) on Several Issues Concerning the Application of the Enterprise Bankruptcy Law* takes the same approach when abnormal income is recovered from directors, supervisors, and senior managers: the portion within the average wage is paid as unpaid employee wages and the excess as an ordinary bankruptcy claim (that interpretation is not part of this repository's corpus; consult the official text). The statutory wording still warrants alignment.
+- **Lean 4 Proofs**: [`art113_exec_wage_literal_exceeds_actual_debt`](../../CnLaw/Semantics/Bankruptcy.lean) (a universal theorem holding for **any** number of unpaid months and **any** monthly wage below the average) and [`art113_exec_wage_concrete_supervisor`](../../CnLaw/Semantics/Bankruptcy.lean).
+
+#### 15. [Institutional Step Design] Articles 31 and 32: Avoidance Look-Back Periods Run Backward from Acceptance, So Later Acceptance Means Fewer Avoidable Acts
+- **Statutory Text** (*Enterprise Bankruptcy Law*, Articles 31 and 32):
+  > "The administrator has the right to request the people's court to revoke the following acts involving the debtor's property performed within one year before the people's court accepts the bankruptcy petition: ..."
+  > "Where, within six months before the people's court accepts the bankruptcy petition, the debtor, being in the circumstances specified in Paragraph 1 of Article 2 of this Law, still makes repayment to individual creditors, the administrator has the right to request the people's court to revoke it, except where the individual repayment benefits the debtor's property."
+- **Doctrinal Classification**: The fixed one-year and six-month periods are steps deliberately chosen by the legislature and are not defects in themselves. What deserves notice is the **anchor**: both periods run backward from the date the people's court **accepts** the bankruptcy petition, not from the date the petition is **filed**.
+- **Worked Example** (Article 31, one year taken as 365 days): The debtor transfers property gratuitously on day 0; a creditor files a bankruptcy petition on day 350.
+  - The court accepts on day 360: the act is 360 days before acceptance and is **avoidable**;
+  - The court accepts on day 370: the act is 370 days before acceptance and is **not avoidable under Article 31**.
+  With the act and the filing date fixed, a 10-day difference in the acceptance ruling reverses the outcome. A debtor's objections or requests for supplementary materials during review therefore tend to move near-expiry acts out of reach.
+- **Current Practice**: For cases entering bankruptcy from administrative liquidation or compulsory liquidation, Article 10 of the Supreme People's Court's *Provisions (II)* already moves the starting point earlier (not part of this repository's corpus); no comparable arrangement exists for the review period of an ordinary petition.
+- **Lean 4 Proofs**: [`avoidance_lost_by_acceptance_delay`](../../CnLaw/Semantics/Bankruptcy.lean) (a universal theorem: for any look-back length and any act still inside the period on the filing date, there is an acceptance date that puts it outside) and [`art31_window_concrete_acceptance_delay`](../../CnLaw/Semantics/Bankruptcy.lean).
+
+> 💡 **Note: The Implicit Attendance Threshold in Article 84(2)**  
+> Article 84(2) provides: "Where more than half of the creditors of the same voting group present at the meeting agree to the draft reorganization plan, and the claims they represent account for two thirds or more of the total claims of that group, the group shall be deemed to have adopted the draft reorganization plan." Headcount is measured against those "present," while the amount is measured against "the total claims of that group." We proved that whenever the claims represented by attending creditors fall below two thirds of the group's total claims, the group cannot adopt the plan even if every attendee votes in favour ([`art84_fails_when_attendance_below_two_thirds`](../../CnLaw/Semantics/Bankruptcy.lean)). This is a structural feature of the text and is not listed as a defect, but conveners and creditors should know that absence counts as opposition on the amount prong.
 
 ---
 

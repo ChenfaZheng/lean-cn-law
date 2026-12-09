@@ -25,7 +25,7 @@ lean-cn-law/
 ├── CnLaw/
 │   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index），对齐 lexifina/lean-us-law
 │   ├── Generated/          # scripts/build_skeleton.py 自动生成，严禁手改！
-│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（LaborContract, IncomeTax, Succession）
+│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（LaborContract, IncomeTax, Succession, Bankruptcy）
 │   └── AxiomAudit.lean     # 全量核心定理 #print axioms 审计文件
 ├── scripts/
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
