@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仓库架构与开发者指南 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="面向开发与形式化贡献者的目录结构、Lean 4.36.0 环境配置、一键校验流水线与新增中国法律 5 步指南。">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/docs/developer-guide.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/phase-1.html">公众报告</a>
+        <a href="../research/phase-1.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html" aria-current="page">参与共建</a>
+        <a class="lang-switch" href="../en/docs/developer-guide.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">一、目录结构与变更边界</a></li>
+          <li><a href="#sec-2">二、开发环境与一键校验流水线</a></li>
+          <li><a href="#sec-3">三、新增一部中国法律的标准流程（5 步 Recipe）</a></li>
+          <li><a href="#sec-4">四、常见工程排障与约定</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>仓库架构与开发者指南</h1>
+        <p class="article-lead">面向开发与形式化贡献者的目录结构、Lean 4.36.0 环境配置、一键校验流水线与新增中国法律 5 步指南。</p>
+      </header>
+      <blockquote><p><strong>定位说明</strong>：仓库最高原则与不可妥协红线见根目录 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a>；PR 审查与发布维护实操见 <a href="maintainer-playbook.html"><code>docs/maintainer-playbook.md</code></a>。本文档属于仓库普通文档系统，提供目录结构、工具链环境、全量校验流水线以及新增一部中国法律的标准开发步骤。</p></blockquote>
+<hr>
+<h2 id="sec-1">一、目录结构与变更边界</h2>
+<pre><code>lean-cn-law/
+├── corpus/                 # 官方规范性文本逐字原文 + manifest.json（仅通过 fetch_corpus.py 更新）
+├── CnLaw/
+│   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index），对齐 lexifina/lean-us-law
+│   ├── Generated/          # scripts/build_skeleton.py 自动生成，严禁手改！
+│   ├── Semantics/          # 手写深度语义建模与修法补丁定理（按法域分模块维护）
+│   └── AxiomAudit.lean     # 全量公开定理 #print axioms 审计文件
+├── scripts/
+│   ├── civil_source_specs.json # 民法典及民事司法解释官方来源、文号、版本与 SHA-256 锁定配置
+│   ├── civil_sources.py    # 民事司法解释规格加载与 fail-closed 完整性校验
+│   ├── court_sources.py    # 最高法/政府官网限定正文抓取与 SHA-256 锁定器
+│   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
+│   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
+│   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
+│   ├── build_site.py       # 合成双语研究报告（实时计算定理与语料指标）与在线项目文档（含 --check）
+│   ├── sync_contributors.py # 汇总 Commit/PR/非 Bot Issue 作者，自动更新 contributors.json 与双语 README 贡献者墙
+│   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
+│   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试
+│   └── verify.py           # 一键全量校验脚本
+├── reports/                # 骨架审计统计 JSON（自动生成）
+├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
+├── docs/                   # 中英双语研究文档、开发者指南与维护者手册（含 docs/en/）
+├── site/                   # 中英双语在线门户、assets/{app.js, contributors.json}、分期报告与科普页面
+├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
+├── LICENSE                 # Apache License 2.0
+├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
+├── .gitattributes          # 统一 LF 换行（防止 Windows CRLF 破坏 --check 与 lean-toolchain）
+├── lakefile.toml           # Lake 构建清单（纯 Lean 4，无外部包依赖）
+├── lake-manifest.json      # 锁定零外部包依赖清单
+└── .github/                # CI 验证（ci.yml）、Pages 部署（pages.yml）、贡献者同步（contributors.yml）与 Issue/PR 模板</code></pre>
+<p><strong>严禁手改文件</strong>：<code>CnLaw/Generated/*.lean</code>、<code>reports/skeleton_audit.json</code>、<code>results/*</code>、<code>site/research/*.html</code>、<code>site/docs/*.html</code>（除手写 <code>about-lean.html</code> 外）以及 <code>README.md</code> / <code>README_EN.md</code> 中 <code>&lt;!-- contributors:start --&gt; ... &lt;!-- contributors:end --&gt;</code> 之间的自动生成区块。</p>
+<hr>
+<h2 id="sec-2">二、开发环境与一键校验流水线</h2>
+<ul><li><strong>锁定 Lean 工具链</strong>：参见根目录 <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/lean-toolchain" target="_blank" rel="noopener"><code>lean-toolchain</code></a>（纯 Lean 4 <code>v4.36.0</code>，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF <code>\n</code> 换行）。</li><li><strong>Python 环境</strong>：Python 3.10+（所有核心脚本仅依赖 Python 标准库，零第三方依赖）。</li><li><strong>Windows / WSL 环境注意</strong>：在 Windows 开发机上，Lean 工具链位于 WSL（<code>~/.elan/bin</code>），请通过 <code>python scripts/verify.py</code> 统一调用，<strong>切勿并发启动多个 <code>lake build</code> 进程</strong>以免触发 Lake 文件锁冲突。</li></ul>
+<p>每次提交或提请审查前，请在仓库根目录依次运行：</p>
+<pre><code>python scripts/build_skeleton.py --check
+python scripts/build_site.py --check
+python scripts/sync_contributors.py --check
+python scripts/verify.py</code></pre>
+<p><code>scripts/verify.py</code> 会按序执行 8 项核验：</p>
+<ol><li>语料 SHA-256 完整性与民事司法解释版本锁定核验（对比 <code>corpus/manifest.json</code>）；</li><li><code>scripts/tests/</code> 单元测试套件；</li><li><code>build_skeleton.py --check</code> 与 <code>sync_contributors.py --check</code>（离线同步一致性检查）；</li><li><code>scripts/test_*.py</code> 语料抓取回归测试；</li><li>平衡词法注释与字符串剥离后的全量 Lean 源码扫描（断言零 <code>sorry</code> / <code>admit</code> / <code>native_decide</code> / 自定义 <code>axiom</code>）；</li><li>核对所有公开 <code>theorem</code> 与 <code>SEMANTIC_FAULTS</code> 声明均已在 <code>CnLaw/AxiomAudit.lean</code> 中完成一一登记；</li><li><code>lake build</code> 与 <code>lake exe cnlaw-audit</code>（全项目编译与实务算例输出）；</li><li><code>lake env lean CnLaw/AxiomAudit.lean</code>（断言全部定理仅依赖 <code>{propext, Classical.choice, Quot.sound}</code>，零 <code>sorryAx</code> 与 <code>Lean.ofReduceBool</code>）。</li></ol>
+<hr>
+<h2 id="sec-3">三、新增一部中国法律的标准流程（5 步 Recipe）</h2>
+<ol><li><strong>收录权威原文</strong>：在 <code>scripts/fetch_corpus.py</code>（或专项配置如 <code>scripts/civil_source_specs.json</code>）中注册新法律的权威来源、效力位阶（<code>norm_level</code>）、路径与生效日期，运行 <code>python scripts/fetch_corpus.py</code> 拉取文本并锁定 SHA-256。</li><li><strong>生成规范骨架</strong>：在 <code>scripts/build_skeleton.py</code> 的 <code>MODULE_NAMES</code> 中添加映射并运行 <code>python scripts/build_skeleton.py</code>，自动生成条号连续性、括号配对、开放纹理统计及<strong>分块 <code>allRefsOk_append</code> 交叉引用内核证明</strong>（无需全局 <code>maxRecDepth</code>）。</li><li><strong>语义精装与边界定理（如适用）</strong>：在 <code>CnLaw/Semantics/&lt;LawName&gt;.lean</code> 中编写可执行模型、性质定理、发现的漏洞定理以及<strong>经证明消除漏洞的修法草案补丁定理</strong>：<ul><li>金额统一用整数“分”（<code>Nat</code>），继承/比例份额用正分母有理数，杜绝浮点误差；</li><li>对返回 <code>Option</code> 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 <code>none</code> 分支与边界值的全称量化定理。</li></ul></li><li><strong>注册审计入口与结构化报表</strong>：将新模块引入 <code>CnLaw.lean</code>、<code>Main.lean</code> 与 <code>CnLaw/AxiomAudit.lean</code>；若存在经严格证明的漏洞或规则盲区，将其登记入 <code>scripts/build_skeleton.py</code> 的 <code>SEMANTIC_FAULTS</code> 并重跑 <code>python scripts/build_skeleton.py</code>。</li><li><strong>双语文档同步与全量核验</strong>：<ul><li>在 <code>docs/findings-for-public.md</code>、<code>docs/amendment-proposals.md</code>、<code>docs/legal-mapping.md</code>（及 <code>docs/en/</code> 英文版）的 <strong><code>&lt;!-- phase:v0.2 --&gt;</code> 标记下方</strong>追加增量内容（保持第一期归档纯度零变动）；</li><li>不要在开发 PR 中混入 <code>site/public/</code> 图文公众报告；</li><li>运行 <code>python scripts/build_site.py</code>（第二期语料与定理计数将通过 <code>compute_repo_metrics()</code> 自动实时聚合，无需手改硬编码数字）；</li><li>依次跑通 <code>build_skeleton.py --check</code>、<code>build_site.py --check</code>、<code>sync_contributors.py --check</code> 与 <code>verify.py</code>。</li></ul></li></ol>
+<hr>
+<h2 id="sec-4">四、常见工程排障与约定</h2>
+<ul><li><strong>换行符</strong>：Windows 下编辑后务必确保文件为 LF（<code>\n</code>）换行，避免触发 <code>--check</code> 失败或破坏 WSL 下的 <code>lean-toolchain</code>。</li><li><strong>PowerShell 脚本片段</strong>：在 PowerShell 中运行多行 Python 检查脚本时，请使用单引号 Here-String 管道（<code>@&#x27; ... &#x27;@ | python -</code>），避免双引号被 Shell 剥离。</li><li><strong>GFM 原始 HTML 块</strong>：在 Markdown 文件中，原始 HTML 块（如 <code>&lt;table&gt;...&lt;/table&gt;</code> 及其后的 <code>&lt;!-- contributors:end --&gt;</code>）之后必须保留至少一个空行，后续 Markdown 列表才能被 GitHub 正常渲染。</li><li><strong>动态贡献者墙</strong>：网站所有内容页通过 <code>site/assets/app.js</code> 自动读取 <code>site/assets/contributors.json</code> 渲染页脚头像，新增贡献者时无须手改任何 HTML 文件。</li></ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../public/phase-1.html">第一期公众报告</a><a href="../research/phase-1.html">第一期研究报告</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>

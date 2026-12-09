@@ -1,7 +1,7 @@
 # 维护者手册与三路对抗审查规范
 
 > **适用对象**：`lean-cn-law` 仓库维护者（Human Maintainers）与跨会话 AI 协作代理（AI Coding / Review Agents）。  
-> **阅读前提**：请先阅读根目录 [`AGENTS.md`](../AGENTS.md) 中的不可妥协原则与目录边界。
+> **文档边界**：仓库最高宪法与长期准则见 [`AGENTS.md`](../AGENTS.md)；目录架构、工具链与新增法律开发指南见 [`docs/developer-guide.md`](developer-guide.md)；本手册聚焦维护者的 PR 分流、独立审查与发布实操。
 
 随着社区贡献者规模扩大与法规体量增长，任何新会话的维护者或辅助 Agent 都应按本手册的标准流程接手 PR、组织独立对抗审查、核准外部 CI 并完成合规发版，避免凭记忆操作或误伤归档页面。
 

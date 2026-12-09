@@ -51,6 +51,6 @@
      python scripts/verify.py
      ```
    - 若修改了 `docs/` Markdown，请先运行 `python scripts/build_site.py` 重新生成 HTML 页面；若修改了语料或 `scripts/build_skeleton.py`，请运行 `python scripts/build_skeleton.py` 更新自动生成文件（严禁手改 `CnLaw/Generated/`、`reports/` 与 `results/`）。
-4. **PR 审查流程与维护者手册**
+4. **PR 审查流程与文档体系**
    - 提交非草稿 PR 后，维护者会组织**法定原文忠实度、形式化与工程严谨性、立法技术与双语站点**三路独立只读审查，并与您协同迭代至全部收敛后合入；外部 Fork PR 的 GitHub Actions 在审阅确认安全后由维护者核准放行。
-   - 完整开发架构与核验规则见 [`AGENTS.md`](AGENTS.md)、[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md) 与 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
+   - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构与新增法律 5 步指南见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。

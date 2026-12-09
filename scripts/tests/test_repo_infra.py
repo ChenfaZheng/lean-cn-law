@@ -31,8 +31,12 @@ class RepoInfraTests(unittest.TestCase):
         self.assertIn("resolvedRefs_chunk_0", skel)
         self.assertIn("allRefsOk_append", skel)
 
-    def test_bilingual_maintainer_playbook_generated(self) -> None:
+    def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (
+            "docs/developer-guide.md",
+            "docs/en/developer-guide.md",
+            "site/docs/developer-guide.html",
+            "site/en/docs/developer-guide.html",
             "docs/maintainer-playbook.md",
             "docs/en/maintainer-playbook.md",
             "site/docs/maintainer-playbook.html",
@@ -41,6 +45,14 @@ class RepoInfraTests(unittest.TestCase):
             p = ROOT / rel
             self.assertTrue(p.exists(), f"Missing {rel}")
             self.assertNotIn(b"\r\n", p.read_bytes(), f"Unexpected CRLF in {rel}")
+
+    def test_agents_md_remains_timeless_constitution(self) -> None:
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        # AGENTS.md should not embed volatile corpus milestone counts or local untracked paths
+        self.assertNotIn("1,269", agents)
+        self.assertNotIn("xhs_promo", agents)
+        self.assertIn("docs/developer-guide.md", agents)
+        self.assertIn("docs/maintainer-playbook.md", agents)
 
 
 if __name__ == "__main__":

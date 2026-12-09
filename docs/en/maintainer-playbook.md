@@ -1,7 +1,7 @@
 # Maintainer Playbook & Three-Track Audit Protocol
 
 > **Audience**: Human maintainers of `lean-cn-law` and cross-session AI coding/review agents.  
-> **Prerequisite**: Always read [`AGENTS.md`](../AGENTS.md) first for non-negotiable project invariants and file boundaries.
+> **Document Boundaries**: Supreme principles live in [`AGENTS.md`](../AGENTS.md); architecture, toolchain setup, and the 5-step statute recipe live in [`docs/en/developer-guide.md`](developer-guide.md); this playbook focuses on maintainer PR triage, adversarial audits, and release operations.
 
 As the repository scales in statutes and community contributors, any maintainer or AI agent starting a fresh session should follow this playbook to triage PRs, orchestrate independent adversarial audits, approve external fork CI runs safely, and ship verified updates without breaking archival boundaries.
 
