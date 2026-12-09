@@ -120,25 +120,145 @@
         "reasonableScope": 5
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_dispute_interp1",
+      "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "articles": 54,
+      "paragraphs": 81,
+      "items": 44,
+      "open_texture_articles": 15,
+      "open_texture_breakdown": {
+        "discretionaryMay": 11,
+        "publicOrderGoodMorals": 2,
+        "indeterminateStandard": 2,
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_dispute_interp2",
+      "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "articles": 21,
+      "paragraphs": 28,
+      "items": 23,
+      "open_texture_articles": 7,
+      "open_texture_breakdown": {
+        "discretionaryMay": 4,
+        "indeterminateStandard": 2,
+        "reasonableScope": 2,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_service_reply",
+      "title_zh": "最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院/最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1,
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "trade_union_law_interp",
+      "title_zh": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院/最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+      "articles": 8,
+      "paragraphs": 10,
+      "items": 0,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "work_injury_admin_interp",
+      "title_zh": "最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院/最高人民法院关于审理工伤保险行政案件若干问题的规定",
+      "articles": 10,
+      "paragraphs": 18,
+      "items": 21,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "reasonableScope": 2,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_personnel_interp",
+      "title_zh": "最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "司法解释/最高人民法院/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
+      "articles": 3,
+      "paragraphs": 3,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 7,
-    "articles": 420,
-    "paragraphs": 641,
-    "items": 304,
-    "open_texture_articles": 136,
-    "in_scope_resolved_refs": 139,
-    "external_refs": 1,
+    "corpora_count": 13,
+    "articles": 516,
+    "unnumbered_sections": 1,
+    "paragraphs": 783,
+    "items": 392,
+    "open_texture_articles": 163,
+    "open_texture_unnumbered_sections": 1,
+    "resolved_refs": 171,
+    "in_scope_resolved_refs": 171,
+    "located_historical_refs": 1,
+    "external_refs": 2,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
   },
+  "repealed_paragraphs": [
+    {
+      "law_id": "labor_dispute_interp1",
+      "article": 32,
+      "paragraph": 1,
+      "effective_date": "2025-09-01",
+      "authority_id": "labor_dispute_interp2",
+      "authority_article": 21
+    }
+  ],
+  "historical_ref_details": [
+    {
+      "source": "labor_dispute_interp2#art21p1",
+      "target": "labor_dispute_interp1#art32p1",
+      "words": "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款"
+    }
+  ],
   "external_ref_details": [
     {
       "source": "civil_code_succession_interp1#art1p2",
       "target": "civil_code_succession#art48",
       "words": "民法典第四十八条"
+    },
+    {
+      "source": "trade_union_law_interp#art7p1",
+      "target": "civil_code_succession#art188",
+      "words": "民法典第一百八十八条"
     }
   ],
   "parenthesis_issue_details": [],

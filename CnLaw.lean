@@ -14,3 +14,4 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.LaborDispute
