@@ -475,6 +475,8 @@ def render_skeleton_proofs(
             "theorem all_historical_refs_locate :",
             "    historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide",
             "",
+            "-- This aggregate checks all corpus references with the same kernel proof.",
+            "set_option maxRecDepth 4096 in",
             "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
             "",
             "theorem all_resolved_refs_sound :",
