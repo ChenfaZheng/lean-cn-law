@@ -59,7 +59,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   - [多轮独立复核与收敛记录](https://www.yykspace.com/lean-cn-law/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
   - [参与共建与线索提交指南](https://www.yykspace.com/lean-cn-law/docs/contributing.html)（[Markdown 原稿](CONTRIBUTING.md)）
 
-> 与其他开源项目的关系：[`lexifina/china-law`](https://github.com/lexifina/china-law) 高质量保存了中国法律的历史版本，但其漏洞检测目录至今标注“尚未运行”；`lexifina/lean-us-law` 聚焦美国法律。**LEAN-CHINA-LAW** 弥补了中国现行法律形式化漏洞核验与修法推演的空白，并在底层数据格式上同时兼容上述两套生态，方便未来扩展到《公司法》《破产法》《刑法》与《民法典》全编。
+> 与其他开源项目的关系：[`lexifina/china-law`](https://github.com/lexifina/china-law) 高质量保存了中国法律的历史版本，但其漏洞检测目录至今标注“尚未运行”；`lexifina/lean-us-law` 聚焦美国法律；[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling) 则侧重基于 Mathlib 的抽象法理数学理论与律师办案 AI 工具栈。**LEAN-CHINA-LAW** 聚焦轻量纯 Lean 4（零 Mathlib）的现行成文法逐字原文漏洞核验、修法草案事前证明与面向公众和立法界的双轨报告，并在底层数据格式上兼容 `china-law` 生态，方便未来扩展到《公司法》《破产法》《刑法》与《民法典》全编。
 
 ---
 

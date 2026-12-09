@@ -51,6 +51,8 @@ Using pure formal theorem proving (Lean 4.36.0, zero external math dependencies,
   - [Multi-Round Independent Audit Log](https://www.yykspace.com/lean-cn-law/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
   - [Contributing Guide](https://www.yykspace.com/lean-cn-law/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
 
+> Related open-source projects: [`lexifina/china-law`](https://github.com/lexifina/china-law) preserves historical versions of PRC statutes (with its bug-detection directory still marked unrun); `lexifina/lean-us-law` targets U.S. federal law; and [`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling) focuses on abstract mathematical jurisprudence on Mathlib and legal-practice AI tooling. **LEAN-CHINA-LAW** complements these efforts with lightweight pure Lean 4 (zero Mathlib) verbatim statutory auditing, concrete defect and pre-enactment amendment proofs, and dual-track Public & Research Reports.
+
 ---
 
 ## How to Contribute
