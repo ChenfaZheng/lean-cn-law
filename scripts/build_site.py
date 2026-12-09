@@ -573,6 +573,7 @@ def render_shell(
             '          <a class="contributor-chip" href="https://github.com/YinkaiYu" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=64" alt="YinkaiYu" width="24" height="24" loading="lazy"><span>Yin-Kai Yu (YinkaiYu)</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/Zhen1999" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=64" alt="Zhen1999" width="24" height="24" loading="lazy"><span>Zhen Fan (Zhen1999)</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/crazywoola" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=64" alt="crazywoola" width="24" height="24" loading="lazy"><span>Crazywoola</span></a>\n'
+            '          <a class="contributor-chip" href="https://github.com/messyqokee" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=64" alt="messyqokee" width="24" height="24" loading="lazy"><span>aLdi (messyqokee)</span></a>\n'
             '          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>\n'
             "        </div>\n"
             "        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>"
@@ -599,6 +600,7 @@ def render_shell(
             '          <a class="contributor-chip" href="https://github.com/YinkaiYu" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=64" alt="YinkaiYu" width="24" height="24" loading="lazy"><span>余荫铠 (YinkaiYu)</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/Zhen1999" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=64" alt="Zhen1999" width="24" height="24" loading="lazy"><span>Zhen Fan (Zhen1999)</span></a>\n'
             '          <a class="contributor-chip" href="https://github.com/crazywoola" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=64" alt="crazywoola" width="24" height="24" loading="lazy"><span>Crazywoola</span></a>\n'
+            '          <a class="contributor-chip" href="https://github.com/messyqokee" target="_blank" rel="noopener"><img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=64" alt="messyqokee" width="24" height="24" loading="lazy"><span>aLdi (messyqokee)</span></a>\n'
             '          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>\n'
             "        </div>\n"
             "        <p>本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，不构成任何具体案件的正式法律意见、税务筹划建议或司法裁判依据。</p>"

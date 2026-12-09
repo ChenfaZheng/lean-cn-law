@@ -117,6 +117,13 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a><br />
       <sub>劳动法与民法典司法解释清单（Issue #2、#3）</sub>
     </td>
+    <td align="center" width="175">
+      <a href="https://github.com/messyqokee">
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>aLdi (messyqokee)</b></sub>
+      </a><br />
+      <sub>《民法典》合同编与定金规则（PR #7）</sub>
+    </td>
   </tr>
 </table>
 

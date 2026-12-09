@@ -104,6 +104,13 @@ This project is co-built equally by the open-source community. We sincerely than
       </a><br />
       <sub>Labor &amp; Civil Code JI checklists (Issues #2–#3)</sub>
     </td>
+    <td align="center" width="180">
+      <a href="https://github.com/messyqokee">
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>aLdi (messyqokee)</b></sub>
+      </a><br />
+      <sub>Civil Code Contracts &amp; deposit rules (PR #7)</sub>
+    </td>
   </tr>
 </table>
 
