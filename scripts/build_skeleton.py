@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
+from civil_structure import structural_references  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -1148,6 +1149,10 @@ def main() -> int:
     }
     outputs[ROOT / "reports" / "skeleton_audit.json"] = json.dumps(
         audit_report, ensure_ascii=False, indent=2
+    )
+
+    outputs[ROOT / "reports" / "civil_structure_refs.json"] = json.dumps(
+        structural_references(ROOT, parsed_articles), ensure_ascii=False, indent=2
     )
 
     fault_rows = build_fault_rows(mechanical_faults)
