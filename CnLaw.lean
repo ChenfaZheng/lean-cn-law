@@ -28,6 +28,7 @@ import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.DatedLaborReference
+import CnLaw.Semantics.Legislation.Foundations
 import CnLaw.Semantics.Legislation.Conflict
 import CnLaw.Semantics.Legislation.RecordReview
 import CnLaw.Semantics.Legislation.Procedure
@@ -47,3 +48,5 @@ import CnLaw.Semantics.CriminalCommutationParole
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.BankruptcyDraft20260828
+import CnLaw.Semantics.Legislation.CommitteeBills
+import CnLaw.Semantics.Legislation.StatutoryInterpretation

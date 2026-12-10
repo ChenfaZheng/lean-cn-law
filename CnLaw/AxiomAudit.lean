@@ -689,6 +689,39 @@ import CnLaw
 
 #print axioms CnLaw.Semantics.Legislation.invalid_vote_iff
 
+#print axioms CnLaw.Semantics.Legislation.art2_rule_route_iff
+#print axioms CnLaw.Semantics.Legislation.art2_repeal_same_scope
+#print axioms CnLaw.Semantics.Legislation.reserved_route_iff
+#print axioms CnLaw.Semantics.Legislation.art13_report_iff
+#print axioms CnLaw.Semantics.Legislation.art13_continuation_iff
+#print axioms CnLaw.Semantics.Legislation.enacted_subject_ends_for_every_actor
+
+#print axioms CnLaw.Semantics.Legislation.joint_submission_routes
+#print axioms CnLaw.Semantics.Legislation.recess_referral_actors
+#print axioms CnLaw.Semantics.Legislation.npc_dispatch_boundary
+#print axioms CnLaw.Semantics.Legislation.requested_briefing
+#print axioms CnLaw.Semantics.Legislation.voting_text_after_both_inputs
+#print axioms CnLaw.Semantics.Legislation.withdrawal_requires_consent_and_report
+#print axioms CnLaw.Semantics.Legislation.mandate_boundary
+#print axioms CnLaw.Semantics.Legislation.publication_requires_passage
+
+#print axioms CnLaw.Semantics.Legislation.exception_preserves_invitation
+#print axioms CnLaw.Semantics.Legislation.committee_notice_boundary
+#print axioms CnLaw.Semantics.Legislation.ordinary_three_readings
+#print axioms CnLaw.Semantics.Legislation.emergency_short_bill
+#print axioms CnLaw.Semantics.Legislation.rejected_opinion_needs_feedback
+#print axioms CnLaw.Semantics.Legislation.overlapping_consultation_duties
+#print axioms CnLaw.Semantics.Legislation.ordinary_window_iff
+#print axioms CnLaw.Semantics.Legislation.clause_vote_needs_further_decision
+#print axioms CnLaw.Semantics.Legislation.deferred_bill_relisted
+#print axioms CnLaw.Semantics.Legislation.two_years_opens_choice
+#print axioms CnLaw.Semantics.Legislation.package_methods_equivalent
+
+#print axioms CnLaw.Semantics.Legislation.request_and_competence_differ
+#print axioms CnLaw.Semantics.Legislation.issued_requires_lawful_vote
+#print axioms CnLaw.Semantics.Legislation.interpretation_complete_example
+#print axioms CnLaw.Semantics.Legislation.new_facts_alone
+
 #print axioms CnLaw.Semantics.Legislation.Supervision.constitutional_supremacy
 #print axioms CnLaw.Semantics.Legislation.Supervision.peer_scopes_independent
 #print axioms CnLaw.Semantics.Legislation.Supervision.residual_thresholds

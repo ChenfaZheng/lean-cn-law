@@ -450,4 +450,8 @@ Articles 98–104 are modeled through separate checks for statutory rank, lawful
 
 For joint submissions, Arts. 18 and 30 require at least 30 NPC deputies or 10 Standing Committee members respectively. Agenda inclusion requires a separate decision. Under Arts. 27, 44 and 52 the voting denominator is the entire relevant body. The proofs characterize passage and invalid counts and exhibit an attending majority falling short of a whole-body majority. [Procedure model](../../CnLaw/Semantics/Legislation/Procedure.lean)
 
+[Articles 1–16 by provision](legislation-foundations.md)
+
+See the [article concordance for NPC and Standing Committee proceedings](legislation-npc.md) for the submission, review, consultation, voting and interpretation rules in Articles 17–54.
+
 [Verification by article, Arts. 98–120: application, filing, review and supplementary provisions](legislation-review.md)

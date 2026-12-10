@@ -25,5 +25,5 @@
 | [116](../corpus/legislation_law.md#L509) | `cleanup` 对法律、行政法规、地方性法规、自治条例和单行条例、规章及其他规范性文件核对由制定机关依维护法制统一原则及改革发展需要清理。具体清理事项由制定机关判断。 |
 | [117](../corpus/legislation_law.md#L513) | 四款依次处理中央军委依据宪法和法律制定军事法规，各战区、军兵种和武警部队依法及军委军事法规、决定、命令在权限范围内制定军事规章，两类规范在武装力量内部实施，以及中央军委依本法原则规定制定、修改、废止办法。`militaryIssuer`、`militaryImplementation`、`militaryProcedures` 分别核验。 |
 | [118](../corpus/legislation_law.md#L521) | `supervisionRegulation` 核对国家监委、宪法和法律及全国人大常委会有关决定的依据、报全国人大常委会备案三项。此条规定备案对象和机关，未列具体天数。 |
-| [119](../corpus/legislation_law.md#L523) | 仅最高法、最高检可就审判、检察工作中具体应用法律作解释，应主要针对具体条文、符合立法目的原则原意。第48条第2款任一情形出现须向常委会提出解释要求或制定、修改法律的议案。公布之日起30日内须报全国人大常委会备案。其他审判检察机关不得作此类解释。`judicialInterpretation`、`art48_requires_referral`、`interpretationFiling`、`lower_court_excluded` 核验三款。 |
+| [119](../corpus/legislation_law.md#L523) | 仅最高法、最高检可就审判、检察工作中具体应用法律作解释，应主要针对具体条文、符合立法目的原则原意。复用第48条第2款的 `interpretationGround`，需要明确具体含义或出现新情况且需明确适用依据时须向常委会提出解释要求或制定、修改法律的议案。公布之日起30日内须报全国人大常委会备案。其他审判检察机关不得作此类解释。`judicialInterpretation`、`art48_requires_referral`、`interpretationFiling`、`lower_court_excluded` 核验三款。 |
 | [120](../corpus/legislation_law.md#L529) | `commencement` 分别记录原法 2000-07-01 和本版修正决定 2023-03-15；`edition_starts_differ` 证明在两日期之间只达到原法施行起点。2015 年修正本另有施行日；适用历史案件另需查询当时版本。 |

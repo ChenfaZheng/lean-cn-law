@@ -1,4 +1,5 @@
 import CnLaw.Semantics.Legislation.Supervision
+import CnLaw.Semantics.Legislation.StatutoryInterpretation
 
 /-! The record-and-review procedures in Arts. 110–116 and the special regimes
 in Arts. 117–120 of the 2023 Legislation Law. Institutional findings, calendar
@@ -228,20 +229,21 @@ inductive LegislativeReferral where | none | requestInterpretation | proposeEnac
 concrete application in the issuer's adjudicative/procuratorial work.
 Art. 48(2) lists two triggers; either requires one of the two NPCSC routes. -/
 def judicialInterpretation (a : JudicialActor) (chieflySpecific faithfulToPurposePrinciplesIntent
-    requiresMeaning newFactsNeedBasis : Bool) (response : LegislativeReferral) : Bool :=
+    requiresMeaning subsequentSituation basisUnclear : Bool) (response : LegislativeReferral) : Bool :=
   (a == .supremeCourt || a == .supremeProcuratorate) && chieflySpecific &&
-    faithfulToPurposePrinciplesIntent && (!(requiresMeaning || newFactsNeedBasis) || response != .none)
+    faithfulToPurposePrinciplesIntent && (!(interpretationGround requiresMeaning subsequentSituation basisUnclear) || response != .none)
 
 def interpretationFiling (filedWithNpcStanding : Bool) (published filed : Nat) : Bool :=
   filedWithNpcStanding && timely published filed
 
-theorem lower_court_excluded (specific faithful meaning facts : Bool) (r : LegislativeReferral) :
-    judicialInterpretation .otherCourt specific faithful meaning facts r = false ∧
-    judicialInterpretation .otherProcuratorate specific faithful meaning facts r = false := ⟨rfl,rfl⟩
+theorem lower_court_excluded (specific faithful meaning facts basis : Bool) (r : LegislativeReferral) :
+    judicialInterpretation .otherCourt specific faithful meaning facts basis r = false ∧
+    judicialInterpretation .otherProcuratorate specific faithful meaning facts basis r = false := ⟨rfl,rfl⟩
 
-theorem art48_requires_referral (m n : Bool) :
-    judicialInterpretation .supremeCourt true true m n .none = true ↔ m = false ∧ n = false := by
-  cases m <;> cases n <;> decide
+theorem art48_requires_referral (m n b : Bool) :
+    judicialInterpretation .supremeCourt true true m n b .none = true ↔
+      interpretationGround m n b = false := by
+  cases m <;> cases n <;> cases b <;> decide
 
 /-- Art. 120 gives the original law's commencement. The later amendment
 decision separately fixes commencement of the 2023 wording. Comparisons
