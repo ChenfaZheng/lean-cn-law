@@ -99,6 +99,23 @@ Following the Phase-1 pilot, 6 judicial interpretations and replies on labor and
 
 ---
 
+### Interpretation (II) Article 10 and Labor Contract Law Article 14(2)(3)
+
+Interpretation (II), Fa Shi [2025] No. 12, effective 1 September 2025, addresses which circumstances establish two consecutive fixed-term contracts. Any one of the four grounds suffices when all its facts hold in the same employment history. Temporal applicability, calendar calculations, continued labor management and findings of bad faith are external inputs. [SPC Interpretation, Arts. 10 and 21](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [Archived Labor Contract Law, Arts. 14 and 97](../../corpus/labor_contract_law.md)
+
+| Art. 10 | Facts needed to establish the count | Lean proof |
+|---|---|---|
+| Item 1 | The parties agree to extend the term, the extensions cumulatively reach one year, and the extended term expires. The input is the number of whole months completed after the aggregate duration has been established. Exactly 12 months qualifies. Do not round each extension separately. | `art10_negotiated_extension_iff` |
+| Item 2 | The parties agree on an automatic extension at contract expiry and that extended term expires. This ground has no one-year minimum. | `art10_automatic_extension` |
+| Item 3 | The employer changes the contracting entity. For reasons not attributable to the employee, the employee continues at the same workplace and in the same post, under the original employer's continued labor management, and the contract expires. | `art10_changed_signatory_iff` |
+| Item 4 | The parties enter into another contract through other evasive conduct found to violate good faith, and that contract expires. The adjudicator determines whether such conduct occurred. | `art10_other_recontracting_iff` |
+
+`twoFixedTermsEstablished` takes the number of consecutive contracts established in the ordinary way and event records for Article 10 when it applies. Both inputs refer to the continuous employment history relevant to this renewal. Under Article 97(1), when a contract lawfully concluded before the Law took effect was still in force on 1 January 2008, the count starts with the first fixed-term renewal after the Law took effect. Each expiry belongs to its own event. Two ordinary contracts or at least one complete qualifying event suffices. Partial records cannot be pooled or counted as separate contracts. `art10_two_terms_iff` and `art10_two_terms_false_iff` cover both outcomes. `art10_extension_boundary_examples` checks an expired 11-month extension alongside a 12-month extension that has yet to expire.
+
+`mustSignOpenEndedWithArt10` applies Article 14 to that count, distinguishing an employee's proposal to renew, agreement to renew, request for a fixed term and absence of either proposal or agreement. It checks the exclusions in Article 39 and Article 40 items 1 and 2. `art10_joint_renewal_iff`, `art10_fixed_term_request_excluded`, `art10_consent_readings` and `art10_renewal_example` cover the opening exception and both historical readings of the renewal clause. `art10_ordinary_count_compatible` proves agreement for the cases expressible through the original entry point. Other statutory grounds for an open-ended contract require separate assessment. [Labor contract model](../../CnLaw/Semantics/LaborContract.lean) · [Axiom audit](../../CnLaw/AxiomAudit.lean)
+
+---
+
 ## VII. Supplement for *Civil Code* & Related Civil Judicial Interpretations (`CnLaw/Semantics/CivilProcedureAndCompensation.lean`, Stage II v0.2 Increment)
 
 Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 31 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.
