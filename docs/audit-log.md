@@ -90,3 +90,7 @@
   1. **第一期归档隔离与双语站点同步**：将 PR #16 的专题说明、修法草案与法条映射统一迁至 `<!-- phase:v0.2 -->` 下方（专题五 / 第 16 项发现 / 第八节映射），恢复 `site/research/phase-1.html` 及英文版与 `main` 逐字节零差异；在 `scripts/build_site.py` 增加动态指标 `labor_contract_v02`、独立列明 `allRefsOk_append` 归属并同步更新导语、元描述与门户首页计数。
   2. **无相同岗位 `Option Nat` 防御与精确向上取整到分**：将 `samePostMinFen` 升级为 `Option Nat`（`none` 代表本单位无相同岗位，经 `probation_wage_no_same_post` 证明四口径与补丁一致退化为约定工资 80% 与当地最低工资就高，消除 `min 0` 归零塌缩）；改用 `ceilEightyPercentFen`（`(w * 4 + 4) / 5`）向上取整到分，借 `probation_wage_patched_exact_bounds_and_minimal` 证明精确无截断不等式 `w * 80 ≤ floor * 100` 及最小紧致性，并补齐历史 `minProbationWageFen` 等价桥接定理（`probation_wage_legacy_agrees_when_div5`）、`Max` 降格定理（`probation_wage_hierarchy_downgrade_max`）及全称“或者”分裂定理（`probation_wage_or_ambiguity_impl` / `probation_wage_or_ambiguity_statute` / `probation_wage_min_le_max`）。
   3. **法理精准定性与立法技术草案打磨**：将第20条与《实施条例》第15条差异精准限定为相对第20条窄域字面解读（与第一期附注口径统一）；修正修法建议草案分号语序，将两项无条件底线置于分号前避免“所在地最低工资”被误读为附条件适用，补齐方案 A（就高保底，含 `80%同岗 > 约定工资` 倒挂权衡）与方案 B（明确就低）政策对照及双方逐字原文引证。
+
+## 第二阶段（v0.2）担保制度解释第 57 条第 1、3 款增补审查
+
+2026-12-10，三路独立只读审查均给出 `VERDICT: CONVERGED`。法条审查对照法释〔2020〕28号核对三类权利人、同一动产和在先登记的浮动抵押。形式化审查复核 6 条新增全称定理，并用 13 个算例检查两种登记先后、同刻、异物、逾期及资格或登记信息欠缺等情形。双语审查指出公众算例应单独标明司法解释和款次；补齐后复核通过。全库 263 条公开定理进入公理审计，两种语言的第一期归档均无改动。

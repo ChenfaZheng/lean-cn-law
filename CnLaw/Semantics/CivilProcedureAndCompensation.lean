@@ -198,6 +198,109 @@ theorem earlierPriceRegistrationFirst :
     pricePriorityOrder 10 11 = some .claimant1 ∧ pricePriorityOrder 11 10 = some .claimant2 ∧
     pricePriorityOrder 10 10 = none := by decide
 
+/-! Article 57(1), (3) of the SPC Security Interpretation (法释〔2020〕28号,
+effective 2021-01-01). The claimant invokes priority against a floating mortgage
+on the identified movable. Paragraph (2) concerns a different competing right. -/
+
+inductive Acquisition where
+  | purchase | financeLease
+  deriving DecidableEq, Repr
+
+/-- The form of security on the identified movable, established from the transaction. -/
+inductive PriceClaimant where
+  | sellerMortgage | sellerRetainingTitle | priceFinancierMortgage | financeLessor | other
+  deriving DecidableEq, Repr
+
+def listedPriceClaimant : Acquisition → PriceClaimant → Bool
+  | .purchase, .sellerMortgage | .purchase, .sellerRetainingTitle
+  | .purchase, .priceFinancierMortgage | .financeLease, .financeLessor => true
+  | _, _ => false
+
+structure FloatingMortgageCase where
+  movable : Nat
+  acquisition : Acquisition
+  /-- The floating mortgage covered this asset and was established and registered
+      before the new purchase or finance lease. -/
+  priorRegisteredMortgage : Bool
+  deriving Repr
+
+/-- Evidence of registration after delivery. `periodDay` is the verified legal
+    count used by pricePriorityRegistrationGate. A registry order key, when
+    available, records chronology including ordering within the same day. -/
+structure PriceRegistration where
+  periodDay : Nat
+  orderKey : Option Nat
+  deriving Repr
+
+structure PriceClaim where
+  movable : Nat
+  claimant : PriceClaimant
+  /-- A security contract was concluded to secure this price claim or lease rent. -/
+  priceOrRentSecured : Bool
+  registration : Option PriceRegistration
+  deriving Repr
+
+/-- Paragraph (1), assuming priority has been claimed. A false result only
+    withholds this statutory preference against the specified floating mortgage. -/
+def art57FloatingPriority (c : FloatingMortgageCase) (p : PriceClaim) : Bool :=
+  pricePriorityRegistrationGate (listedPriceClaimant c.acquisition p.claimant)
+    p.priceOrRentSecured (c.priorRegisteredMortgage && (p.movable == c.movable))
+    (p.registration.map (·.periodDay))
+
+theorem art57_floating_priority_iff (c : FloatingMortgageCase) (p : PriceClaim) :
+    art57FloatingPriority c p = true ↔
+      listedPriceClaimant c.acquisition p.claimant = true ∧ p.priceOrRentSecured = true ∧
+      c.priorRegisteredMortgage = true ∧ p.movable = c.movable ∧
+      ∃ r, p.registration = some r ∧ r.periodDay ≤ 10 := by
+  cases h : p.registration <;>
+    simp [art57FloatingPriority, pricePriorityRegistrationGate, h, Bool.and_eq_true, and_assoc]
+
+/-- All listed forms, including both forms available to a seller. -/
+theorem art57_listed_forms (a : Acquisition) (k : PriceClaimant) :
+    listedPriceClaimant a k = true ↔
+      (a = .purchase ∧ (k = .sellerMortgage ∨ k = .sellerRetainingTitle ∨
+        k = .priceFinancierMortgage)) ∨ (a = .financeLease ∧ k = .financeLessor) := by
+  cases a <;> cases k <;> decide
+
+theorem art57_registration_boundary (a : Acquisition) (k : PriceClaimant)
+    (h : listedPriceClaimant a k = true) (asset day : Nat) (key : Option Nat) :
+    let c : FloatingMortgageCase := ⟨asset, a, true⟩
+    let claim := fun d => PriceClaim.mk asset k true (some ⟨d, key⟩)
+    art57FloatingPriority c (claim 10) = true ∧
+      (10 < day → art57FloatingPriority c (claim day) = false) := by
+  simp [art57FloatingPriority, pricePriorityRegistrationGate, h]
+
+/-- Paragraph (3) restricted to two claimants in the same paragraph (1) case. -/
+def art57QualifiedKey (c : FloatingMortgageCase) (p : PriceClaim) : Option Nat :=
+  if art57FloatingPriority c p then p.registration.bind (·.orderKey) else none
+
+def art57ClaimOrder (c : FloatingMortgageCase) (p q : PriceClaim) : Option PriorityFirst := do
+  let first ← art57QualifiedKey c p
+  let second ← art57QualifiedKey c q
+  pricePriorityOrder first second
+
+theorem art57_qualified_key_iff (c : FloatingMortgageCase) (p : PriceClaim) (key : Nat) :
+    art57QualifiedKey c p = some key ↔ art57FloatingPriority c p = true ∧
+      ∃ r, p.registration = some r ∧ r.orderKey = some key := by
+  cases h : art57FloatingPriority c p <;> cases hr : p.registration <;>
+    simp [art57QualifiedKey, h, hr]
+
+/-- Both directions use the same eligibility check. Failure to qualify, a
+    missing key or a tie cannot produce a strict priority for either claimant. -/
+theorem art57_claim_order_iff (c : FloatingMortgageCase) (p q : PriceClaim) (winner : PriorityFirst) :
+    art57ClaimOrder c p q = some winner ↔
+      ∃ x y, art57QualifiedKey c p = some x ∧ art57QualifiedKey c q = some y ∧
+        (match winner with | .claimant1 => x < y | .claimant2 => y < x) := by
+  cases hp : art57QualifiedKey c p <;> cases hq : art57QualifiedKey c q <;>
+    cases winner <;> simp [art57ClaimOrder, hp, hq, (pricePriorityOrder_strict _ _).2.1,
+      (pricePriorityOrder_strict _ _).2.2]
+
+theorem art57_no_strict_order_iff (c : FloatingMortgageCase) (p q : PriceClaim) :
+    art57ClaimOrder c p q = none ↔ art57QualifiedKey c p = none ∨
+      art57QualifiedKey c q = none ∨ art57QualifiedKey c p = art57QualifiedKey c q := by
+  cases hp : art57QualifiedKey c p <;> cases hq : art57QualifiedKey c q <;>
+    simp [art57ClaimOrder, hp, hq, pricePriorityOrder] <;> split <;> simp_all <;> omega
+
 /-- Road Traffic II art. 1(1): model the ceiling on total actual receipts,
     given court-determined loss and a verified already-paid amount. This is
     bookkeeping only, not a mandated order for potential payers. Units: fen. -/

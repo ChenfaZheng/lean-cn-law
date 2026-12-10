@@ -231,6 +231,12 @@
   - **结果**：同一份劳动合同仅因修饰域与“或者”语义分歧，法定试用期底薪在 **8,000 元、10,000 元、12,000 元**间相差高达 **4,000 元/月（本例极差 50%）**。
 - **Lean 4 证明**：[`probation_wage_no_same_post`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_impl_le_statute`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_hierarchy_downgrade`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_hierarchy_downgrade_max`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_or_ambiguity_impl`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_or_ambiguity_statute`](../CnLaw/Semantics/LaborContract.lean) 与 [`probation_wage_or_ambiguity_concrete`](../CnLaw/Semantics/LaborContract.lean)。
 
+### 动产价款优先权：同一天登记，谁先受偿？
+
+《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》（法释〔2020〕28号）第 57 条第 1 款规定谁可以主张优先于在先浮动抵押权，第 3 款规定同一动产上多个价款优先权的清偿顺序。
+
+企业在设立并登记浮动抵押后购入一台设备。出卖人就未付价款取得设备抵押权，另一家机构为支付其余价款提供融资，也在该设备上取得抵押权。假设双方都订立了相应担保合同并主张优先，第 10 日是本案登记期限的最后一天。二者在该日截止前登记，登记记录显示融资方在先，融资方就这台设备先于出卖人受偿。若融资方逾期一天登记，其依第 57 条第 1 款优先于在先浮动抵押权的主张便缺少期限要件。换成与购买设备无关的流动资金贷款，即使登记更早，也缺少价款融资要件。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
