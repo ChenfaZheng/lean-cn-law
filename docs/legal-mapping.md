@@ -154,7 +154,7 @@
 
 - `all_resolved_refs_sound`（在既有 274 处基础上新增《公司法》84 处法内交叉引用及《生态环境侵权司法解释》第 14 条指向《公司法》第 21 条的 1 处跨法引用，全库累计 **359 处**唯一去重目标经证明全部真实存在且现行有效，另有 1 处已废止历史引用及 329 处《民法典》跨编外部引用）。
 
-### 2. 语义建模与证明映射（共 49 条公开语义定理 + 2 条骨架定理）
+### 2. 语义建模与证明映射（共 55 条公开语义定理 + 2 条骨架定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -168,6 +168,9 @@
 | 《公司法》第15条第3款（联动《担保制度解释》第10条及补丁） | 特定全员回避场景（含 `.guaranteedControllerControlsAll`）内部决议空集与一人股份公司空白 | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
 | 《公司法》第152条第1款 | 授权资本制“三年内 50%”普通股股本数量占比（静态累计 vs 假设动态滚雪球及全称超限拒否边界） | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
 | 《公司法》第116条第2–3款、第103条、第104条 | 限定前提下股份公司股东会无最低出席门槛 vs 成立大会过半出席门槛 | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
+| 《公司法》第116条第3款、第146条第1款 | 减资可能影响单一类别股权利时，两场会议分别以出席表决权计算三分之二门槛 | `MeetingVotes`, `art146CapitalReductionVote` | `art146_none_iff`, `art146_pass_iff`, `art146_fail_iff`, `art146_minimum_yes`, `art146_one_vote_boundary`, `art146_pooling_counterexample` |
+
+第146条模型取同一议案的两份计票记录。调用者先确认恰有一个类别的权利可能受影响，并按本次议案适用的票权核定每场会议的可行使总数、出席数、赞成数。公司自持股份不计入，差异表决权按实际权数计。任一记录缺失、赞成数超过出席数或出席数超过可行使总数，返回 `none`。记录齐全且自洽时，零出席表决权或任一场不足三分之二返回 `some false`。模型仅判断这两项法定票数门槛，会议召集、通知和章程附加条件另行核实。
 
 未建模事项：第 266 条第 2 款存量公司五年出资期限过渡安排（由国务院另行规定）、第 144–146 条类别股精细组合表决、上市证券监管细则以及一切需要公司登记机关或人民法院个案裁量的开放纹理条款（103 条）。
 
@@ -319,15 +322,42 @@
 
 ---
 
-## 受益所有人信息管理办法（条文结构核验）
+## 受益所有人信息管理办法
 
 中国人民银行、国家市场监督管理总局令〔2024〕第3号，落款2024年4月29日，自2024年11月1日起施行，层级为部门规章。[入库正文](../corpus/beneficial_ownership_measures.md)取自[国务院公报](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html)，与[司法部所载文本](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html)交叉核对。统一排版空白后固定正文指纹。未核实的第三方语料路径留空。
 
-编号与顺序证明覆盖第1至17条。全库引用核验覆盖本办法的4组引用，即第6条第2款指向同条第1款、第8条第1款指向第6条、第10条指向第3条、第11条第2款指向第6条第1款。同一款内多次引用同一目标只计一次。本次仅核验结构，受益所有人认定标准和具体备案结论留待另行研究。
+编号与顺序证明覆盖第1至17条。全库引用核验覆盖本办法的4组引用，即第6条第2款指向同条第1款、第8条第1款指向第6条、第10条指向第3条、第11条第2款指向第6条第1款。同一款内多次引用同一目标只计一次。第3条的实质要件见下节。
+
+### 第3条 · 承诺免报
+
+[第3条原文](../corpus/beneficial_ownership_measures.md)要求资本不超过 1,000 万元人民币（或等值外币），股东、合伙人全部为自然人，并满足两项要求：股东、合伙人以外的自然人没有实际控制或获益；也没有人通过股权、合伙权益以外的方式控制或获益。只有作出承诺且所有条件均满足，主体才能依本条免报。
+
+[Lean 模型](../CnLaw/Semantics/BeneficialOwnership.lean)接收已核定的人民币分值及上述事实。`exemption_iff` 证明每一条件均为必要条件、合在一起构成充分条件。`capital_threshold` 和 `one_fen_boundary` 验证其他条件相同时，资本恰为 1,000 万元可免报，高出一分即不满足本条。未确认本主体适用第3条时，`exemption_none_iff` 证明结果为 `none`。第二条的主体归类、第八条的外国公司分支机构规则、第十条的变更备案期限另行判断。
+
+## 《民法典》第414条第1款两笔抵押权清偿顺位
+
+### 1. 适用范围与22条语义定理（`CnLaw/Semantics/MortgagePriority.lean`）
+
+`MortgageRegistration` 区分已登记时间序号与未登记；`MortgageClaim` 保存整数分债权额及登记状态。公开入口 `distribute` 要求 `article414Applicable = true`、两笔债权均为正且登记信息能确定本条顺序。已登记时间序号必须保留实际先后；相同序号表示输入未区分先后，而非自动认定真实同刻或断定法律存在缺陷。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第414条第1款第（一）项：已登记按时间先后 | `registrationOrder` | `earlier_registration_first`, `later_registration_second` |
+| 第（二）项：已登记先于未登记；第（三）项：均未登记按比例 | `registrationOrder` | `registered_before_unregistered`, `unregistered_pair_proportional` |
+| 同刻不任意排序；登记组合是否可确定 | `HasDeterminateOrder`, `registrationOrder`, `distribute` | `same_registration_time_requires_review`, `registrationOrder_isSome_iff` |
+| 适用前提、正债权、顺位路由与全部 `none` 分支 | `ValidClaims`, `distribute` | `distribute_eq_some_of_supported`, `distribute_none_iff` |
+| 正分母、零价款、足额与超额价款、分配与总额守恒、不超额 | `ExactDistribution`, `allocate` | `allocation_denominator_positive`, `zero_proceeds_allocate`, `full_claims_when_proceeds_cover_total`, `allocation_conserved`, `proceeds_accounted_for`, `allocation_no_overpayment` |
+| 固定顺位的优先性与价款单调性 | `allocate` | `first_priority_not_bypassed`, `second_priority_not_bypassed`, `allocation_monotone_proceeds` |
+| 未登记比例的对称性与交叉相乘 | `allocate` | `proportional_swap`, `proportional_ratio` |
+| 登记先后、未登记比例及分以下边界算例 | `distribute` | `earlier_registered_distribution_example`, `unregistered_distribution_example`, `fractional_fen_preserved` |
+
+输出 `firstNum / denominator`、`secondNum / denominator` 以分计，共同分母恒正；`surplusFen` 记录超过两债总额的价款，不计入两债受偿。底层算术允许零债权防御性输入，但公开法条入口拒绝零债权。22条公开定理均登记于 `CnLaw/AxiomAudit.lean`。
+
+**法律边界：**模型仅覆盖第414条第1款的两笔抵押权，外部须确认权利与债权效力、同一财产、拍卖或变卖价款、登记状态及实际时间先后。第414条第2款参照适用、任意数量担保权利、第415—416条、留置权、建设工程价款优先权、最高额抵押、债权转让、执行分配及超额价款后续归属均不自动纳入。本专题不新增 `SEMANTIC_FAULTS` 或修法草案。
 
 ---
 
-## 十三、《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/Succession.lean`，第二阶段 v0.2 增量）
+## 《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/Succession.lean`，第二阶段 v0.2 增量）
 
 > 本节仅补充 v0.2 精校内容；上方第一期中关于第 1121 条的映射与“死锁”表述作为归档保持不变。
 
