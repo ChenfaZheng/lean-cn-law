@@ -150,6 +150,12 @@ This project is co-built equally by the open-source community. We sincerely than
   </tr>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/taohuang1998th-droid">
+        <img src="https://avatars.githubusercontent.com/u/269095561?v=4&amp;s=96" width="64" height="64" alt="taohuang1998th-droid" /><br />
+        <sub><b>@taohuang1998th-droid</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/weartem13">
         <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
         <sub><b>@weartem13</b></sub>
