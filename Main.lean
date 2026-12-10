@@ -36,6 +36,11 @@ private def formatExactFen (num den : Nat) : String :=
     s!"{num / g}/{den / g} 分"
 
 def main : IO Unit := do
+  IO.println ""
+  IO.println "[13] 《民法典》第392/692-693条与担保制度解释第13-14条混合共同担保及保证期间"
+  IO.println s!"    - 第392条(100万债+债务人物保60万+第三人100万): {repr (CnLaw.Semantics.MixedJointGuarantee.art392Enforce 100_000_000 (some 60_000_000) 100_000_000)}"
+  IO.println s!"    - 解释第13/14条(代偿40万): 同合同受让追偿={CnLaw.Semantics.MixedJointGuarantee.coGuarantorContributionFen 40_000_000 0 .jointOrSameContract .assignedClaimAttempt}分 vs 无约定受让追偿={CnLaw.Semantics.MixedJointGuarantee.coGuarantorContributionFen 40_000_000 0 .independentNoAgreement .assignedClaimAttempt}分"
+  IO.println s!"    - 第692/693条(第12月到期, 约定第12月届满): 重置届满月={CnLaw.Semantics.MixedJointGuarantee.effectiveGuaranteeEndMonth 12 (some 12)}, 第18月主张={repr (CnLaw.Semantics.MixedJointGuarantee.guarantorRemainsLiable 12 (some 12) (some 18))}, 第19月主张={repr (CnLaw.Semantics.MixedJointGuarantee.guarantorRemainsLiable 12 (some 12) (some 19))}"
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"

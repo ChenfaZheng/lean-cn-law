@@ -251,3 +251,17 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+---
+
+## 13. Civil Code Mixed Joint Security, Internal Contribution & Guarantee Period (`CnLaw/Semantics/MixedJointGuarantee.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Art. 392), `corpus/civil_code_contracts.md` (Arts. 692–694), and `corpus/civil_code_security_interp.md` (Arts. 13, 14, 18). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 392: mixed security enforcement conservation and debtor's own collateral exhaustion first | `art392Enforce` | `art392_conserved_and_debtor_collateral_first`, `art392_none_debtor_collateral_conserved` |
+| Interp. Arts. 13 & 14: claim assignment cannot bypass Art. 13 bar; independent co-guarantors owe 0; contribution bounded by half of unrecovered loss | `coGuarantorContributionFen` | `art14_claim_assignment_cannot_bypass_art13`, `art13_contribution_never_exceeds_half_unrecovered` |
+| Arts. 692 & 693: early/same-day agreed period resets to 6 months; late claim discharges guarantor; valid longer period preserved | `effectiveGuaranteeEndMonth`, `guarantorRemainsLiable` | `art692_early_or_equal_resets_to_six_months`, `art693_late_claim_discharges_guarantor`, `art692_valid_longer_agreed_period_preserved`, `art693_none_when_claim_month_missing` |
+| Concrete Arts. 392/13/14 and Arts. 692/693 anchors (`decide`) | `art392Enforce`, `coGuarantorContributionFen`, `guarantorRemainsLiable` | `art392_art13_art14_concrete`, `art692_art693_period_concrete` |
+
+**Scope boundaries:** Explicit contractual enforcement order, unequal multi-collateral valuations, general-guarantee execution-failure findings, and limitation tolling events remain external determinations.

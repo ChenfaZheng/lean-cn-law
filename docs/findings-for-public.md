@@ -399,6 +399,16 @@
 
 第279条住宅改为经营性用房所涉有利害关系业主一致同意、第281条紧急维修的特别路径，以及其他适用规则与权利保护要求，不由本模型的第278条算术结论替代。最高人民法院2026年12月4日发布的[第二批涉物业纠纷典型案例](https://www.court.gov.cn/zixun/xiangqing/519391.html)亦提示多数决定仍须尊重少数业主合法权益。因此，模型输出仅为**第278条数量门槛满足与否**，不是整个决议合法有效与否。以上说明依据本次核对的现行文本及已公布解释、案例，不将典型案例当作修改法定比例的新司法解释。
 
+
+---
+
+### 《民法典》担保增补核验：混合共同担保实现顺序、内部追偿反套利与保证期间（第 392、692–694 条及担保制度解释第 13、14、18 条）
+
+在 `CnLaw/Semantics/MixedJointGuarantee.lean` 中，本专题对混合共同担保实现顺序、共同担保人内部追偿反套利及保证期间重置规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **债务人自有物保先执行与内部追偿反套利**：证明第 392 条无约定时只要第三人承担了任何担保责任，债务人自有物保必已先行足额变现（[`art392_conserved_and_debtor_collateral_first`](../CnLaw/Semantics/MixedJointGuarantee.lean)）；证明《担保制度解释》第 14 条下受让债权不能绕开第 13 条内部追偿限制（[`art14_claim_assignment_cannot_bypass_art13`](../CnLaw/Semantics/MixedJointGuarantee.lean)）——100 万元主债权配债务人 60 万元物保时第三人仅赔 40 万元；若两人无相互追偿约定且未同签一份合同，即使受让债权向另一担保人追偿额仍恒为 **0 元**（[`art392_art13_art14_concrete`](../CnLaw/Semantics/MixedJointGuarantee.lean)）。
+- **保证期间“早于或同时届满”自动重置 6 个月**：证明约定保证期间早于或恰好等于主债务履行期届满日时，依法视为没有约定并重置为 `主债务届满 + 6 个月`（[`art692_early_or_equal_resets_to_six_months`](../CnLaw/Semantics/MixedJointGuarantee.lean)），逾期主张保证责任绝对消灭（[`art693_late_claim_discharges_guarantor`](../CnLaw/Semantics/MixedJointGuarantee.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

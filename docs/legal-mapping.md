@@ -251,3 +251,17 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+---
+
+## 十三、《民法典》混合共同担保实现顺序、内部追偿与保证期间（`CnLaw/Semantics/MixedJointGuarantee.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 392 条）、`corpus/civil_code_contracts.md`（第 692–694 条）与 `corpus/civil_code_security_interp.md`（第 13、14、18 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 392 条：混合共同担保金额守恒与债务人自有物保先行足额受偿 | `art392Enforce` | `art392_conserved_and_debtor_collateral_first`, `art392_none_debtor_collateral_conserved` |
+| 解释第 13、14 条：受让债权不能绕开第 13 条追偿限制，独立无约定担保人内部追偿恒为 0，且分担额不超未获清偿额一半 | `coGuarantorContributionFen` | `art14_claim_assignment_cannot_bypass_art13`, `art13_contribution_never_exceeds_half_unrecovered` |
+| 第 692、693 条：早于或同时届满的约定保证期间自动重置为 6 个月，逾期主张免责，长于主债务履行期的约定受尊重 | `effectiveGuaranteeEndMonth`, `guarantorRemainsLiable` | `art692_early_or_equal_resets_to_six_months`, `art693_late_claim_discharges_guarantor`, `art692_valid_longer_agreed_period_preserved`, `art693_none_when_claim_month_missing` |
+| 第 392/13/14 条与第 692/693 条具体算例（`decide`） | `art392Enforce`, `coGuarantorContributionFen`, `guarantorRemainsLiable` | `art392_art13_art14_concrete`, `art692_art693_period_concrete` |
+
+**建模边界：**当事人另行明确约定实现顺序、三方以上不等额抵押物折价分摊、一般保证先诉抗辩执行不能事实认定与诉讼时效中断事由不在本模型范围内。

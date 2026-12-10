@@ -399,6 +399,16 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+
+---
+
+### Civil Code Security Verification: Mixed Joint Security Enforcement, Internal Contribution Anti-Bypass & Guarantee Period (Arts. 392, 692–694 & Security Interp. Arts. 13, 14, 18)
+
+`CnLaw/Semantics/MixedJointGuarantee.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of Civil Code Art. 392, Arts. 692–693, and Security Interp. Arts. 13–14.
+
+- **Debtor-Collateral-First & Art. 14 Anti-Bypass**: Proves that under Art. 392 (absent agreement), any third-party payment implies full exhaustion of the debtor's own collateral ([`art392_conserved_and_debtor_collateral_first`](../../CnLaw/Semantics/MixedJointGuarantee.lean)), and that assigning/buying the creditor's claim under Security Interp. Art. 14 yields identical recoverable contribution to direct subrogation—never bypassing Art. 13's bar on independent non-agreed co-guarantors ([`art14_claim_assignment_cannot_bypass_art13`](../../CnLaw/Semantics/MixedJointGuarantee.lean), [`art392_art13_art14_concrete`](../../CnLaw/Semantics/MixedJointGuarantee.lean)).
+- **Art. 692–693 Guarantee Period Reset**: Proves that an agreed guarantee period ending on or before the principal due date resets automatically to `dueMonth + 6` ([`art692_early_or_equal_resets_to_six_months`](../../CnLaw/Semantics/MixedJointGuarantee.lean)) and claims after expiry discharge the guarantor ([`art693_late_claim_discharges_guarantor`](../../CnLaw/Semantics/MixedJointGuarantee.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

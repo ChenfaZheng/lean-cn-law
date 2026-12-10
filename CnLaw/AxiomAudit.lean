@@ -450,3 +450,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- 《民法典》第 392、692–694 条及《担保制度解释》第 13、14、18 条混合共同担保与保证期间
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_conserved_and_debtor_collateral_first
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art14_claim_assignment_cannot_bypass_art13
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_early_or_equal_resets_to_six_months
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_late_claim_discharges_guarantor
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_none_when_claim_month_missing
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_contribution_never_exceeds_half_unrecovered
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_valid_longer_agreed_period_preserved
