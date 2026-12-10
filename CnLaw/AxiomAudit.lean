@@ -781,3 +781,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.Supervision.missing_iff
 #print axioms CnLaw.Semantics.Legislation.Supervision.no_route_without_conflict
 #print axioms CnLaw.Semantics.Legislation.RecordReview.feedback_scope
+
+#print axioms CnLaw.Search.vote_denominator_witness
+#print axioms CnLaw.Search.adjacent_bonus_inversions
