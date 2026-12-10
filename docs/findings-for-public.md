@@ -217,6 +217,23 @@
 
 两种方案使用同一个债权总额作分母，直接比较以分计的受偿额即可保留这一分钱的差别；若清算下普通债权可得为 0 分，则任意非负给付（含 0）在字面口径下均满足 `0% ≥ 0%`。若各表决组均已通过草案，则直接适用第86条而无须进入第87条审查；即使本项满足，法院仍须审查同组公平、清偿顺序、经营方案可行性等第87条第2款其余条件。[法条原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 证明](../CnLaw/Semantics/Bankruptcy.lean)
 
+> 💡 **补遗：第87条第2款第（一）（二）（五）项的确定性边界（正面核验，不计入缺陷表）**
+>
+> **法条原文**（《企业破产法》第八十七条第二款）：
+> > “（一）按照重整计划草案，本法第八十二条第一款第一项所列债权就该特定财产将获得全额清偿，其因延期清偿所受的损失将得到公平补偿，并且其担保权未受到实质性损害，或者该表决组已经通过重整计划草案；
+> > （二）按照重整计划草案，本法第八十二条第一款第二项、第三项所列债权将获得全额清偿，或者相应表决组已经通过重整计划草案；
+> > （五）重整计划草案公平对待同一表决组的成员，并且所规定的债权清偿顺序不违反本法第一百一十三条的规定；”
+>
+> 本轮补上原先尚未覆盖的三项中可以机器判定的部分，并以整数“分”保留一分钱差额：
+>
+> 1. **第（二）项**：对第82条第1款第（二）（三）项职工、税款债权组，逐户核验“草案承诺给付 ≥ 债权额”；该组依第84条第2款通过时，条文自带的“或者”路径独立成立，与给付额无关。算例中职工债权 10,000 元，承诺给付 9,999.99 元不满足，恰好 10,000 元满足。
+> 2. **第（一）项**：对担保债权组，只核验“就特定财产全额清偿”的金额边界与表决替代路径；“因延期清偿所受的损失将得到公平补偿”“担保权未受到实质性损害”不是机器可判概念，作为外部定性输入显式列出。算例中担保债权 10,000 元，给付 9,999.99 元不满足；给付 10,000 元且两项定性为肯定时才满足，即使足额给付而“未受实质性损害”定性为否定，仍不满足。
+> 3. **第（五）项**：把“债权清偿顺序不违反第113条”落为可判定的顺位谓词——后一顺位只要受偿一分钱，破产费用、共益债务、职工债权与社保税款等前顺位必须已按债权额足额清偿；证明依第113条清算的分配恒满足该谓词。算例中普通债权受偿 1 分时，破产费用足额（10,000 元）满足、少 1 分（9,999 元）即不满足。“公平对待同一表决组的成员”仍留给个案裁量，只作为外部布尔输入，不由金额模型推出。
+>
+> **边界声明**：第（四）项出资人权益调整“公平、公正”、第（六）项经营方案“具有可行性”，以及上述三项中的裁量性表述，模型一律不代替法院定性；空名册、零债权额条目、混入担保债权人（第（二）项）或混入非担保债权人（第（一）项）等非法输入统一返回 `none`，并给出全称定理覆盖 `none` 分支。
+>
+> **Lean 4 证明**：[`art87_full_payment_none_iff`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_full_payment_dissent_value`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_full_payment_assenting_group`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_full_payment_one_fen_boundary`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_secured_none_iff`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_secured_dissent_value`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_secured_assenting_group`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_secured_one_fen_boundary`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_priority_rejects_unfair`](../CnLaw/Semantics/Bankruptcy.lean)、[`liquidate_respects_113_priority`](../CnLaw/Semantics/Bankruptcy.lean)、[`art87_priority_accepts_liquidation`](../CnLaw/Semantics/Bankruptcy.lean) 与 [`art87_priority_one_fen_boundary`](../CnLaw/Semantics/Bankruptcy.lean)。
+
 ---
 
 ### 专题五：《劳动合同法》增补核验：试用期工资底线

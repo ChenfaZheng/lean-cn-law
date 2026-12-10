@@ -613,6 +613,234 @@ theorem art87_assenting_group (assets planFen : Nat) (c : ClaimClasses) (vs : Li
     simp [Nat.ne_of_gt hgt]
   simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, hnoSec, hnoZero, htotal, hvote]
 
+/-! ### 第87条第2款第（一）（二）（五）项：其余条件的确定性边界
+
+第87条第2款共六项，既有模型只覆盖第（三）项。此处补齐第（一）（二）（五）项中
+可由机器判定的部分。第（四）项“出资人权益的调整公平、公正”、第（六）项“经营方案
+具有可行性”，以及第（一）项的“公平补偿”“实质性损害”、第（五）项的“公平对待”，
+均须人民法院个案裁量；模型不代替法官定性，只把定性结果作为外部布尔输入并在定理中
+显式列出。金额一律以“分”计；草案给付均为名义现金数额，不含分期折现、以股抵债与
+非现金资产估值。
+-/
+
+/-- 第82条第1款第（二）（三）项同一表决组的成员及草案对其承诺的现金清偿额。 -/
+structure PlanRepaymentRow where
+  voter : Voter
+  planFen : Nat
+  deriving DecidableEq, Repr
+
+/-- 草案对组内每一成员均足额清偿（精确到分，等于本数）。 -/
+def planPaysAllInFull (rows : List PlanRepaymentRow) : Bool :=
+  rows.all (fun r => decide (r.voter.claimFen ≤ r.planFen))
+
+private def fullPaymentRowsInvalid (rows : List PlanRepaymentRow) : Bool :=
+  rows.isEmpty = true || rows.any (fun r => r.voter.claimFen == 0) = true ||
+    rows.any (fun r => r.voter.secured) = true
+
+/--
+第87条第2款第（二）项：第82条第1款第（二）（三）项所列债权“全额清偿，或者相应
+表决组已经通过”。名册为空、含零债权额条目或混入未放弃优先受偿权的担保债权人时
+返回 `none`（担保债权应依第82条第1款第（一）项单列一组）。
+-/
+def art87FullPaymentCondition (rows : List PlanRepaymentRow) : Option Bool :=
+  if fullPaymentRowsInvalid rows = true then none
+  else some (art84GroupPasses (rows.map PlanRepaymentRow.voter) || planPaysAllInFull rows)
+
+/-- 第（二）项返回 `none` 恰为三类不合法输入：空名册、零债权额、混入担保债权人。 -/
+theorem art87_full_payment_none_iff (rows : List PlanRepaymentRow) :
+    art87FullPaymentCondition rows = none ↔
+      rows = [] ∨ (∃ r ∈ rows, r.voter.claimFen = 0) ∨
+        (∃ r ∈ rows, r.voter.secured = true) := by
+  classical
+  by_cases h0 : rows = []
+  · simp [art87FullPaymentCondition, fullPaymentRowsInvalid, h0]
+  · by_cases hz : ∃ r ∈ rows, r.voter.claimFen = 0
+    · simp [art87FullPaymentCondition, fullPaymentRowsInvalid, List.any_eq_true, beq_iff_eq, h0, hz]
+    · by_cases hs : ∃ r ∈ rows, r.voter.secured = true
+      · simp [art87FullPaymentCondition, fullPaymentRowsInvalid, List.any_eq_true, beq_iff_eq, h0, hz, hs]
+      · simp [art87FullPaymentCondition, fullPaymentRowsInvalid, List.any_eq_true, beq_iff_eq, h0, hz, hs]
+
+/-- 该组未通过时，第（二）项的取值完全由“是否对每一成员足额清偿”决定。 -/
+theorem art87_full_payment_dissent_value (rows : List PlanRepaymentRow)
+    (hn : rows.isEmpty = false)
+    (hz : rows.any (fun r => r.voter.claimFen == 0) = false)
+    (hs : rows.any (fun r => r.voter.secured) = false)
+    (hvote : art84GroupPasses (rows.map PlanRepaymentRow.voter) = false) :
+    art87FullPaymentCondition rows = some (planPaysAllInFull rows) := by
+  simp [art87FullPaymentCondition, fullPaymentRowsInvalid, hn, hz, hs, hvote]
+
+/-- 该组已通过时，第（二）项的“或者该表决组已经通过”独立成立，与给付额无关。 -/
+theorem art87_full_payment_assenting_group (rows : List PlanRepaymentRow)
+    (hn : rows.isEmpty = false)
+    (hz : rows.any (fun r => r.voter.claimFen == 0) = false)
+    (hs : rows.any (fun r => r.voter.secured) = false)
+    (hvote : art84GroupPasses (rows.map PlanRepaymentRow.voter) = true) :
+    art87FullPaymentCondition rows = some true := by
+  simp [art87FullPaymentCondition, fullPaymentRowsInvalid, hn, hz, hs, hvote]
+
+/--
+一分钱边界（第（二）项）：职工债权 10,000 元，名册中仅一人且反对草案。
+承诺给付 9,999.99 元不满足本项；恰好 10,000 元即满足。
+-/
+theorem art87_full_payment_one_fen_boundary :
+    let row : PlanRepaymentRow :=
+      { voter := { claimFen := 1_000_000, secured := false, attends := true, votesYes := false }
+        planFen := 999_999 }
+    art87FullPaymentCondition [row] = some false ∧
+    art87FullPaymentCondition [{ row with planFen := 1_000_000 }] = some true := by
+  decide
+
+/--
+第82条第1款第（一）项担保债权组在第87条第2款第（一）项下的草案安排。
+“因延期清偿所受损失将得到公平补偿”“担保权未受到实质性损害”均非机器可判，
+由外部布尔输入给出定性；此处只核验“就该特定财产全额清偿”的精确金额边界，
+以及第84条第2款表决通过这一替代路径。
+-/
+structure SecuredPlanRow where
+  voter : Voter
+  planFromCollateralFen : Nat
+  delayCompensationFair : Bool
+  securityUnimpaired : Bool
+  deriving DecidableEq, Repr
+
+/-- 担保债权组每户均从特定财产获得足额清偿，且两项定性均为肯定。 -/
+def securedPlanFullAndFair (rows : List SecuredPlanRow) : Bool :=
+  rows.all (fun r => decide (r.voter.claimFen ≤ r.planFromCollateralFen) &&
+    r.delayCompensationFair && r.securityUnimpaired)
+
+private def securedRowsInvalid (rows : List SecuredPlanRow) : Bool :=
+  rows.isEmpty = true || rows.any (fun r => !r.voter.secured) = true ||
+    rows.any (fun r => r.voter.claimFen == 0) = true
+
+/--
+第87条第2款第（一）项：担保债权组“就该特定财产全额清偿 + 延期损失公平补偿 +
+担保权未受实质性损害，或者该表决组已经通过”。空名册、混入非担保债权人或
+零债权额条目时返回 `none`。
+-/
+def art87SecuredCondition (rows : List SecuredPlanRow) : Option Bool :=
+  if securedRowsInvalid rows = true then none
+  else some (art84GroupPasses (rows.map SecuredPlanRow.voter) || securedPlanFullAndFair rows)
+
+/-- 第（一）项返回 `none` 恰为三类不合法输入。 -/
+theorem art87_secured_none_iff (rows : List SecuredPlanRow) :
+    art87SecuredCondition rows = none ↔
+      rows = [] ∨ (∃ r ∈ rows, r.voter.secured = false) ∨
+        (∃ r ∈ rows, r.voter.claimFen = 0) := by
+  classical
+  by_cases h0 : rows = []
+  · simp [art87SecuredCondition, securedRowsInvalid, h0]
+  · by_cases hs : ∃ r ∈ rows, r.voter.secured = false
+    · simp [art87SecuredCondition, securedRowsInvalid, List.any_eq_true, beq_iff_eq, h0, hs]
+    · by_cases hz : ∃ r ∈ rows, r.voter.claimFen = 0
+      · simp [art87SecuredCondition, securedRowsInvalid, List.any_eq_true, beq_iff_eq, h0, hs, hz]
+      · simp [art87SecuredCondition, securedRowsInvalid, List.any_eq_true, beq_iff_eq, h0, hs, hz]
+
+/-- 担保债权组未通过时，第（一）项取值由“足额 + 公平补偿 + 无实质损害”合取决定。 -/
+theorem art87_secured_dissent_value (rows : List SecuredPlanRow)
+    (hn : rows.isEmpty = false)
+    (hs : rows.any (fun r => !r.voter.secured) = false)
+    (hz : rows.any (fun r => r.voter.claimFen == 0) = false)
+    (hvote : art84GroupPasses (rows.map SecuredPlanRow.voter) = false) :
+    art87SecuredCondition rows = some (securedPlanFullAndFair rows) := by
+  simp [art87SecuredCondition, securedRowsInvalid, hn, hs, hz, hvote]
+
+/-- 担保债权组已通过时，第（一）项的“或者”独立成立，不再以三项实体条件为前提。 -/
+theorem art87_secured_assenting_group (rows : List SecuredPlanRow)
+    (hn : rows.isEmpty = false)
+    (hs : rows.any (fun r => !r.voter.secured) = false)
+    (hz : rows.any (fun r => r.voter.claimFen == 0) = false)
+    (hvote : art84GroupPasses (rows.map SecuredPlanRow.voter) = true) :
+    art87SecuredCondition rows = some true := by
+  simp [art87SecuredCondition, securedRowsInvalid, hn, hs, hz, hvote]
+
+/--
+一分钱边界与定性门槛（第（一）项）：担保债权 10,000 元，一人且反对草案。
+从特定财产给付 9,999.99 元不满足；给付 10,000 元且两项定性均为肯定则满足；
+即使足额给付，只要“担保权未受实质性损害”的定性为否定，本项仍不成立。
+-/
+theorem art87_secured_one_fen_boundary :
+    let row : SecuredPlanRow :=
+      { voter := { claimFen := 1_000_000, secured := true, attends := true, votesYes := false }
+        planFromCollateralFen := 999_999
+        delayCompensationFair := true
+        securityUnimpaired := true }
+    art87SecuredCondition [row] = some false ∧
+    art87SecuredCondition [{ row with planFromCollateralFen := 1_000_000 }] = some true ∧
+    art87SecuredCondition
+      [{ row with planFromCollateralFen := 1_000_000, securityUnimpaired := false }] = some false := by
+  decide
+
+/--
+第87条第2款第（五）项中“所规定的债权清偿顺序不违反本法第一百一十三条的规定”的
+确定性部分：后一顺位只要受偿一分钱，其前各顺位必须已经按债权额足额清偿。
+“公平对待同一表决组的成员”属个案裁量，以外部布尔输入表示，不由本谓词推断。
+-/
+abbrev planPriorityOk (claims : ClaimClasses) (plan : Distribution) : Prop :=
+  (0 < plan.commonBenefitFen → claims.feesFen ≤ plan.feesFen) ∧
+  (0 < plan.employeeFen → claims.feesFen ≤ plan.feesFen ∧
+      claims.commonBenefitFen ≤ plan.commonBenefitFen) ∧
+  (0 < plan.taxSocialFen → claims.feesFen ≤ plan.feesFen ∧
+      claims.commonBenefitFen ≤ plan.commonBenefitFen ∧
+      claims.employeeFen ≤ plan.employeeFen) ∧
+  (0 < plan.ordinaryFen → claims.feesFen ≤ plan.feesFen ∧
+      claims.commonBenefitFen ≤ plan.commonBenefitFen ∧
+      claims.employeeFen ≤ plan.employeeFen ∧
+      claims.taxSocialFen ≤ plan.taxSocialFen)
+
+/-- 第（五）项判定：同组公平对待的外部定性与第113条顺序要求的合取。 -/
+def art87PriorityCondition (claims : ClaimClasses) (plan : Distribution)
+    (fairWithinClass : Bool) : Bool :=
+  fairWithinClass && decide (planPriorityOk claims plan)
+
+/-- 第（五）项的“公平对待”外部定性为否定时，本项必不成立。 -/
+theorem art87_priority_rejects_unfair (claims : ClaimClasses) (plan : Distribution) :
+    art87PriorityCondition claims plan false = false := by
+  rfl
+
+/-- 第113条顺序本身的正面性质：依第43条、第113条清算得出的分配不会违反该顺序。 -/
+theorem liquidate_respects_113_priority (assets : Nat) (claims : ClaimClasses) :
+    planPriorityOk claims (liquidate assets claims) := by
+  unfold planPriorityOk
+  constructor
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+  constructor
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+  constructor
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+
+/-- 依第113条清算得出的分配，在“公平对待”外部定性为肯定时满足第（五）项。 -/
+theorem art87_priority_accepts_liquidation (assets : Nat) (claims : ClaimClasses) :
+    art87PriorityCondition claims (liquidate assets claims) true = true := by
+  unfold art87PriorityCondition
+  change (true && decide (planPriorityOk claims (liquidate assets claims))) = true
+  rw [Bool.true_and, decide_eq_true_eq]
+  exact liquidate_respects_113_priority assets claims
+
+/--
+一分钱边界（第（五）项顺序部分）：破产费用债权 100 元、职工债权 200 元。
+草案给普通债权 0.01 元时，破产费用给付 100 元则顺序合规，仅给 99.99 元则不合规。
+-/
+theorem art87_priority_one_fen_boundary :
+    let claims : ClaimClasses :=
+      { feesFen := 10_000, commonBenefitFen := 0, employeeFen := 20_000
+        taxSocialFen := 0, ordinaryFen := 50_000 }
+    let compliant : Distribution :=
+      { feesFen := 10_000, commonBenefitFen := 0, employeeFen := 20_000
+        taxSocialFen := 0, ordinaryFen := 1 }
+    let inverted : Distribution := { compliant with feesFen := 9_999 }
+    art87PriorityCondition claims compliant true = true ∧
+    art87PriorityCondition claims inverted true = false := by
+  decide
+
 /-! ## 六、第113条第3款：董事、监事和高级管理人员工资 -/
 
 /-- 字面口径：董事、监事和高级管理人员被拖欠的工资一律“按照该企业职工的平均工资计算”。 -/
