@@ -87,12 +87,13 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 | *Enterprise Bankruptcy Law* Art. 84(2) | Group voting on a draft reorganization plan (more than half of attendees + two thirds of the group's total claims) and the implicit attendance threshold | `art84GroupPasses` | `art84_fails_when_attendance_below_two_thirds`, `art84_unanimous_attendees_still_fail` |
 | *Enterprise Bankruptcy Law* Arts. 82(1)(2)–(3), 84(2), 87(2)(2) | Separate employee and tax votes. Each claim in a group that has not adopted the plan must receive full cash payment in the model | `PlanClaimClass`, `PlanClaim`, `PlanCreditor.toVoter`, `art87EmployeeTaxCondition` | `art87_employee_tax_none_iff`, `art87_employee_tax_pass_iff`, `art87_employee_tax_fail_iff`, `art87_employee_tax_no_claims`, `art87_employee_tax_one_fen`, `art87_employee_tax_no_offset`, `art87_employee_tax_one_vote_per_creditor` |
 | *Enterprise Bankruptcy Law* Art. 87(2)(3) | Ordinary creditors' liquidation recovery floor or adoption by their voting group | `art84GroupPasses`, `liquidate`, `art87OrdinaryCondition` | `art87_none_iff`, `art87_dissenting_group_iff`, `art87_one_fen_boundary`, `art87_zero_liquidation_floor`, `art87_assenting_group` |
+| Enterprise Bankruptcy Law Art. 87(2)(1), (5) | Secured group vote or full payment from each specific asset, conditions on delay and impairment, and priority between ranks | `SecuredPlanRow`, `art87SecuredCondition`, `planPriorityOk`, `art87PriorityCondition` | `art87_secured_none_iff`, `art87_secured_dissent_value`, `art87_secured_assenting_group`, `art87_secured_one_fen_boundary`, `art87_priority_rejects_unfair`, `liquidate_respects_113_priority`, `art87_priority_accepts_liquidation`, `art87_priority_one_fen_boundary` |
 | *Enterprise Bankruptcy Law* Art. 113(3) (and Patch) | Literal replacement of executive wages by the average wage, and the cap patch | `execWageLiteralFen`, `execWagePriorityFen`, `execWageOrdinaryFen` | `art113_exec_wage_literal_exceeds_actual_debt`, `art113_exec_wage_concrete_supervisor`, `exec_wage_patched_le_actual`, `exec_wage_patched_split_conserved`, `exec_wage_patched_eq_literal_when_high`, `exec_wage_patched_monotone` |
 | *Enterprise Bankruptcy Law* Arts. 31, 32 (and Policy Alternative) | Avoidance look-back periods anchored on the acceptance date | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
 
 Article 87(2)(2) takes two complete rosters with previously classified claims and their face amounts and proposed cash payments in fen. Each creditor counts once per group, with all of that creditor’s claims in the group summed for voting weight. An empty roster means the group has been confirmed to have no claims. Duplicate creditor IDs within a group, members without claims, misclassified entries, and zero claims return `none`. Other social insurance contributions under Article 83 have no vote and the model rejects their inclusion in either group.
 
-Not modeled: the transitional rule in Article 132, Article 82(2) small-claims subgroups and tiered, deferred, or non-cash repayment valuation, the remaining conditions for court-imposed approval under Article 87, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
+Not modeled: the transitional rule in Article 132, Article 82(2) small-claims subgroups and tiered, deferred, or non-cash repayment valuation, Article 87(2)(4) and (6) (fairness of equity-holder rights adjustment and feasibility of the business plan), the discretionary phrases "fair compensation", "substantial impairment" and "fair treatment" within the modeled items, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
 
 ---
 
@@ -187,13 +188,14 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 - Part I (2023 amended text) contains 103 official article numbers (Articles 1 through 101 plus inserted Articles 17-1 and 37-1), stored on `Sec` (`articleNo` + `articleSuffix`, with `Sec.id` such as `criminal_law_general#art17_1`) and projected via `Sec.articleId` into `ArticleId` (`base` + `suffix`). `CnLaw.Generated.criminal_law_general_numbering_ok` and `criminal_law_general_increasing_ok` verify ordering, and the generator independently checks all 103 expected article numbers via `check_criminal_general_inventory`.
 - `all_resolved_refs_sound` (adds **16** verified live in-corpus cross-references from the *Criminal Law* General Provisions to the prior 359, bringing the cumulative total at that stage to **375** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 330 external references: 329 cross-Book *Civil Code* references plus 1 from Article 37-1(2) to Article 313 of the *Criminal Law* Specific Provisions). Extracted reference counts cover patterns recognized by the parser; for example, chapter/section references in Article 12 and `"the preceding three paragraphs"` in Article 17 are not yet expanded.
 
-### 2. Semantic Modeling & Proof Mapping (6 Semantic + 2 Skeleton Public Theorems)
+### 2. Semantic Modeling & Proof Mapping (21 Semantic + 2 Skeleton Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
 |---|---|---|---|
 | *Criminal Law* Art. 69(1) (read with Arts. 45, 99) | Closed execution-term interval for multiple ordinary fixed-term imprisonment sentences in a single judgment (35-year tier threshold & pairwise-cap software counterexample) | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
+| *Criminal Law* Arts. 87, 89 | Prosecution-limitation brackets by statutory maximum, start point (date of crime / date the act ends) and recomputation upon "a new crime within the limitation period" (with external procuratorial-approval input and institutional step) | `StatutoryMax`, `art87LimitYears`, `CalendarSpan`, `art87AllowsProsecution`, `art89StartDate`, `art89InterruptionAnchor`, `art89Deadline`, `crimeChain` | `art87_limit_none_iff`, `art87_limit_boundaries`, `art87_allows_none_iff`, `art87_within_limit_allows`, `art87_expired_fixed_term_rejected`, `art87_expired_life_death_depends_spp`, `art89_start_none_iff`, `art89_start_spec`, `art89_anchor_ge_start`, `art89_anchor_perm`, `art89_reset_at_deadline_inclusive`, `art89_no_reset_one_day_later`, `art89_anchor_chain`, `art89_deadline_chain`, `art89_deadline_unbounded` |
 
-Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), adjudication and execution timelines for omitted or newly committed offenses (Arts. 70 and 71), pre-judgment detention credit (Art. 47), and case-by-case judicial sentencing within the lawful interval.
+Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), pre-judgment detention credit (Art. 47), Article 88's removal of the limitation bar for evading investigation or failure to file a case, limitation periods where the statutory maximum is only criminal detention or public surveillance, calendar-based period computation (leap years / month-based counting), and case-by-case judicial sentencing within the lawful interval.
 
 ## XI. Civil Code Contracts Skeleton and Deposit Semantics (Stage II v0.2)
 
@@ -354,3 +356,37 @@ The [Lean model](../../CnLaw/Semantics/BeneficialOwnership.lean) takes verified 
 Outputs `firstNum / denominator` and `secondNum / denominator` are measured in fen with a shared positive denominator. `surplusFen` records proceeds above the two claims' combined amount, outside their recoveries. The arithmetic layer handles zero-claim inputs defensively, while the public statutory entry rejects them. All 22 public theorems are registered in `CnLaw/AxiomAudit.lean`.
 
 **Legal boundaries:** The model covers only two mortgages under Article 414(1). External review must establish validity of the rights and claims, identity of the property, auction or sale proceeds, registration status and actual chronological order. It does not automatically cover Article 414(2)'s reference application, an arbitrary number of security interests, Articles 415–416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments, enforcement distribution or subsequent disposition of excess proceeds. No `SEMANTIC_FAULTS` or amendment draft is added.
+
+---
+
+## Civil Code Cross-Type Security Priority & PMSI Super-Priority (`CnLaw/Semantics/SecurityPriority.lean`)
+
+These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
+
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `corpus/civil_code_security_interp.md` (Art. 57). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 416 proviso & Art. 456: lien has absolute priority over all non-lien rights including 10-day PMSI | `SecurityRight.lien`, `pairwisePriority` | `lien_beats_all_non_lien_including_pmsi` |
+| Art. 416 & Security Interp. Art. 57(1)–(2): registration within 10 days of delivery reverses prior floating mortgage and pledge | `isQualifyingPmsi`, `effectiveNonSuperRight`, `pairwisePriority` | `pmsi_within_10_days_reverses_prior_floating_mortgage`, `pmsi_within_10_days_beats_pledge` |
+| Universal antisymmetry of pairwise priority under argument swap | `pairwisePriority`, `flipOutcome` | `pairwise_priority_antisymmetric` |
+| Proceeds conservation, non-overpayment, and senior-first satisfaction | `distributeStrictPriority` | `distribute_conserved_and_senior_first` |
+| Day-10 vs. Day-11 400k RMB cliff & Art. 415/456/57 concrete matrix (concrete `rfl`) | `pairwisePriority`, `distributeStrictPriority` | `pmsi_day10_vs_day11_cliff_concrete`, `cross_type_priority_matrix_concrete` |
+| `Option.none` unregistered branches, >10-day degradation, and multiple-PMSI registration ordering (Interp. Art. 57(3)) | `isQualifyingPmsi`, `pairwisePriority` | `pmsi_unregistered_loses_super_priority`, `unregistered_mortgages_pro_rata`, `pmsi_after_10_days_loses_to_prior_mortgage`, `multiple_pmsi_ordered_by_registration` |
+| Subsequent lien and two mortgages: day 10, day 11 and unverified order on the delivery date | `pairwisePriority` | `lien_price_floating_three_claims` |
+
+**Scope boundaries:** Competing liens, intra-day timestamp tie-breaking (`undetermined`), pre-delivery registration, bona fide acquisition, and security contract validity remain external determinations.
+
+---
+
+## Article 1121(2) of the *Civil Code*: v0.2 Refinement Mapping (`CnLaw/Semantics/Succession.lean`, Stage II v0.2 Increment)
+
+> This section adds only the v0.2 refinement. The Phase 1 mapping and "deadlock" wording for Article 1121 above remain unchanged as an archive.
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Civil Code* Art. 1121(2) (v0.2 erratum) | Faithful enumeration of both sentences' applicability; "neither has other heirs" located as an enumeration gap rather than mutual predecease | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
+| *Civil Code* Art. 1121(2), three-person incident | Pairwise presumption for the spouses under two scopes of “other heirs” | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
+
+Not modeled: evidentiary determination of time of death, factual determination of succession relations, concrete liquidation of creditors' and legatees' interests and ownerless-estate attribution, and case-by-case judicial discretion over the scope of "other heirs."
