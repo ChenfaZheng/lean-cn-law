@@ -555,5 +555,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art693_joint_only_uses_demand
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art693_first_action_boundary
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art693_absence_and_unknown
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_two_shares_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_general_trigger
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_joint_first_timely_request
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_requires_timely_action
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_balance_and_security
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_payment_forms_and_guard
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_art18_concrete
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete

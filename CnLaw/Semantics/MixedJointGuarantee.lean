@@ -3,10 +3,10 @@ import Init.Omega
 /-!
 # 混合共同担保清偿、担保人分担与保证期间
 
-法源为《民法典》第392、692、693条及《担保制度解释》第13、14条。
+法源为《民法典》第392、692–694条及《担保制度解释》第13、14、18条。
 实现顺序无约定或约定不明确，已具备实现担保的条件。第13条的金额和分摊比例、
 第692条的法定六个月届满日及第693条的首次有效行权记录均须依据事实核定。
-第694条诉讼时效起算及解释第18条对债务人的追偿留待后续核验。
+第694条一般保证的具体起算事实由外部依法核定。第18条按第三人实际承担的责任核算尚可追偿额。
 -/
 
 namespace CnLaw.Semantics.MixedJointGuarantee
@@ -218,6 +218,92 @@ theorem art693_absence_and_unknown (kind : GuaranteeKind) (due last checked : Na
       (if last ≤ checked then some false else none) := by
   have hn : ¬ last ≤ due := by omega
   cases kind <;> simp [art693Timely, hn]
+
+/-- 两名担保人用同一正分母分摊时，一方和另一方的精确分子之和等于分摊基数乘分母。 -/
+theorem art13_two_shares_conserved (base : Nat) (share : Share) :
+    (share.ofAmount base).numerator + base * (share.denominator - share.numerator) =
+      base * share.denominator := by
+  change base * share.numerator + base * (share.denominator - share.numerator) = _
+  rw [← Nat.mul_add]
+  have h := share.atMostOne
+  congr 1
+  omega
+
+/-- 第694条。先判断第693条期间要件；一般保证使用依法核定的起算事实日期，
+通常为拒绝权消灭之日，解释第28条适用时按其具体依据核定。连带责任保证取首次有效请求日。
+本模块处理起算事实晚于主债务期限的情形及第693条的起诉、仲裁和请求路径；解释第27条公证债权文书执行情形另行处理。 -/
+def art694StartDay (kind : GuaranteeKind) (due : Nat) (last : Option Nat)
+    (history : EnforcementHistory) (generalTriggerDay : Option Nat) : Option Nat :=
+  if art693Timely kind due last history = some true then
+    match kind with
+    | .general => generalTriggerDay.filter (fun day => due < day)
+    | .jointAndSeveral => match history.demandOnGuarantor with | .first day => some day | _ => none
+  else none
+
+theorem art694_general_trigger (due last day : Nat) (demand : ActionEvidence)
+    (trigger : Option Nat) (afterDue : due < day) (timely : day ≤ last) :
+    art694StartDay .general due (some last) ⟨.first day, demand⟩ trigger =
+      trigger.filter (fun start => due < start) := by
+  have hn : ¬ last ≤ due := by omega
+  simp [art694StartDay, art693Timely, afterDue, timely, hn]
+
+theorem art694_joint_first_timely_request (due last day : Nat) (suit : ActionEvidence)
+    (trigger : Option Nat) (afterDue : due < day) (timely : day ≤ last) :
+    art694StartDay .jointAndSeveral due (some last) ⟨suit, .first day⟩ trigger = some day := by
+  have hn : ¬ last ≤ due := by omega
+  simp [art694StartDay, art693Timely, afterDue, timely, hn]
+
+theorem art694_requires_timely_action (kind : GuaranteeKind) (due : Nat) (last : Option Nat)
+    (history : EnforcementHistory) (trigger : Option Nat)
+    (h : art693Timely kind due last history ≠ some true) :
+    art694StartDay kind due last history trigger = none := by simp [art694StartDay, h]
+
+/-- 第18条。两种实际承担的责任均可作为向债务人追偿的依据。 -/
+inductive LiabilityPaid where
+  | guarantee (fen : Nat)
+  | compensation (fen : Nat)
+  deriving Repr, DecidableEq
+
+def LiabilityPaid.amount : LiabilityPaid → Nat
+  | .guarantee fen | .compensation fen => fen
+
+structure DebtorRecourse where
+  remainingFen : Nat
+  canInvokeDebtorSecurity : Bool
+  deriving Repr, DecidableEq
+
+/-- 仅对承担责任的第三人。recovered 为已追回并应当冲减同一追偿额的全部款项。
+survivingSecurity 表示债权人对同一债务享有且目前仍有效的债务人自有物保。
+行使物保与向债务人请求清偿共用同一余额。 -/
+def art18DebtorRecourse (payment : LiabilityPaid) (recovered : Nat) (survivingSecurity : Bool) :
+    Option DebtorRecourse :=
+  if recovered ≤ payment.amount then
+    some ⟨payment.amount - recovered, survivingSecurity && decide (recovered < payment.amount)⟩
+  else none
+
+theorem art18_balance_and_security (payment : LiabilityPaid) (recovered : Nat) (security : Bool)
+    (h : recovered ≤ payment.amount) :
+    ∃ balance, art18DebtorRecourse payment recovered security = some balance ∧
+      balance.remainingFen + recovered = payment.amount ∧
+      (balance.canInvokeDebtorSecurity = true ↔ security = true ∧ recovered < payment.amount) := by
+  refine ⟨⟨payment.amount - recovered, security && decide (recovered < payment.amount)⟩,
+    by simp [art18DebtorRecourse, h], Nat.sub_add_cancel h, ?_⟩
+  simp
+
+theorem art18_payment_forms_and_guard (paid recovered : Nat) (security : Bool) :
+    art18DebtorRecourse (.guarantee paid) recovered security =
+      art18DebtorRecourse (.compensation paid) recovered security ∧
+    (art18DebtorRecourse (.guarantee paid) recovered security = none ↔ paid < recovered) := by
+  constructor
+  · rfl
+  · by_cases h : recovered ≤ paid <;> simp [art18DebtorRecourse, LiabilityPaid.amount, h] <;> omega
+
+theorem art694_art18_concrete :
+    art694StartDay .general 152 (some 180) ⟨.first 179, .first 180⟩ (some 260) = some 260 ∧
+    art694StartDay .jointAndSeveral 152 (some 180) ⟨.first 179, .first 180⟩ (some 260) = some 180 ∧
+    art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true =
+      some ⟨30_000_000, true⟩ ∧
+    art18DebtorRecourse (.guarantee 40_000_000) 40_000_000 true = some ⟨0, false⟩ := by decide
 
 private def half : Share := ⟨1, 2, by decide, by decide⟩
 

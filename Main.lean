@@ -288,7 +288,7 @@ def main : IO Unit := do
   let tiedRegistration := distribute true 100 ⟨1, .registered 10⟩ ⟨2, .registered 10⟩
   IO.println s!"    - 未登记债权1分、2分，变价1分: {repr fractionalMortgage}；同刻登记: {repr tiedRegistration}（none 表示交回查明，不作任意排序）"
   IO.println ""
-  IO.println "混合共同担保与保证期间（民法典第392、692、693条；担保制度解释第13、14条）"
+  IO.println "混合共同担保与保证期间（民法典第392、692–694条；担保制度解释第13、14、18条）"
   let split := art392Enforce 100_000_000 (some 60_000_000) 100_000_000
   IO.println s!"    - 100万元债务、60万元债务人物保：第三人承担 {formatFen split.fromThirdPartyFen}"
   let equalShare : Share := ⟨1, 2, by decide, by decide⟩
@@ -303,4 +303,7 @@ def main : IO Unit := do
   let deadline := effectiveGuaranteeEndDay 152 (some 180) none
   let firstActions : EnforcementHistory := ⟨.first 180, .first 181⟩
   IO.println s!"    - 约定第180日届满，当日起诉债务人、次日首次向保证人请求：一般保证 {repr (art693Timely .general 152 deadline firstActions)}，连带责任保证 {repr (art693Timely .jointAndSeveral 152 deadline firstActions)}"
+  let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
+  IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
+  IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
   IO.println "======================================================================"
