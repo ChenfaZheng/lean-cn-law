@@ -99,6 +99,23 @@ Following the Phase-1 pilot, 6 judicial interpretations and replies on labor and
 
 ---
 
+### Interpretation (II) Article 10 and Labor Contract Law Article 14(2)(3)
+
+Interpretation (II), Fa Shi [2025] No. 12, effective 1 September 2025, addresses which circumstances establish two consecutive fixed-term contracts. Any one of the four grounds suffices when all its facts hold in the same employment history. Temporal applicability, calendar calculations, continued labor management and findings of bad faith are external inputs. [SPC Interpretation, Arts. 10 and 21](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [Archived Labor Contract Law, Arts. 14 and 97](../../corpus/labor_contract_law.md)
+
+| Art. 10 | Facts needed to establish the count | Lean proof |
+|---|---|---|
+| Item 1 | The parties agree to extend the term, the extensions cumulatively reach one year, and the extended term expires. The input is the number of whole months completed after the aggregate duration has been established. Exactly 12 months qualifies. Do not round each extension separately. | `art10_negotiated_extension_iff` |
+| Item 2 | The parties agree on an automatic extension at contract expiry and that extended term expires. This ground has no one-year minimum. | `art10_automatic_extension` |
+| Item 3 | The employer changes the contracting entity. For reasons not attributable to the employee, the employee continues at the same workplace and in the same post, under the original employer's continued labor management, and the contract expires. | `art10_changed_signatory_iff` |
+| Item 4 | The parties enter into another contract through other evasive conduct found to violate good faith, and that contract expires. The adjudicator determines whether such conduct occurred. | `art10_other_recontracting_iff` |
+
+`twoFixedTermsEstablished` takes the number of consecutive contracts established in the ordinary way and event records for Article 10 when it applies. Both inputs refer to the continuous employment history relevant to this renewal. Under Article 97(1), when a contract lawfully concluded before the Law took effect was still in force on 1 January 2008, the count starts with the first fixed-term renewal after the Law took effect. Each expiry belongs to its own event. Two ordinary contracts or at least one complete qualifying event suffices. Partial records cannot be pooled or counted as separate contracts. `art10_two_terms_iff` and `art10_two_terms_false_iff` cover both outcomes. `art10_extension_boundary_examples` checks an expired 11-month extension alongside a 12-month extension that has yet to expire.
+
+`mustSignOpenEndedWithArt10` applies Article 14 to that count, distinguishing an employee's proposal to renew, agreement to renew, request for a fixed term and absence of either proposal or agreement. It checks the exclusions in Article 39 and Article 40 items 1 and 2. `art10_joint_renewal_iff`, `art10_fixed_term_request_excluded`, `art10_consent_readings` and `art10_renewal_example` cover the opening exception and both historical readings of the renewal clause. `art10_ordinary_count_compatible` proves agreement for the cases expressible through the original entry point. Other statutory grounds for an open-ended contract require separate assessment. [Labor contract model](../../CnLaw/Semantics/LaborContract.lean) · [Axiom audit](../../CnLaw/AxiomAudit.lean)
+
+---
+
 ## VII. Supplement for *Civil Code* & Related Civil Judicial Interpretations (`CnLaw/Semantics/CivilProcedureAndCompensation.lean`, Stage II v0.2 Increment)
 
 Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 31 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.
@@ -251,6 +268,28 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+
+## Annual special additional deduction boundary correction
+
+| Provision | Lean 4 symbols | Core theorems |
+|---|---|---|
+| [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7); [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 8 | `ChildDeduction`, `ChildDeduction.annualFen` | `child_deduction_exact`, `child_deduction_annual_bound`, `child_deduction_partial_year_example` |
+| STA Announcement 2023 No. 14 items 2, 8 | `elderlyMonthlyCapFen`, `SpecialAdditionalDeductions.valid` | `shared_elderly_valid_cap`, `only_child_elderly_valid_fixed`, `shared_elderly_boundary_example` |
+
+The model computes individual annual claims at rates effective from 2023. Actual eligible months, legal status and household allocations (including no duplicate entries for the same child, parental allocation, and the aggregate allowance across joint supporters), and multi-year limits on other items remain caller responsibilities. This correction changes neither the official corpus skeleton nor the legislative-defect catalog.
+
+---
+
+## *Private Lending Judicial Interpretation* (2020 2nd Amendment) Arts. 25–27 & 29 Mapping (`CnLaw/Semantics/PrivateLending.lean`, Stage II v0.2 Increment)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems (Anchors vs. Specifications) |
+|---|---|---|---|
+| *Private Lending Interpretation* Art. 25(1) | 4× one-year LPR protection ceiling for agreed loan interest (exact basis-point model) | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | Spec: `art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
+| *Private Lending Interpretation* Art. 26 | Restoring actual disbursed principal under pre-deducted interest (`Option Nat` guard) and exact cross-multiplication breach under 4× LPR | `art26ActualPrincipalFen` | **Anchors**: `art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`; Spec: `art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
+| *Private Lending Interpretation* Art. 27(1)–(2) | Equal-period compounding vs. full-term 4× LPR simple-interest cap on initial principal (exact common-denominator numerators & `periods ≥ 2` induction) | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **Anchors**: `art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`; Spec: `art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| *Private Lending Interpretation* Art. 29 | Combined 4× LPR cap across optional overdue interest, liquidated damages, and other fees (`Option Nat`) | `art29ProtectedTotalBps` | **Anchor**: `art26_art29_concrete_anchor`; Spec: `art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
+
+Explicit assumptions & not modeled: Art. 27 explicitly assumes equal-length compounding periods with a uniform per-period rate; Art. 29 assumes liquidated damages and other fees are converted to annualized basis points externally. Not modeled: the two interest periods in first-instance cases newly accepted after August 20, 2020 on contracts formed before that date (Art. 31(2)), interest during the loan term where the agreement is silent or unclear (Art. 24), overdue interest where the default rate is unspecified or unclear (Art. 28(2)), prepayment exceptions (Art. 30), multi-period partial-payment appropriation order, and factual adjudications such as contract invalidity or unlicensed professional lending.
 
 ## Incremental Topic: PRC Criminal Law Arts. 70–71 Sentence Merging (`CnLaw/Semantics/CriminalSentenceMerge.lean`)
 

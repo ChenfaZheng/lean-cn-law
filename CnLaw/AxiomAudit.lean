@@ -143,9 +143,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_base_divergence
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_patched_eq_severance_base
 #print axioms CnLaw.Semantics.LaborContract.art14_interpretation_divergence
+#print axioms CnLaw.Semantics.LaborContract.art10_negotiated_extension_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_automatic_extension
+#print axioms CnLaw.Semantics.LaborContract.art10_changed_signatory_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_other_recontracting_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_two_terms_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_two_terms_false_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_joint_renewal_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_fixed_term_request_excluded
+#print axioms CnLaw.Semantics.LaborContract.art10_consent_readings
+#print axioms CnLaw.Semantics.LaborContract.art10_ordinary_count_compatible
+#print axioms CnLaw.Semantics.LaborContract.art10_extension_boundary_examples
+#print axioms CnLaw.Semantics.LaborContract.art10_renewal_example
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
 -- Individual Income Tax Law semantics & patch theorems
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_valid_cap
+#print axioms CnLaw.Semantics.IncomeTax.only_child_elderly_valid_fixed
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_partial_year_example
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_boundary_example
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_quick_eq_bracket_sum
 #print axioms CnLaw.Semantics.IncomeTax.comprehensiveTaxQuickFen_le
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_net_monotone
@@ -450,6 +468,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_none_of_ge
+#print axioms CnLaw.Semantics.PrivateLending.art26_pre_deduction_exceeds_four_lpr_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_single_period_no_gap
+#print axioms CnLaw.Semantics.PrivateLending.art27_compound_strictly_exceeds_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_supported_le_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_two_period_concrete_100k
+#print axioms CnLaw.Semantics.PrivateLending.art29_none_components
+#print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
+#print axioms CnLaw.Semantics.PrivateLending.art29_monotone
+#print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
