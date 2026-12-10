@@ -20,12 +20,12 @@
 
 ---
 
-## 方式二：借助 AI 助手参与补充
+## 方式二：借助 AI 助手参与共建
 
-将下方括号内的内容换成您的想法，直接发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek、Claude Code、Codex 或 Cursor）即可：
+直接复制下方提示词发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek、Claude Code、Codex 或 Cursor）即可；如果您已有想补充的具体法条或想法，直接附在后面就行：
 
 ```text
-请帮我向开源项目 https://github.com/YinkaiYu/lean-cn-law 贡献以下内容：【填写想补充的法律法规、法条模型或修改意见】。请先拉取仓库并阅读 AGENTS.md 与 docs/maintainer-playbook.md，按规范完成修改与全量核验后再提交 PR（注意不要在开发 PR 中混写图文公众报告）。
+请帮我参与开源项目 https://github.com/YinkaiYu/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、docs/STATUS.md 和 docs/ROADMAP.md，避开已在审的工作，结合路线图主动为我挑一个高价值、可落地的增量贡献方向（例如补齐一部新法规的形式化验证、排查某条法条的边界逻辑，或复核已有发现），向我简单确认后按仓库规范完成修改、跑通全部核验并帮我提交 PR（注意不要在开发 PR 中混写图文公众报告）。
 ```
 
 ---

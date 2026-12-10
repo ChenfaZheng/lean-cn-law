@@ -22,10 +22,10 @@ Before claiming a provision on the [roadmap](docs/en/ROADMAP.md), check [project
 
 ## Option 2: Contribute with an AI Assistant
 
-Replace the bracketed placeholder below with your idea and send it directly to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek, Claude Code, Codex, or Cursor):
+Copy and paste the prompt below to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek, Claude Code, Codex, or Cursor)—if you already have a specific statute or idea in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, formal rule, or review fix you want to add]. Please clone the repository, read AGENTS.md and docs/en/maintainer-playbook.md first, run all verification checks, and prepare a focused PR (do not mix illustrated public reports into a development PR).
+Please help me contribute to https://github.com/YinkaiYu/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a focused PR (do not mix illustrated public reports into a development PR).
 ```
 
 ---
