@@ -221,7 +221,7 @@ Both rates use the same total claims as their denominator. Comparing the cash am
 
 ---
 
-### Topic 5: *Labor Contract Law* Supplement — Probationary Wage Floor
+### Topic 5: Supplement to the *Labor Contract Law*
 
 #### 16. [Interpretive Gap] Article 20 vs. *Implementing Regulation* Article 15: Modifier-Scope Divergence and "Or" Ambiguity
 - **Statutory Text**:
@@ -234,6 +234,12 @@ Both rates use the same total claims as their denominator. Comparing the cash am
   - **Higher-floor `max` reading** (`implArt15Max` / `statuteArt20Max`): `max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 RMB/month**.
   - **Result**: Under identical contract facts, the statutory probationary wage floor splits across **8,000, 10,000, and 12,000 RMB/month**—a **4,000 RMB/month (50% in this example)** spread.
 - **Lean 4 Proofs**: [`probation_wage_no_same_post`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_impl_le_statute`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade_max`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_impl`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_statute`](../../CnLaw/Semantics/LaborContract.lean), and [`probation_wage_or_ambiguity_concrete`](../../CnLaw/Semantics/LaborContract.lean).
+
+#### When can a single fixed-term contract meet the two-contract condition?
+
+Suppose an employee signs one fixed-term contract and the parties later agree to extend it. An expired extension totaling 11 months cannot establish the two-contract condition on this ground alone. An extension totaling exactly one year meets the condition once the extended term expires. An agreed year that has yet to expire does not qualify. A separate ground covers an agreed automatic extension on expiry of the original term. The extended term must expire, but no one-year minimum applies to that ground. Article 8 addresses automatic extensions by operation of law. [SPC Labor Dispute Interpretation (II), Arts. 8 and 10](https://www.court.gov.cn/fabu/xiangqing/472691.html)
+
+Once the count is established, the employee's proposal or agreement to renew, an express request for a fixed term, and the exclusions in Article 39 and items (1) and (2) of Article 40 still matter. In the bus company case published by the SPC, two actual contracts and the other statutory conditions were established. The court upheld the employee's request for an open-ended contract. The model retains the two historical readings for comparison. Applicability and findings of fact remain for the adjudicator. The existing finding's counting question is marked as addressed by the interpretation, with no additional defect recorded. [Labor Contract Law, Art. 14](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [SPC typical labor dispute case 2](https://www.court.gov.cn/zixun/xiangqing/431252.html)
 
 ---
 

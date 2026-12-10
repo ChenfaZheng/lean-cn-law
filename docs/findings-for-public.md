@@ -221,7 +221,7 @@
 
 ---
 
-### 专题五：《劳动合同法》增补核验：试用期工资底线
+### 专题五：《劳动合同法》增补核验
 
 #### 16. 【规范解释空白】第20条 vs 《实施条例》第15条：试用期工资底线的修饰域分歧与“或者”歧义
 - **法条原文**：
@@ -234,6 +234,12 @@
   - **就高保底口径**（`implArt15Max` / `statuteArt20Max`）：`max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 元/月**。
   - **结果**：同一份劳动合同仅因修饰域与“或者”语义分歧，法定试用期底薪在 **8,000 元、10,000 元、12,000 元**间相差高达 **4,000 元/月（本例极差 50%）**。
 - **Lean 4 证明**：[`probation_wage_no_same_post`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_impl_le_statute`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_hierarchy_downgrade`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_hierarchy_downgrade_max`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_or_ambiguity_impl`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_or_ambiguity_statute`](../CnLaw/Semantics/LaborContract.lean) 与 [`probation_wage_or_ambiguity_concrete`](../CnLaw/Semantics/LaborContract.lean)。
+
+#### 只有一份固定期限合同，何时也能认定为“连续订立二次”？
+
+设劳动者只签过一次固定期限合同，双方后来协商延长合同。累计延长11个月，即使延长期已满，单凭这次延长也不足以认定“连续二次”。累计恰满一年且延长期届满时，次数条件成立。如果已经约定延长一年，但延长期尚未届满，仍须等待届满。双方约定原合同期满后自动续延的，须等续延后的期限届满。这一项没有一年的门槛。依法自动续延的依据另见解释第八条。[最高法劳动争议司法解释（二）第八、十条](https://www.court.gov.cn/fabu/xiangqing/472691.html)
+
+次数条件成立后，还要查劳动者是否提出或同意续订、是否主动提出订立固定期限合同，以及有无第三十九条或第四十条第一项、第二项的排除情形。最高法发布的公交公司劳动合同纠纷典型案例中，两次签约和其他法定前提均已满足，法院支持劳动者订立无固定期限合同的请求。模型保留原有两种历史解读供比较，个案适用与事实认定仍由裁判者完成。本次对既有发现中有关次数的部分标记为“已有解释回应”，不新增缺陷。[《劳动合同法》第十四条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [最高法劳动争议典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html)
 
 ---
 
