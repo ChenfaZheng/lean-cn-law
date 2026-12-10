@@ -278,3 +278,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryYears_antitone_and_piecewise
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.deathCompensationBaseline_bounds
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryAgeCutoffs
+
+#print axioms CnLaw.DatedReference.unique_sound
+#print axioms CnLaw.DatedReference.exactEndExcluded
+
+#print axioms CnLaw.Semantics.DatedLaborReference.partial_repeal_authority_recorded
+#print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
+#print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees

@@ -16,3 +16,6 @@ import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.CivilProcedureAndCompensation
+import CnLaw.Generated.DatedReferenceData
+
+import CnLaw.Semantics.DatedLaborReference

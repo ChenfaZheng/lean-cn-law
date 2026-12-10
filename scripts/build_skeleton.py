@@ -799,6 +799,12 @@ def main() -> int:
         corpora, statutes, in_scope_resolved, historical_refs
     )
 
+    from dated_references import render_dated_references
+
+    outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
+        corpora, statutes, repeal_rows, historical_refs
+    )
+
     audit_report = {
         "schema_version": "0.1.0",
         "corpora": corpus_stats,
