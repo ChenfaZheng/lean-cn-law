@@ -106,3 +106,15 @@ python scripts/verify.py
 - **PowerShell Inline Python**: Pipe single-quoted here-strings (`@' ... '@ | python -`) instead of multi-line double-quoted `python -c "..."` strings to avoid quote stripping.
 - **GFM Raw HTML Blocks**: Always leave a blank line immediately after raw HTML blocks (`</table>` or `<!-- contributors:end -->`) in Markdown so subsequent Markdown lists render cleanly on GitHub.
 - **Dynamic Contributor Wall**: Website footers load `site/assets/contributors.json` dynamically via `site/assets/app.js`, so adding new contributors requires zero HTML edits.
+
+## Searching for boundary counterexamples
+
+Run the following commands in a Python virtual environment to install the pinned Z3 solver, repeat the searches and check the witnesses in Lean. After changing a search model, run `python scripts/search_boundaries.py` to regenerate the theorem file.
+
+```sh
+python -m pip install -r scripts/search-requirements.txt
+python scripts/search_boundaries.py --check
+lake build
+```
+
+For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority of those present that falls short of a majority of the whole body. Within contested votes with at least two-thirds attendance, the smallest counts are four members, three present and two in favour. The witness tests the denominator. The annual bonus query searches all nonnegative integer amounts in fen for which one extra fen lowers net pay under the separate-tax model. Blocking each returned input until exhaustion finds six amounts. Lean independently verifies the inequality for each pair. The model assumes a qualifying resident who elects separate taxation. [2023 Legislation Law](../../corpus/legislation_law.md) · [Ministry of Finance and State Taxation Administration Notice 30 (2023), part I and schedule](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
