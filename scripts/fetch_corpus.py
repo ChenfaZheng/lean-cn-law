@@ -19,6 +19,7 @@ import urllib.request
 from dataclasses import asdict, dataclass
 from typing import List
 
+from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
 from civil_sources import civil_specs
 from court_sources import OfficialSource, extract_official_text, fetch_official_text
 
@@ -352,6 +353,31 @@ SPECS.append(
     )
 )
 
+SPECS.append(
+    CorpusSpec(
+        id="beneficial_ownership_measures",
+        local_file="beneficial_ownership_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="受益所有人信息管理办法",
+        title_en="Administrative Measures for Beneficial Ownership Information",
+        norm_level="departmentalRule",
+        enacted_date="2024-04-29",
+        amended_date="2024-04-29",
+        effective_date="2024-11-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html",
+            body_selector="class:trs_editor_view",
+            start_marker="第一条 为提高市场透明度",
+            end_marker="第十七条 本办法自2024年11月1日起施行。",
+            expected_text_sha256="af9c87b735fa65d9909ca264d47ca60adff6ae95dd53517f55c675e578feb448",
+        ),
+        document_number="中国人民银行 国家市场监督管理总局令〔2024〕第3号",
+    )
+)
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
@@ -385,7 +411,7 @@ def main() -> None:
     parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
                         help="Refresh these entries, verifying SHA-256 of all other entries.")
     parser.add_argument("--official-html-dir", type=pathlib.Path,
-                        help="Read <corpus-id>.html official snapshots instead of refetching HTML.")
+                        help="Read <corpus-id>.html official snapshots (and income_tax_schedules.html for the tax appendices).")
     args = parser.parse_args()
     selected = args.only
     manifest_path = CORPUS_DIR / "manifest.json"
@@ -426,6 +452,13 @@ def main() -> None:
             )
         else:
             text, source_url = fetch_raw_text(spec.lawrefbook_path)
+        if spec.id == "income_tax_law":
+            if args.official_html_dir:
+                snapshot = args.official_html_dir / "income_tax_schedules.html"
+                appendix = extract_official_text(SCHEDULE_SOURCE, snapshot.read_text(encoding="utf-8-sig"))
+            else:
+                appendix = fetch_official_text(SCHEDULE_SOURCE)
+            text = with_official_schedules(text, appendix)
         normalized = text.replace("\r\n", "\n").replace("\r", "\n")
         if not normalized.endswith("\n"):
             normalized += "\n"
@@ -451,6 +484,8 @@ def main() -> None:
             "bytes": len(data),
             "lines": normalized.count("\n"),
         }
+        if spec.id == "income_tax_law":
+            entry["schedule_source_url"] = SCHEDULE_SOURCE.url
         if spec.document_number:
             entry["document_number"] = spec.document_number
         if spec.corpus_format != "single_md":

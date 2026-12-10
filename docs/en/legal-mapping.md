@@ -308,3 +308,22 @@ Based on the archived [Criminal Law (General Part)](../../corpus/criminal_law_ge
 | **Anchor**: Upper-bound inversion when `420 ≤ p + q`, `p - s + q < 420`, and `0 < s < 60` (`s + 240 < 300`) | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_strictly_below_art70_inversion` |
 | **Anchors (`decide`, 0 axioms)**: 15y/10y/15y with a 20-year remaining maximum and a 30-year cumulative maximum, 20y/1y/15y 48-month upper-bound inversion, 5y break-even & `none` boundaries | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art70_vs_art71_concrete_exceeds_cap`, `art70_vs_art71_concrete_35y_inversion`, `art70_vs_art71_concrete_boundary_and_none` |
 | **Spec lemmas**: `none` on out-of-range single-date input, `servedMonths = none` agreement, non-empty intervals & caps | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `effectiveServedMonths` | `art70_none_when_served_ge_prior`, `art71_none_when_served_ge_prior`, `art70_art71_agree_when_unserved`, `art70_outcome_well_formed`, `art71_outcome_well_formed` |
+
+### Review of findings against accompanying judicial interpretations
+
+This table records the scenarios reviewed so far. Continue matching the findings register to the [labor and personnel interpretations](labor-judicial-interpretations.md) and [Civil Code interpretations](civil-judicial-interpretations.md). [Tracking issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+
+| Finding and primary provision | Scope of the interpretation | Verification and remaining work |
+|---|---|---|
+| `54190c21107c` Labor Contract Law Art. 14(2)(3) | [Labor Dispute Interpretation (II), Art. 10](../../corpus/labor_dispute_interp2.md) lists four grounds for recognizing two consecutive fixed-term contracts. | The count is now verified alongside the renewal conditions. The employee’s choice and statutory exclusions require separate findings. [Model and proofs #33](https://github.com/YinkaiYu/lean-cn-law/pull/33) |
+| `7656e5a94321` Company Law Art. 15(3) | Under [Security Interpretation Art. 10](../../corpus/civil_code_security_interp.md), a single-member limited liability company that guarantees its shareholder’s obligation cannot avoid liability by invoking defects in its resolution procedure. | The [model](../../CnLaw/Semantics/CompanyLaw.lean) distinguishes external liability from internal voting after recusal. Applicability to single-shareholder joint-stock companies requires separate review. |
+| `5a5903d5a125` Enterprise Bankruptcy Law Art. 113(3) | [Bankruptcy Interpretation (II), Art. 24(3)](https://www.court.gov.cn/fabu/xiangqing/5681.html) addresses claims arising from the return of abnormal income under Art. 24(1)(2). The portion above the enterprise’s average employee wage may be paid as an ordinary bankruptcy claim. | Exclude this scenario from the statement that the excess is unaddressed. The pinned text, correction to the finding and joint model are pending. [Review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) |
+| `58844d14a402` Enterprise Bankruptcy Law Arts. 31–32 | [Bankruptcy Interpretation (II), Art. 10](https://www.court.gov.cn/fabu/xiangqing/5681.html) sets a specific reference date for avoidance periods when administrative or compulsory liquidation leads into bankruptcy. | Verify these proceedings and ordinary bankruptcy applications as separate branches in the joint model. |
+
+---
+
+## Beneficial ownership information (structural checks)
+
+PBOC and SAMR Order No. 3 of 2024, dated 29 April 2024 and effective 1 November 2024, is a departmental rule. The [corpus](../../corpus/beneficial_ownership_measures.md) follows the [State Council Gazette](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html). Its text was cross-checked against the [Ministry of Justice copy](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html). Whitespace is normalized before hashing. No third-party corpus path is asserted.
+
+The numbering and ordering proofs cover Articles 1–17. The shared reference check resolves four distinct links. Article 6(2) points to 6(1), Article 8(1) to 6, Article 10 to 3, and Article 11(2) to 6(1). Repeated mentions of the same target within one paragraph count once. These checks establish structure only. Identification criteria and filing outcomes remain outside scope.
