@@ -273,6 +273,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "legislation_law",
+      "title_zh": "中华人民共和国立法法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "",
+      "articles": 120,
+      "paragraphs": 210,
+      "items": 39,
+      "open_texture_articles": 54,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 13,
+        "discretionaryMay": 44
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "civil_code_time_effect",
       "title_zh": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
       "norm_level": "judicialInterpretation",
@@ -746,15 +762,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 46,
-    "articles": 2503,
+    "corpora_count": 47,
+    "articles": 2623,
     "unnumbered_sections": 1,
-    "paragraphs": 3825,
-    "items": 1171,
-    "open_texture_articles": 880,
+    "paragraphs": 4035,
+    "items": 1210,
+    "open_texture_articles": 934,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 663,
-    "in_scope_resolved_refs": 663,
+    "resolved_refs": 679,
+    "in_scope_resolved_refs": 679,
     "located_historical_refs": 1,
     "external_refs": 200,
     "unresolved_refs": 0,

@@ -8,7 +8,7 @@ import urllib.request
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn",
+OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
                   "fgk.chinatax.gov.cn", "www.gov.cn", "www.hengqin.gov.cn"}
 DEFAULT_BODY_SELECTORS = ("class:txt_txt", "id:zoom", "class:TRS_Editor")
 BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
