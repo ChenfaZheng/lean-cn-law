@@ -4,6 +4,8 @@ We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practit
 
 ---
 
+Before claiming a provision on the [roadmap](docs/en/ROADMAP.md), check [project status](docs/en/STATUS.md) for related work under review.
+
 ## Option 1: Submit Leads and Doctrinal Reviews via GitHub (No Coding Needed)
 
 1. **Report a Suspected Legal Loophole or Calculation Conflict**
@@ -20,10 +22,10 @@ We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practit
 
 ## Option 2: Contribute with an AI Assistant
 
-Replace the bracketed placeholder below with your idea and send it directly to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek, Claude Code, Codex, or Cursor):
+Copy and paste the prompt below to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek, Claude Code, Codex, or Cursor)—if you already have a specific statute or idea in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, formal rule, or review fix you want to add]. Please clone the repository, read AGENTS.md and docs/en/maintainer-playbook.md first, run all verification checks, and prepare a focused PR (do not mix illustrated public reports into a development PR).
+Please help me contribute to https://github.com/YinkaiYu/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a focused PR (do not mix illustrated public reports into a development PR).
 ```
 
 ---
@@ -52,5 +54,5 @@ As our contributor base and statutory corpus grow, please follow these standards
      ```
    - Never hand-edit `CnLaw/Generated/`, `reports/`, or `results/`; regenerate them via `python scripts/build_skeleton.py` and regenerate HTML pages via `python scripts/build_site.py` when editing `docs/`.
 4. **Review Process & Documentation System**
-   - Ready PRs go through three independent read-only audit tracks (**Statutory Fidelity**, **Formalization & Engineering**, and **Legislative & Bilingual Site**) until all three converge; for external fork PRs, maintainers review the diff and approve CI execution.
+   - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.
    - Read [`AGENTS.md`](AGENTS.md) for the repository's supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture and the 5-step statute recipe, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.
