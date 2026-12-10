@@ -146,8 +146,9 @@ The table lists statutes, departmental rules and judicial interpretations added 
 | *Civil Code*, Book IV (Personality Rights) | National Law | 51 | 73 | 30 | 22 (43.1%) | 0 |
 | *Civil Code*, Book V (Marriage and Family) | National Law | 79 | 127 | 36 | 30 (38.0%) | 0 |
 | *Civil Code*, Book VII (Tort Liability) | National Law | 95 | 120 | 11 | 36 (37.9%) | 0 |
-| **v0.2 Increment Subtotal (45 texts)** | — | **2,768 (+1 reply)** | **4,244** | **1,166** | **1,004 (+1 node)** | **0** |
-| **Repository Cumulative Total (51 texts)** | — | **3,052 (+1 reply)** | **4,654** | **1,365** | **1,089 (+1 node)** | **0** |
+| *Civil Code*, Supplementary Provisions | National Law | 2 | 2 | 0 | 0 (0.0%) | 0 |
+| **v0.2 Increment Subtotal (46 texts)** | — | **2,770 (+1 reply)** | **4,246** | **1,166** | **1,004 (+1 node)** | **0** |
+| **Repository Cumulative Total (52 texts)** | — | **3,054 (+1 reply)** | **4,656** | **1,365** | **1,089 (+1 node)** | **0** |
 
 - **Cross-reference integrity**: `all_resolved_refs_sound` verifies 915 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. The Legislation Law contributes 16 in-corpus references. Another 1 references point to provisions outside the corpus.
 - **Honest Marking of "Open Texture"**: Across the v0.2 increments, **1,004** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.

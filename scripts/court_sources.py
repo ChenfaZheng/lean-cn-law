@@ -18,7 +18,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 IGNORED = {"script", "style", "noscript"}
 NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
 ARTICLE = re.compile(rf"^(第{NUMERAL}条(?:之{NUMERAL})?)\s*")
-HEADING = re.compile(r"^(?:[一二三四五六七八九十]+[、．.]\s*[^。；]{1,36}|第[一二三四五六七八九十]+[章节编]\s*[^。；]{0,36})$")
+HEADING = re.compile(r"^(?:附则|[一二三四五六七八九十]+[、．.]\s*[^。；]{1,36}|第[一二三四五六七八九十]+[章节编]\s*[^。；]{0,36})$")
 WHITESPACE = re.compile(r"[\t\n\r\f \u3000\u00a0]+")
 
 
