@@ -64,6 +64,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "non-monotone-cliff",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《劳动合同法》第四十七条第二款",
         "provision_id": "/cn/law/labor_contract_law/art47/p2",
@@ -80,6 +81,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "step-jump",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《劳动合同法》第十九条第一款",
         "provision_id": "/cn/law/labor_contract_law/art19/p1",
@@ -96,6 +98,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《劳动合同法》第二十条与《劳动合同法实施条例》第十五条",
         "provision_id": "/cn/law/labor_contract_law/art20",
@@ -112,6 +115,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "judicial-split",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《劳动合同法》第十四条第二款第（三）项",
         "provision_id": "/cn/law/labor_contract_law/art14/p2",
@@ -128,13 +132,14 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "cross-statute-mismatch",
         "basis": "proved",
+        "reviewStatus": "underReview",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《劳动合同法实施条例》第二十条",
         "provision_id": "/cn/reg/labor_contract_law_impl/art20",
         "words": "用人单位依照劳动合同法第四十条的规定，选择额外支付劳动者一个月工资解除劳动合同的，其额外支付的工资应当按照该劳动者上一个月的工资标准确定。",
         "target_citation": "《劳动合同法》第四十七条第三款",
-        "explanation_zh": "代通知金采用“上一个月工资标准”（实施条例第20条），经济补偿金采用“前十二个月平均工资”（劳动合同法第47条第3款），工资存在绩效/年终奖波动时两者口径分裂且易引发临近解雇前压低月薪的道德风险。",
-        "explanation_en": "Notice pay uses the last single month's wage (Implementing Reg. Art. 20) whereas severance uses the 12-month average (Labor Contract Law Art. 47(3)), diverging under variable pay.",
+        "explanation_zh": "定理比较第40条解除时的代通知金（实施条例第20条）与第47条第3款的经济补偿月工资。上月8,000元、此前11个月每月16,000元时，两种基数不同。两条分别规范不同给付；是否有实务错配及其成因仍待案例复核。",
+        "explanation_en": "Notice pay on termination under Art. 40 uses the last month's wage under Implementing Regulation Art. 20. Severance under Art. 47(3) uses an average. With RMB 8,000 in the last month and RMB 16,000 in each of the preceding eleven, the bases differ. The payments have different purposes. Any adverse practice and its cause require case evidence.",
         "lean_decl": "CnLaw.Semantics.LaborContract.notice_pay_base_divergence",
         "lean_file": "CnLaw/Semantics/LaborContract.lean",
         "featured": False,
@@ -144,13 +149,14 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "non-monotone-cliff",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "legislativeDefect",
         "citation_zh": "财政部 税务总局公告2023年第30号 / 财税〔2018〕164号（衔接《个人所得税法》第三条）",
         "provision_id": "/cn/norm/mof_sta_2023_30/art1",
         "words": "一、居民个人取得全年一次性奖金，符合《国家税务总局关于调整个人取得全年一次性奖金等计算征收个人所得税方法问题的通知》（国税发〔2005〕9号）规定的，不并入当年综合所得，以全年一次性奖金收入除以12个月得到的数额，按照本公告所附按月换算后的综合所得税率表，确定适用税率和速算扣除数，单独计算纳税。计算公式为：应纳税额＝全年一次性奖金收入×适用税率－速算扣除数……三、本公告执行至2027年12月31日。",
         "target_citation": "《个人所得税法》第三条第（一）项及个人所得税税率表一",
-        "explanation_zh": "年终奖单独计税时“用除以12后的月商数查税率，却只扣1个月的速算扣除数”，在3.6万、14.4万、30万、42万、66万、96万元六个跳档点形成税后所得倒挂（例如多发1元年终奖反亏2,309.10元至87,999.45元）。",
-        "explanation_en": "Dividing the annual bonus by 12 to pick the marginal rate while subtracting only 1x monthly quick deduction creates 6 severe tax cliffs where +1 RMB gross bonus reduces net pay by up to 87,999.45 RMB.",
+        "explanation_zh": "财政部、税务总局公告2023年第30号是税收规范性文件，执行至2027年12月31日。居民个人选择全年一次性奖金单独计税时，模型在3.6万、14.4万、30万、42万、66万、96万元六个边界各证明一组反例：奖金增加1元，税后奖金减少。",
+        "explanation_en": "MOF/STA Announcement No. 30 of 2023 is a tax policy instrument effective through 31 December 2027. When a resident elects separate taxation of the annual bonus, a one-yuan increase at each of six thresholds (RMB 36,000, 144,000, 300,000, 420,000, 660,000 and 960,000) reduces the after-tax bonus in the model.",
         "lean_decl": "CnLaw.Semantics.IncomeTax.bonus_all_six_cliffs",
         "lean_file": "CnLaw/Semantics/IncomeTax.lean",
         "featured": True,
@@ -160,6 +166,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "option-trap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《个人所得税法》第六条第一款第（一）项与财政部 税务总局公告2023年第30号第二条",
         "provision_id": "/cn/law/income_tax_law/art6/p1",
@@ -176,6 +183,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《民法典》第一千一百二十一条第二款",
         "provision_id": "/cn/law/civil_code_succession/art1121/p2",
@@ -192,6 +200,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "partial-order-deadlock",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《民法典》第一千一百二十一条第二款",
         "provision_id": "/cn/law/civil_code_succession/art1121/p2",
@@ -208,22 +217,24 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "partial-order-deadlock",
         "basis": "proved",
+        "reviewStatus": "underReview",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《民法典》第一千一百四十二条第三款",
         "provision_id": "/cn/law/civil_code_succession/art1142/p3",
         "words": "立有数份遗嘱，内容相抵触的，以最后的遗嘱为准。",
         "target_citation": "《民法典》第一千一百三十四条至第一千一百三十七条",
-        "explanation_zh": "《民法典》第1134—1137条仅要求遗嘱注明“年、月、日”（未要求时、分、秒），同一天立下多份内容相抵触的遗嘱时，第1142条第3款“以最后的遗嘱为准”无法产生唯一最大值。",
-        "explanation_en": "Formal will provisions require only Y-M-D dates (Arts. 1134-1137), leaving 'the latest will prevails' (Art. 1142(3)) without a unique maximum for conflicting same-day wills.",
+        "explanation_zh": "第1142条第3款依设立先后处理抵触遗嘱。模型中的两份遗嘱日期相同、受益人不同，只按年、月、日比较，两种排序方向均为假。真实先后可由其他证据查明；证据穷尽后仍无法排序时如何处理，有待判例与解释复核。",
+        "explanation_en": "Article 1142(3) gives priority to the last conflicting will. In the two modeled wills the dates coincide and beneficiaries differ, so neither compares as later by calendar date alone. Other evidence may establish execution order. Treatment when the evidence still cannot resolve that order is under review.",
         "lean_decl": "CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest",
         "lean_file": "CnLaw/Semantics/Succession.lean",
-        "featured": True,
+        "featured": False,
     },
     {
         "seed": "civil-1124-silence-asymmetry",
         "family": "logic",
         "kind": "asymmetric-default",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《民法典》第一千一百二十四条第一款、第二款",
         "provision_id": "/cn/law/civil_code_succession/art1124",
@@ -240,6 +251,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "asymmetric-default",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《民法典》第一千一百二十八条第一款、第二款",
         "provision_id": "/cn/law/civil_code_succession/art1128",
@@ -256,6 +268,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《企业破产法》第六十四条第一款（结合第五十九条第三款）",
         "provision_id": "/cn/law/enterprise_bankruptcy_law/art64/p1",
@@ -272,6 +285,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《企业破产法》第四十三条第一款、第二款",
         "provision_id": "/cn/law/enterprise_bankruptcy_law/art43",
@@ -288,13 +302,14 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《企业破产法》第一百一十三条第三款",
         "provision_id": "/cn/law/enterprise_bankruptcy_law/art113/p3",
         "words": "破产企业的董事、监事和高级管理人员的工资按照该企业职工的平均工资计算。",
         "target_citation": "《企业破产法》第一百一十三条第一款第（一）项",
-        "explanation_zh": "条文写的是“按照……平均工资计算”而非“高于平均工资的按平均工资计算”。按字面，月工资低于企业职工平均工资的董事、监事和高级管理人员（典型如职工监事）的工资债权反而被抬高到平均工资，严格大于实际欠薪（算例：实欠24,000元，字面计36,000元）；条文也未交代高出平均工资部分的去向。",
-        "explanation_en": "Art. 113(3) says executives' wages are 'calculated at' the enterprise's average wage rather than capped by it. Read literally, a director or supervisor paid below average (e.g. an employee supervisor) holds a wage claim strictly above the actual arrears, and the fate of any excess above average is unstated.",
+        "explanation_zh": "按第113条第3款的字面替换模型，正数月数内以企业平均工资替换低于平均的月工资，结果会高于实际欠薪。《破产法规定（二）》第24条第3款已明确，返还该条第1款第（二）项工资性收入所形成的债权中，高出职工平均工资的部分可以作为普通破产债权清偿。",
+        "explanation_en": "For a positive number of months, substituting the enterprise average for a below-average wage under the literal model of Art. 113(3) yields more than actual arrears. For claims arising from return of the wage income specified in Art. 24(1)(2) of Bankruptcy Interpretation II, Art. 24(3) expressly permits the excess over average employee wages to be paid as an ordinary bankruptcy claim.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt",
         "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
         "featured": True,
@@ -304,6 +319,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "step-jump",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《企业破产法》第三十一条、第三十二条",
         "provision_id": "/cn/law/enterprise_bankruptcy_law/art31",
@@ -320,6 +336,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "boundary-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《公司法》第二百六十五条第（二）项",
         "provision_id": "/cn/law/company_law/art265",
@@ -336,6 +353,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "penalty-inversion",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《公司法》第二百五十二条",
         "provision_id": "/cn/law/company_law/art252",
@@ -352,6 +370,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《公司法》第五十二条第二款（结合第六十六条第三款）",
         "provision_id": "/cn/law/company_law/art52/p2",
@@ -368,6 +387,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《公司法》第十五条第三款（联动《民法典担保制度解释》第十条）",
         "provision_id": "/cn/law/company_law/art15/p3",
@@ -384,6 +404,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《公司法》第一百五十二条第一款",
         "provision_id": "/cn/law/company_law/art152/p1",
@@ -400,6 +421,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "asymmetric-default",
         "basis": "proved",
+        "reviewStatus": "confirmed",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《公司法》第一百一十六条第二款、第三款（对照第一百零三条、第六十六条）",
         "provision_id": "/cn/law/company_law/art116",
@@ -750,6 +772,9 @@ def render_skeleton_proofs(
 def build_fault_rows(mechanical_faults: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for item in mechanical_faults + SEMANTIC_FAULTS:
+        status = item.get("reviewStatus", "underReview")
+        if status not in {"confirmed", "underReview"}:
+            raise ValueError(f"Unknown reviewStatus {status!r} for {item['seed']}")
         rows.append(
             {
                 "id": make_fault_id(item["seed"]),
@@ -765,7 +790,8 @@ def build_fault_rows(mechanical_faults: List[Dict[str, Any]]) -> List[Dict[str, 
                 "explanation_en": item["explanation_en"],
                 "lean_decl": item["lean_decl"],
                 "lean_file": item["lean_file"],
-                "featured": bool(item.get("featured", False)),
+                "featured": status == "confirmed" and bool(item.get("featured", False)),
+                "reviewStatus": status,
             }
         )
     return rows
@@ -796,8 +822,9 @@ def render_results_schema() -> str:
 | `id` | `string` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
 | `family` | `string` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
 | `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`boundary-gap`、`penalty-inversion`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
-| `basis` | `string` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
-| `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白 / 制度性阶梯与不对称设计） |
+| `basis` | `string` | 模型或结构命题的证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
+| `taxonomy` | `string` | 原登记法学定性：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白 / 制度性阶梯与不对称设计） |
+| `reviewStatus` | `string` | 法学复核状态。confirmed 表示沿用已确认的定性，underReview 表示该定性待复核。 |
 | `citation_zh` | `string` | 中文法定条文/政策引用（如《劳动合同法》第四十七条第二款） |
 | `provision_id` | `string` | 规范化条文路径（如 `/cn/law/labor_contract_law/art47/p2` 或 `/cn/norm/...`） |
 | `words` | `string` | 所依据的官方条文原文摘录 |
@@ -808,10 +835,14 @@ def render_results_schema() -> str:
 | `lean_file` | `string` | 对应的 Lean 4 源码路径 |
 | `featured` | `boolean`（CSV 中为 `"true"`/`"false"`） | 是否为重点展示案例 |
 
+旧版本缺少 `reviewStatus` 时按当时的已登记定性（`confirmed`）读取。当前展示与按类别筛选应先选择 `confirmed`，再按 `taxonomy` 分类；`underReview` 单列待复核。完整登记表保留两类记录和稳定 ID，按家族导出及汇总只含已确认定性。
+
+For older exports, treat a missing `reviewStatus` as `confirmed` for that historical snapshot. Filter on `confirmed` before grouping by `taxonomy`. `underReview` preserves the original classification and proof while the legal assessment is reconsidered.
+
 ## 2. `summary.csv` 与 `summary.json`
 
 - `summary.csv`：按 `(family, kind, basis)` 分组统计的缺陷计数表，含 `family`、`kind`、`basis`、`count` 四列。
-- `summary.json`：全量聚合摘要对象，含整数字段 `total_faults`、`proved`、`mechanical`、`reading`，`by_taxonomy`（含 `legislativeDefect`、`interpretiveGap`、`constructiveLeave` 整数计数），以及 `breakdown`（与 `summary.csv` 对应的分组对象数组，`count` 为整数）。
+- `summary.json`：全量登记数见 `total_registered`，待复核数见 `under_review`。其余字段统计已确认定性的记录，包括 `total_faults`、`proved`、`mechanical`、`reading`，`by_taxonomy`（含 `legislativeDefect`、`interpretiveGap`、`constructiveLeave` 整数计数），以及 `breakdown`（与 `summary.csv` 对应的分组对象数组，`count` 为整数）。
 """
 
 
@@ -1110,6 +1141,7 @@ def main() -> int:
         "lean_decl",
         "lean_file",
         "featured",
+        "reviewStatus",
     ]
     outputs[ROOT / "results" / "SCHEMA.md"] = render_results_schema()
     outputs[ROOT / "results" / "faults.csv"] = render_csv(fault_rows, fault_fields)
@@ -1118,12 +1150,13 @@ def main() -> int:
         json.dumps(r, ensure_ascii=False) for r in fault_rows
     )
 
+    confirmed = [row for row in fault_rows if row["reviewStatus"] == "confirmed"]
     for fam in ("reference", "numbering", "wording", "logic", "outdated"):
-        fam_rows = [r for r in fault_rows if r["family"] == fam]
+        fam_rows = [r for r in confirmed if r["family"] == fam]
         outputs[ROOT / "results" / "by-family" / f"{fam}.csv"] = render_csv(fam_rows, fault_fields)
 
     summary_counts: Dict[tuple[str, str, str], int] = {}
-    for r in fault_rows:
+    for r in confirmed:
         key = (r["family"], r["kind"], r["basis"])
         summary_counts[key] = summary_counts.get(key, 0) + 1
 
@@ -1136,14 +1169,16 @@ def main() -> int:
     )
     outputs[ROOT / "results" / "summary.json"] = json.dumps(
         {
-            "total_faults": len(fault_rows),
-            "proved": sum(1 for r in fault_rows if r["basis"] == "proved"),
-            "mechanical": sum(1 for r in fault_rows if r["basis"] == "mechanical"),
-            "reading": sum(1 for r in fault_rows if r["basis"] == "reading"),
+            "total_faults": len(confirmed),
+            "total_registered": len(fault_rows),
+            "under_review": len(fault_rows) - len(confirmed),
+            "proved": sum(1 for r in confirmed if r["basis"] == "proved"),
+            "mechanical": sum(1 for r in confirmed if r["basis"] == "mechanical"),
+            "reading": sum(1 for r in confirmed if r["basis"] == "reading"),
             "by_taxonomy": {
-                "legislativeDefect": sum(1 for r in fault_rows if r["taxonomy"] == "legislativeDefect"),
-                "interpretiveGap": sum(1 for r in fault_rows if r["taxonomy"] == "interpretiveGap"),
-                "constructiveLeave": sum(1 for r in fault_rows if r["taxonomy"] == "constructiveLeave"),
+                "legislativeDefect": sum(1 for r in confirmed if r["taxonomy"] == "legislativeDefect"),
+                "interpretiveGap": sum(1 for r in confirmed if r["taxonomy"] == "interpretiveGap"),
+                "constructiveLeave": sum(1 for r in confirmed if r["taxonomy"] == "constructiveLeave"),
             },
             "breakdown": summary_rows,
         },

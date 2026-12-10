@@ -260,6 +260,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art87_zero_liquidation_floor
 #print axioms CnLaw.Semantics.Bankruptcy.art87_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_dissent_value
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_one_fen_boundary
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_rejects_unfair
+#print axioms CnLaw.Semantics.Bankruptcy.liquidate_respects_113_priority
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_accepts_liquidation
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_concrete_supervisor
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_le_actual
