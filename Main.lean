@@ -6,6 +6,7 @@ open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.OwnersVoting
+open CnLaw.Semantics.MortgagePriority
 open CnLaw.Semantics.ContractDeposit
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
@@ -37,6 +38,7 @@ private def formatExactFen (num den : Nat) : String :=
     s!"{num / g}/{den / g} 分"
 
 def main : IO Unit := do
+  IO.println ""
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
@@ -203,6 +205,15 @@ def main : IO Unit := do
   IO.println s!"    - 第15条第3款特定全员回避（含为实际控制人担保且全部股东受其支配）: 现行内部通过={art15GuaranteePasses 0 0 0}, 补丁一致书面同意={art15GuaranteePatched 0 0 0 true}"
   IO.println s!"    - 第152条授权资本股本占比（初始100股，假设动态两轮[50,75]）: 总股本={repr (applyDynamicTranches 100 [50, 75])}, 静态允许={authCapStaticValid 100 [50, 75]}"
   IO.println s!"    - 第116条股份公司无最低出席门槛（限定前提下1亿股中仅1股出席赞成2/3特别决议）: 通过={jscResolutionPasses true 100_000_000 1 1}"
+  let generalVote : MeetingVotes := ⟨500, 300, 210⟩
+  let classVote : MeetingVotes := ⟨100, 90, 59⟩
+  let voteResult := fun (classRecord : Option MeetingVotes) =>
+    match art146CapitalReductionVote (some generalVote) classRecord with
+    | none => "资料不足或票数矛盾"
+    | some true => "两场均达标"
+    | some false => "未达标"
+  IO.println "    - 第146条第1款，减资议案的股东会赞成表决权为 210/300。"
+  IO.println s!"      * 类别股会议 59/90：{voteResult (some classVote)}；60/90：{voteResult (some { classVote with yes := 60 })}；缺少记录：{voteResult none}。"
   IO.println ""
   IO.println "[9] 专题七：《刑法》第69条：同次判决中数项普通有期徒刑的执行区间"
   for terms in [[180, 120, 119], [180, 120, 120]] do
@@ -264,4 +275,26 @@ def main : IO Unit := do
   let some o71Inv := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 240 (some 12) 180
     | throw (IO.userError "第71条35年跨档算例应当适用")
   IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
+  IO.println ""
+  IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
+  let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
+    | throw (IO.userError "第414条不同登记时间算例应当确定顺位")
+  IO.println "    - 第一笔6000元在第20序号登记、第二笔4000元在第10序号登记，变价5000元:"
+  IO.println s!"      * 第一笔 {formatExactFen earlierRegistered.firstNum earlierRegistered.denominator} / 第二笔 {formatExactFen earlierRegistered.secondNum earlierRegistered.denominator}（第二笔登记在先，先足额受偿）"
+  let some bothUnregistered := distribute true 300_000 ⟨600_000, .unregistered⟩ ⟨400_000, .unregistered⟩
+    | throw (IO.userError "第414条未登记抵押算例应当按比例分配")
+  IO.println s!"    - 两笔均未登记，债权6000元、4000元，变价3000元: {formatExactFen bothUnregistered.firstNum bothUnregistered.denominator} / {formatExactFen bothUnregistered.secondNum bothUnregistered.denominator}"
+  let fractionalMortgage := distribute true 1 ⟨1, .unregistered⟩ ⟨2, .unregistered⟩
+  let tiedRegistration := distribute true 100 ⟨1, .registered 10⟩ ⟨2, .registered 10⟩
+  IO.println s!"    - 未登记债权1分、2分，变价1分: {repr fractionalMortgage}；同刻登记: {repr tiedRegistration}（none 表示交回查明，不作任意排序）"
+  IO.println "《民法典》第415/416/456条担保物权跨类竞合与超级优先权顺位"
+  let spFloat := CnLaw.Semantics.SecurityPriority.SecurityRight.mortgage (some 50)
+  let spDay10 := CnLaw.Semantics.SecurityPriority.SecurityRight.pmsi 100 (some 110)
+  let spDay11 := CnLaw.Semantics.SecurityPriority.SecurityRight.pmsi 100 (some 111)
+  let ord10 := CnLaw.Semantics.SecurityPriority.pairwisePriority spDay10 spFloat
+  let ord11 := CnLaw.Semantics.SecurityPriority.pairwisePriority spDay11 spFloat
+  IO.println s!"    - 同一动产、权利人资格及期限已核定且届满日不顺延；第50日浮动抵押(80万) vs 第100日交付价款抵押(60万)，变价100万元:"
+  IO.println s!"      * 第110日(恰满10日)登记: {repr ord10}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord10)}"
+  IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
+  IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
   IO.println "======================================================================"

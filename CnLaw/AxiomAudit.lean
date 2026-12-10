@@ -216,6 +216,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.Succession.art1121_both_no_other_heirs_contradiction
 #print axioms CnLaw.Semantics.Succession.art1121_kinship_not_transitive
 #print axioms CnLaw.Semantics.Succession.art1121_patched_asymmetric
+#print axioms CnLaw.Semantics.Succession.diesBeforeLiteral_ignores_counterparty
+#print axioms CnLaw.Semantics.Succession.art1121_literal_none_iff
+#print axioms CnLaw.Semantics.Succession.art1121_literal_covered_is_some
+#print axioms CnLaw.Semantics.Succession.art1121_literal_never_mutual_predecease
+#print axioms CnLaw.Semantics.Succession.art1121_literal_eq_patched_when_text_covers
+#print axioms CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence
 #print axioms CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest
 #print axioms CnLaw.Semantics.Succession.art1142_patched_strict_later_wins
 #print axioms CnLaw.Semantics.Succession.art1142_patched_same_day_conflict_symmetric
@@ -260,6 +266,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art87_zero_liquidation_floor
 #print axioms CnLaw.Semantics.Bankruptcy.art87_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_dissent_value
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_one_fen_boundary
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_rejects_unfair
+#print axioms CnLaw.Semantics.Bankruptcy.liquidate_respects_113_priority
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_accepts_liquidation
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_concrete_supervisor
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_le_actual
@@ -373,6 +387,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art152_static_preserves_two_thirds_share_ratio
 #print axioms CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes
 #print axioms CnLaw.Semantics.CompanyLaw.art103_founding_meeting_exceeds_quarter
+#print axioms CnLaw.Semantics.CompanyLaw.art146_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pass_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_fail_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_minimum_yes
+#print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
@@ -400,6 +420,9 @@ import CnLaw
 -- Dated reference windows & partial-repeal liveness (Issue #14 first slice)
 #print axioms CnLaw.DatedReference.unique_sound
 #print axioms CnLaw.DatedReference.exactEndExcluded
+#print axioms CnLaw.TextPosition.other_snapshot_not_resolved
+#print axioms CnLaw.CorpusPosition.criminal_inserted_article_and_paragraph
+#print axioms CnLaw.CorpusPosition.labor_partial_repeal
 #print axioms CnLaw.Semantics.DatedLaborReference.partial_repeal_authority_recorded
 #print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
 #print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees
@@ -517,3 +540,49 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_exceeds_cap
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
+
+-- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
+#print axioms CnLaw.Semantics.MortgagePriority.earlier_registration_first
+#print axioms CnLaw.Semantics.MortgagePriority.later_registration_second
+#print axioms CnLaw.Semantics.MortgagePriority.registered_before_unregistered
+#print axioms CnLaw.Semantics.MortgagePriority.unregistered_pair_proportional
+#print axioms CnLaw.Semantics.MortgagePriority.same_registration_time_requires_review
+#print axioms CnLaw.Semantics.MortgagePriority.registrationOrder_isSome_iff
+#print axioms CnLaw.Semantics.MortgagePriority.distribute_eq_some_of_supported
+#print axioms CnLaw.Semantics.MortgagePriority.distribute_none_iff
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_denominator_positive
+#print axioms CnLaw.Semantics.MortgagePriority.zero_proceeds_allocate
+#print axioms CnLaw.Semantics.MortgagePriority.full_claims_when_proceeds_cover_total
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_conserved
+#print axioms CnLaw.Semantics.MortgagePriority.proceeds_accounted_for
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_no_overpayment
+#print axioms CnLaw.Semantics.MortgagePriority.first_priority_not_bypassed
+#print axioms CnLaw.Semantics.MortgagePriority.second_priority_not_bypassed
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_monotone_proceeds
+#print axioms CnLaw.Semantics.MortgagePriority.proportional_swap
+#print axioms CnLaw.Semantics.MortgagePriority.proportional_ratio
+#print axioms CnLaw.Semantics.MortgagePriority.earlier_registered_distribution_example
+#print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
+#print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
+
+-- Beneficial Ownership Measures, Article 3
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
+#print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
+-- 《民法典》第 414、415、416、456 条及《担保制度解释》第 57 条担保物权跨类竞合与超级优先权
+#print axioms CnLaw.Semantics.SecurityPriority.lien_beats_all_non_lien_including_pmsi
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_reverses_prior_floating_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_beats_pledge
+#print axioms CnLaw.Semantics.SecurityPriority.pairwise_priority_antisymmetric
+#print axioms CnLaw.Semantics.SecurityPriority.distribute_conserved_and_senior_first
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_day10_vs_day11_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.cross_type_priority_matrix_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_unregistered_loses_super_priority
+#print axioms CnLaw.Semantics.SecurityPriority.unregistered_mortgages_pro_rata
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_after_10_days_loses_to_prior_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.multiple_pmsi_ordered_by_registration
+#print axioms CnLaw.Semantics.SecurityPriority.lien_price_floating_three_claims
+#print axioms CnLaw.Semantics.SecurityPriority.prior_floating_preference_iff
+#print axioms CnLaw.Semantics.SecurityPriority.unresolved_registration_priority
+#print axioms CnLaw.Semantics.SecurityPriority.pledge_pair_requires_separate_basis
