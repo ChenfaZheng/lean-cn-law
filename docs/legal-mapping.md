@@ -201,7 +201,7 @@
 
 ### 1. 语料骨架
 
-[`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md) 对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeContracts`，收录第463—988条共526条、727款、101项。条号连续性由 `civil_code_contracts_numbering_ok` 证明。合同编与继承编之间的已收录目标按条号分流；未收录的总则编目标保留为外部引用，不冒充已核验目标。全部 526 个条号与 727 款均进入内核骨架。
+[`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md) 对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeContracts`，收录第463—988条共526条、727款、101项。条号连续性由 `civil_code_contracts_numbering_ok` 证明。跨编条号按其所属编分流。总则编入库后，指向总则的条号也可在库内逐一核验。全部 526 个条号与 727 款均进入内核骨架。
 
 ### 2. 语义与证明（`CnLaw/Semantics/ContractDeposit.lean`）
 
@@ -459,3 +459,15 @@
 法律配套期限、国务院与地方立法、第 81 条批准和第 93 条规章实施满两年等条件见[第 55–97 条逐款核验](legislation-local.md)。
 
 [第 98–120 条逐条核验：规范适用、备案审查与附则](legislation-review.md)
+
+## 《民法典》第一编总则与继承开始日期
+
+总则编于2020年5月28日通过，2021年1月1日施行。第一至二百零四条进入结构核验，共299款、78项。[总则编原文](../corpus/civil_code_general.md) · [最高人民法院公布的全文](https://www.court.gov.cn/zixun/xiangqing/233181.html)
+
+| 依据 | 可验证规则 |
+|---|---|
+| 第46条 | 利害关系人可在下落不明满四年时申请宣告死亡。因意外事件下落不明者，满二年即可申请，有关机关证明不可能生存的，申请不受二年限制。 `ordinary_application_iff`、`accident_application_iff` 与 `application_boundaries` 分别检验申请资格、证明例外和期限端点。 |
+| 第47条 | 同一人的利害关系人分别申请宣告失踪和宣告死亡，且符合死亡宣告条件时，法院应当宣告死亡。 `competing_applications_iff` 核验竞争申请的触发条件。 |
+| 第48条、第1121条第1款、继承编解释（一）第1条 | 生理死亡时继承开始。法院作出死亡宣告时，通常取判决作出之日。因意外事件下落不明宣告死亡的，取意外事件发生之日。 `succession_dates` 和 `accident_date_independent_of_judgment` 连接两编。尚待宣告且无生理死亡事实时，模型不产生继承开始日期。 |
+
+利害关系、下落不明原因、经过的完整法定年数、有关机关的证明及法院有无作出宣告，均由案件证据提供。[模型与定理](../CnLaw/Semantics/DeclarationOfDeath.lean) · [继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）](../corpus/civil_code_succession_interp1.md)

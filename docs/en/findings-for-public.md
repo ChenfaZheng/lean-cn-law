@@ -127,7 +127,7 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462) and III (Contracts, Articles 463–988) of the *Civil Code*, along with the *Administrative Measures for Beneficial Ownership Information* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+The table lists statutes, departmental rules and judicial interpretations added since the Phase I pilot, with the structural checks for each corpus. [Corpus audit](../../reports/skeleton_audit.json) · [Lean skeleton proofs](../../CnLaw/Generated/SkeletonProofs.lean)
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
@@ -142,11 +142,12 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *SPC Bankruptcy Interpretation II* (2020 revision) | Judicial interpretation | 48 | 81 | 25 | 13 (27.1%) | 0 |
 | *SPC Provisions on Pending Bankruptcy Cases* (2007) | Judicial interpretation | 16 | 20 | 4 | 2 (12.5%) | 0 |
 | *Legislation Law* (2023 amendment) | National Law | 120 | 210 | 39 | 54 (45.0%) | 0 |
-| **v0.2 Increment Subtotal (41 texts)** | — | **2,339 (+1 reply)** | **3,625** | **1,011** | **849 (+1 node)** | **0** |
-| **Repository Cumulative Total (47 texts)** | — | **2,623 (+1 reply)** | **4,035** | **1,210** | **934 (+1 node)** | **0** |
+| *Civil Code*, Book I (General Provisions) | National Law | 204 | 299 | 78 | 67 (32.8%) | 0 |
+| **v0.2 Increment Subtotal (42 texts)** | — | **2,543 (+1 reply)** | **3,924** | **1,089** | **916 (+1 node)** | **0** |
+| **Repository Cumulative Total (48 texts)** | — | **2,827 (+1 reply)** | **4,334** | **1,288** | **1,001 (+1 node)** | **0** |
 
-- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 679 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. The Legislation Law contributes 16 in-corpus references. Another 200 references point to provisions outside the corpus.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **849** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 767 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. The Legislation Law contributes 16 in-corpus references. Another 117 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **916** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 
