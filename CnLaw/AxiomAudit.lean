@@ -109,6 +109,8 @@ import CnLaw
 #print axioms CnLaw.Generated.property_service_interp_increasing_ok
 #print axioms CnLaw.Generated.traffic_accident_interp1_numbering_ok
 #print axioms CnLaw.Generated.traffic_accident_interp1_increasing_ok
+#print axioms CnLaw.Generated.beneficial_ownership_measures_numbering_ok
+#print axioms CnLaw.Generated.beneficial_ownership_measures_increasing_ok
 #print axioms CnLaw.Generated.all_historical_refs_locate
 #print axioms CnLaw.Generated.all_historical_refs_sound
 #print axioms CnLaw.Generated.all_resolved_refs_ok
