@@ -28,6 +28,7 @@ import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.DatedLaborReference
+import CnLaw.Semantics.Legislation.Foundations
 import CnLaw.Semantics.Legislation.Conflict
 import CnLaw.Semantics.Legislation.Procedure
 import CnLaw.Semantics.CorpusPosition

@@ -92,19 +92,23 @@ def art16WithinDecision (issuer : Body) (reformNeed inSpecifiedScope listedProvi
 Art. 14 calls for timely enactment by the NPC or its Standing Committee. -/
 def art14EnactAfterTrial (tested conditionsMature : Bool) : Bool := tested && conditionsMature
 
-inductive PilotFollowUp where | amendLaw | mayExtendOrRestore | noDispositionSpecified
+inductive PilotFollowUp where | amendLaw | mayExtendOrRestore | bothClausesEngaged | noDispositionSpecified
   deriving Repr, DecidableEq
 
 /-- Art. 16(2). Feasibility established by practice calls for timely amendment.
 If amendment is not yet ripe the authority may extend the grant or restore the law. -/
 def art16FollowUp (feasible amendmentMature : Bool) : PilotFollowUp :=
-  if !amendmentMature then .mayExtendOrRestore
-  else if feasible then .amendLaw else .noDispositionSpecified
+  match feasible, amendmentMature with
+  | true, true => .amendLaw
+  | false, false => .mayExtendOrRestore
+  | true, false => .bothClausesEngaged
+  | false, true => .noDispositionSpecified
 
 theorem trial_outcomes (tested mature : Bool) :
     (art14EnactAfterTrial tested mature = true ↔ tested = true ∧ mature = true) ∧
-    art16FollowUp tested false = .mayExtendOrRestore ∧ art16FollowUp true true = .amendLaw := by
-  simp [art14EnactAfterTrial, art16FollowUp]
+    (art16FollowUp tested mature = .bothClausesEngaged ↔ tested = true ∧ mature = false) ∧
+    art16FollowUp false false = .mayExtendOrRestore ∧ art16FollowUp true true = .amendLaw := by
+  cases tested <;> cases mature <;> decide
 
 theorem npc_partial_amendment (recess faithful : Bool) :
     art10Authority .standingCommittee (.partialNpcAmendment recess faithful) = true ↔
