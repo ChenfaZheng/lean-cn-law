@@ -402,12 +402,11 @@ The model's Article 278 arithmetic does not replace the interested owners' unani
 
 ---
 
-### Civil Code Contracts Book Verification: Liquidated Damages Adjustment & Deposit Top-Up Interaction (Arts. 585–588 & Contract General Interp. Arts. 64–65)
+### How an award changes the choice between liquidated damages and deposit relief
 
-`CnLaw/Semantics/LiquidatedDamagesAdjustment.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries, leaving `ContractDeposit.lean` untouched) linking Contract General Interp. Arts. 64–65 with Civil Code Arts. 585–588.
+Suppose a RMB 1 million contract stipulates RMB 250,000 in liquidated damages. The RMB 200,000 deposit has been delivered, the deposit penalty applies, and the recoverable loss is RMB 100,000. If the court reduces the award to RMB 130,000, the deposit yields RMB 70,000 more in net relief. If the court upholds RMB 250,000, liquidated damages yield RMB 50,000 more. The amounts compare two possible awards on the same facts.
 
-- **Optimal Remedy Flip Between Ordinary and Malicious Breach**: On a 1,000,000 RMB contract with a 200,000 RMB deposit (20% cap), 100,000 RMB actual loss, and 250,000 RMB agreed liquidated damages, an ordinary breach with a reduction request caps liquidated damages at the 130% baseline (**130,000 RMB**) despite any no-adjustment clause (Interp. Art. 64(3)), making the **200,000 RMB** deposit clause strictly superior by 70,000 RMB; under malicious breach (Interp. Art. 65(3)), reduction is barred and liquidated damages stays at **250,000 RMB**, flipping the optimal remedy back by 50,000 RMB ([`art588_art65_optimal_remedy_flip_concrete`](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean)).
-- **Exact 1-Cent 130% Threshold & Deposit Top-Up Conservation**: Proves exact integer threshold `10 * res ≤ 13 * loss` for ordinary reductions ([`art65_ordinary_decrease_respects_130_cap`](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean)) and exact deposit top-up conservation `max(effectiveDeposit, actualLoss)` ([`art588_deposit_topup_eq_max`](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean)).
+Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss, RMB 130,000 lies on the line and RMB 130,000.01 crosses it. The award still depends on the evidence and the court’s assessment. On the deposit path, if loss beyond the effective deposit is claimed and awarded, the model adds just that excess. [Model and proofs](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [Articles 64–65](../../corpus/civil_code_contract_general_interp.md)
 
 ---
 

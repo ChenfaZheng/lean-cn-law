@@ -452,13 +452,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
 
 -- 《民法典》第 585–588 条及《合同编通则解释》第 64、65 条违约金酌减与定金损失补足联动
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art64_no_adjustment_clause_has_no_effect
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_malicious_breach_blocks_reduction
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_ordinary_decrease_respects_130_cap
+
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art64_exclusion_alone_does_not_change_award
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_high_reference_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_reference_floor
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_decrease_award_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_increase_award_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_no_request_preserves_agreed
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_deposit_topup_eq_max
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art587_no_applicable_penalty
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.ld_none_when_not_agreed
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_increase_covers_actual_loss
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_no_request_preserves_agreed
-#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.effectiveDepositFen_bounds

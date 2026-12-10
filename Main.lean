@@ -36,13 +36,6 @@ private def formatExactFen (num den : Nat) : String :=
     s!"{num / g}/{den / g} 分"
 
 def main : IO Unit := do
-  IO.println ""
-  IO.println "[13] 《民法典》第585-588条与合同编通则解释第64-65条违约金酌减与定金联动"
-  let ldOrd : CnLaw.Semantics.LiquidatedDamagesAdjustment.LdAdjustmentInput := ⟨some 25_000_000, 10_000_000, .decrease, true, false⟩
-  let ldMal : CnLaw.Semantics.LiquidatedDamagesAdjustment.LdAdjustmentInput := ⟨some 25_000_000, 10_000_000, .decrease, true, true⟩
-  IO.println s!"    - 标的100万、实交定金20万、实际损失10万、约定违约金25万:"
-  IO.println s!"      * 普通违约酌减: 违约金={repr (CnLaw.Semantics.LiquidatedDamagesAdjustment.chosenRemedyNetReliefFen .liquidatedDamages 100_000_000 20_000_000 ldOrd)} vs 定金条款={repr (CnLaw.Semantics.LiquidatedDamagesAdjustment.chosenRemedyNetReliefFen .depositClause 100_000_000 20_000_000 ldOrd)}"
-  IO.println s!"      * 恶意违约阻却酌减: 违约金={repr (CnLaw.Semantics.LiquidatedDamagesAdjustment.chosenRemedyNetReliefFen .liquidatedDamages 100_000_000 20_000_000 ldMal)}"
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
@@ -234,4 +227,14 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  IO.println ""
+  IO.println "《民法典》第585–588条：同一合同下，裁决金额怎样影响救济选择"
+  let ld : CnLaw.Semantics.LiquidatedDamagesAdjustment.LdAdjustmentInput :=
+    ⟨some 25_000_000, 10_000_000, .decrease, true, false, some 13_000_000⟩
+  let compareRemedy := fun choice input =>
+    ((CnLaw.Semantics.LiquidatedDamagesAdjustment.chosenRemedyNetReliefFifthFen
+      choice 100_000_000 20_000_000 ⟨true, true⟩ input).map formatFifthFen).getD "待裁决"
+  IO.println "    - 标的100万元，实交定金20万元，罚则适用，实际损失10万元，约定违约金25万元。"
+  IO.println s!"    - 如裁决支持13万元违约金，选择违约金得 {compareRemedy .liquidatedDamages ld}，选择定金得 {compareRemedy .depositClause ld}。"
+  IO.println s!"    - 如裁决维持原约定，选择违约金得 {compareRemedy .liquidatedDamages {ld with awardFen := some 25_000_000}}。"
   IO.println "======================================================================"

@@ -253,17 +253,12 @@
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
 ---
 
-## 十三、《民法典》违约金酌减与定金/损失补足联动规则（`CnLaw/Semantics/LiquidatedDamagesAdjustment.lean`）
+## 违约金调整与定金救济（民法典第585–588条）
 
-语料依据：`corpus/civil_code_contracts.md`（第 585–588 条）与 `corpus/civil_code_contract_general_interp.md`（第 64、65 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
-
-| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+| 条文 | 前提与核验结果 | Lean 定理 |
 |---|---|---|
-| 解释第 64 条第 3 款：“不得调整违约金”合同条款对调整结果完全无阻却效力 | `adjustedLdReferenceFen` | `art64_no_adjustment_clause_has_no_effect` |
-| 解释第 65 条第 3 款：恶意违约方请求减少违约金不予支持 | `adjustedLdReferenceFen` | `art65_malicious_breach_blocks_reduction` |
-| 解释第 65 条第 2 款：非恶意酌减恒满足精确 130% 上界 `10 * res ≤ 13 * loss` | `isExcessiveLd`, `baselineCap130Fen` | `art65_ordinary_decrease_respects_130_cap` |
-| 第 586、588 条：有效定金 20% 限额与选择定金条款时净救济恒等于 `max(有效定金, 实际损失)` | `effectiveDepositFen`, `depositClauseNetReliefFen` | `art588_deposit_topup_eq_max`, `effectiveDepositFen_bounds` |
-| 普通违约 vs 恶意违约最优救济翻转（13 万 vs 20 万 vs 25 万）及 1 分钱边界具体算例（`decide`） | `chosenRemedyNetReliefFen` | `art588_art65_optimal_remedy_flip_concrete`, `art586_art588_deposit_cap_and_topup_concrete` |
-| `Option.none` 未约定违约金分支、第 585 条增额与无请求维持原约定分支 | `adjustedLdReferenceFen`, `chosenRemedyNetReliefFen` | `ld_none_when_not_agreed`, `art585_increase_covers_actual_loss`, `art585_no_request_preserves_agreed` |
+| 第585条第2款、合同编通则解释第64条第3款 | 减额或增额须有请求，裁决金额由外部给出，并核对调整方向。单凭禁止调整的约定不能阻却调整。 | `art585_decrease_award_iff`、`art585_increase_award_iff`、`art585_no_request_preserves_agreed`、`art64_exclusion_alone_does_not_change_award` |
+| 解释第65条 | 用整数交叉乘法精确检验约定额是否严格超过损失的130%。法院结合个案情形裁量，恶意违约请求减少的一般不予支持。裁决金额另行输入。 | `art65_high_reference_iff`、`art65_reference_floor`、`art588_art65_optimal_remedy_flip_concrete` |
+| 第586–588条 | 定金有效、实交且罚则适用时，净救济扣除返还本金。超额可赔损失获得支持时，净额等于有效定金与该损失的较大值，精确至五分之一分。 | `art587_no_applicable_penalty`、`art588_deposit_topup_eq_max`、`art586_art588_deposit_cap_and_topup_concrete` |
 
-**建模边界：**100%–130% 区间内法官结合履约情况与过错程度的个案自由裁量、迟延履行违约金与继续履行并行（第 585 条第 3 款）及定金本身酌减争议不在本模型范围内。
+[模型与证明](../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)

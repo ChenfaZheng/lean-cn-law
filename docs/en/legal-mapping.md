@@ -253,17 +253,12 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
 ---
 
-## 13. Civil Code Liquidated Damages Adjustment & Deposit Top-Up Interaction (`CnLaw/Semantics/LiquidatedDamagesAdjustment.lean`)
+## Liquidated damages and deposit relief · Civil Code Arts. 585–588
 
-Corpus sources: `corpus/civil_code_contracts.md` (Arts. 585–588) and `corpus/civil_code_contract_general_interp.md` (Arts. 64–65). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
-
-| Statutory provision / verification purpose | Model symbols | Theorems |
+| Provision | Input and verified result | Lean theorem |
 |---|---|---|
-| Interp. Art. 64(3): contractual no-adjustment clauses have zero effect on adjustment outcomes | `adjustedLdReferenceFen` | `art64_no_adjustment_clause_has_no_effect` |
-| Interp. Art. 65(3): malicious breach blocks downward adjustment requests | `adjustedLdReferenceFen` | `art65_malicious_breach_blocks_reduction` |
-| Interp. Art. 65(2): ordinary reduction respects exact 130% bound `10 * res ≤ 13 * loss` | `isExcessiveLd`, `baselineCap130Fen` | `art65_ordinary_decrease_respects_130_cap` |
-| Arts. 586 & 588: 20% deposit cap and deposit-clause net relief `max(effectiveDeposit, actualLoss)` | `effectiveDepositFen`, `depositClauseNetReliefFen` | `art588_deposit_topup_eq_max`, `effectiveDepositFen_bounds` |
-| Ordinary vs. malicious breach optimal-remedy flip & 1-cent threshold concrete anchors (`decide`) | `chosenRemedyNetReliefFen` | `art588_art65_optimal_remedy_flip_concrete`, `art586_art588_deposit_cap_and_topup_concrete` |
-| `Option.none` unagreed LD branch, Art. 585 upward adjustment, and no-request preservation | `adjustedLdReferenceFen`, `chosenRemedyNetReliefFen` | `ld_none_when_not_agreed`, `art585_increase_covers_actual_loss`, `art585_no_request_preserves_agreed` |
+| Art. 585(2), Interpretation Art. 64(3) | A reduction or increase requires a request and a supplied adjudicated amount in the corresponding direction. The exclusion clause alone cannot determine the outcome. | `art585_decrease_award_iff`, `art585_increase_award_iff`, `art585_no_request_preserves_agreed`, `art64_exclusion_alone_does_not_change_award` |
+| Interpretation Art. 65 | The strict 130% reference is checked by integer multiplication. The court weighs the circumstances and ordinarily denies reduction for malicious breach. The award is a separate input. | `art65_high_reference_iff`, `art65_reference_floor`, `art588_art65_optimal_remedy_flip_concrete` |
+| Arts. 586–588 | Given an effective deposit, delivery and an applicable penalty, the net amount excludes returned principal. When compensation for excess recoverable loss is awarded, net relief is the larger of the effective deposit and that loss, in fifths of a fen. | `art587_no_applicable_penalty`, `art588_deposit_topup_eq_max`, `art586_art588_deposit_cap_and_topup_concrete` |
 
-**Scope boundaries:** Case-specific judicial discretion within 100%–130%, delay-performance LD combined with specific performance (Art. 585(3)), and deposit reduction disputes remain external determinations.
+[Model and proofs](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [Civil Code](../../corpus/civil_code_contracts.md) · [Supreme People's Court interpretation](../../corpus/civil_code_contract_general_interp.md)
