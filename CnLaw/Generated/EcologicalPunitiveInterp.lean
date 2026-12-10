@@ -47,6 +47,7 @@ def sec_4 : Sec :=
     articleNo := 4
     status := Status.inForce
     subs := [("1", Status.inForce)]
+    childPaths := [[1, 1], [1, 2], [1, 3]]
     openTexture := []
     sourceFile := "corpus/ecological_punitive_interp.md"
     lineNo := 19 }

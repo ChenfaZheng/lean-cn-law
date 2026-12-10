@@ -728,18 +728,49 @@
         "discretionaryMay": 3
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "bankruptcy_interp2",
+      "title_zh": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "",
+      "articles": 48,
+      "paragraphs": 81,
+      "items": 25,
+      "open_texture_articles": 13,
+      "open_texture_breakdown": {
+        "discretionaryMay": 4,
+        "indeterminateStandard": 1,
+        "reasonableScope": 9
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "bankruptcy_pending_cases",
+      "title_zh": "最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+      "norm_level": "judicialInterpretation",
+      "china_law_path": "",
+      "articles": 16,
+      "paragraphs": 20,
+      "items": 4,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 45,
-    "articles": 2559,
+    "corpora_count": 47,
+    "articles": 2623,
     "unnumbered_sections": 1,
-    "paragraphs": 3934,
-    "items": 1181,
-    "open_texture_articles": 919,
+    "paragraphs": 4035,
+    "items": 1210,
+    "open_texture_articles": 934,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 614,
-    "in_scope_resolved_refs": 614,
+    "resolved_refs": 679,
+    "in_scope_resolved_refs": 679,
     "located_historical_refs": 1,
     "external_refs": 200,
     "unresolved_refs": 0,

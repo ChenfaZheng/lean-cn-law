@@ -82,18 +82,18 @@ def parse_cn_numeral(s: str) -> Optional[int]:
     return total + section + number
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, order=True)
 class ArticleId:
-    """用基本条号和后缀共同标识增设条文，例如以 (17, 1) 表示第十七条之一。"""
+    """Official numbered article, ordered by base then suffix as in Lean."""
     base: int
-    suffix: int
+    suffix: int = 0
 
     def __post_init__(self) -> None:
-        if self.base <= 0 or self.suffix <= 0:
-            raise ValueError("增设条文的基本条号与后缀均须为正整数")
+        if self.base <= 0 or self.suffix < 0:
+            raise ValueError("条号的基本号须为正数，后缀须为非负数")
 
     def __str__(self) -> str:
-        return f"{self.base}_{self.suffix}"
+        return f"{self.base}_{self.suffix}" if self.suffix else str(self.base)
 
 
 ArticleNumber = Union[int, ArticleId]
@@ -116,7 +116,7 @@ ARTICLE_LABEL_RE = re.compile(rf"第({NUMERAL})条(?:之({NUMERAL}))?")
 ARTICLE_RE = re.compile(rf"^(?P<label>{ARTICLE_LABEL})(?:\s+(?P<body>.*))?$")
 
 
-def parse_article_label(label: str) -> ArticleNumber:
+def parse_article_identity(label: str) -> ArticleId:
     match = ARTICLE_LABEL_RE.fullmatch(label)
     if not match:
         raise ValueError(f"条号格式无效：{label}")
@@ -124,14 +124,20 @@ def parse_article_label(label: str) -> ArticleNumber:
     if not base:
         raise ValueError(f"条号中的基本条号无效：{label}")
     if match.group(2) is None:
-        return base
+        return ArticleId(base)
     suffix = parse_cn_numeral(match.group(2))
     if not suffix:
         raise ValueError(f"条号中的增设后缀无效：{label}")
     return ArticleId(base, suffix)
 
 
-ITEM_RE = re.compile(r"^（[一二三四五六七八九十百零]+）")
+def parse_article_label(label: str) -> ArticleNumber:
+    """Keep ordinary integer keys for callers of the legacy article map."""
+    number = parse_article_identity(label)
+    return number if number.suffix else number.base
+
+
+ITEM_RE = re.compile(r"^（([一二三四五六七八九十百零]+)）")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
@@ -187,6 +193,26 @@ class ExtractedRef:
     is_external: bool = False
     resolved: bool = True
     resolution_note: str = ""
+
+
+def child_paths(article: Article) -> list[list[int]]:
+    """Read item and subitem numbers as printed within the paragraph."""
+    paths = []
+    for para in article.paragraphs:
+        for item in para.items:
+            lines = item.splitlines()
+            label = ITEM_RE.match(lines[0])
+            ordinal = parse_cn_numeral(label.group(1)) if label else None
+            if ordinal is None or ordinal < 1:
+                raise ValueError(f"Invalid item label in {article.law_id}: {lines[0]}")
+            prefix = [para.para_no, ordinal]
+            paths.append(prefix)
+            for line in lines[1:]:
+                sub = SUBITEM_RE.match(line)
+                if sub:
+                    number = int(re.search(r"\d+", sub.group(0)).group())
+                    paths.append([*prefix, number])
+    return paths
 
 
 def detect_open_texture(text: str) -> List[str]:
@@ -416,6 +442,8 @@ SELF_SCOPE_MAP = {
     "income_tax_impl": "本条例",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
+    "bankruptcy_interp2": "本规定",
+    "bankruptcy_pending_cases": "本规定",
     "company_law": "本法",
     "criminal_law_general": {"本法", "本编"},
     "labor_dispute_interp1": "本解释",
@@ -430,6 +458,7 @@ SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
@@ -504,15 +533,6 @@ def article_range(
             yield ArticleId(base, suffix) if suffix else base
 
 
-def previous_article(number: ArticleNumber, last_suffix: Dict[int, int]) -> ArticleNumber:
-    base, suffix = article_parts(number)
-    if suffix:
-        return ArticleId(base, suffix - 1) if suffix > 1 else base
-    previous_base = base - 1
-    suffix = last_suffix.get(previous_base, 0)
-    return ArticleId(previous_base, suffix) if suffix else previous_base
-
-
 def extract_refs_for_corpus(
     statute_articles: Dict[str, Dict[ArticleNumber, Article]],
 ) -> List[ExtractedRef]:
@@ -549,6 +569,14 @@ def extract_refs_for_corpus(
         refs.append(ref)
 
     for law_id, art_map in statute_articles.items():
+        printed = list(art_map)
+        predecessor = {}
+        for previous, current in zip(printed, printed[1:]):
+            base, suffix = article_parts(previous)
+            next_base, next_suffix = article_parts(current)
+            if ((next_base == base and next_suffix == suffix + 1)
+                    or (next_base == base + 1 and next_suffix == 0)):
+                predecessor[current] = previous
         expected_self_kw = SELF_SCOPE_MAP.get(law_id)
         for art_no in sorted(art_map, key=article_parts):
             art = art_map[art_no]
@@ -676,9 +704,11 @@ def extract_refs_for_corpus(
 
                 # 4. "前条" (optionally "前条第X款")
                 for m in PREV_ART_RE.finditer(para_text):
-                    t_art = previous_article(art_no, last_suffix[law_id])
+                    # The first observed article may start mid-document. Zero is the
+                    # legacy missing-target sentinel and must never resolve as a prior article.
+                    t_art = predecessor.get(art_no, 0)
                     t_para = parse_cn_numeral(m.group(1)) if m.group(1) else None
-                    if t_art not in art_map:
+                    if t_art == 0 or t_art not in art_map:
                         resolved = False
                         note = f"前条 target {t_art} missing in {law_id}"
                     elif t_para is not None and not any(p.para_no == t_para for p in art_map[t_art].paragraphs):

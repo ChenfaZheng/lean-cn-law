@@ -313,14 +313,14 @@
 
 ### 主法条与配套解释复核记录
 
-本表记录已复核的具体情形，供后续发现引用。其余条目从[劳动与人事争议解释清单](labor-judicial-interpretations.md)及[民法典配套解释清单](civil-judicial-interpretations.md)对照发现登记逐项补充。[跟踪 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+本轮[逐件交叉核销清单](interpretation-crosscheck.md)覆盖 6 件劳动与人事争议文本、26 件民事解释及 22 项登记发现。下表提供其中四项通往语义模型的入口。
 
 | 发现与主法条 | 配套解释回应了什么 | 核验进度与剩余问题 |
 |---|---|---|
 | `54190c21107c` 劳动合同法第14条第2款第（三）项 | [劳动争议解释（二）第10条](../corpus/labor_dispute_interp2.md)规定四种认定“连续订立二次”的情形。 | 次数条件已与续订条件联验。劳动者意愿及法定排除情形仍须分别核定。[模型与证明 #33](https://github.com/YinkaiYu/lean-cn-law/pull/33) |
 | `7656e5a94321` 公司法第15条第3款 | [担保制度解释第10条](../corpus/civil_code_security_interp.md)明确一人有限责任公司为股东担保时，公司以违反决议程序为由否认担保责任的抗辩不能成立。 | [现有模型](../CnLaw/Semantics/CompanyLaw.lean)区分该对外责任规则与内部回避表决；一人股份公司的适用仍需核对。 |
-| `5a5903d5a125` 企业破产法第113条第3款 | [破产法规定（二）第24条第3款](https://www.court.gov.cn/fabu/xiangqing/5681.html)处理返还第1款第（二）项非正常收入形成的债权，其中高于职工平均工资的部分可作为普通破产债权清偿。 | 该情形应从“超额部分去向未规定”的表述中剔除。解释的版本化收录、发现记录勘误与联合模型待完成。[复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) |
-| `58844d14a402` 企业破产法第31、32条 | [破产法规定（二）第10条](https://www.court.gov.cn/fabu/xiangqing/5681.html)对行政清理、强制清算转入破产程序另定撤销期间起算点。 | 联合建模时须单列上述程序及普通破产申请，分别核验。 |
+| `5a5903d5a125` 企业破产法第113条第3款 | [破产法规定（二）第24条第3款](../corpus/bankruptcy_interp2.md)处理返还第1款第（二）项非正常收入形成的债权，其中高于职工平均工资的部分可作为普通破产债权清偿。 | 该情形应从“超额部分去向未规定”的表述中剔除。已入库现行解释与[未结案件过渡规定第15条](../corpus/bankruptcy_pending_cases.md)。`art24_returned_wages_iff`、`art24_other_bases` 和 `art15_scope_iff` 联核主法的平均工资基准与过渡案件范围。[复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) |
+| `58844d14a402` 企业破产法第31、32条 | [破产法规定（二）第10条](../corpus/bankruptcy_interp2.md)对行政清理、强制清算转入破产程序另定撤销期间起算点。 | `art10_anchors` 分别核验普通申请、行政清理和强制清算的参照日；`art10_window_iff` 联核参照日前行为的回溯窗口。 |
 
 ---
 
@@ -391,8 +391,59 @@
 
 未建模事项：事故死亡时间的证据认定、继承关系的事实认定、债权人/受遗赠人利益与无人继承遗产归属的具体清算，以及法院对“其他继承人”范围的个案裁量。
 
+---
+
+## 《刑法》减刑与假释最低实际执行刑期及禁止假释边界（`CnLaw/Semantics/CriminalCommutationParole.lean`）
+
+第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
+
+
+语料依据：`corpus/criminal_law_general.md`（第 78、79、81 条）。本专题为现行规则正面实现核验（12 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 78 条第 2 款第（一）项：二分之一底线整月向上取整精确等价 `2 * actual ≥ orig` | `ceilHalfMonths` | `ceilHalfMonths_exact_iff` |
+| 第 78 条第 2 款：任意多轮连续减刑不击穿二分之一底线（列表归纳） | `applyOneCommutation`, `applyCommutationRounds` | `multi_round_commutation_never_breaches_half_floor` |
+| 第 78 条第 2 款第（二）（三）项：无期 13 年（156 月）< 限制减刑死缓减为 25 年有期（240 月）< 减为无期（300 月） | `commutationFloorMonths` | `art78_heavy_sentence_floor_ladder` |
+| 第 81 条第 1、2 款：累犯与 10 年以上暴力重罪绝对禁止假释凌驾于最高法特殊核准之上 | `isParoleAbsolutelyBarred`, `paroleStatutoryEligible` | `art81_hard_bar_overrides_spc_approval`, `art81_recidivist_always_barred`, `art81_spc_waives_time_when_not_barred` |
+| 奇数月减刑（15→8 月）与暴力重罪 119 月 vs 120 月假释红线具体算例（`decide`） | `applyCommutationRounds`, `paroleStatutoryEligible` | `art78_odd_month_and_multi_round_concrete`, `art81_violent_10y_cliff_concrete` |
+| `Option.none` 缺失已服刑期分支及管制/拘役非适用刑种返回 `none` | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
+
+**建模边界：**悔改表现、立功/重大立功、再犯罪危险、社区影响等实质裁量要件由外部司法认定；未建模非限制减刑普通死缓衔接及假释考验期/撤销规则（第 83–86 条）。
+
+---
+
+## 违约金调整与定金救济（民法典第585–588条）
+
+| 条文 | 前提与核验结果 | Lean 定理 |
+|---|---|---|
+| 第585条第2款、合同编通则解释第64条第3款 | 减额或增额须有请求，裁决金额由外部给出，并核对调整方向。单凭禁止调整的约定不能阻却调整。 | `art585_decrease_award_iff`、`art585_increase_award_iff`、`art585_no_request_preserves_agreed`、`art64_exclusion_alone_does_not_change_award` |
+| 解释第65条 | 用整数交叉乘法精确检验约定额是否严格超过损失的130%。法院结合个案情形裁量，恶意违约请求减少的一般不予支持。裁决金额另行输入。 | `art65_high_reference_iff`、`art65_reference_floor`、`art588_art65_optimal_remedy_flip_concrete` |
+| 第586–588条 | 定金有效、实交且罚则适用时，净救济扣除返还本金。超额可赔损失获得支持时，净额等于有效定金与该损失的较大值，精确至五分之一分。 | `art587_no_applicable_penalty`、`art588_deposit_topup_eq_max`、`art586_art588_deposit_cap_and_topup_concrete` |
+
+[模型与证明](../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)
+
+---
+
+## 混合共同担保与保证期间
+
+[民法典物权编第 392 条](../corpus/civil_code_property.md)、[合同编第 692–694 条](../corpus/civil_code_contracts.md)、[担保制度解释第 13、14、18 条](../corpus/civil_code_security_interp.md)对应同一 [Lean 模块](../CnLaw/Semantics/MixedJointGuarantee.lean) 的 21 个公开定理。
+
+| 规则 | 模型与证明 |
+|---|---|
+| 已具备实现条件，顺序无约定或约定不明。债务人物保先行，第三人责任受上限约束。 | `art392Enforce`、`art392_conserved_and_debtor_collateral_first`、`art392_none_debtor_collateral_conserved` |
+| 两名第三人约定相互追偿并按实付额分担时，按约定份额处理。连带共同担保、约定相互追偿但未定份额，或符合第 13 条第 2 款的同一合同书签章等情形，按已核定比例分担向债务人不能追偿的部分。其余情形不支持分担请求。 | `art13Contribution`、`art13_distinct_bases`、`art13_share_within_base`、`art13_loss_evidence`。实付额和不能追偿额分别输入，后者不明或高于实付额时，比例分担结果待核定。计算以精确分数表示，3 分的二分之一为 3/2 分。 |
+| 担保人受让债权视为承担担保责任。其作为债权人的履行请求和作为担保人的分担请求有不同法律效果。 | `art14AssignedClaim`、`art14_claim_assignment_cannot_bypass_art13`、`art392_art13_art14_concrete` |
+| 约定期间早于或同时届满，视为没有约定。没有约定或约定不明时采用已依法核实的六个月届满日，约定晚于主债务期限时按约定。 | `effectiveGuaranteeEndDay`、`art692_early_or_equal_resets_to_six_months`、`art692_later_agreement_preserved`。输入按日，第 692 条第 3 款的宽限期、历月末日及法定休假日均须先行核定。 |
+| 一般保证取对债务人的首次有效起诉或仲裁；连带责任保证取首次有效请求保证人承担责任。记录不明时待核实；若查明截至保证期间届满仍无相应行为，期间要件未满足。 | `art693Timely`、`art693_general_only_uses_debtor_proceedings`、`art693_joint_only_uses_demand`、`art693_first_action_boundary`、`art693_absence_and_unknown`、`art692_art693_period_concrete` |
+| 内部分担守恒。两个互补份额以同一分母表示时，精确金额之和等于分担基数。 | `art13_two_shares_conserved` |
+| 按第 693 条及时行权后，第 694 条区分时效起算。一般保证取依法核定的拒绝权消灭日或对应解释第 28 条的起算日，连带责任保证取首次有效请求日。 | `art694StartDay`、`art694_general_trigger`、`art694_joint_first_timely_request`、`art694_requires_timely_action` |
+| 《担保制度解释》第 18 条的对象是债务人。第三人承担担保责任或赔偿责任后，以实际承担额扣除已追回的款项为剩余追偿额；同一债务仍有债务人自己的有效物保时，可在余额内行使相应物保。 | `art18DebtorRecourse`、`art18_balance_and_security`、`art18_payment_forms_and_guard`、`art694_art18_concrete` |
+
+第 392 条假定担保有效，第 13 条算例中尚无重复受偿。另定分担基数、三方以上的具体比例、撤诉等影响行权效力的情形均需另行认定。第 18 条赔偿责任须已依法承担。第 693、694 条只处理普通起诉、仲裁和请求路径；解释第 27 条公证债权文书直接执行等特别情形另行处理。第 28 条涉及的执行裁定送达、一年期间与可供执行财产及知道或应当知道等起算事实，须由外部查明；本模型限定该日期晚于主债务期限。
+
 ## 立法法（2023 年修正）
 
-国家立法权、法律保留和委托制定行政法规分别见第 10–12 条。第 13–16 条规定授权事项、范围和期限、授权终止、禁止转授权以及暂时调整或停止适用的条件。税收基本制度的例子检验国务院直接行使授权、地域范围、最后一日与另定期限。法律保留事项是否涉及司法制度、期限的历法换算以及改革试点的实际范围由调用者提供。第 61、63、65 条的检验包括施行日期、修改后公布新文本、废止公布的例外和条款项目的编号方式。[2023 年版原文](../corpus/legislation_law.md) · [权限与法律结构](../CnLaw/Semantics/Legislation/Authority.lean)
+国家立法权、法律保留和委托制定行政法规分别见第 10–12 条。第 13–16 条规定授权事项、范围和期限、授权终止、禁止转授权以及暂时调整或停止适用的条件。税收基本制度的例子检验国务院直接行使授权、地域范围、最后一日与另定期限。对第 12 条“等事项”的开放式排除须有法学复核依据。未查明其他除外事项或已查明存在除外事项的，均不能据此确认授权。法律保留事项是否涉及司法制度、期限的历法换算以及改革试点的实际范围由调用者提供。第 61、63、65 条的检验包括施行日期、修改后公布新文本、废止公布的例外和条款项目的编号方式。[2023 年版原文](../corpus/legislation_law.md) · [权限与法律结构](../CnLaw/Semantics/Legislation/Authority.lean)
 
 第 98–104 条分别建模法定位阶、地域内的依法变通、同一机关的新法与特别规定、保护权利利益的溯及例外。第 105–106 条检验无法确定适用时的裁决机关。地方性法规与部门规章冲突须先由国务院提出意见；如认为应适用部门规章，才提请全国人大常委会裁决。查询结果区分事实不足、已知不具备第 105 条条件和已具备法定裁决条件。这些模型核验列明的条款，不推断具体案件中的事实、规范适用范围或冲突是否已成立。[效力与裁决](../CnLaw/Semantics/Legislation/Conflict.lean)

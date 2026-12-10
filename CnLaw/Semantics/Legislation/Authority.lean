@@ -30,10 +30,15 @@ inductive ReservedMatter where
   | basicTax | takingPrivateProperty | basicCivil | basicEconomic | litigationArbitration | otherReserved
   deriving DecidableEq, Repr
 
-def mayDelegateSubject (matter : ReservedMatter) (judicialSystem : Bool) : Bool :=
+/-- Further Art. 12 exclusions indicated by “等事项” require independent legal review. -/
+inductive FurtherExclusions where | cleared | applies | unexamined
+  deriving DecidableEq, Repr
+
+def mayDelegateSubject (matter : ReservedMatter) (judicialSystem : Bool)
+    (further : FurtherExclusions) : Bool :=
   match matter with
   | .crimePenalty | .politicalOrPersonalLiberty => false
-  | _ => !judicialSystem
+  | _ => !judicialSystem && further == .cleared
 
 structure Grant where
   issuer : Body
@@ -55,6 +60,7 @@ structure Exercise where
   withinStatedScope : Bool
   withinPurposeAndPrinciples : Bool
   judicialSystem : Bool
+  furtherExclusions : FurtherExclusions
   /-- The reserved subject is already governed by enacted law, including under Art. 14. -/
   governedByLaw : Bool
   deriving Repr
@@ -65,7 +71,7 @@ def art12Authorized (g : Grant) (e : Exercise) : Bool :=
   (g.issuer == .npc || g.issuer == .standingCommittee) &&
     g.recipient == .stateCouncil && e.actor == g.recipient &&
     g.termsSpecified && g.matters.contains e.matter && e.practicalNeed &&
-    e.withinStatedScope && e.withinPurposeAndPrinciples && mayDelegateSubject e.matter e.judicialSystem &&
+    e.withinStatedScope && e.withinPurposeAndPrinciples && mayDelegateSubject e.matter e.judicialSystem e.furtherExclusions &&
     !e.governedByLaw && decide (g.startDay ≤ e.day ∧ e.day ≤ g.lastDay) &&
     (g.differentTermSpecified || decide (g.lastDay ≤ g.fiveYearLastDay))
 
@@ -110,10 +116,14 @@ theorem no_redelegation (g : Grant) (e : Exercise) (h : e.actor ≠ g.recipient)
 theorem law_ends_authorization (g : Grant) (e : Exercise) (h : e.governedByLaw = true) :
     art12Authorized g e = false := by simp [art12Authorized, h]
 
-theorem excluded_matters (judicial : Bool) (m : ReservedMatter) :
-    mayDelegateSubject .crimePenalty judicial = false ∧
-    mayDelegateSubject .politicalOrPersonalLiberty judicial = false ∧
-    mayDelegateSubject m true = false := by cases m <;> decide +revert
+theorem excluded_matters (judicial : Bool) (m : ReservedMatter) (f : FurtherExclusions) :
+    mayDelegateSubject .crimePenalty judicial f = false ∧
+    mayDelegateSubject .politicalOrPersonalLiberty judicial f = false ∧
+    mayDelegateSubject m true f = false := by cases m <;> simp [mayDelegateSubject]
+
+theorem clearance_required (m : ReservedMatter) (judicial : Bool) :
+    mayDelegateSubject m judicial .applies = false ∧
+    mayDelegateSubject m judicial .unexamined = false := by cases m <;> decide +revert
 
 theorem five_year_default (g : Grant) (e : Exercise) (h : g.differentTermSpecified = false)
     (long : g.fiveYearLastDay < g.lastDay) : art12Authorized g e = false := by
@@ -164,11 +174,13 @@ theorem publication_and_structure (newText order : Bool) :
 /-- Same facts except for the expressly different term, subject, actor or date. -/
 theorem tax_delegation_examples :
     let grant : Grant := ⟨.npc, .stateCouncil, [.basicTax], true, 100, 2290, 1925, true⟩
-    let exercise : Exercise := ⟨.basicTax, 2290, .stateCouncil, true, true, true, false, false⟩
+    let exercise : Exercise := ⟨.basicTax, 2290, .stateCouncil, true, true, true, false, .cleared, false⟩
     art12Authorized grant exercise = true ∧
     art12Authorized { grant with differentTermSpecified := false } exercise = false ∧
     art12Authorized grant { exercise with actor := .other } = false ∧
     art12Authorized grant { exercise with day := 2291 } = false ∧
-    art12Authorized grant { exercise with withinStatedScope := false } = false := by decide
+    art12Authorized grant { exercise with withinStatedScope := false } = false ∧
+    art12Authorized grant { exercise with furtherExclusions := .unexamined } = false ∧
+    art12Authorized grant { exercise with furtherExclusions := .applies } = false := by decide
 
 end CnLaw.Semantics.Legislation

@@ -57,6 +57,7 @@ class CorpusSpec:
     document_number: str | None = None
     corpus_format: str = "single_md"
     repealed_paragraphs: tuple[ParagraphRepeal, ...] = ()
+    historical_edition_of: str | None = None
 
 
 SPECS: List[CorpusSpec] = [
@@ -395,6 +396,67 @@ SPECS.append(
 )
 
 
+SPECS.extend([
+    CorpusSpec(
+        id="bankruptcy_interp2",
+        local_file="bankruptcy_interp2.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+        title_en="SPC Bankruptcy Interpretation II (2020 Revision)",
+        norm_level="judicialInterpretation",
+        enacted_date="2013-07-29",
+        amended_date="2020-12-23",
+        effective_date="2021-01-01",
+        expected_start_article=1,
+        parent_law_id="enterprise_bankruptcy_law",
+        official_source=OfficialSource(
+            url="https://www.court.gov.cn/fabu/xiangqing/282631.html",
+            start_marker="根据《中华人民共和国民法典》《中华人民共和国企业破产法》等相关法律",
+            end_marker="第四十八条本规定施行前本院发布的有关企业破产的司法解释",
+            expected_text_sha256="09fa10b304db0a2c3727c5a7134d3958a9016c0cfe542a5816b1a76f734c9eed",
+        ),
+        document_number="法释〔2013〕22号，依法释〔2020〕18号修正",
+    ),
+    CorpusSpec(
+        id="bankruptcy_pending_cases",
+        local_file="bankruptcy_pending_cases.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+        title_en="SPC Provisions on Bankruptcy Cases Pending When the Enterprise Bankruptcy Law Took Effect",
+        norm_level="judicialInterpretation",
+        enacted_date="2007-04-23",
+        amended_date="2007-04-23",
+        effective_date="2007-06-01",
+        expected_start_article=1,
+        parent_law_id="enterprise_bankruptcy_law",
+        official_source=OfficialSource(
+            url="https://www.court.gov.cn/zixun/xiangqing/1171.html",
+            start_marker="为正确适用《中华人民共和国企业破产法》，对人民法院审理企业破产法施行前受理的",
+            end_marker="第十六条 本规定施行前本院作出的有关司法解释与本规定相抵触的",
+            expected_text_sha256="a4e9677ce1176d155e9116c09de9d7aa5669df6c5e4a8d638a911e38a41b135f",
+        ),
+        document_number="法释〔2007〕10号",
+    ),
+])
+
+SPECS.append(CorpusSpec(
+    id="labor_contract_law_2007", local_file="labor_contract_law_2007.md",
+    lawrefbook_path="", china_law_path="", title_zh="中华人民共和国劳动合同法",
+    title_en="Labor Contract Law of the People's Republic of China (2007 edition)",
+    norm_level="nationalLaw", enacted_date="2007-06-29", amended_date="2007-06-29",
+    effective_date="2008-01-01", expected_start_article=1,
+    document_number="中华人民共和国主席令第六十五号", historical_edition_of="labor_contract_law",
+    official_source=OfficialSource(
+        url="https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html",
+        body_selector="class:TRS_Editor", start_marker="第一条 为了完善劳动合同制度",
+        end_marker="第九十八条 本法自2008年1月1日起施行。",
+        expected_text_sha256="9830645825866b75bff449da51019183179b6cc7000cc8f415839c113c4ee171",
+    ),
+))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
@@ -434,9 +496,8 @@ def main() -> None:
     manifest_path = CORPUS_DIR / "manifest.json"
     previous = {}
     if selected:
-        previous = {c["id"]: c for c in json.loads(
-            manifest_path.read_text(encoding="utf-8")
-        )["corpora"]}
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        previous = {c["id"]: c for c in prior["corpora"] + prior.get("historical_editions", [])}
     CORPUS_DIR.mkdir(parents=True, exist_ok=True)
     entries = []
     pending: list[tuple[pathlib.Path, bytes]] = []
@@ -505,6 +566,8 @@ def main() -> None:
             entry["schedule_source_url"] = SCHEDULE_SOURCE.url
         if spec.document_number:
             entry["document_number"] = spec.document_number
+        if spec.historical_edition_of:
+            entry["historical_edition_of"] = spec.historical_edition_of
         if spec.corpus_format != "single_md":
             entry["format"] = spec.corpus_format
         if spec.repealed_paragraphs:
@@ -516,7 +579,8 @@ def main() -> None:
         "schema_version": "0.1.0",
         "source_authority": "国家法律法规数据库 via LawRefBook/Laws；最高人民法院官方发布及政府转载（见各条 source_url）",
         "lexifina_alignment": "lexifina/china-law",
-        "corpora": entries,
+        "corpora": [entry for entry in entries if "historical_edition_of" not in entry],
+        "historical_editions": [entry for entry in entries if "historical_edition_of" in entry],
     }
     manifest_path = CORPUS_DIR / "manifest.json"
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")

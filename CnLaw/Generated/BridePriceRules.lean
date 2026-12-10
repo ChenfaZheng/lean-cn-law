@@ -37,6 +37,7 @@ def sec_3 : Sec :=
     articleNo := 3
     status := Status.inForce
     subs := [("1", Status.inForce), ("2", Status.inForce)]
+    childPaths := [[2, 1], [2, 2], [2, 3]]
     openTexture := [OpenTextureTag.discretionaryMay]
     sourceFile := "corpus/bride_price_rules.md"
     lineNo := 15 }

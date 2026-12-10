@@ -26,6 +26,7 @@ from parsers import (  # noqa: E402
     article_label,
     article_parts,
     check_parentheses_balance,
+    child_paths,
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
@@ -36,6 +37,7 @@ from parsers import (  # noqa: E402
 MODULE_NAMES: Dict[str, str] = {
     "legislation_law": "LegislationLaw",
     "labor_contract_law": "LaborContractLaw",
+    "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
     "income_tax_law": "IncomeTaxLaw",
     "income_tax_impl": "IncomeTaxImpl",
@@ -44,6 +46,8 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
+    "bankruptcy_interp2": "BankruptcyInterp2",
+    "bankruptcy_pending_cases": "BankruptcyPendingCases",
     "company_law": "CompanyLaw",
     "criminal_law_general": "CriminalLawGeneral",
     "labor_dispute_interp1": "LaborDisputeInterp1",
@@ -502,6 +506,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
             f'("{p.para_no}", Status.{"repealed" if (art.article_no, p.para_no) in repealed else "inForce"})'
             for p in art.paragraphs
         )
+        paths = child_paths(art)
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
         all_subs_repealed = bool(art.paragraphs) and all((art.article_no, p.para_no) in repealed for p in art.paragraphs)
         sec_status = "repealed" if all_subs_repealed else "inForce"
@@ -514,6 +519,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
                 *([f"    articleSuffix := {suffix}"] if suffix else []),
                 f"    status := Status.{sec_status}",
                 f"    subs := [{subs_str}]",
+                *([f"    childPaths := {paths}"] if paths else []),
                 f"    openTexture := [{ot_str}]",
                 f'    sourceFile := {lean_str(art.source_file)}',
                 f"    lineNo := {art.line_no} }}",
@@ -816,6 +822,8 @@ def render_results_schema() -> str:
 
 本目录的 CSV / JSONL / JSON 表格由 `scripts/build_skeleton.py` 自动生成并经 `--check` 校验同步。
 
+[跨库定位与发现表交换 / Cross-repository lookup and exchange](../docs/external-identifiers.md)
+
 ## 1. `faults.csv` / `faults.json` / `faults.jsonl` 与 `by-family/*.csv`
 
 | 列名 | 类型（JSON） | 含义 |
@@ -1056,19 +1064,30 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
+    archived = manifest.get("historical_editions", [])
+    editions = corpora + archived
+    for c in archived:
+        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        parsed_articles[c["id"]] = arts
+    from edition_history import render_history
+
+    events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
+    outputs[ROOT / "CnLaw" / "Generated" / "EditionHistory.lean"] = render_history(
+        editions, archived, parsed_articles, events, MODULE_NAMES
+    )
     digest_lines = [
         "-- Auto-generated from corpus/manifest.json by scripts/build_skeleton.py.",
         "namespace CnLaw.Generated",
         "",
         "def corpusDigest? : String → Option String",
-        *(f"  | {lean_str(c['id'])} => some {lean_str(c['sha256'])}" for c in corpora),
+        *(f"  | {lean_str(c['id'])} => some {lean_str(c['sha256'])}" for c in editions),
         "  | _ => none",
         "",
         "end CnLaw.Generated",
         "",
     ]
     outputs[ROOT / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
-    for c in corpora:
+    for c in editions:
         mod = MODULE_NAMES[c["id"]]
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 

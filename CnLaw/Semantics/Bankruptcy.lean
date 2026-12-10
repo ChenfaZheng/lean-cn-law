@@ -1000,4 +1000,111 @@ theorem avoidance_patched_covers_review_period (w actDay applyDay acceptDay : Na
     withinAvoidanceWindowPatched w actDay applyDay acceptDay = true := by
   simp [withinAvoidanceWindowPatched, h1, h2]
 
+/-! ## 破产法规定（二）第10、24条与未结案件过渡规定第15条 -/
+
+/-- 第10条所列转入路径与已经核实的程序日期。 -/
+inductive BankruptcyEntry where
+  | direct
+  | afterAdministrativeRevocation (revocationDay : Nat)
+  | afterCourtLiquidation (liquidationAcceptanceDay : Nat)
+  deriving DecidableEq
+
+/-- 第31、32条通常以破产申请受理日为参照；第10条为两种转入程序另定参照日。 -/
+def avoidanceAnchor (entry : BankruptcyEntry) (bankruptcyAcceptanceDay : Nat) : Option Nat :=
+  let day := match entry with
+    | .direct => bankruptcyAcceptanceDay
+    | .afterAdministrativeRevocation d | .afterCourtLiquidation d => d
+  if day ≤ bankruptcyAcceptanceDay then some day else none
+
+/-- 对参照日前的行为检查回溯窗口。当天及其后的行为不在本函数范围内。
+windowDays 是以核定日历计算的一年或六个月的日序差。 -/
+def transferredAvoidanceWindow (entry : BankruptcyEntry) (accepted actDay windowDays : Nat) :
+    Option Bool := do
+  let anchor ← avoidanceAnchor entry accepted
+  if actDay < anchor then some (withinAvoidanceWindow windowDays actDay anchor) else none
+
+theorem art10_anchors (accepted d : Nat) :
+    avoidanceAnchor .direct accepted = some accepted ∧
+    avoidanceAnchor (.afterAdministrativeRevocation d) accepted =
+      (if d ≤ accepted then some d else none) ∧
+    avoidanceAnchor (.afterCourtLiquidation d) accepted =
+      (if d ≤ accepted then some d else none) := by simp [avoidanceAnchor]
+
+theorem art10_window_iff (entry : BankruptcyEntry) (accepted actDay days anchor : Nat)
+    (h : avoidanceAnchor entry accepted = some anchor) :
+    transferredAvoidanceWindow entry accepted actDay days = some true ↔
+      actDay < anchor ∧ anchor - actDay ≤ days := by
+  by_cases hb : actDay < anchor
+  · simp [transferredAvoidanceWindow, h, hb, withinAvoidanceWindow, Nat.le_of_lt hb]
+  · simp [transferredAvoidanceWindow, h, hb]
+
+theorem art10_window_none_iff (entry : BankruptcyEntry) (accepted actDay days : Nat) :
+    transferredAvoidanceWindow entry accepted actDay days = none ↔
+      avoidanceAnchor entry accepted = none ∨
+      ∃ anchor, avoidanceAnchor entry accepted = some anchor ∧ anchor ≤ actDay := by
+  cases h : avoidanceAnchor entry accepted with
+  | none => simp [transferredAvoidanceWindow, h]
+  | some anchor =>
+    by_cases hb : actDay < anchor <;> simp [transferredAvoidanceWindow, h, hb] <;> omega
+
+/-- 第24条第3款：区分本案已经认定和实际返还的非正常收入类别。 -/
+inductive ExecutiveClaimBasis where
+  | returnedPerformanceBonus
+  | returnedOtherAbnormalIncome
+  | returnedWagesDuringGeneralArrears
+  | unrelatedClaim
+  deriving DecidableEq
+
+structure ReturnedIncomeRanking where
+  wagePriorityFen : Nat
+  eligibleAsOrdinaryFen : Nat
+  deriving DecidableEq, Repr
+
+/-- returned 为因返还形成的债权额。第1款第2项的工资性收入在已核实工资基准范围内
+按主法第113条第3款与第24条第3款分列。低于平均工资基准的情形留待单独解释。
+eligibleAsOrdinaryFen 表示可以作为普通破产债权清偿的部分，不计算实际分配额。 -/
+def returnedExecutiveRanking (basis : ExecutiveClaimBasis) (returned months avgWage : Nat) :
+    Option ReturnedIncomeRanking :=
+  match basis with
+  | .returnedPerformanceBonus | .returnedOtherAbnormalIncome => some ⟨0, returned⟩
+  | .returnedWagesDuringGeneralArrears =>
+    let reference := execWageLiteralFen months avgWage
+    if reference ≤ returned then some ⟨reference, returned - reference⟩ else none
+  | .unrelatedClaim => none
+
+theorem art24_returned_wages_iff (r m a : Nat) (out : ReturnedIncomeRanking) :
+    returnedExecutiveRanking .returnedWagesDuringGeneralArrears r m a = some out ↔
+      execWageLiteralFen m a ≤ r ∧ out = ⟨execWageLiteralFen m a, r - execWageLiteralFen m a⟩ := by
+  by_cases h : execWageLiteralFen m a ≤ r <;> simp [returnedExecutiveRanking, h, eq_comm]
+
+theorem art24_returned_wages_conserve (r m a : Nat) (out : ReturnedIncomeRanking)
+    (h : returnedExecutiveRanking .returnedWagesDuringGeneralArrears r m a = some out) :
+    out.wagePriorityFen + out.eligibleAsOrdinaryFen = r := by
+  rcases (art24_returned_wages_iff r m a out).mp h with ⟨hle, rfl⟩
+  simp only
+  omega
+
+theorem art24_other_bases (r m a : Nat) :
+    returnedExecutiveRanking .returnedPerformanceBonus r m a = some ⟨0, r⟩ ∧
+    returnedExecutiveRanking .returnedOtherAbnormalIncome r m a = some ⟨0, r⟩ ∧
+    returnedExecutiveRanking .unrelatedClaim r m a = none := ⟨rfl, rfl, rfl⟩
+
+theorem art24_none_iff (basis : ExecutiveClaimBasis) (r m a : Nat) :
+    returnedExecutiveRanking basis r m a = none ↔ basis = .unrelatedClaim ∨
+      (basis = .returnedWagesDuringGeneralArrears ∧ r < execWageLiteralFen m a) := by
+  cases basis <;> simp [returnedExecutiveRanking] <;> omega
+
+/-- 过渡规定的案件在主法施行前受理、施行时尚未审结。此处只定位应当调整工资的案件
+及主法参照基数；案件状态、所欠董监高工资、核定月份与企业职工平均工资由外部认定。 -/
+def pendingCaseWageReference (acceptedBefore pendingAtEffective executiveWages : Bool)
+    (months avgWage : Nat) : Option Nat :=
+  if acceptedBefore && pendingAtEffective && executiveWages then
+    some (execWageLiteralFen months avgWage)
+  else none
+
+theorem art15_scope_iff (before pending executive : Bool) (m a reference : Nat) :
+    pendingCaseWageReference before pending executive m a = some reference ↔
+      before = true ∧ pending = true ∧ executive = true ∧ reference = execWageLiteralFen m a := by
+  cases before <;> cases pending <;> cases executive <;> simp [pendingCaseWageReference, eq_comm]
+
 end CnLaw.Semantics.Bankruptcy
