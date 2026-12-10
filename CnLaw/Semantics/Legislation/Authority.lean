@@ -9,7 +9,8 @@ inductive Body where
   | npc | standingCommittee | stateCouncil | other
   deriving DecidableEq, Repr
 
-/-- The four routes in article 10. Partial amendments during a recess must preserve
+/-- Four routes expressly described in article 10. Each query tests one named route.
+Partial amendments during a recess must preserve
 the basic principles of the NPC law; express delegation is a separate route. -/
 inductive LegislativeAct where
   | npcBasic | otherLaw | partialNpcAmendment (inRecess preservesPrinciples : Bool)
@@ -85,14 +86,14 @@ def art16WithinDecision (issuer : Body) (reformNeed inSpecifiedScope listedProvi
 Art. 14 calls for timely enactment by the NPC or its Standing Committee. -/
 def art14EnactAfterTrial (tested conditionsMature : Bool) : Bool := tested && conditionsMature
 
-inductive PilotFollowUp where | amendLaw | mayExtendOrRestore | noConcludedTrial
+inductive PilotFollowUp where | amendLaw | mayExtendOrRestore | noDispositionSpecified
   deriving Repr, DecidableEq
 
 /-- Art. 16(2). Feasibility established by practice calls for timely amendment.
 If amendment is not yet ripe the authority may extend the grant or restore the law. -/
 def art16FollowUp (feasible amendmentMature : Bool) : PilotFollowUp :=
   if !amendmentMature then .mayExtendOrRestore
-  else if feasible then .amendLaw else .noConcludedTrial
+  else if feasible then .amendLaw else .noDispositionSpecified
 
 theorem trial_outcomes (tested mature : Bool) :
     (art14EnactAfterTrial tested mature = true ↔ tested = true ∧ mature = true) ∧

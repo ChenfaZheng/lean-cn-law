@@ -2,7 +2,7 @@
 # CnLaw.Kernel.Basic — 中国法律形式化核心原语
 
 对标 `lexifina/lean-us-law` 的 `UsLaw/Kernel/Basic.lean` 并针对中国成文法体系扩展：
-1. 依据《立法法》建立规范层级（`NormLevel`）与上位法优于下位法（`outranks`）；
+1. 用 `NormLevel` 和 `outranks` 比较语料清单的分类层序，供生成骨架核对配对关系；
 2. 用 `OpenTextureTag` 记录“合理期限”“情节严重”“公序良俗”等显性用语的词表命中，
    供建模时查阅；
 3. 定义条文（`Sec`）、带 O(1) 索引位置的规范定位（`Loc`）、交叉引用（`Ref`）与法典/法规载体（`Statute`），
@@ -11,7 +11,7 @@
 
 namespace CnLaw
 
-/-- 中国法律体系规范层级（主要依据《中华人民共和国立法法》第五章及第一百一十九条等规范位阶规则）。数值越小效力位阶越高。 -/
+/-- 语料的规范类型与既有目录层序。实际法定位阶、管辖范围、变通和裁决条件见 2023 年《立法法》语义模块。 -/
 inductive NormLevel where
   | constitution            -- 宪法（rank 0）
   | nationalLaw             -- 法律（全国人大及其常委会，rank 1）

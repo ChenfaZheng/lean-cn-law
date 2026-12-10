@@ -131,7 +131,7 @@ theorem allRefsOk_append {xs ys : List Ref}
   unfold allRefsOk at hx hy ⊢
   simp [List.all_append, hx, hy]
 
-/-- 校验下位法（如实施条例、司法解释）的效力位阶严格低于上位法。 -/
+/-- 核对配套文本和主法在语料目录中的层序，供已有骨架审计使用。 -/
 def hierarchyConsistent (upper lower : Statute) : Bool :=
   upper.level.outranks lower.level
 
