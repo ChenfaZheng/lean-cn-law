@@ -251,3 +251,15 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+
+## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/CriminalSentenceMerge.lean`）
+
+依据已收录的[《中华人民共和国刑法》（第一编 总则）](../corpus/criminal_law_general.md)第六十九条第一款、第七十条、第七十一条，在 `priorMonths ∈ [6, 240]`、`additionalMonths ∈ [6, 180]` 且 `served < priorMonths` 的整月范围内建立 `art70OmittedCrimeMerge` 与 `art71NewCrimeMerge`（已执行刑期参数采用 `Option Nat`，越界一律返回 `none`），共 11 条公开定理（6 条实质反空洞锚定理 + 5 条规格刻画定理）：
+
+| 类别 / 法条依据 | 建模符号 | 证明定理 |
+|---|---|---|
+| **锚定理**：第 70 vs 71 条实际总服刑下限支配与严格高于条件 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art71_total_lower_ge_art70` |
+| **锚定理**：非 35 年跨档回落（或已服满 5 年）时总服刑上限支配 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_ge_art70_when_no_threshold_drop` |
+| **锚定理**：`420 ≤ p + q`、`p - s + q < 420`、`0 < s < 60` 时字面第 71 条总上限严格低于第 70 条 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_strictly_below_art70_inversion` |
+| **锚定理（`decide` 零公理）**：15 年已服 10 年加 15 年（突破 20/25 年上限）、20 年已服 1 年加 15 年（上界倒挂 48 月）、5 年持平与 `none` 边界 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art70_vs_art71_concrete_exceeds_cap`, `art70_vs_art71_concrete_35y_inversion`, `art70_vs_art71_concrete_boundary_and_none` |
+| **规格刻画**：已执行完毕 `none`、未开始执行（`servedMonths = none`）一致、区间非空与分档上限 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `effectiveServedMonths` | `art70_none_when_served_ge_prior`, `art71_none_when_served_ge_prior`, `art70_art71_agree_when_unserved`, `art70_outcome_well_formed`, `art71_outcome_well_formed` |

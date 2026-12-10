@@ -450,3 +450,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_outcome_well_formed
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_outcome_well_formed
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_lower_ge_art70
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_ge_art70_when_no_threshold_drop
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_strictly_below_art70_inversion
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_exceeds_cap
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
