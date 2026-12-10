@@ -350,7 +350,7 @@ Faithful enumeration of the four combinations:
 | A yes / B yes | No | Yes | Elder dies first; same generation → simultaneous, no succession |
 | A none / B none | No | No | **Omitted by the text**, returns `none`, not mutual predecease |
 
-The public classification of finding `a74b04053355` remains under doctrinal review. The revised proof establishes a conditional boundary in this reading of the text.
+The public classification of finding `a74b04053355` remains under doctrinal review. The revised proof establishes a conditional boundary in this reading of the text. For example, suppose a father and son die in the same incident, the order is unknown, and neither has an heir other than the other. Extending the generation rule would put the father first. Extending simultaneous death would yield a different result. The paired model leaves this branch open for legal review.
 
 **Three-person incident.** A husband, his wife and her mother die in the same incident, with their times of death indeterminate. Consider only the spouses, who have mutual succession rights. Assume that the husband’s heirs are his wife and a surviving child, and the wife’s heirs are her husband and mother. The child has no succession right in the wife’s estate. Excluding all co-decedents leaves only the husband with another heir, so the pairwise model presumes the wife died first. Excluding only the counterpart counts the mother as the wife’s other heir. Both spouses then have other heirs and are of the same generation, so their deaths are presumed simultaneous. This example computes only the result for the spouses. A global death order or estate shares require additional facts and rules.
 

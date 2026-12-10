@@ -12,8 +12,8 @@
    - **遗产守恒全称定理**（`statutory_shares_conserved`）：对**任意**家庭结构，全部继承人、胎儿预留份与收归国有/集体份额之和恒等于 `1`；
    - **顺序排斥定理**（`second_order_zero_when_first_order_present`）：存在有效第一顺序继承分支时，第二顺序继承人份额恒为 `0`；
    - **代位继承守恒定理**（`subrogation_per_stirpes_conserved`）：先死亡子女的所有直系代位继承人实得份额之和，恒等于被代位人原本应得的一份；
-3. **经 Lean 4 证明的立法隐患与修法/司法解释补丁**：
-   - **第1121条第2款“同时死亡推定”盲区与逻辑矛盾**（`art1121_both_no_other_heirs_contradiction` & `art1121_kinship_not_transitive`）及补丁定理（`art1121_patched_asymmetric`）；
+3. **条文模型、历史复核与候选规则**：
+   - **第1121条第2款成对死亡推定**：`art1121_literal_none_iff` 刻画双方均无其他继承人的分支；`art1121_three_person_heir_scope_divergence` 比较两种“其他继承人”范围。
    - **第1142条第3款“同日多份抵触遗嘱”无唯一最大值死锁**（`art1142_same_day_wills_no_unique_latest`）及补丁定理（`art1142_patched_strict_later_wins`、`art1142_patched_same_day_conflict_symmetric`）；
    - **第1124条沉默推定不对称**（`art1124_silence_asymmetry`）；
    - **第1128条代位继承递归深度不对称**（`art1128_subrogation_depth_asymmetry`）。
@@ -668,14 +668,13 @@ theorem subrogation_per_stirpes_conserved :
         Frac.divNat, Frac.mul, Frac.add, Frac.one, Frac.zero, Frac.eqv]
   decide
 
-/-! ### 4. 经 Lean 4 证明的《民法典》继承编逻辑隐患与修法补丁 -/
+/-! ### 4. 继承编语义、历史模型复核与候选规则 -/
 
 /--
-**隐患一（《民法典》第1121条第2款“同时死亡推定”文本盲区与互推矛盾）**：
+《民法典》第1121条第2款的成对推定。
 原文：“相互有继承关系的数人在同一事件中死亡，难以确定死亡时间的，推定没有其他继承人的人先死亡。
 都有其他继承人，辈份不同的，推定长辈先死亡；辈份相同的，推定同时死亡，相互不发生继承。”
-注意：前句“推定没有其他继承人的人先死亡”未限定另一方“有其他继承人”，
-而后句仅涵盖“都有其他继承人”，导致**“双方均没有其他继承人”**既被后句遗漏，又在字面套用前句时互推先死！
+同一事件、相互有继承关系、死亡时间难以确定是适用前提。本模型的两方各自提供其他继承人与辈份信息。
 -/
 structure DisasterPerson where
   id : String
@@ -683,7 +682,7 @@ structure DisasterPerson where
   generation : Nat  -- 辈份数值越大表示越晚辈（如 1=父辈, 2=子辈）
   deriving DecidableEq, Repr
 
-/-- 按第1121条第2款前句字面直译的“先死亡”谓词。 -/
+/-- 一期编码，仅检查第一方；保留以重现误报。现行成对核验见 resolveDeathOrderLiteral。 -/
 def diesBeforeLiteral (a _b : DisasterPerson) : Bool :=
   !a.hasOtherHeirs
 
@@ -691,8 +690,7 @@ def coveredByClause2 (a b : DisasterPerson) : Bool :=
   a.hasOtherHeirs && b.hasOtherHeirs
 
 /--
-**漏洞定理**：若在同一事件中遇难的两人（例如一对无其他继承人的孤寡夫妻）都“没有其他继承人”，
-则后句无法适用（`coveredByClause2 = false`），而字面套用前句会同时得出 `A 先于 B 死` 且 `B 先于 A 死`！
+一期旧编码的反例：忽略比较对方会使两个方向都返回 true。新成对模型的全称性质见 art1121_literal_never_mutual_predecease。
 -/
 theorem art1121_both_no_other_heirs_contradiction :
     let a : DisasterPerson := { id := "甲", hasOtherHeirs := false, generation := 1 }
@@ -703,9 +701,9 @@ theorem art1121_both_no_other_heirs_contradiction :
   decide
 
 /--
-**漏洞定理（“相互有继承关系”不满足传递性）**：
+假定以下亲属及继承资格时，“相互有继承关系”不传递：
 例如：丈夫 `H` 与妻子 `W` 互为第一顺序继承人，妻子 `W` 与其母（岳母）`M` 互为第一顺序继承人，
-但丈夫 `H` 与岳母 `M` 之间没有直接法定继承关系。三人同车遇难时，两两判定无法直接诱导全局死亡全序。
+但丈夫 `H` 与岳母 `M` 之间没有直接法定继承关系。该定理只比较三组亲属关系。
 -/
 def mutuallyEligible (p1 p2 : String) : Bool :=
   (p1 == "H" && p2 == "W") || (p1 == "W" && p2 == "H") ||
@@ -718,7 +716,7 @@ theorem art1121_kinship_not_transitive :
   decide
 
 /--
-**修法与司法解释建议补丁（第1121条第2款完善版）**：
+一期验证的一种候选补全：
 明确前句仅适用于“**一方没有其他继承人、另一方有其他继承人**”情形；
 对“都有其他继承人”**以及“均没有其他继承人”**情形统一适用辈份与同时死亡推定。
 -/
