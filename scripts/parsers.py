@@ -412,7 +412,6 @@ SELF_SCOPE_MAP = {
     "labor_contract_law_impl": "本条例",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
-    "civil_code_succession": "本编",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
     "company_law": "本法",
@@ -432,12 +431,38 @@ CROSS_STATUTE_PREFIXES = {
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
     "公司法": "company_law",
-    "民法典": "civil_code_succession",
+    "民法典": "civil_code",
     "刑法": "criminal_law_general",
     "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）": "labor_dispute_interp1",
     "最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释": "civil_code_security_interp",
     "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释": "personal_injury_interp",
 }
+
+# Civil Code numbering is global across books. A whole-code citation may reach
+# another loaded book, whereas 本编 must remain within the source book. Missing
+# books are external coverage, but missing articles in a loaded book are errors.
+CIVIL_CODE_BOOK_RANGES = {
+    "civil_code_general": (1, 204),
+    "civil_code_property": (205, 462),
+    "civil_code_contracts": (463, 988),
+    "civil_code_personality": (989, 1039),
+    "civil_code_family": (1040, 1118),
+    "civil_code_succession": (1119, 1163),
+    "civil_code_tort": (1164, 1258),
+}
+SELF_SCOPE_MAP.update({book: {"本编", "本法"} for book in CIVIL_CODE_BOOK_RANGES})
+# Articles 1259-1260 are supplementary provisions, outside the seven books.
+CIVIL_CODE_SUPPLEMENTARY = "civil_code_supplementary"
+
+
+def civil_code_target(article_no: int) -> str:
+    for book_id, (first, last) in CIVIL_CODE_BOOK_RANGES.items():
+        if first <= article_no <= last:
+            return book_id
+    if 1259 <= article_no <= 1260:
+        return CIVIL_CODE_SUPPLEMENTARY
+    return "civil_code"
+
 
 STATUTE_NAMES = "|".join(
     re.escape(name)
@@ -499,6 +524,12 @@ def extract_refs_for_corpus(
                 suffixes[number.base] = max(suffixes.get(number.base, 0), number.suffix)
         last_suffix[law_id] = suffixes
 
+    # A whole-code range may cross books, including inserted articles in any loaded book.
+    civil_suffixes = {
+        base: suffix for book in CIVIL_CODE_BOOK_RANGES
+        for base, suffix in last_suffix.get(book, {}).items()
+    }
+
     def append_ref(ref: ExtractedRef) -> None:
         key = (
             ref.source_law_id,
@@ -533,7 +564,10 @@ def extract_refs_for_corpus(
                     else:
                         target_law = CROSS_STATUTE_PREFIXES[statute_kw]
 
-                    target_map = statute_articles.get(target_law, {})
+                    whole_code = statute_kw == "民法典" or (
+                        statute_kw == "本法" and law_id in CIVIL_CODE_BOOK_RANGES
+                    )
+                    suffixes = civil_suffixes if whole_code else last_suffix.get(target_law, {})
                     last_art: Optional[ArticleNumber] = None
                     targets: List[Tuple[ArticleNumber, Optional[int]]] = []
                     for sm in CHAIN_TOKEN_RE.finditer(m["chain"]):
@@ -544,7 +578,7 @@ def extract_refs_for_corpus(
                                 targets.append((last_art, t_para))
                             else:
                                 end = parse_article_label(sm["end"])
-                                for number in article_range(last_art, end, last_suffix.get(target_law, {})):
+                                for number in article_range(last_art, end, suffixes):
                                     targets.append((number, t_para if number == end else None))
                                 last_art = end
                         elif last_art is not None:
@@ -552,9 +586,11 @@ def extract_refs_for_corpus(
 
                     for t_art, t_para in targets:
                         base, _ = article_parts(t_art)
+                        if whole_code:
+                            target_law = civil_code_target(base)
+                        target_map = statute_articles.get(target_law, {})
                         is_ext = not scope_mismatch and t_art not in target_map and (
-                            (target_law == "civil_code_succession" and 1 <= base <= 1260
-                             and not 1119 <= base <= 1163)
+                            (whole_code and 1 <= base <= 1260 and target_law not in statute_articles)
                             or (target_law == "criminal_law_general" and 102 <= base <= 452
                                 and statute_kw != "本编")
                         )
@@ -564,6 +600,11 @@ def extract_refs_for_corpus(
                             if scope_mismatch
                             else ""
                         )
+                        if statute_kw == "本编" and law_id in CIVIL_CODE_BOOK_RANGES:
+                            first, last = CIVIL_CODE_BOOK_RANGES[law_id]
+                            if not first <= base <= last:
+                                resolved = False
+                                note = f"本编 target {t_art} outside {law_id} ({first}..{last})"
                         if resolved and not is_ext:
                             if t_art not in target_map:
                                 resolved = False

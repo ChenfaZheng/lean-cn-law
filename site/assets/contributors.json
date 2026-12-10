@@ -11,10 +11,22 @@
   ],
   "contributors": [
     {
+      "login": "alan-yahya",
+      "avatar_url": "https://avatars.githubusercontent.com/u/67372285?v=4",
+      "html_url": "https://github.com/alan-yahya",
+      "id": 67372285
+    },
+    {
       "login": "asecond001",
       "avatar_url": "https://avatars.githubusercontent.com/u/45568874?v=4",
       "html_url": "https://github.com/asecond001",
       "id": 45568874
+    },
+    {
+      "login": "congwen-dotcom",
+      "avatar_url": "https://avatars.githubusercontent.com/u/319395646?v=4",
+      "html_url": "https://github.com/congwen-dotcom",
+      "id": 319395646
     },
     {
       "login": "crazywoola",
@@ -39,6 +51,12 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/59786486?v=4",
       "html_url": "https://github.com/messyqokee",
       "id": 59786486
+    },
+    {
+      "login": "picasso250",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1884104?v=4",
+      "html_url": "https://github.com/picasso250",
+      "id": 1884104
     },
     {
       "login": "weartem13",
