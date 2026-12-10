@@ -228,7 +228,7 @@ def main : IO Unit := do
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
   IO.println ""
-  IO.println "[13] 《刑法》第70、71条：漏罪先并后减 vs 新罪先减后并（普通有期徒刑整月模型）"
+  IO.println "[13] 《刑法》第70、71条：漏罪先并后减 vs 新罪先减后并（以原判既定执行刑为输入的整月模型）"
   let some o70Cap := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 180 (some 120) 180
     | throw (IO.userError "第70条典型算例应当适用")
   let some o71Cap := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 180 (some 120) 180
@@ -238,5 +238,5 @@ def main : IO Unit := do
     | throw (IO.userError "第70条35年跨档算例应当适用")
   let some o71Inv := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 240 (some 12) 180
     | throw (IO.userError "第71条35年跨档算例应当适用")
-  IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（新罪上限反低48个月）"
+  IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
   IO.println "======================================================================"
