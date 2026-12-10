@@ -59,7 +59,7 @@ ZH_DOC_SPECS = [
         "lang": "zh",
         "lang_switch_href": "../en/docs/roadmap.html",
         "page_title": "中国法律体系形式化演进路线图",
-        "description": "可认领的法域任务、验收条件、版本管理与可复现论文计划。",
+        "description": "从三部民生法第一期闭环出发，走向《民法典》全编、商刑主干、历次修订全景追溯，直至立法草案事前压力测试与可信法律 AI 规范底座。",
     },
     {
         "src": ROOT / "CONTRIBUTING.md",
@@ -125,7 +125,7 @@ EN_DOC_SPECS = [
         "lang": "en",
         "lang_switch_href": "../../docs/roadmap.html",
         "page_title": "Evolution Roadmap for Formalizing PRC Law",
-        "description": "Workstreams, acceptance criteria, versioning and reproducible research for PRC written law.",
+        "description": "From the Phase-1 pilot across three everyday statutes to the full Civil Code, corporate and criminal pillars, historical amendment tracing, Legislative Pre-Flight Verification, and deterministic Legal AI.",
     },
     {
         "src": ROOT / "CONTRIBUTING_EN.md",

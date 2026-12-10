@@ -2,8 +2,6 @@
 请简要说明本 PR 的目标与涉及的法规条款或基建范围（如新增法规骨架、某条款 Lean 4 边界建模、法学复核修订或基建改进）。
 Briefly describe the scope of this PR (e.g., statute skeleton addition, bounded Lean 4 rule model, doctrinal fix, or infrastructure update).
 
-关联 issue 与验收例 / Linked issue and acceptance example
-
 ## PR 类型 / PR Category
 - [ ] 新增法规 / 司法解释语料骨架（Corpus & Skeleton）
 - [ ] Lean 4 语义建模与全称定理证明（Formal Semantics & Proofs）
@@ -21,8 +19,3 @@ Briefly describe the scope of this PR (e.g., statute skeleton addition, bounded 
   - `python scripts/sync_contributors.py --check`
   - `python scripts/verify.py`
 - [ ] **文档与审计日志同步**：涉及新增模型或规则边界时，已同步更新 `docs/findings-for-public.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）并重新运行 `python scripts/build_site.py`（审查收敛后将一并计入 `docs/audit-log.md`）
-
-## 维护者审查 / Maintainer review
-
-由一名独立审查者在 PR 记录三个维度的发现、所审提交及复核结论。涉及项目取舍时，链接人类维护者的决定。
-One independent reviewer records findings across the three dimensions, the reviewed commit and the verdict. Link the human maintainer’s decision for project-level choices.
