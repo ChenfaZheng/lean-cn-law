@@ -51,6 +51,7 @@ def corpusDigest? : String → Option String
   | "bankruptcy_pending_cases" => some "182da7523f5f69d0093002308d2dfc002185d92d6abaef13770adbaeef5e9de7"
   | "civil_code_general" => some "cac5646a80920e966b2ed1871c62b6939260bd1ab9b890151cfa470341b0416d"
   | "civil_code_personality" => some "2257c553755c426f65985fcd5fbcf244fc70c1209e0685567396d69b2b5bb618"
+  | "civil_code_family" => some "ad1407cfa0907d6dce6ffe3e2b5d56a5bcfdd6f73c8c6b6dd9e911c3682e378c"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
 

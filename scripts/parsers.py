@@ -501,10 +501,14 @@ STATUTE_NAMES = "|".join(
     for name in sorted(SELF_SCOPE_WORDS | CROSS_STATUTE_PREFIXES.keys(), key=len, reverse=True)
 )
 PARAGRAPH_LABEL = rf"第{NUMERAL}款"
-ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?"
+# Consume item qualifiers so that a following article in the same statutory citation
+# remains in scope. The generated reference records its article or explicit paragraph.
+ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）)项"
+ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:(?:、|和|或者|以及){ITEM_LABEL})*)?"
+ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
     rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
-    rf"(?P<chain>{ARTICLE_CLAUSE}(?:(?:、|和|或者|以及)(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}))*)"
+    rf"(?P<chain>{ARTICLE_CLAUSE}(?:(?:、|和|或者|以及)(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
 CHAIN_TOKEN_RE = re.compile(
     rf"(?P<start>{ARTICLE_LABEL})(?:至(?P<end>{ARTICLE_LABEL}))?(?:第(?P<para>{NUMERAL})款)?"

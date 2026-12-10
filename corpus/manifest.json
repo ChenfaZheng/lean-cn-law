@@ -933,6 +933,25 @@
       "bytes": 15227,
       "lines": 227,
       "document_number": "中华人民共和国主席令第四十五号"
+    },
+    {
+      "id": "civil_code_family",
+      "local_file": "corpus/civil_code_family.md",
+      "lawrefbook_path": "",
+      "china_law_path": "法律/民法典",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/233181.html",
+      "title_zh": "中华人民共和国民法典（第五编 婚姻家庭）",
+      "title_en": "Civil Code of the PRC (Book V: Marriage and Family)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2020-05-28",
+      "amended_date": "2020-05-28",
+      "effective_date": "2021-01-01",
+      "expected_start_article": 1040,
+      "parent_law_id": null,
+      "sha256": "ad1407cfa0907d6dce6ffe3e2b5d56a5bcfdd6f73c8c6b6dd9e911c3682e378c",
+      "bytes": 21045,
+      "lines": 355,
+      "document_number": "中华人民共和国主席令第四十五号"
     }
   ],
   "historical_editions": [

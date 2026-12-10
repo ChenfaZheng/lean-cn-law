@@ -892,3 +892,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ExceptionCases.corrected_pair_consistent
 #print axioms CnLaw.Search.expiry_exception_witness
 #print axioms CnLaw.Search.archived_and_corrected_witness
+
+#print axioms CnLaw.Generated.civil_code_family_numbering_ok
+#print axioms CnLaw.Generated.civil_code_family_increasing_ok
+#print axioms CnLaw.Semantics.DivorceRegistration.distinct_windows
+#print axioms CnLaw.Semantics.DivorceRegistration.uncertified_if_withdrawn
+#print axioms CnLaw.Semantics.DivorceRegistration.timely_filing_prevents_lapse
+#print axioms CnLaw.Semantics.DivorceRegistration.late_without_joint_filing
+#print axioms CnLaw.Semantics.DivorceRegistration.actual_withdrawal_precludes_deemed
+#print axioms CnLaw.Semantics.DivorceRegistration.certificate_iff
+#print axioms CnLaw.Semantics.DivorceRegistration.calendar_boundaries

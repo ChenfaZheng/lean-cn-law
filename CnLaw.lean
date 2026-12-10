@@ -61,3 +61,4 @@ import CnLaw.Generated.BoundaryWitnesses
 
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.PortraitLicence
+import CnLaw.Semantics.DivorceRegistration
