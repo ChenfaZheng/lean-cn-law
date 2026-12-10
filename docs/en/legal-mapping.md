@@ -101,7 +101,16 @@ Following the Phase-1 pilot, 6 judicial interpretations and replies on labor and
 
 ## VII. Supplement for *Civil Code* & Related Civil Judicial Interpretations (`CnLaw/Semantics/CivilProcedureAndCompensation.lean`, Stage II v0.2 Increment)
 
-Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 25 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.
+Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 31 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.
+
+The SPC Security Interpretation (Fa Shi [2020] No. 28, effective 2021-01-01) is modeled here for Article 57(1) and (3) on one movable subject to a prior floating mortgage.
+
+| Provision | Executable rule | Universal theorems |
+|---|---|---|
+| Para. 1, items 1–3 | `listedPriceClaimant` distinguishes the seller with a mortgage or retained title, the purchase-price financier with a mortgage, and the finance lessor. `art57FloatingPriority` checks the acquisition type, purpose of the security agreement, asset identity, prior floating mortgage and registration deadline. | `art57_listed_forms`, `art57_floating_priority_iff`, `art57_registration_boundary` |
+| Para. 3 | `art57ClaimOrder` compares registration order for two claims that qualify in the above case. If either fails to qualify, either order key is unknown, or the keys are equal, the model gives no strict order. | `art57_qualified_key_iff`, `art57_claim_order_iff`, `art57_no_strict_order_iff` |
+
+The caller verifies the transaction and registry evidence and determines the legal period day and applicable cutoff for registration after delivery. The period day and registration order are separate inputs, so two registrations on the same day can be ordered. This check covers paragraph 1 claims and their ordering under paragraph 3.
 
 ---
 
