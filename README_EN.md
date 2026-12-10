@@ -26,25 +26,30 @@ Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II 
 
 ## 2. What Can This Project Do?
 
-By encoding active PRC statutory law verbatim into a pure Lean 4 foundation, LEAN-CHINA-LAW delivers four core capabilities:
+In plain terms, we translate the rigid rules of active PRC statutes into machine-checkable logic so a theorem prover can do four things:
 
-- **System-Wide Statutory Health Checks**: Automatically verify official numbering, cross-code and judicial-interpretation references, partial-repeal effective-date windows, and normative hierarchy—catching broken citations and inter-statute clashes early.
-- **Exposing Logical Deadlocks & Arithmetic Cliffs**: Formalize conditions, priority waterfalls, voting thresholds, and tax/compensation formulas in a theorem prover to uncover cross-article deadlocks, branch blind spots, and "earn more, net less" cliffs across infinitely many inputs.
-- **Legislative Pre-Flight Stress Testing**: Mathematically test proposed statutory amendments and judicial interpretations *before* enactment to prove they genuinely close the gap without breaking settled cases.
-- **A Deterministic Backbone for Trustworthy Legal AI**: Cleanly separate machine-checkable rigid rules from open-textured clauses reserved for human judges, providing a zero-hallucination, auditable reasoning kernel for next-generation Legal AI.
+- **Health-check the statute book**: Automatically verify article numbering, catch broken or outdated cross-references across laws and judicial interpretations, and check whether lower-level rules conflict with higher-level laws.
+- **Uncover hidden traps**: Check eligibility rules, payment priorities, voting thresholds, and tax or severance formulas across all possible inputs to catch procedural deadlocks, missing branches, and "earn 1 RMB more, lose hundreds of thousands" cliffs.
+- **Test draft amendments before they take effect**: Mathematically verify whether a proposed statutory change or judicial interpretation truly fixes the problem without breaking settled cases.
+- **Build a reliable rule layer for Legal AI**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a foundation that never miscalculates or invents citations.
 
-**Here is one concrete example from the 2023 revised PRC *Company Law*: a defaulting major shareholder loses equity, yet compliant shareholders can never reach the voting threshold to cancel it.**
+### A Real Example: A Defaulting Major Shareholder Loses Equity, Yet Compliant Shareholders Can Never Vote to Cancel It
 
-- **Article 52(2)** introduces equity forfeiture for unpaid capital: once a defaulting shareholder receives a forfeiture notice, the forfeited equity must be transferred or **cancelled through a corresponding reduction of registered capital**; if neither occurs within six months, the remaining shareholders must cover the unpaid contribution pro rata.
-- **Article 66(3)** requires any resolution of a limited liability company to **reduce registered capital** to be approved by shareholders representing **at least two-thirds of total voting rights**.
+Two provisions in China's 2023 revised *Company Law* each look completely reasonable on their own ([Official text in corpus](corpus/company_law.md#L259)):
 
-Each article reads cleanly on its own. Composed together, a structural gap immediately surfaces: **neither article specifies whether forfeited equity is excluded from the voting-rights denominator.** Suppose a major shareholder subscribed 40% of capital, failed to pay, and forfeited that equity, leaving compliant shareholders with 60% of voting rights. Under a literal unadjusted denominator, **even 100% unanimous approval by all compliant shareholders (60% < 2/3) can never pass the capital-reduction resolution**—and if no buyer steps in within six months, innocent minority shareholders are forced to shoulder the defaulting shareholder's unpaid capital ([Official text in corpus](corpus/company_law.md#L259)).
+- **Article 52(2)**: When a shareholder fails to pay subscribed capital on time and loses that equity ("forfeiture"), the company must transfer it or **reduce registered capital and cancel the equity** within six months; otherwise, the remaining compliant shareholders must cover the unpaid amount pro rata.
+- **Article 66(3)**: Any resolution by a limited liability company to **reduce registered capital** requires approval by shareholders holding **at least two-thirds of total voting rights**.
 
-In Lean 4, we prove two **universal theorems** over this interaction:
-- **Unavoidable deadlock**: For **any** capital structure where forfeited equity exceeds one-third of total voting rights and stays in the denominator, even unanimous approval by all remaining shareholders still fails the two-thirds requirement (`art52_art66_reduction_deadlock_if_unadjusted`).
-- **Verified fix**: Once a judicial interpretation or amendment excludes forfeited equity from the voting-rights denominator, unanimous approval by remaining shareholders passes for **every** valid equity structure (`art52_art66_patched_unanimous_passes`).
+Put the two articles together and a real gap appears: **the statute never says whether forfeited equity is removed from the voting-rights total.**
 
-That is what formal verification does beyond ordinary calculation scripts: it uncovers structural deadlocks hidden across interacting provisions and proves ahead of time that a legislative or interpretive fix genuinely works ([Lean deadlock & patch proofs](CnLaw/Semantics/CompanyLaw.lean#L444) · [More findings in the Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html)).
+Suppose a major shareholder subscribed 40% of capital, refused to pay, and forfeited that equity—leaving compliant shareholders with 60% of voting rights. If the forfeited equity stays in the denominator, even **100% unanimous approval** by all compliant shareholders (60% < 2/3) can never pass the capital-reduction vote. If no buyer appears within six months, innocent minority shareholders are forced to pay for the defaulting shareholder's shares.
+
+In Lean 4, we mathematically proved two things ([View Lean proofs](CnLaw/Semantics/CompanyLaw.lean#L444)):
+
+- **The deadlock is unavoidable**: Whenever forfeited equity exceeds one-third of total voting rights and remains in the denominator, unanimous approval by compliant shareholders can never pass—no matter the capital size or ownership split.
+- **The fix works universally**: Once a judicial interpretation or amendment excludes forfeited equity from the voting-rights total, unanimous approval by remaining shareholders passes for every possible ownership structure.
+
+For more machine-verified findings and draft proposals, see the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html).
 
 ---
 
@@ -89,33 +94,33 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law. Clone the 
 
 ## 6. Frequently Asked Questions (Q&A)
 
-**Q1: How can you formalize open-ended legal standards like "public order and good morals" or "serious circumstances"—and doesn't even an ordinary word become ambiguous in borderline cases?**
+**Q1: How can a machine handle vague legal concepts like "public order and good morals" or "serious circumstances"—and don't ordinary words also turn ambiguous in new cases?**
 
-We neither try nor want a machine to decide what violates "public order and good morals." In Lean 4, indeterminate standards are modeled as **abstract external decision interfaces**: human judges make the case-by-case factual and normative call, while Lean verifies the rigid downstream consequences (such as invalidity, restitution, or interaction with other articles) once that determination is supplied.
+We never ask a machine to decide what violates "public order and good morals." In our code, those flexible judgments are left as open inputs for human judges; once a judge supplies a "yes" or "no" determination, the prover checks whether the downstream consequences (such as invalidity, restitution, or interactions with other clauses) stay logically consistent.
 
-We also take H. L. A. Hart's insight on **open texture** seriously: any everyday term can turn ambiguous in an unforeseen borderline case (like the classic dispute over whether a tomato counts as a vegetable for tariff purposes), so no static keyword list can ever be exhaustive. Our open-texture word list serves strictly as a **lower-bound indicator** of explicitly flexible clauses; in the Lean models themselves, real-world classification stays an external input, and the prover checks the logical and arithmetic reasoning that follows ([Open-texture discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)).
+We also recognize that even familiar everyday words can become ambiguous in unforeseen edge cases (like the famous dispute over whether a tomato counts as a vegetable for tariff purposes), so no keyword list can cover everything in advance. Our list of flexible phrases is only a basic indicator—in the actual models, real-world classification stays an external human input, and the machine checks the reasoning and math that follow ([Discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)).
 
-**Q2: Statutes are intentionally abstract and read alongside judicial interpretations and legislative intent—how do you guard against false positives caused by overly literal coding?**
+**Q2: Statutes are concise and read alongside judicial interpretations and legislative intent—how do you avoid flagging normal wording as a "bug"?**
 
-That is a real and ongoing challenge. Statutory prose often omits obvious branches, and translating text too literally into Lean can produce overly pedantic warnings—for instance, legal readers rightly flagged that our initial encoding of *Civil Code* Article 1121's simultaneous-death presumption was too rigid, and we are actively revising it in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19).
+That is a real challenge we actively work on. Statutes often leave obvious branches unstated, and coding them too literally can produce pedantic warnings—for example, legal readers pointed out that our first version of *Civil Code* Article 1121's simultaneous-death rule was too rigid, and we are revising it in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19).
 
-Accordingly, this project is best understood as a **high-throughput statutory boundary scanner and reproducible proof engine**, not an automated oracle: it surfaces textual ambiguities, arithmetic cliffs, and cross-reference bugs at scale, while legal scholars and practitioners help distinguish genuine legislative defects from settled interpretive conventions.
+So this project is not an automated judge replacing legal scholars. Think of it as a **systematic scanner for statutory edge cases**: it surfaces wording ambiguities, arithmetic cliffs, and broken citations with reproducible proofs, while legal scholars and practitioners help decide which findings truly merit amendment and which reflect settled practice.
 
-**Q3: Can this project automatically decide cases or audit past court judgments?**
+**Q3: Can this project automatically decide cases or grade past court judgments?**
 
-**No, and that is outside our scope.** Real adjudication involves evidence evaluation, fact-finding, equity, and judicial discretion that cannot and should not be reduced to mechanical code. This project focuses exclusively on the **statutory text itself**—checking internal logical consistency, branch completeness, arithmetic monotonicity, and citation validity to support scientific lawmaking, legal scholarship, and a deterministic rule layer for future Legal AI.
+No, and we don't try to. Real court decisions involve evidence, fact-finding, fairness, and judicial discretion that go far beyond pure rule checking. This project focuses strictly on the **statutory text itself**—checking for logical contradictions, missing branches, arithmetic bugs, and outdated citations to support better lawmaking and legal research.
 
-**Q4: Does this approach only work for civil-law systems like China, or can it apply to common-law systems too?**
+**Q4: Does this only work for civil-law countries like China, or can it work in common-law systems too?**
 
-Wherever there are **written statutes**, formal verification applies—only the relative scope differs. Legal reasoning splits into two distinct questions: **(1) Does this rule apply to the present case?** and **(2) If it applies, what conclusions follow?** In common-law jurisdictions, the first question depends heavily on precedent, but the second remains fully checkable by a theorem prover for detecting statutory contradictions and arithmetic bugs. Indeed, this repository was directly inspired by [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) for U.S. federal law.
+Wherever there are written statutes, formal verification works—only the scope differs. Legal reasoning has two steps: first, *does this rule apply to this case?* and second, *if it applies, what follows?* In common-law systems, the first step relies heavily on precedent, but the second can still be checked rigorously by a machine to catch statutory contradictions and math bugs. In fact, this project was directly inspired by [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) for U.S. federal law.
 
-**Q5: Can hierarchy conflicts among the Constitution, national laws, administrative regulations, and local legislation be formalized too?**
+**Q5: Can it also check conflicts between the Constitution, national laws, administrative regulations, and local rules?**
 
-Yes—remarkably well. The normative hierarchy established by China's *Legislation Law* is mathematically a clean **finite partial order**, an ideal fit for Lean 4. Basic hierarchy checks already exist in our kernel, and full *Legislation Law* modeling across multi-tier statutory networks is a core pillar of Stage III.
+Yes—very naturally. The hierarchy of laws set out in China's *Legislation Law* is a clear tiered system that fits formal logic well. Basic hierarchy checks are already in our core library, and we plan to bring in the *Legislation Law* and multi-tier regulations for cross-level conflict checks.
 
-**Q6: Can I contribute even if I don't know Lean (or don't have a legal background)?**
+**Q6: Can I contribute if I don't know Lean or coding—or if I don't have a legal background?**
 
-Absolutely. Legal and practitioner contributors are invaluable for doctrinal review, spotting false positives, and nominating high-impact statutes; engineers and mathematicians can build parsers, proofs, and automated counterexample search; and anyone can copy the AI-assistant prompt in Section 4 to turn a legal lead into a verified pull request.
+Absolutely. Readers with legal backgrounds can review whether our models match statutory intent, catch false positives, and nominate new laws; engineers and mathematicians can build parsers and proofs; and even with no coding background, you can paste the prompt in Section 4 into your AI assistant to make your first contribution.
 
 ---
 
