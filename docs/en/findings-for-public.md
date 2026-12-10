@@ -464,6 +464,10 @@ Registration times must use sequence numbers that preserve actual chronological 
 
 Legal and factual review must establish the mortgages and claims, identity of the property, nature of the proceeds, registration status and actual order. This is not a general ordering engine for an arbitrary number of security interests. It does not automatically extend to other registrable security interests under Article 414(2), or cover mortgage-pledge competition under Article 415, purchase-money priority under Article 416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments or enforcement distribution procedures.
 
+### Beneficial ownership filing at exactly RMB 10 million
+
+For an entity eligible to use Article 3 of the beneficial ownership measures, exactly RMB 10 million meets the capital condition. Even if all shareholders are natural persons, a natural person outside that group receiving benefits from the company rules out the exemption. Remove that benefit, satisfy all other conditions and make the declaration, and the entity qualifies. A one-fen increase in capital then changes the outcome. [Provisions and model](legal-mapping.md)
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

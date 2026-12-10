@@ -529,3 +529,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.MortgagePriority.earlier_registered_distribution_example
 #print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
 #print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
+
+-- Beneficial Ownership Measures, Article 3
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
+#print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
