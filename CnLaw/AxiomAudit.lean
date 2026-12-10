@@ -549,3 +549,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
 #print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
+
+-- Draft of 2026-08-28, separate from enacted law
+#print axioms CnLaw.Research.BankruptcyDraft20260828.art81_amount_within_electorate
+#print axioms CnLaw.Research.BankruptcyDraft20260828.art81_ineligible_excluded
+#print axioms CnLaw.Research.BankruptcyDraft20260828.art81_absent_eligible_amount_boundary
