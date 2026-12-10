@@ -190,6 +190,7 @@ class ExtractedRef:
 
 
 def detect_open_texture(text: str) -> List[str]:
+    """Return lexical review hints; untagged language can also raise borderline cases."""
     tags: List[str] = []
     for tag, keywords in OPEN_TEXTURE_RULES:
         matched = False

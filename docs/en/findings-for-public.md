@@ -205,6 +205,12 @@ Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to
 > 💡 **Note: The Implicit Attendance Threshold in Article 84(2)**  
 > Article 84(2) provides: "Where more than half of the creditors of the same voting group present at the meeting agree to the draft reorganization plan, and the claims they represent account for two thirds or more of the total claims of that group, the group shall be deemed to have adopted the draft reorganization plan." Headcount is measured against those "present," while the amount is measured against "the total claims of that group." We proved that whenever the claims represented by attending creditors fall below two thirds of the group's total claims, the group cannot adopt the plan even if every attendee votes in favour ([`art84_fails_when_attendance_below_two_thirds`](../../CnLaw/Semantics/Bankruptcy.lean)). This is a structural feature of the text and is not listed as a defect, but conveners and creditors should know that absence counts as opposition on the amount prong.
 
+#### What if employees accept the plan but tax claims fall one fen short? (Article 87(2)(2))
+
+In court review of a proposed cramdown, the employee and tax groups are assessed separately. Suppose each has one creditor owed 100 fen. The employee group accepts 99 fen and the tax group does not adopt the plan. A cash offer of 100 fen for the tax claim satisfies item (2). An offer of 99 fen falls short. The same rule applies with the groups reversed.
+
+Individual allocations matter too. Suppose two employees in a group that has not adopted the plan are owed 100 fen each. Offering them 101 and 99 fen gives the group 200 fen in total, yet the second employee is one fen short. The model checks this item for nominal cash payments. The court must also examine the other statutory conditions. Article 82(1)(2) includes basic pension and basic medical insurance contributions payable into employees’ individual accounts. Article 83 separately prohibits reducing or waiving other outstanding social insurance contributions and excludes their creditors from voting on those amounts. [Official statute](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
+
 #### Can Ordinary Creditors Accept One Fen Less Than Liquidation Would Pay? (Article 87(2)(3))
 
 - **Statutory Text** (*Enterprise Bankruptcy Law*, Article 87(2)(3)):

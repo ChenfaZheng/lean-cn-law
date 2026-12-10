@@ -40,6 +40,7 @@ As our contributor base and statutory corpus grow, please follow these standards
    - All Stage II (v0.2) additions in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (and their `docs/en/` counterparts) **must be placed below `<!-- phase:v0.2 -->`** so the Phase-1 research archive remains untouched.
 2. **Statutory Fidelity & Formalization Quality**
    - **Verbatim grounding**: Quote only verified statutory text matching `corpus/*.md` and official PRC databases.
+   - For a new finding, cite the applicable judicial interpretations and implementing rules checked, including the provisions. Identify which part of the scenario they resolve or leave open. If you find no applicable provision, record the source searched and the date.
    - **Exact arithmetic**: Represent currency in integer fen (`Nat`) and inheritance shares/ratios with explicit denominators—no floating-point arithmetic.
    - **Defensive preconditions & universal proofs**: Validate inputs fail-closed (for example, excluding unwaived secured creditors or zero-claim rows from ordinary creditor voting groups) and prove universal theorems for both `none` branches and boundary cases (such as `0` and 1-fen edges).
    - **Pure kernel proofs**: Zero `sorry`, `admit`, `native_decide`, custom `axiom` declarations, or global `set_option maxRecDepth` overrides; register every public theorem in `CnLaw/AxiomAudit.lean`.
