@@ -53,9 +53,10 @@
       "effective_date": "2019-01-01",
       "expected_start_article": 1,
       "parent_law_id": null,
-      "sha256": "281d1f6961a6791a06f2b27a80177b16a545afbce4e00c3c66b7ba73d829cbc5",
-      "bytes": 13160,
-      "lines": 195
+      "sha256": "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3",
+      "bytes": 13836,
+      "lines": 213,
+      "schedule_source_url": "https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3517131.html"
     },
     {
       "id": "income_tax_impl",
