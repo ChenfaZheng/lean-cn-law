@@ -77,3 +77,16 @@
 ## VII. Implementation Verification Note on Article 69 of the *Criminal Law* (No Statutory Amendment Proposed)
 
 The 35-year tier under Article 69(1) is a deliberate statutory threshold, and this verification proposes no legislative amendment. For sentencing-support and judicial-statistics software, the engineering takeaway is to preserve every original individual sentence—or retain both the unclipped sum and the maximum single term during aggregation—and apply the statutory cap once at the end; `art69_pairwise_cap_loses_total` proves that folding pairwise caps drops the original total and yields an erroneous ceiling.
+
+## VIII. Civil Code Articles 586–588: Implementation Verification, No New Amendment Proposal
+
+This deposit topic verifies the amount boundaries established by current law. It identifies no logical defect requiring amendment of these provisions, so implementation mistakes are not recorded as legislative defects and no draft amendment is proposed. Legal calculation tools should observe these constraints:
+
+| Implementation mistake to avoid | Requirement under existing rules | Formal verification |
+|---|---|---|
+| Taking the minimum of actual delivery, the original agreement and the 20% cap | Under Article 586(2), actual delivery changes the agreed amount; once its deposit nature is established, compare actual delivery with the statutory cap | Conservation of effective and excess amounts, both upper bounds, and stability once capped |
+| Applying the deposit penalty to amounts above 20% | The excess has no deposit effect; restitution or price credit requires separate legal determination | Double return uses only the effective deposit and splits into principal and penalty |
+| Treating all double return as compensation or stacking liquidated damages and the deposit penalty | Article 588(1) requires a choice; Paragraph 2 supplements only determined loss above the deposit | Mutually exclusive remedy branches; deposit relief excluding principal equals the greater of effective deposit and loss |
+| Truncating the sub-fen portion of the 20% threshold through integer division | Preserve the statutory ratio exactly and leave settlement precision to separately determined rules | A one-fifth-fen representation with no floating point or implicit rounding policy |
+
+See [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean), the [public explanation](findings-for-public.md), and [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) for the scope concerning valid contracts, deposit nature, partial performance, bilateral breach, force majeure and discretion. These are implementation requirements for existing law, not proposed normative provisions.

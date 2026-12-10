@@ -71,6 +71,25 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "civil_code_contracts",
+      "title_zh": "中华人民共和国民法典（第三编 合同）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 526,
+      "paragraphs": 727,
+      "items": 101,
+      "open_texture_articles": 232,
+      "open_texture_breakdown": {
+        "discretionaryMay": 179,
+        "reasonableScope": 87,
+        "indeterminateStandard": 9,
+        "fairnessOrGoodFaith": 3,
+        "publicOrderGoodMorals": 5,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "civil_code_succession",
       "title_zh": "中华人民共和国民法典（第六编 继承）",
       "norm_level": "nationalLaw",
@@ -662,17 +681,17 @@
     }
   ],
   "totals": {
-    "corpora_count": 41,
-    "articles": 1638,
+    "corpora_count": 42,
+    "articles": 2164,
     "unnumbered_sections": 1,
-    "paragraphs": 2636,
-    "items": 929,
-    "open_texture_articles": 548,
+    "paragraphs": 3363,
+    "items": 1030,
+    "open_texture_articles": 780,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 375,
-    "in_scope_resolved_refs": 375,
+    "resolved_refs": 534,
+    "in_scope_resolved_refs": 534,
     "located_historical_refs": 1,
-    "external_refs": 330,
+    "external_refs": 241,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
@@ -696,1648 +715,1203 @@
   ],
   "external_ref_details": [
     {
+      "source": "civil_code_contracts#art466p1",
+      "target": "civil_code_general#art142",
+      "words": "本法第一百四十二条第一款"
+    },
+    {
+      "source": "civil_code_contracts#art474p1",
+      "target": "civil_code_general#art137",
+      "words": "本法第一百三十七条"
+    },
+    {
+      "source": "civil_code_contracts#art475p1",
+      "target": "civil_code_general#art141",
+      "words": "本法第一百四十一条"
+    },
+    {
+      "source": "civil_code_contracts#art484p1",
+      "target": "civil_code_general#art137",
+      "words": "本法第一百三十七条"
+    },
+    {
+      "source": "civil_code_contracts#art485p1",
+      "target": "civil_code_general#art141",
+      "words": "本法第一百四十一条"
+    },
+    {
       "source": "civil_code_succession_interp1#art1p2",
-      "target": "civil_code_succession#art48",
+      "target": "civil_code_general#art48",
       "words": "民法典第四十八条"
     },
     {
       "source": "trade_union_law_interp#art7p1",
-      "target": "civil_code_succession#art188",
+      "target": "civil_code_general#art188",
       "words": "民法典第一百八十八条"
     },
     {
       "source": "civil_code_time_effect#art6p1",
-      "target": "civil_code_succession#art185",
+      "target": "civil_code_general#art185",
       "words": "民法典第一百八十五条"
     },
     {
       "source": "civil_code_time_effect#art7p1",
-      "target": "civil_code_succession#art401",
+      "target": "civil_code_property#art401",
       "words": "民法典第四百零一条和第四百二十八条"
     },
     {
       "source": "civil_code_time_effect#art7p1",
-      "target": "civil_code_succession#art428",
+      "target": "civil_code_property#art428",
       "words": "民法典第四百零一条和第四百二十八条"
     },
     {
-      "source": "civil_code_time_effect#art9p1",
-      "target": "civil_code_succession#art496",
-      "words": "民法典第四百九十六条"
-    },
-    {
-      "source": "civil_code_time_effect#art10p1",
-      "target": "civil_code_succession#art565",
-      "words": "民法典第五百六十五条第二款"
-    },
-    {
-      "source": "civil_code_time_effect#art11p1",
-      "target": "civil_code_succession#art580",
-      "words": "民法典第五百八十条第一款"
-    },
-    {
-      "source": "civil_code_time_effect#art11p1",
-      "target": "civil_code_succession#art580",
-      "words": "民法典第五百八十条第二款"
-    },
-    {
       "source": "civil_code_time_effect#art16p1",
-      "target": "civil_code_succession#art1176",
+      "target": "civil_code_tort#art1176",
       "words": "民法典第一千一百七十六条"
     },
     {
       "source": "civil_code_time_effect#art17p1",
-      "target": "civil_code_succession#art1177",
+      "target": "civil_code_tort#art1177",
       "words": "民法典第一千一百七十七条"
     },
     {
       "source": "civil_code_time_effect#art18p1",
-      "target": "civil_code_succession#art1217",
+      "target": "civil_code_tort#art1217",
       "words": "民法典第一千二百一十七条"
     },
     {
       "source": "civil_code_time_effect#art19p1",
-      "target": "civil_code_succession#art1254",
+      "target": "civil_code_tort#art1254",
       "words": "民法典第一千二百五十四条"
     },
     {
-      "source": "civil_code_time_effect#art21p1",
-      "target": "civil_code_succession#art734",
-      "words": "民法典第七百三十四条第二款"
-    },
-    {
       "source": "civil_code_time_effect#art22p1",
-      "target": "civil_code_succession#art1079",
+      "target": "civil_code_family#art1079",
       "words": "民法典第一千零七十九条第五款"
     },
     {
-      "source": "civil_code_time_effect#art25p1",
-      "target": "civil_code_succession#art564",
-      "words": "民法典第五百六十四条第二款"
-    },
-    {
       "source": "civil_code_time_effect#art26p1",
-      "target": "civil_code_succession#art1052",
+      "target": "civil_code_family#art1052",
       "words": "民法典第一千零五十二条第二款"
     },
     {
       "source": "civil_code_general_interp#art2p1",
-      "target": "civil_code_succession#art10",
+      "target": "civil_code_general#art10",
       "words": "民法典第十条"
     },
     {
       "source": "civil_code_general_interp#art3p1",
-      "target": "civil_code_succession#art132",
+      "target": "civil_code_general#art132",
       "words": "民法典第一百三十二条"
     },
     {
       "source": "civil_code_general_interp#art7p1",
-      "target": "civil_code_succession#art27",
+      "target": "civil_code_general#art27",
       "words": "民法典第二十七条、第二十八条"
     },
     {
       "source": "civil_code_general_interp#art7p1",
-      "target": "civil_code_succession#art28",
+      "target": "civil_code_general#art28",
       "words": "民法典第二十七条、第二十八条"
     },
     {
       "source": "civil_code_general_interp#art7p2",
-      "target": "civil_code_succession#art27",
+      "target": "civil_code_general#art27",
       "words": "民法典第二十七条第一款"
     },
     {
       "source": "civil_code_general_interp#art8p2",
-      "target": "civil_code_succession#art30",
+      "target": "civil_code_general#art30",
       "words": "民法典第三十条"
     },
     {
       "source": "civil_code_general_interp#art8p2",
-      "target": "civil_code_succession#art27",
+      "target": "civil_code_general#art27",
       "words": "民法典第二十七条第二款、第二十八条"
     },
     {
       "source": "civil_code_general_interp#art8p2",
-      "target": "civil_code_succession#art28",
+      "target": "civil_code_general#art28",
       "words": "民法典第二十七条第二款、第二十八条"
     },
     {
       "source": "civil_code_general_interp#art9p1",
-      "target": "civil_code_succession#art31",
+      "target": "civil_code_general#art31",
       "words": "民法典第三十一条第二款、第三十六条第一款"
     },
     {
       "source": "civil_code_general_interp#art9p1",
-      "target": "civil_code_succession#art36",
+      "target": "civil_code_general#art36",
       "words": "民法典第三十一条第二款、第三十六条第一款"
     },
     {
       "source": "civil_code_general_interp#art11p1",
-      "target": "civil_code_succession#art33",
+      "target": "civil_code_general#art33",
       "words": "民法典第三十三条"
     },
     {
       "source": "civil_code_general_interp#art11p2",
-      "target": "civil_code_succession#art36",
+      "target": "civil_code_general#art36",
       "words": "民法典第三十六条第一款"
     },
     {
       "source": "civil_code_general_interp#art12p1",
-      "target": "civil_code_succession#art39",
+      "target": "civil_code_general#art39",
       "words": "民法典第三十九条第一款"
     },
     {
       "source": "civil_code_general_interp#art14p1",
-      "target": "civil_code_succession#art40",
+      "target": "civil_code_general#art40",
       "words": "民法典第四十条"
     },
     {
       "source": "civil_code_general_interp#art16p1",
-      "target": "civil_code_succession#art46",
+      "target": "civil_code_general#art46",
       "words": "民法典第四十六条"
     },
     {
       "source": "civil_code_general_interp#art16p2",
-      "target": "civil_code_succession#art46",
+      "target": "civil_code_general#art46",
       "words": "民法典第四十六条"
     },
     {
       "source": "civil_code_general_interp#art16p3",
-      "target": "civil_code_succession#art46",
+      "target": "civil_code_general#art46",
       "words": "民法典第四十六条"
     },
     {
       "source": "civil_code_general_interp#art17p1",
-      "target": "civil_code_succession#art46",
+      "target": "civil_code_general#art46",
       "words": "民法典第四十六条第一款"
     },
     {
       "source": "civil_code_general_interp#art18p1",
-      "target": "civil_code_succession#art135",
+      "target": "civil_code_general#art135",
       "words": "民法典第一百三十五条"
     },
     {
       "source": "civil_code_general_interp#art19p1",
-      "target": "civil_code_succession#art147",
+      "target": "civil_code_general#art147",
       "words": "民法典第一百四十七条"
     },
     {
       "source": "civil_code_general_interp#art21p1",
-      "target": "civil_code_succession#art148",
+      "target": "civil_code_general#art148",
       "words": "民法典第一百四十八条、第一百四十九条"
     },
     {
       "source": "civil_code_general_interp#art21p1",
-      "target": "civil_code_succession#art149",
+      "target": "civil_code_general#art149",
       "words": "民法典第一百四十八条、第一百四十九条"
     },
     {
       "source": "civil_code_general_interp#art22p1",
-      "target": "civil_code_succession#art150",
+      "target": "civil_code_general#art150",
       "words": "民法典第一百五十条"
     },
     {
       "source": "civil_code_general_interp#art23p1",
-      "target": "civil_code_succession#art157",
+      "target": "civil_code_general#art157",
       "words": "民法典第一百五十七条"
     },
     {
       "source": "civil_code_general_interp#art25p1",
-      "target": "civil_code_succession#art171",
+      "target": "civil_code_general#art171",
       "words": "民法典第一百七十一条、第一百七十二条"
     },
     {
       "source": "civil_code_general_interp#art25p1",
-      "target": "civil_code_succession#art172",
+      "target": "civil_code_general#art172",
       "words": "民法典第一百七十一条、第一百七十二条"
     },
     {
       "source": "civil_code_general_interp#art26p1",
-      "target": "civil_code_succession#art169",
+      "target": "civil_code_general#art169",
       "words": "民法典第一百六十九条"
     },
     {
       "source": "civil_code_general_interp#art28p1",
-      "target": "civil_code_succession#art172",
+      "target": "civil_code_general#art172",
       "words": "民法典第一百七十二条"
     },
     {
       "source": "civil_code_general_interp#art29p1",
-      "target": "civil_code_succession#art145",
+      "target": "civil_code_general#art145",
       "words": "民法典第一百四十五条、第一百七十一条"
     },
     {
       "source": "civil_code_general_interp#art29p1",
-      "target": "civil_code_succession#art171",
+      "target": "civil_code_general#art171",
       "words": "民法典第一百四十五条、第一百七十一条"
     },
     {
       "source": "civil_code_general_interp#art29p1",
-      "target": "civil_code_succession#art137",
+      "target": "civil_code_general#art137",
       "words": "民法典第一百三十七条"
     },
     {
       "source": "civil_code_general_interp#art30p1",
-      "target": "civil_code_succession#art181",
+      "target": "civil_code_general#art181",
       "words": "民法典第一百八十一条"
     },
     {
       "source": "civil_code_general_interp#art32p1",
-      "target": "civil_code_succession#art182",
+      "target": "civil_code_general#art182",
       "words": "民法典第一百八十二条"
     },
     {
       "source": "civil_code_general_interp#art34p1",
-      "target": "civil_code_succession#art183",
+      "target": "civil_code_general#art183",
       "words": "民法典第一百八十三条"
     },
     {
       "source": "civil_code_general_interp#art35p1",
-      "target": "civil_code_succession#art188",
+      "target": "civil_code_general#art188",
       "words": "民法典第一百八十八条第一款"
     },
     {
       "source": "civil_code_general_interp#art37p1",
-      "target": "civil_code_succession#art188",
+      "target": "civil_code_general#art188",
       "words": "民法典第一百八十八条第二款"
     },
     {
       "source": "civil_code_general_interp#art38p1",
-      "target": "civil_code_succession#art195",
+      "target": "civil_code_general#art195",
       "words": "民法典第一百九十五条"
     },
     {
       "source": "civil_code_general_interp#art38p2",
-      "target": "civil_code_succession#art195",
+      "target": "civil_code_general#art195",
       "words": "民法典第一百九十五条"
     },
     {
       "source": "civil_code_property_interp1#art3p1",
-      "target": "civil_code_succession#art220",
+      "target": "civil_code_property#art220",
       "words": "民法典第二百二十条第二款"
     },
     {
       "source": "civil_code_property_interp1#art4p1",
-      "target": "civil_code_succession#art221",
+      "target": "civil_code_property#art221",
       "words": "民法典第二百二十一条第一款"
     },
     {
       "source": "civil_code_property_interp1#art5p1",
-      "target": "civil_code_succession#art221",
+      "target": "civil_code_property#art221",
       "words": "民法典第二百二十一条第二款"
     },
     {
       "source": "civil_code_property_interp1#art6p1",
-      "target": "civil_code_succession#art225",
+      "target": "civil_code_property#art225",
       "words": "民法典第二百二十五条"
     },
     {
       "source": "civil_code_property_interp1#art7p1",
-      "target": "civil_code_succession#art229",
+      "target": "civil_code_property#art229",
       "words": "民法典第二百二十九条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art229",
+      "target": "civil_code_property#art229",
       "words": "民法典第二百二十九条至第二百三十一条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art230",
+      "target": "civil_code_property#art230",
       "words": "民法典第二百二十九条至第二百三十一条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art231",
+      "target": "civil_code_property#art231",
       "words": "民法典第二百二十九条至第二百三十一条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art235",
+      "target": "civil_code_property#art235",
       "words": "民法典第二百三十五条至第二百三十八条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art236",
+      "target": "civil_code_property#art236",
       "words": "民法典第二百三十五条至第二百三十八条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art237",
+      "target": "civil_code_property#art237",
       "words": "民法典第二百三十五条至第二百三十八条"
     },
     {
       "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_succession#art238",
+      "target": "civil_code_property#art238",
       "words": "民法典第二百三十五条至第二百三十八条"
     },
     {
       "source": "civil_code_property_interp1#art10p1",
-      "target": "civil_code_succession#art305",
+      "target": "civil_code_property#art305",
       "words": "民法典第三百零五条"
     },
     {
       "source": "civil_code_property_interp1#art13p1",
-      "target": "civil_code_succession#art305",
+      "target": "civil_code_property#art305",
       "words": "民法典第三百零五条"
     },
     {
       "source": "civil_code_property_interp1#art17p1",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条第一款"
     },
     {
       "source": "civil_code_property_interp1#art17p2",
-      "target": "civil_code_succession#art226",
+      "target": "civil_code_property#art226",
       "words": "民法典第二百二十六条"
     },
     {
       "source": "civil_code_property_interp1#art17p2",
-      "target": "civil_code_succession#art227",
+      "target": "civil_code_property#art227",
       "words": "民法典第二百二十七条"
     },
     {
       "source": "civil_code_property_interp1#art18p1",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条第一款"
     },
     {
       "source": "civil_code_property_interp1#art19p1",
-      "target": "civil_code_succession#art225",
+      "target": "civil_code_property#art225",
       "words": "民法典第二百二十五条"
     },
     {
       "source": "civil_code_property_interp1#art19p1",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条第一款"
     },
     {
       "source": "civil_code_property_interp1#art20p1",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条"
     },
     {
       "source": "civil_code_security_interp#art7p1",
-      "target": "civil_code_succession#art61",
+      "target": "civil_code_general#art61",
       "words": "民法典第六十一条和第五百零四条"
-    },
-    {
-      "source": "civil_code_security_interp#art7p1",
-      "target": "civil_code_succession#art504",
-      "words": "民法典第六十一条和第五百零四条"
-    },
-    {
-      "source": "civil_code_security_interp#art12p1",
-      "target": "civil_code_succession#art552",
-      "words": "民法典第五百五十二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art695",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art696",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art697",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art699",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art700",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art701",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art20p1",
-      "target": "civil_code_succession#art702",
-      "words": "民法典第六百九十五条第一款、第六百九十六条第一款、第六百九十七条第二款、第六百九十九条、第七百条、第七百零一条、第七百零二条"
-    },
-    {
-      "source": "civil_code_security_interp#art26p2",
-      "target": "civil_code_succession#art687",
-      "words": "民法典第六百八十七条第二款"
-    },
-    {
-      "source": "civil_code_security_interp#art28p2",
-      "target": "civil_code_succession#art687",
-      "words": "民法典第六百八十七条第二款"
     },
     {
       "source": "civil_code_security_interp#art30p3",
-      "target": "civil_code_succession#art423",
+      "target": "civil_code_property#art423",
       "words": "民法典第四百二十三条"
     },
     {
-      "source": "civil_code_security_interp#art36p2",
-      "target": "civil_code_succession#art552",
-      "words": "民法典第五百五十二条"
-    },
-    {
       "source": "civil_code_security_interp#art37p1",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条"
     },
     {
       "source": "civil_code_security_interp#art38p1",
-      "target": "civil_code_succession#art450",
+      "target": "civil_code_property#art450",
       "words": "民法典第四百五十条"
     },
     {
-      "source": "civil_code_security_interp#art64p2",
-      "target": "civil_code_succession#art642",
-      "words": "民法典第六百四十二条"
-    },
-    {
-      "source": "civil_code_security_interp#art66p1",
-      "target": "civil_code_succession#art768",
-      "words": "民法典第七百六十八条"
-    },
-    {
       "source": "civil_code_security_interp#art68p3",
-      "target": "civil_code_succession#art146",
+      "target": "civil_code_general#art146",
       "words": "民法典第一百四十六条第二款"
     },
     {
       "source": "civil_code_contract_general_interp#art1p1",
-      "target": "civil_code_succession#art142",
+      "target": "civil_code_general#art142",
       "words": "民法典第一百四十二条第一款、第四百六十六条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art1p1",
-      "target": "civil_code_succession#art466",
-      "words": "民法典第一百四十二条第一款、第四百六十六条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art3p2",
-      "target": "civil_code_succession#art510",
-      "words": "民法典第五百一十条、第五百一十一条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art3p2",
-      "target": "civil_code_succession#art511",
-      "words": "民法典第五百一十条、第五百一十一条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art9p1",
-      "target": "civil_code_succession#art496",
-      "words": "民法典第四百九十六条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art10p1",
-      "target": "civil_code_succession#art496",
-      "words": "民法典第四百九十六条第二款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art10p2",
-      "target": "civil_code_succession#art496",
-      "words": "民法典第四百九十六条第二款"
     },
     {
       "source": "civil_code_contract_general_interp#art11p1",
-      "target": "civil_code_succession#art151",
+      "target": "civil_code_general#art151",
       "words": "民法典第一百五十一条"
     },
     {
       "source": "civil_code_contract_general_interp#art12p4",
-      "target": "civil_code_succession#art157",
+      "target": "civil_code_general#art157",
       "words": "民法典第一百五十七条"
     },
     {
       "source": "civil_code_contract_general_interp#art14p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百五十三条第一款"
     },
     {
-      "source": "civil_code_contract_general_interp#art14p1",
-      "target": "civil_code_succession#art502",
-      "words": "民法典第五百零二条第二款"
-    },
-    {
       "source": "civil_code_contract_general_interp#art14p2",
-      "target": "civil_code_succession#art157",
+      "target": "civil_code_general#art157",
       "words": "民法典第一百五十七条"
     },
     {
       "source": "civil_code_contract_general_interp#art16p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百五十三条第一款"
     },
     {
       "source": "civil_code_contract_general_interp#art17p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百五十三条第二款"
     },
     {
       "source": "civil_code_contract_general_interp#art19p2",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条"
     },
     {
       "source": "civil_code_contract_general_interp#art20p1",
-      "target": "civil_code_succession#art157",
-      "words": "民法典第一百五十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art20p1",
-      "target": "civil_code_succession#art504",
-      "words": "民法典第五百零四条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art21p1",
-      "target": "civil_code_succession#art157",
+      "target": "civil_code_general#art157",
       "words": "民法典第一百五十七条"
     },
     {
       "source": "civil_code_contract_general_interp#art21p1",
-      "target": "civil_code_succession#art172",
+      "target": "civil_code_general#art157",
+      "words": "民法典第一百五十七条"
+    },
+    {
+      "source": "civil_code_contract_general_interp#art21p1",
+      "target": "civil_code_general#art172",
       "words": "民法典第一百七十二条"
     },
     {
       "source": "civil_code_contract_general_interp#art22p4",
-      "target": "civil_code_succession#art504",
-      "words": "民法典第五百零四条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art22p4",
-      "target": "civil_code_succession#art172",
+      "target": "civil_code_general#art172",
       "words": "民法典第一百七十二条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art29p1",
-      "target": "civil_code_succession#art522",
-      "words": "民法典第五百二十二条第二款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art30p1",
-      "target": "civil_code_succession#art524",
-      "words": "民法典第五百二十四条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art31p2",
-      "target": "civil_code_succession#art525",
-      "words": "民法典第五百二十五条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art31p3",
-      "target": "civil_code_succession#art526",
-      "words": "民法典第五百二十六条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art32p1",
-      "target": "civil_code_succession#art533",
-      "words": "民法典第五百三十三条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art32p2",
-      "target": "civil_code_succession#art533",
-      "words": "民法典第五百三十三条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art32p3",
-      "target": "civil_code_succession#art533",
-      "words": "民法典第五百三十三条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art32p4",
-      "target": "civil_code_succession#art533",
-      "words": "民法典第五百三十三条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art33p1",
-      "target": "civil_code_succession#art535",
-      "words": "民法典第五百三十五条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art34p1",
-      "target": "civil_code_succession#art535",
-      "words": "民法典第五百三十五条第一款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art35p1",
-      "target": "civil_code_succession#art535",
-      "words": "民法典第五百三十五条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art42p1",
-      "target": "civil_code_succession#art539",
-      "words": "民法典第五百三十九条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art43p1",
-      "target": "civil_code_succession#art539",
-      "words": "民法典第五百三十九条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art44p1",
-      "target": "civil_code_succession#art538",
-      "words": "民法典第五百三十八条、第五百三十九条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art44p1",
-      "target": "civil_code_succession#art539",
-      "words": "民法典第五百三十八条、第五百三十九条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art45p2",
-      "target": "civil_code_succession#art540",
-      "words": "民法典第五百四十条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art52p3",
-      "target": "civil_code_succession#art566",
-      "words": "民法典第五百六十六条、第五百六十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art52p3",
-      "target": "civil_code_succession#art567",
-      "words": "民法典第五百六十六条、第五百六十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art55p1",
-      "target": "civil_code_succession#art568",
-      "words": "民法典第五百六十八条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art56p1",
-      "target": "civil_code_succession#art560",
-      "words": "民法典第五百六十条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art56p2",
-      "target": "civil_code_succession#art561",
-      "words": "民法典第五百六十一条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art59p1",
-      "target": "civil_code_succession#art580",
-      "words": "民法典第五百八十条第二款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art60p1",
-      "target": "civil_code_succession#art584",
-      "words": "民法典第五百八十四条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art63p1",
-      "target": "civil_code_succession#art584",
-      "words": "民法典第五百八十四条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art65p1",
-      "target": "civil_code_succession#art584",
-      "words": "民法典第五百八十四条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art67p1",
-      "target": "civil_code_succession#art587",
-      "words": "民法典第五百八十七条"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art67p2",
-      "target": "civil_code_succession#art587",
-      "words": "民法典第五百八十七条"
     },
     {
       "source": "civil_code_family_interp2#art1p1",
-      "target": "civil_code_succession#art1051",
+      "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
     },
     {
-      "source": "civil_code_family_interp2#art3p1",
-      "target": "civil_code_succession#art538",
-      "words": "民法典第五百三十八条或者第五百三十九条"
-    },
-    {
-      "source": "civil_code_family_interp2#art3p1",
-      "target": "civil_code_succession#art539",
-      "words": "民法典第五百三十八条或者第五百三十九条"
-    },
-    {
       "source": "civil_code_family_interp2#art6p1",
-      "target": "civil_code_succession#art1066",
+      "target": "civil_code_family#art1066",
       "words": "民法典第一千零六十六条和第一千零九十二条"
     },
     {
       "source": "civil_code_family_interp2#art6p1",
-      "target": "civil_code_succession#art1092",
+      "target": "civil_code_family#art1092",
       "words": "民法典第一千零六十六条和第一千零九十二条"
     },
     {
       "source": "civil_code_family_interp2#art7p1",
-      "target": "civil_code_succession#art157",
+      "target": "civil_code_general#art157",
       "words": "民法典第一百五十七条"
     },
     {
       "source": "civil_code_family_interp2#art7p2",
-      "target": "civil_code_succession#art1066",
+      "target": "civil_code_family#art1066",
       "words": "民法典第一千零六十六条"
     },
     {
       "source": "civil_code_family_interp2#art7p2",
-      "target": "civil_code_succession#art1092",
+      "target": "civil_code_family#art1092",
       "words": "民法典第一千零九十二条"
     },
     {
       "source": "civil_code_family_interp2#art10p1",
-      "target": "civil_code_succession#art1087",
+      "target": "civil_code_family#art1087",
       "words": "民法典第一千零八十七条"
     },
     {
       "source": "civil_code_family_interp2#art12p1",
-      "target": "civil_code_succession#art997",
+      "target": "civil_code_personality#art997",
       "words": "民法典第九百九十七条"
     },
     {
       "source": "civil_code_family_interp2#art13p1",
-      "target": "civil_code_succession#art1084",
+      "target": "civil_code_family#art1084",
       "words": "民法典第一千零八十四条"
     },
     {
       "source": "civil_code_family_interp2#art15p1",
-      "target": "civil_code_succession#art35",
+      "target": "civil_code_general#art35",
       "words": "民法典第三十五条"
     },
     {
       "source": "civil_code_family_interp2#art16p2",
-      "target": "civil_code_succession#art1084",
+      "target": "civil_code_family#art1084",
       "words": "民法典第一千零八十四条"
     },
     {
       "source": "civil_code_family_interp2#art18p1",
-      "target": "civil_code_succession#art1072",
+      "target": "civil_code_family#art1072",
       "words": "民法典第一千零七十二条"
     },
     {
-      "source": "civil_code_family_interp2#art20p3",
-      "target": "civil_code_succession#art522",
-      "words": "民法典第五百二十二条第二款"
-    },
-    {
       "source": "civil_code_family_interp2#art20p4",
-      "target": "civil_code_succession#art1087",
+      "target": "civil_code_family#art1087",
       "words": "民法典第一千零八十七条"
     },
     {
       "source": "civil_code_family_interp2#art21p1",
-      "target": "civil_code_succession#art1088",
+      "target": "civil_code_family#art1088",
       "words": "民法典第一千零八十八条"
     },
     {
       "source": "civil_code_family_interp2#art22p1",
-      "target": "civil_code_succession#art1090",
+      "target": "civil_code_family#art1090",
       "words": "民法典第一千零九十条"
     },
     {
       "source": "civil_code_family_interp1#art1p1",
-      "target": "civil_code_succession#art1042",
+      "target": "civil_code_family#art1042",
       "words": "民法典第一千零四十二条、第一千零七十九条、第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art1p1",
-      "target": "civil_code_succession#art1079",
+      "target": "civil_code_family#art1079",
       "words": "民法典第一千零四十二条、第一千零七十九条、第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art1p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零四十二条、第一千零七十九条、第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art2p1",
-      "target": "civil_code_succession#art1042",
+      "target": "civil_code_family#art1042",
       "words": "民法典第一千零四十二条、第一千零七十九条、第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art2p1",
-      "target": "civil_code_succession#art1079",
+      "target": "civil_code_family#art1079",
       "words": "民法典第一千零四十二条、第一千零七十九条、第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art2p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零四十二条、第一千零七十九条、第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art4p1",
-      "target": "civil_code_succession#art1043",
+      "target": "civil_code_family#art1043",
       "words": "民法典第一千零四十三条"
     },
     {
       "source": "civil_code_family_interp1#art6p1",
-      "target": "civil_code_succession#art1049",
+      "target": "civil_code_family#art1049",
       "words": "民法典第一千零四十九条"
     },
     {
       "source": "civil_code_family_interp1#art7p1",
-      "target": "civil_code_succession#art1049",
+      "target": "civil_code_family#art1049",
       "words": "民法典第一千零四十九条"
     },
     {
       "source": "civil_code_family_interp1#art8p1",
-      "target": "civil_code_succession#art1049",
+      "target": "civil_code_family#art1049",
       "words": "民法典第一千零四十九条"
     },
     {
       "source": "civil_code_family_interp1#art9p1",
-      "target": "civil_code_succession#art1051",
+      "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
     },
     {
       "source": "civil_code_family_interp1#art10p1",
-      "target": "civil_code_succession#art1051",
+      "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
     },
     {
       "source": "civil_code_family_interp1#art14p1",
-      "target": "civil_code_succession#art1051",
+      "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
     },
     {
       "source": "civil_code_family_interp1#art15p1",
-      "target": "civil_code_succession#art1051",
+      "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
     },
     {
       "source": "civil_code_family_interp1#art17p1",
-      "target": "civil_code_succession#art1051",
+      "target": "civil_code_family#art1051",
       "words": "民法典第一千零五十一条"
     },
     {
       "source": "civil_code_family_interp1#art18p1",
-      "target": "civil_code_succession#art1052",
+      "target": "civil_code_family#art1052",
       "words": "民法典第一千零五十二条"
     },
     {
       "source": "civil_code_family_interp1#art19p1",
-      "target": "civil_code_succession#art1052",
+      "target": "civil_code_family#art1052",
       "words": "民法典第一千零五十二条"
     },
     {
       "source": "civil_code_family_interp1#art19p2",
-      "target": "civil_code_succession#art152",
+      "target": "civil_code_general#art152",
       "words": "民法典第一百五十二条第二款"
     },
     {
       "source": "civil_code_family_interp1#art20p1",
-      "target": "civil_code_succession#art1054",
+      "target": "civil_code_family#art1054",
       "words": "民法典第一千零五十四条"
     },
     {
       "source": "civil_code_family_interp1#art23p1",
-      "target": "civil_code_succession#art1079",
+      "target": "civil_code_family#art1079",
       "words": "民法典第一千零七十九条第三款"
     },
     {
       "source": "civil_code_family_interp1#art24p1",
-      "target": "civil_code_succession#art1062",
+      "target": "civil_code_family#art1062",
       "words": "民法典第一千零六十二条第一款"
     },
     {
       "source": "civil_code_family_interp1#art25p1",
-      "target": "civil_code_succession#art1062",
+      "target": "civil_code_family#art1062",
       "words": "民法典第一千零六十二条"
     },
     {
       "source": "civil_code_family_interp1#art29p2",
-      "target": "civil_code_succession#art1062",
+      "target": "civil_code_family#art1062",
       "words": "民法典第一千零六十二条第一款"
     },
     {
       "source": "civil_code_family_interp1#art31p1",
-      "target": "civil_code_succession#art1063",
+      "target": "civil_code_family#art1063",
       "words": "民法典第一千零六十三条"
     },
     {
-      "source": "civil_code_family_interp1#art32p1",
-      "target": "civil_code_succession#art658",
-      "words": "民法典第六百五十八条"
-    },
-    {
       "source": "civil_code_family_interp1#art37p1",
-      "target": "civil_code_succession#art1065",
+      "target": "civil_code_family#art1065",
       "words": "民法典第一千零六十五条第三款"
     },
     {
       "source": "civil_code_family_interp1#art38p1",
-      "target": "civil_code_succession#art1066",
+      "target": "civil_code_family#art1066",
       "words": "民法典第一千零六十六条"
     },
     {
       "source": "civil_code_family_interp1#art41p1",
-      "target": "civil_code_succession#art1067",
+      "target": "civil_code_family#art1067",
       "words": "民法典第一千零六十七条"
     },
     {
       "source": "civil_code_family_interp1#art42p1",
-      "target": "civil_code_succession#art1067",
+      "target": "civil_code_family#art1067",
       "words": "民法典第一千零六十七条"
     },
     {
       "source": "civil_code_family_interp1#art44p1",
-      "target": "civil_code_succession#art1084",
+      "target": "civil_code_family#art1084",
       "words": "民法典第一千零八十四条第三款"
     },
     {
       "source": "civil_code_family_interp1#art62p1",
-      "target": "civil_code_succession#art36",
+      "target": "civil_code_general#art36",
       "words": "民法典第三十六条第一款"
     },
     {
       "source": "civil_code_family_interp1#art63p1",
-      "target": "civil_code_succession#art1079",
+      "target": "civil_code_family#art1079",
       "words": "民法典第一千零七十九条第三款"
     },
     {
       "source": "civil_code_family_interp1#art64p1",
-      "target": "civil_code_succession#art1081",
+      "target": "civil_code_family#art1081",
       "words": "民法典第一千零八十一条"
     },
     {
       "source": "civil_code_family_interp1#art64p1",
-      "target": "civil_code_succession#art1079",
+      "target": "civil_code_family#art1079",
       "words": "民法典第一千零七十九条第三款"
     },
     {
       "source": "civil_code_family_interp1#art69p1",
-      "target": "civil_code_succession#art1087",
+      "target": "civil_code_family#art1087",
       "words": "民法典第一千零八十七条和第一千零八十九条"
     },
     {
       "source": "civil_code_family_interp1#art69p1",
-      "target": "civil_code_succession#art1089",
+      "target": "civil_code_family#art1089",
       "words": "民法典第一千零八十七条和第一千零八十九条"
     },
     {
       "source": "civil_code_family_interp1#art69p2",
-      "target": "civil_code_succession#art1076",
+      "target": "civil_code_family#art1076",
       "words": "民法典第一千零七十六条"
     },
     {
       "source": "civil_code_family_interp1#art78p2",
-      "target": "civil_code_succession#art1087",
+      "target": "civil_code_family#art1087",
       "words": "民法典第一千零八十七条第一款"
     },
     {
       "source": "civil_code_family_interp1#art84p1",
-      "target": "civil_code_succession#art1092",
+      "target": "civil_code_family#art1092",
       "words": "民法典第一千零九十二条"
     },
     {
       "source": "civil_code_family_interp1#art86p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art87p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art87p2",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art87p3",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art88p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art89p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_family_interp1#art90p1",
-      "target": "civil_code_succession#art1091",
+      "target": "civil_code_family#art1091",
       "words": "民法典第一千零九十一条"
     },
     {
       "source": "civil_code_tort_interp1#art2p1",
-      "target": "civil_code_succession#art1183",
+      "target": "civil_code_tort#art1183",
       "words": "民法典第一千一百八十三条第一款"
     },
     {
       "source": "civil_code_tort_interp1#art7p1",
-      "target": "civil_code_succession#art27",
+      "target": "civil_code_general#art27",
       "words": "民法典第二十七条第一款、第一千零六十八条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art7p1",
-      "target": "civil_code_succession#art1068",
+      "target": "civil_code_family#art1068",
       "words": "民法典第二十七条第一款、第一千零六十八条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art7p1",
-      "target": "civil_code_succession#art1188",
+      "target": "civil_code_tort#art1188",
       "words": "民法典第二十七条第一款、第一千零六十八条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art8p1",
-      "target": "civil_code_succession#art1068",
+      "target": "civil_code_family#art1068",
       "words": "民法典第一千零六十八条、第一千零八十四条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art8p1",
-      "target": "civil_code_succession#art1084",
+      "target": "civil_code_family#art1084",
       "words": "民法典第一千零六十八条、第一千零八十四条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art8p1",
-      "target": "civil_code_succession#art1188",
+      "target": "civil_code_tort#art1188",
       "words": "民法典第一千零六十八条、第一千零八十四条以及第一千一百八十八条"
     },
     {
       "source": "civil_code_tort_interp1#art9p1",
-      "target": "civil_code_succession#art1072",
+      "target": "civil_code_family#art1072",
       "words": "民法典第一千零七十二条第二款"
     },
     {
       "source": "civil_code_tort_interp1#art10p1",
-      "target": "civil_code_succession#art1189",
+      "target": "civil_code_tort#art1189",
       "words": "民法典第一千一百八十九条"
     },
     {
-      "source": "civil_code_tort_interp1#art10p2",
-      "target": "civil_code_succession#art929",
-      "words": "民法典第九百二十九条"
-    },
-    {
       "source": "civil_code_tort_interp1#art12p1",
-      "target": "civil_code_succession#art1169",
+      "target": "civil_code_tort#art1169",
       "words": "民法典第一千一百六十九条第二款"
     },
     {
       "source": "civil_code_tort_interp1#art14p3",
-      "target": "civil_code_succession#art1201",
+      "target": "civil_code_tort#art1201",
       "words": "民法典第一千二百零一条"
     },
     {
       "source": "civil_code_tort_interp1#art15p1",
-      "target": "civil_code_succession#art1191",
+      "target": "civil_code_tort#art1191",
       "words": "民法典第一千一百九十一条第一款"
     },
     {
       "source": "civil_code_tort_interp1#art15p2",
-      "target": "civil_code_succession#art1191",
+      "target": "civil_code_tort#art1191",
       "words": "民法典第一千一百九十一条第一款"
     },
     {
       "source": "civil_code_tort_interp1#art16p1",
-      "target": "civil_code_succession#art1191",
+      "target": "civil_code_tort#art1191",
       "words": "民法典第一千一百九十一条第二款"
     },
     {
       "source": "civil_code_tort_interp1#art17p1",
-      "target": "civil_code_succession#art1191",
+      "target": "civil_code_tort#art1191",
       "words": "民法典第一千一百九十一条"
     },
     {
       "source": "civil_code_tort_interp1#art18p1",
-      "target": "civil_code_succession#art1165",
+      "target": "civil_code_tort#art1165",
       "words": "民法典第一千一百六十五条"
     },
     {
       "source": "civil_code_tort_interp1#art18p2",
-      "target": "civil_code_succession#art1165",
+      "target": "civil_code_tort#art1165",
       "words": "民法典第一千一百六十五条、第一千一百九十三条"
     },
     {
       "source": "civil_code_tort_interp1#art18p2",
-      "target": "civil_code_succession#art1193",
+      "target": "civil_code_tort#art1193",
       "words": "民法典第一千一百六十五条、第一千一百九十三条"
     },
     {
       "source": "civil_code_tort_interp1#art19p1",
-      "target": "civil_code_succession#art1202",
+      "target": "civil_code_tort#art1202",
       "words": "民法典第一千二百零二条、第一千二百零三条"
     },
     {
       "source": "civil_code_tort_interp1#art19p1",
-      "target": "civil_code_succession#art1203",
+      "target": "civil_code_tort#art1203",
       "words": "民法典第一千二百零二条、第一千二百零三条"
     },
     {
       "source": "civil_code_tort_interp1#art24p1",
-      "target": "civil_code_succession#art1198",
+      "target": "civil_code_tort#art1198",
       "words": "民法典第一千一百九十八条第二款、第一千二百五十四条"
     },
     {
       "source": "civil_code_tort_interp1#art24p1",
-      "target": "civil_code_succession#art1254",
+      "target": "civil_code_tort#art1254",
       "words": "民法典第一千一百九十八条第二款、第一千二百五十四条"
     },
     {
       "source": "civil_code_tort_interp1#art25p2",
-      "target": "civil_code_succession#art1198",
+      "target": "civil_code_tort#art1198",
       "words": "民法典第一千一百九十八条第二款、第一千二百五十四条第一款"
     },
     {
       "source": "civil_code_tort_interp1#art25p2",
-      "target": "civil_code_succession#art1254",
+      "target": "civil_code_tort#art1254",
       "words": "民法典第一千一百九十八条第二款、第一千二百五十四条第一款"
     },
     {
       "source": "civil_criminal_overlap#art18p1",
-      "target": "civil_code_succession#art154",
+      "target": "civil_code_general#art154",
       "words": "民法典第一百五十四条"
     },
     {
       "source": "civil_criminal_overlap#art19p1",
-      "target": "civil_code_succession#art157",
+      "target": "civil_code_general#art157",
       "words": "民法典第一百五十七条"
     },
     {
       "source": "ecological_tort_interp#art5p1",
-      "target": "civil_code_succession#art1171",
+      "target": "civil_code_tort#art1171",
       "words": "民法典第一千一百七十一条"
     },
     {
       "source": "ecological_tort_interp#art6p1",
-      "target": "civil_code_succession#art1172",
+      "target": "civil_code_tort#art1172",
       "words": "民法典第一千一百七十二条"
     },
     {
       "source": "ecological_tort_interp#art10p1",
-      "target": "civil_code_succession#art1169",
+      "target": "civil_code_tort#art1169",
       "words": "民法典第一千一百六十九条"
     },
     {
       "source": "ecological_tort_interp#art13p1",
-      "target": "civil_code_succession#art1168",
+      "target": "civil_code_tort#art1168",
       "words": "民法典第一千一百六十八条"
     },
     {
       "source": "ecological_tort_interp#art21p2",
-      "target": "civil_code_succession#art1235",
+      "target": "civil_code_tort#art1235",
       "words": "民法典第一千二百三十五条"
     },
     {
       "source": "ecological_tort_interp#art23p1",
-      "target": "civil_code_succession#art178",
+      "target": "civil_code_general#art178",
       "words": "民法典第一百七十八条"
     },
     {
       "source": "ecological_punitive_interp#art2p1",
-      "target": "civil_code_succession#art1232",
+      "target": "civil_code_tort#art1232",
       "words": "民法典第一千二百三十二条"
     },
     {
       "source": "ecological_punitive_interp#art8p2",
-      "target": "civil_code_succession#art1179",
+      "target": "civil_code_tort#art1179",
       "words": "民法典第一千一百七十九条、第一千一百八十四条"
     },
     {
       "source": "ecological_punitive_interp#art8p2",
-      "target": "civil_code_succession#art1184",
+      "target": "civil_code_tort#art1184",
       "words": "民法典第一千一百七十九条、第一千一百八十四条"
     },
     {
       "source": "construction_contract_interp2#art5p1",
-      "target": "civil_code_succession#art172",
+      "target": "civil_code_general#art172",
       "words": "民法典第一百七十二条"
     },
     {
-      "source": "construction_contract_interp2#art6p1",
-      "target": "civil_code_succession#art791",
-      "words": "民法典第七百九十一条"
-    },
-    {
-      "source": "construction_contract_interp2#art7p1",
-      "target": "civil_code_succession#art535",
-      "words": "民法典第五百三十五条"
-    },
-    {
-      "source": "construction_contract_interp2#art9p1",
-      "target": "civil_code_succession#art533",
-      "words": "民法典第五百三十三条"
-    },
-    {
-      "source": "construction_contract_interp2#art11p1",
-      "target": "civil_code_succession#art793",
-      "words": "民法典第七百九十三条第一款"
-    },
-    {
-      "source": "construction_contract_interp2#art18p1",
-      "target": "civil_code_succession#art807",
-      "words": "民法典第八百零七条"
-    },
-    {
       "source": "traffic_accident_interp2#art2p1",
-      "target": "civil_code_succession#art1213",
+      "target": "civil_code_tort#art1213",
       "words": "民法典第一千二百一十三条"
     },
     {
       "source": "online_consumer_interp1#art17p1",
-      "target": "civil_code_succession#art1168",
+      "target": "civil_code_tort#art1168",
       "words": "民法典第一千一百六十八条"
     },
     {
       "source": "facial_recognition_rules#art1p3",
-      "target": "civil_code_succession#art1034",
+      "target": "civil_code_personality#art1034",
       "words": "民法典第一千零三十四条"
     },
     {
       "source": "facial_recognition_rules#art3p1",
-      "target": "civil_code_succession#art998",
+      "target": "civil_code_personality#art998",
       "words": "民法典第九百九十八条"
     },
     {
       "source": "facial_recognition_rules#art6p2",
-      "target": "civil_code_succession#art1035",
+      "target": "civil_code_personality#art1035",
       "words": "民法典第一千零三十五条第一款"
     },
     {
       "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_succession#art1168",
+      "target": "civil_code_tort#art1168",
       "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
     },
     {
       "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_succession#art1169",
+      "target": "civil_code_tort#art1169",
       "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
     },
     {
       "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_succession#art1170",
+      "target": "civil_code_tort#art1170",
       "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
     },
     {
       "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_succession#art1171",
+      "target": "civil_code_tort#art1171",
       "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
     },
     {
       "source": "facial_recognition_rules#art7p2",
-      "target": "civil_code_succession#art1195",
+      "target": "civil_code_tort#art1195",
       "words": "民法典第一千一百九十五条、第一千一百九十六条、第一千一百九十七条"
     },
     {
       "source": "facial_recognition_rules#art7p2",
-      "target": "civil_code_succession#art1196",
+      "target": "civil_code_tort#art1196",
       "words": "民法典第一千一百九十五条、第一千一百九十六条、第一千一百九十七条"
     },
     {
       "source": "facial_recognition_rules#art7p2",
-      "target": "civil_code_succession#art1197",
+      "target": "civil_code_tort#art1197",
       "words": "民法典第一千一百九十五条、第一千一百九十六条、第一千一百九十七条"
     },
     {
       "source": "facial_recognition_rules#art8p1",
-      "target": "civil_code_succession#art1182",
+      "target": "civil_code_tort#art1182",
       "words": "民法典第一千一百八十二条"
     },
     {
       "source": "facial_recognition_rules#art8p2",
-      "target": "civil_code_succession#art1182",
+      "target": "civil_code_tort#art1182",
       "words": "民法典第一千一百八十二条"
     },
     {
-      "source": "facial_recognition_rules#art11p1",
-      "target": "civil_code_succession#art497",
-      "words": "民法典第四百九十七条"
-    },
-    {
       "source": "facial_recognition_rules#art15p1",
-      "target": "civil_code_succession#art994",
+      "target": "civil_code_personality#art994",
       "words": "民法典第九百九十四条"
     },
     {
       "source": "construction_contract_interp1#art1p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百五十三条第一款"
     },
     {
       "source": "construction_contract_interp1#art1p2",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百五十三条第一款"
     },
     {
-      "source": "construction_contract_interp1#art19p3",
-      "target": "civil_code_succession#art577",
-      "words": "民法典第五百七十七条"
-    },
-    {
-      "source": "construction_contract_interp1#art35p1",
-      "target": "civil_code_succession#art807",
-      "words": "民法典第八百零七条"
-    },
-    {
-      "source": "construction_contract_interp1#art36p1",
-      "target": "civil_code_succession#art807",
-      "words": "民法典第八百零七条"
-    },
-    {
-      "source": "construction_contract_interp1#art44p1",
-      "target": "civil_code_succession#art535",
-      "words": "民法典第五百三十五条"
-    },
-    {
-      "source": "civil_limitation_interp#art4p1",
-      "target": "civil_code_succession#art510",
-      "words": "民法典第五百一十条、第五百一十一条"
-    },
-    {
-      "source": "civil_limitation_interp#art4p1",
-      "target": "civil_code_succession#art511",
-      "words": "民法典第五百一十条、第五百一十一条"
-    },
-    {
       "source": "civil_limitation_interp#art8p1",
-      "target": "civil_code_succession#art195",
+      "target": "civil_code_general#art195",
       "words": "民法典第一百九十五条"
     },
     {
       "source": "civil_limitation_interp#art14p1",
-      "target": "civil_code_succession#art195",
+      "target": "civil_code_general#art195",
       "words": "民法典第一百九十五条"
     },
     {
-      "source": "sale_contract_interp#art2p1",
-      "target": "civil_code_succession#art510",
-      "words": "民法典第五百一十条"
-    },
-    {
-      "source": "sale_contract_interp#art3p1",
-      "target": "civil_code_succession#art629",
-      "words": "民法典第六百二十九条"
-    },
-    {
-      "source": "sale_contract_interp#art4p1",
-      "target": "civil_code_succession#art599",
-      "words": "民法典第五百九十九条"
-    },
-    {
-      "source": "sale_contract_interp#art8p1",
-      "target": "civil_code_succession#art603",
-      "words": "民法典第六百零三条第二款"
-    },
-    {
-      "source": "sale_contract_interp#art8p1",
-      "target": "civil_code_succession#art607",
-      "words": "民法典第六百零七条第二款"
-    },
-    {
-      "source": "sale_contract_interp#art12p1",
-      "target": "civil_code_succession#art621",
-      "words": "民法典第六百二十一条第二款"
-    },
-    {
-      "source": "sale_contract_interp#art12p2",
-      "target": "civil_code_succession#art621",
-      "words": "民法典第六百二十一条第二款"
-    },
-    {
-      "source": "sale_contract_interp#art14p1",
-      "target": "civil_code_succession#art621",
-      "words": "民法典第六百二十一条"
-    },
-    {
-      "source": "sale_contract_interp#art17p1",
-      "target": "civil_code_succession#art582",
-      "words": "民法典第五百八十二条"
-    },
-    {
-      "source": "sale_contract_interp#art19p1",
-      "target": "civil_code_succession#art563",
-      "words": "民法典第五百六十三条第一款"
-    },
-    {
-      "source": "sale_contract_interp#art20p1",
-      "target": "civil_code_succession#art585",
-      "words": "民法典第五百八十五条第二款"
-    },
-    {
-      "source": "sale_contract_interp#art22p1",
-      "target": "civil_code_succession#art584",
-      "words": "民法典第五百八十四条、第五百九十一条、第五百九十二条"
-    },
-    {
-      "source": "sale_contract_interp#art22p1",
-      "target": "civil_code_succession#art591",
-      "words": "民法典第五百八十四条、第五百九十一条、第五百九十二条"
-    },
-    {
-      "source": "sale_contract_interp#art22p1",
-      "target": "civil_code_succession#art592",
-      "words": "民法典第五百八十四条、第五百九十一条、第五百九十二条"
-    },
-    {
-      "source": "sale_contract_interp#art25p1",
-      "target": "civil_code_succession#art641",
-      "words": "民法典第六百四十一条"
-    },
-    {
       "source": "sale_contract_interp#art26p2",
-      "target": "civil_code_succession#art642",
-      "words": "民法典第六百四十二条第一款"
-    },
-    {
-      "source": "sale_contract_interp#art26p2",
-      "target": "civil_code_succession#art311",
+      "target": "civil_code_property#art311",
       "words": "民法典第三百一十一条"
     },
     {
-      "source": "sale_contract_interp#art27p1",
-      "target": "civil_code_succession#art634",
-      "words": "民法典第六百三十四条第一款"
-    },
-    {
-      "source": "sale_contract_interp#art27p2",
-      "target": "civil_code_succession#art634",
-      "words": "民法典第六百三十四条第一款"
-    },
-    {
-      "source": "sale_contract_interp#art32p1",
-      "target": "civil_code_succession#art467",
-      "words": "民法典第四百六十七条和第六百四十六条"
-    },
-    {
-      "source": "sale_contract_interp#art32p1",
-      "target": "civil_code_succession#art646",
-      "words": "民法典第四百六十七条和第六百四十六条"
-    },
-    {
-      "source": "sale_contract_interp#art32p2",
-      "target": "civil_code_succession#art646",
-      "words": "民法典第六百四十六条"
-    },
-    {
       "source": "private_lending_interp#art10p1",
-      "target": "civil_code_succession#art146",
+      "target": "civil_code_general#art146",
       "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art10p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art10p1",
-      "target": "civil_code_succession#art154",
+      "target": "civil_code_general#art154",
       "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art11p1",
-      "target": "civil_code_succession#art144",
+      "target": "civil_code_general#art144",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art11p1",
-      "target": "civil_code_succession#art146",
+      "target": "civil_code_general#art146",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art11p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art11p1",
-      "target": "civil_code_succession#art154",
+      "target": "civil_code_general#art154",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art12p1",
-      "target": "civil_code_succession#art144",
+      "target": "civil_code_general#art144",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art12p1",
-      "target": "civil_code_succession#art146",
+      "target": "civil_code_general#art146",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art12p1",
-      "target": "civil_code_succession#art153",
+      "target": "civil_code_general#art153",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "private_lending_interp#art12p1",
-      "target": "civil_code_succession#art154",
+      "target": "civil_code_general#art154",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
     },
     {
       "source": "condominium_ownership_interp#art1p1",
-      "target": "civil_code_succession#art229",
+      "target": "civil_code_property#art229",
       "words": "民法典第二百二十九条至第二百三十一条"
     },
     {
       "source": "condominium_ownership_interp#art1p1",
-      "target": "civil_code_succession#art230",
+      "target": "civil_code_property#art230",
       "words": "民法典第二百二十九条至第二百三十一条"
     },
     {
       "source": "condominium_ownership_interp#art1p1",
-      "target": "civil_code_succession#art231",
+      "target": "civil_code_property#art231",
       "words": "民法典第二百二十九条至第二百三十一条"
     },
     {
       "source": "condominium_ownership_interp#art5p1",
-      "target": "civil_code_succession#art276",
+      "target": "civil_code_property#art276",
       "words": "民法典第二百七十六条"
     },
     {
       "source": "condominium_ownership_interp#art6p1",
-      "target": "civil_code_succession#art275",
+      "target": "civil_code_property#art275",
       "words": "民法典第二百七十五条第二款"
     },
     {
       "source": "condominium_ownership_interp#art7p1",
-      "target": "civil_code_succession#art278",
+      "target": "civil_code_property#art278",
       "words": "民法典第二百七十八条第一款"
     },
     {
       "source": "condominium_ownership_interp#art8p1",
-      "target": "civil_code_succession#art278",
+      "target": "civil_code_property#art278",
       "words": "民法典第二百七十八条第二款和第二百八十三条"
     },
     {
       "source": "condominium_ownership_interp#art8p1",
-      "target": "civil_code_succession#art283",
+      "target": "civil_code_property#art283",
       "words": "民法典第二百七十八条第二款和第二百八十三条"
     },
     {
       "source": "condominium_ownership_interp#art9p1",
-      "target": "civil_code_succession#art278",
+      "target": "civil_code_property#art278",
       "words": "民法典第二百七十八条第二款"
     },
     {
       "source": "condominium_ownership_interp#art10p1",
-      "target": "civil_code_succession#art279",
+      "target": "civil_code_property#art279",
       "words": "民法典第二百七十九条"
     },
     {
       "source": "condominium_ownership_interp#art11p1",
-      "target": "civil_code_succession#art279",
+      "target": "civil_code_property#art279",
       "words": "民法典第二百七十九条"
     },
     {
       "source": "condominium_ownership_interp#art12p1",
-      "target": "civil_code_succession#art280",
+      "target": "civil_code_property#art280",
       "words": "民法典第二百八十条第二款"
     },
     {
       "source": "condominium_ownership_interp#art15p1",
-      "target": "civil_code_succession#art286",
+      "target": "civil_code_property#art286",
       "words": "民法典第二百八十六条第二款"
     },
     {
       "source": "traffic_accident_interp1#art1p1",
-      "target": "civil_code_succession#art1209",
+      "target": "civil_code_tort#art1209",
       "words": "民法典第一千二百零九条"
     },
     {
       "source": "traffic_accident_interp1#art7p2",
-      "target": "civil_code_succession#art1243",
+      "target": "civil_code_tort#art1243",
       "words": "民法典第一千二百四十三条"
     },
     {
       "source": "traffic_accident_interp1#art10p1",
-      "target": "civil_code_succession#art1170",
+      "target": "civil_code_tort#art1170",
       "words": "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条"
     },
     {
       "source": "traffic_accident_interp1#art10p1",
-      "target": "civil_code_succession#art1171",
+      "target": "civil_code_tort#art1171",
       "words": "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条"
     },
     {
       "source": "traffic_accident_interp1#art10p1",
-      "target": "civil_code_succession#art1172",
+      "target": "civil_code_tort#art1172",
       "words": "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条"
     },
     {
       "source": "traffic_accident_interp1#art11p1",
-      "target": "civil_code_succession#art1179",
+      "target": "civil_code_tort#art1179",
       "words": "民法典第一千一百七十九条和第一千一百八十三条"
     },
     {
       "source": "traffic_accident_interp1#art11p1",
-      "target": "civil_code_succession#art1183",
+      "target": "civil_code_tort#art1183",
       "words": "民法典第一千一百七十九条和第一千一百八十三条"
     },
     {
       "source": "traffic_accident_interp1#art13p1",
-      "target": "civil_code_succession#art1213",
+      "target": "civil_code_tort#art1213",
       "words": "民法典第一千二百一十三条"
     },
     {

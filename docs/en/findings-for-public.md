@@ -127,7 +127,7 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), and Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1) (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), and Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Book III (Contracts) of the *Civil Code* (Articles 463–988) (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
@@ -136,11 +136,12 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *Civil Code* & Related Civil Judicial Interpretations (26 instruments) | Judicial Interpretation | 753 | 1,194 | 315 | 249 (33.1%) | 0 |
 | *Company Law of the People's Republic of China* (2023 Revision) | National Law | 266 | 490 | 170 | 103 (38.7%) | 0 |
 | *Criminal Law of the People's Republic of China*, Part I (2023 Amended Text) | National Law | 103 | 169 | 52 | 33 (32.0%) | 0 |
-| **v0.2 Increment Subtotal (35 texts)** | — | **1,354 (+1 reply)** | **2,226** | **730** | **463 (+1 node)** | **0** |
-| **Repository Cumulative Total (41 texts)** | — | **1,638 (+1 reply)** | **2,636** | **929** | **548 (+1 node)** | **0** |
+| *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
+| **v0.2 Increment Subtotal (36 texts)** | — | **1,880 (+1 reply)** | **2,953** | **831** | **695 (+1 node)** | **0** |
+| **Repository Cumulative Total (42 texts)** | — | **2,164 (+1 reply)** | **3,363** | **1,030** | **780 (+1 node)** | **0** |
 
-- **Cross-Reference Integrity**: Across the five Stage II corpus increments, **285** live unique in-corpus cross-references were extracted (49 in the *Enterprise Bankruptcy Law*, 32 in labor judicial interpretations, 103 in civil judicial interpretations, 84 intra-statute in the *Company Law* plus 1 cross-statute edge from *Ecological Tort Interpretation* Art. 14 to *Company Law* Art. 21, and 16 in the *Criminal Law* General Provisions), bringing the repository cumulative total to **375** live in-corpus references all proved valid by `all_resolved_refs_sound`, alongside **1** repealed-provision historical reference proved locatable by `all_historical_refs_sound` (plus 330 external references to uningested provisions: 329 in other Books of the *Civil Code* and 1 to Article 313 of the *Criminal Law* Specific Provisions), with zero numbering or delimiter errors.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **463** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 534 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Another 241 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **695** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 
@@ -148,7 +149,7 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 
 > **Version Note**: Topic 4 covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline. Topic 5 follows up on the Phase-1 note to formalize the probationary wage floor divergence between Article 20 of the *Labor Contract Law* and Article 15 of its *Implementing Regulation*. Topic 6 examines the 2023 revised *Company Law of the PRC* (effective 1 July 2024, 266 articles) alongside the enacted 2020 SPC *Security System Interpretation*, without formalizing or assessing the SPC's September 2025 draft Company Law judicial interpretation. Topic 7 examines Part I (General Provisions) of the *Criminal Law of the PRC* as amended by Amendment XII (adopted 29 December 2023, effective 1 March 2024; 103 official article numbers including inserted Articles 17-1 and 37-1), focusing on positive verification of single-judgment ordinary fixed-term combined sentencing intervals under Article 69(1).
 
-Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus three uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation).
+Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus four uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation, and the Contracts Book earnest-money rules).
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
 
@@ -308,6 +309,36 @@ Both rates use the same total claims as their denominator. Comparing the cash am
 Article 57(1) of the Supreme People's Court's Interpretation on the Security System of the Civil Code (Fa Shi [2020] No. 28) identifies who may claim priority over a prior floating mortgage. Article 57(3) orders multiple purchase-money priorities on the same movable.
 
 A business buys a machine after a floating mortgage has been created and registered. The seller takes a mortgage over the machine for the unpaid balance. A lender finances the rest of the purchase price and takes a mortgage over the same machine. Both have security agreements and claim priority. Suppose day 10 is the legal deadline in this case. Both register before the cutoff that day, and the register records the lender first. The lender ranks ahead of the seller for this machine. If the lender registers one day late, its claim to priority over the earlier floating mortgage under Article 57(1) fails the timing condition. A general working-capital loan would fail the purchase-financing condition even with an earlier registration.
+
+### Contracts Topic 1: Earnest-Money Cap, Double Return and Choice of Remedy
+
+This increment ingests all of Book III (Contracts) of the *Civil Code of the PRC* (Articles 463–988, 526 articles), with semantic modeling focused on Articles 586–588. It checks implementation boundaries of existing rules; **it introduces no legislative-defect finding and does not increase the defect count**. See the [verbatim corpus](../../corpus/civil_code_contracts.md) and [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean).
+
+#### 1. The 20% Cap Limits Deposit Effect; Actual Delivery Can Change the Agreed Amount
+
+Article 586(2) limits the amount having earnest-money effect to 20% of the principal contract amount and treats a larger or smaller actual delivery as changing the agreed amount. For funds already legally identified as earnest money, the model therefore takes the **minimum of actual delivery and 20% of the principal contract amount**, without imposing the original agreed amount as another cap. Any excess above the statutory cap lacks earnest-money effect.
+
+For a principal contract of RMB 10,000, an agreed deposit of RMB 1,000 and actual delivery of RMB 1,500 produce an effective deposit of RMB 1,500. If RMB 3,000 is delivered, RMB 2,000 has deposit effect and the remaining RMB 1,000 does not. The two parts sum to the actual delivery.
+
+**Precision boundary:** Inputs are in fen; internal values use one fifth of a fen to express 20% exactly, without preliminary integer division. For a principal contract of RMB 100.01, the exact cap is RMB 20.002. The model preserves that value; it neither silently truncates it to RMB 20.00 nor prescribes how a court or payment system must settle sub-fen amounts.
+
+#### 2. Double Return Includes Principal, Not Two Units of Additional Compensation
+
+Where recipient default triggers Article 587, a RMB 2,000 effective deposit entails a double return of RMB 4,000, comprising RMB 2,000 in principal and RMB 2,000 in penalty. Restitution or credit of the RMB 1,000 excess payment requires a separate legal basis.
+
+The model represents effective-deposit principal separately from relief excluding principal, and proves conservation of that split. This prevents returned principal from being mistaken for additional compensation when comparing deposit and liquidated-damages clauses.
+
+#### 3. Choose One Remedy; Supplement Only Loss Beyond the Deposit
+
+Where both clauses were agreed and one party breaches, Article 588(1) permits the other party to choose between the amount of liquidated damages already determined to be legally supportable, or deposit relief. There is no third branch stacking both penalties, and no automatic rule adjusting stipulated damages to a fixed percentage of loss.
+
+When the injured party claims the loss exceeding the effective deposit under Article 588(2), the supplement equals the amount of that excess. A RMB 2,000 effective deposit and RMB 2,500 in recoverable loss yield RMB 2,500 in net relief. If RMB 3,000 in liquidated damages is supportable, the party may elect that amount instead. Principal is accounted for separately.
+
+#### 4. Legal Applicability Must Be Established Before Using the Arithmetic
+
+The model covers ordinary default earnest money under a valid principal contract where the penalty applies to the whole contract. Legal and factual determinations supply the deposit's nature, frustration of the contractual purpose by breach, and supportable loss and liquidated-damages amounts. It does not classify advances, security deposits or funds lacking an agreed earnest-money nature, or cover contract-formation or withdrawal deposits, ordinary proportionate treatment of partial performance, or exclusions such as purpose-defeating breaches by both parties or force majeure. Under Article 68(1) of the SPC Interpretation on the General Provisions of the Contracts Book, if one party’s breach defeats the purpose of the contract and the other party claims the earnest-money penalty despite a minor breach of its own, the court rejects a defense based solely on that minor breach.
+
+These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized.
 
 ---
 

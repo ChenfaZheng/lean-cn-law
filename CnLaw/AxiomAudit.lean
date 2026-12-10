@@ -31,6 +31,8 @@ import CnLaw
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
 #print axioms CnLaw.Generated.income_tax_impl_increasing_ok
+#print axioms CnLaw.Generated.civil_code_contracts_numbering_ok
+#print axioms CnLaw.Generated.civil_code_contracts_increasing_ok
 #print axioms CnLaw.Generated.civil_code_succession_numbering_ok
 #print axioms CnLaw.Generated.civil_code_succession_increasing_ok
 #print axioms CnLaw.Generated.civil_code_succession_interp1_numbering_ok
@@ -357,3 +359,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.DatedLaborReference.partial_repeal_authority_recorded
 #print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
 #print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees
+
+-- Civil Code Book III: earnest-money cap, principal split, and remedies
+#print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
+#print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds
+#print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_below_cap
+#print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_saturated
+#print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_monotone
+#print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_zero_delivery
+#print axioms CnLaw.Semantics.ContractDeposit.receiver_return_principal_split
+#print axioms CnLaw.Semantics.ContractDeposit.deposit_net_relief_eq_max
+#print axioms CnLaw.Semantics.ContractDeposit.deposit_net_relief_when_loss_covered
+#print axioms CnLaw.Semantics.ContractDeposit.deposit_net_relief_when_loss_exceeds
+#print axioms CnLaw.Semantics.ContractDeposit.remedy_choice_no_stacking
+#print axioms CnLaw.Semantics.ContractDeposit.liquidated_damages_choice
+#print axioms CnLaw.Semantics.ContractDeposit.actual_delivery_changes_agreed_amount
+#print axioms CnLaw.Semantics.ContractDeposit.deposit_cap_one_cent_boundaries
+#print axioms CnLaw.Semantics.ContractDeposit.deposit_fractional_cent_preserved
+#print axioms CnLaw.Semantics.ContractDeposit.excess_not_doubled
+#print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal

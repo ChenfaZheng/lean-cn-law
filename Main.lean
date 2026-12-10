@@ -5,6 +5,7 @@ open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
+open CnLaw.Semantics.ContractDeposit
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
@@ -19,6 +20,12 @@ private def formatFen (fen : Nat) : String :=
 private def formatFrac (f : Frac) : String :=
   let g := Nat.gcd f.num f.den
   if g == 0 then s!"{f.num}/{f.den}" else s!"{f.num / g}/{f.den / g}"
+
+/-- 五分之一分 = 千分之二元，保留三位小数，不截断不足一分的金额。 -/
+private def formatFifthFen (amount : Nat) : String :=
+  let mills := amount % 500 * 2
+  let digits := if mills < 10 then s!"00{mills}" else if mills < 100 then s!"0{mills}" else s!"{mills}"
+  s!"{amount / 500}.{digits} 元"
 
 def main : IO Unit := do
   IO.println "======================================================================"
@@ -179,4 +186,12 @@ def main : IO Unit := do
     let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
       | throw (IO.userError "第69条审计算例的单项刑期超出模型范围")
     IO.println s!"    - 各罪宣告刑 {terms} 个月，合计 {terms.sum} 个月，可选 {r.lowerMonths} 至 {r.upperMonths} 个月"
+  IO.println ""
+  IO.println "[10] 《民法典》定金限额与救济择一核验（适用条件由外部法律判断确定）"
+  let deposit := effectiveDepositFifthFen 1_000_000 300_000
+  IO.println s!"    - 标的1万元、实际交付3000元: 有效定金 {formatFifthFen deposit}, 超额交付款 {formatFifthFen (excessFifthFen 1_000_000 300_000)}"
+  IO.println s!"      * 收受方违约时有效定金部分双倍返还 {formatFifthFen (receiverDefaultReturnFifthFen 1_000_000 300_000)}，其中本金 {formatFifthFen deposit}；超额款另行处理"
+  IO.println s!"    - 可赔损失2500元、可支持违约金3000元，分别选择的净救济（不含本金返还）:"
+  IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
+  IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
   IO.println "======================================================================"
