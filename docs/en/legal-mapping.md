@@ -376,3 +376,16 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `
 | Subsequent lien and two mortgages: day 10, day 11 and unverified order on the delivery date | `pairwisePriority` | `lien_price_floating_three_claims` |
 
 **Scope boundaries:** Competing liens, intra-day timestamp tie-breaking (`undetermined`), pre-delivery registration, bona fide acquisition, and security contract validity remain external determinations.
+
+---
+
+## Article 1121(2) of the *Civil Code*: v0.2 Refinement Mapping (`CnLaw/Semantics/Succession.lean`, Stage II v0.2 Increment)
+
+> This section adds only the v0.2 refinement. The Phase 1 mapping and "deadlock" wording for Article 1121 above remain unchanged as an archive.
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Civil Code* Art. 1121(2) (v0.2 erratum) | Faithful enumeration of both sentences' applicability; "neither has other heirs" located as an enumeration gap rather than mutual predecease | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
+| *Civil Code* Art. 1121(2), three-person incident | Pairwise presumption for the spouses under two scopes of “other heirs” | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
+
+Not modeled: evidentiary determination of time of death, factual determination of succession relations, concrete liquidation of creditors' and legatees' interests and ownerless-estate attribution, and case-by-case judicial discretion over the scope of "other heirs."
