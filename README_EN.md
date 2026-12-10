@@ -24,19 +24,22 @@ Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II 
 
 ---
 
-## 2. What Can This Project Do? Exposing Hidden Logical Blind Spots
+## 2. What Can This Project Do? Exposing Cross-Article Procedural Deadlocks
 
-Conventional software only checks concrete numbers on sampled inputs. Encoding statutory rules in Lean 4 lets us audit the **logical structure of the law itself**: Do a provision's stated branches actually exhaust every case it purports to govern? Can two concurrent rules derive contradictory outcomes? And if lawmakers propose a one-sentence patch, does it close the gap across *all* possible inputs without disturbing settled cases?
+Read in isolation, an individual statutory clause often looks completely sound. Yet when two rigid provisions in the same code interact, they can lock each other into an unforeseen **logical contradiction, procedural deadlock, or broken cross-reference**. Encoding statutes in Lean 4 lets us audit those interactions across *all* possible configurations—and mathematically verify whether a proposed judicial interpretation or statutory amendment actually unblocks the deadlock.
 
-**Consider a pure-logic example: two conflicting wills executed on the same day—which one is "the last will"?**
+**Consider a real cross-article deadlock in the 2023 revised PRC *Company Law*: a defaulting major shareholder loses equity, yet compliant shareholders can never reach the voting threshold to cancel it.**
 
-Under Article 1134 of the PRC *Civil Code*, a handwritten will only needs to state the **year, month, and day** (no hour or minute). Under Article 1142(3), when multiple valid wills conflict, "the last will shall prevail." Now suppose a testator leaves two formally valid handwritten wills bearing the **exact same date**—one leaving an apartment to the elder daughter, the other to the younger son—and no external evidence can establish which was written later. Under the statutory "later date" partial order, neither will is later than the other: **"the last will" has no unique maximum**. A naive program simply picks whichever document was read last, letting file order decide who inherits the house ([Official text in corpus](corpus/civil_code_succession.md)).
+- **Article 52(2)** introduces equity forfeiture for unpaid capital: once a defaulting shareholder receives a forfeiture notice, the forfeited equity must be transferred or **cancelled through a corresponding reduction of registered capital**; if neither occurs within six months, the remaining shareholders must cover the unpaid contribution pro rata.
+- **Article 66(3)** requires any resolution of a limited liability company to **reduce registered capital** to be approved by shareholders representing **at least two-thirds of total voting rights**.
 
-In Lean 4, we formally exhibit this structural blind spot and **universally prove** two properties for a candidate fallback rule (reverting only the conflicting portion to statutory succession when chronological order cannot be proved, without reviving abolished notarized-will supremacy):
-- **Order-independence on ties**: For **any** two modeled valid wills with the same date and conflicting beneficiaries, swapping their input order always lands cleanly in the same statutory-succession fallback.
-- **Zero collateral impact**: Whenever one will carries a strictly later date, the revised rule selects that will identically to the existing statute.
+Each article reads cleanly on its own. Composed together, a structural gap immediately surfaces: **neither article specifies whether forfeited equity is excluded from the voting-rights denominator.** Suppose a major shareholder subscribed 40% of capital, failed to pay, and forfeited that equity, leaving compliant shareholders with 60% of voting rights. Under a literal unadjusted denominator, **even 100% unanimous approval by all compliant shareholders (60% < 2/3) can never pass the capital-reduction resolution**—and if no buyer steps in within six months, innocent minority shareholders are forced to shoulder the defaulting shareholder's unpaid capital ([Official text in corpus](corpus/company_law.md#L259)).
 
-That is the essential difference between formal theorem proving and an ordinary numerical script: it lays bare structural edge cases across infinitely many inputs and stress-tests candidate amendments before enactment. Whether a given evidentiary gap calls for statutory amendment or judicial interpretation remains a question for legal scholars and lawmakers ([Lean counterexample & patch proofs](CnLaw/Semantics/Succession.lean#L782) · [Doctrinal review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27)).
+In Lean 4, we prove two **universal theorems** over this interaction:
+- **Unavoidable deadlock**: For **any** capital structure where forfeited equity exceeds one-third of total voting rights and stays in the denominator, even unanimous approval by all remaining shareholders still fails the two-thirds requirement (`art52_art66_reduction_deadlock_if_unadjusted`).
+- **Verified fix**: Once a judicial interpretation or amendment excludes forfeited equity from the voting-rights denominator, unanimous approval by remaining shareholders passes for **every** valid equity structure (`art52_art66_patched_unanimous_passes`).
+
+That is what formal verification does beyond ordinary calculation scripts: it uncovers structural deadlocks hidden across interacting provisions and proves ahead of time that a legislative or interpretive fix genuinely works ([Lean deadlock & patch proofs](CnLaw/Semantics/CompanyLaw.lean#L444) · [More findings in the Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html)).
 
 ---
 
