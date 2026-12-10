@@ -1008,21 +1008,16 @@ def compute_repo_metrics() -> dict[str, int]:
     deposit_semantic = sum(d.startswith("CnLaw.Semantics.ContractDeposit.") for d in audited_decls)
     company_semantic = sum(1 for d in audited_decls if d.startswith("CnLaw.Semantics.CompanyLaw."))
     criminal_articles = next(c["articles"] for c in audit_json["corpora"] if c["id"] == "criminal_law_general")
-    criminal_semantic = sum(1 for d in audited_decls if d.startswith("CnLaw.Semantics.CriminalLaw."))
+    criminal_semantic = sum(d.startswith((
+        "CnLaw.Semantics.CriminalLaw.", "CnLaw.Semantics.CriminalSentenceMerge.",
+        "CnLaw.Semantics.CriminalCommutationParole.", "CnLaw.Semantics.CriminalApplicability.",
+        "CnLaw.Semantics.CriminalPenaltyCombination.",
+    )) for d in audited_decls)
     dated_labor_semantic = sum(
         1 for d in audited_decls if d.startswith("CnLaw.Semantics.DatedLaborReference.")
     )
     probation_wage = sum(d.startswith("CnLaw.Semantics.LaborContract.probation_wage_") for d in audited_decls)
     art10_renewal = sum(d.startswith("CnLaw.Semantics.LaborContract.art10_") for d in audited_decls)
-    kernel_v02 = (
-        sum(
-            1
-            for d in audited_decls
-            if d.startswith("CnLaw.")
-            and not d.startswith(("CnLaw.Generated.", "CnLaw.Semantics."))
-        )
-        - 8
-    )
     lean_files = len(sorted((ROOT / "CnLaw").rglob("*.lean"))) + 2  # + CnLaw.lean + Main.lean
 
     return {
@@ -1057,14 +1052,12 @@ def compute_repo_metrics() -> dict[str, int]:
         "probation_wage": probation_wage,
         "art10_renewal": art10_renewal,
         "income_tax_v02": sum(1 for d in audited_decls if d.startswith("CnLaw.Semantics.IncomeTax.")) - 16,
-        "kernel_v02": kernel_v02,
         "lean_files": lean_files,
     }
 
 
 def render_phase2_research_zh() -> str:
     m = compute_repo_metrics()
-    criminal_proofs = f"：{m['criminal_semantic']} 条刑法语义定理 + 2 条骨架定理" if m['criminal_semantic'] else ""
     findings_src = ROOT / "docs" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "legal-mapping.md"
@@ -1118,7 +1111,7 @@ def render_phase2_research_zh() -> str:
       <section id="audit">
         <h2>五、纯内核公理审计与多视角独立复核</h2>
         <p>
-          本页统计含《受益所有人信息管理办法》的两条结构定理。以下列举第二阶段（v0.2）已合入成果中的九项：其一为《企业破产法》专题（<strong>{m['bankruptcy_total']} 条公开定理</strong>：{m['bankruptcy_semantic']} 条语义定理 + {m['bankruptcy_structure']} 条主法与配套解释骨架定理）；其二为 6 份劳动与人事争议司法解释增补（<strong>34 条公开定理</strong>：<code>CnLaw/Semantics/LaborDispute.lean</code> 中的 <strong>{m['labor_semantic']} 条语义定理</strong> + <strong>16 条骨架及历史引用定理</strong>）；其三为 26 件民法典配套及相关民事司法解释增补（<strong>{m['civil_total']} 条公开定理</strong>：<code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> 中的 <strong>{m['civil_semantic']} 条语义定理</strong> + <strong>52 条骨架编号定理</strong>）；其四为《劳动合同法》第20条与《实施条例》第15条试用期工资底线（{m['probation_wage']} 条定理），以及第14条与劳动争议解释（二）第10条的连续订约认定和续订条件（{m['art10_renewal']} 条定理）；其五为《中华人民共和国公司法》（2023 修订）专题（<strong>{m['company_total']} 条公开定理</strong>：<code>CnLaw/Semantics/CompanyLaw.lean</code> 中的 <strong>{m['company_semantic']} 条语义定理</strong> + <strong>2 条骨架定理</strong>，覆盖 4 项正面制度性质、6 项入库发现与 1 项排期附注）；其六为《中华人民共和国刑法》第一编总则与第 69 条数罪并罚区间专题（{m['criminal_articles']} 个条号，含第 17 条之一与第 37 条之一，<strong>{m['criminal_total']} 条公开定理</strong>：{m['criminal_semantic']} 条刑法语义定理 + 2 条骨架定理）；其七为部分废止条款的按日期引用时间窗核验（<code>CnLaw/Semantics/DatedLaborReference.lean</code> 中的 <strong>{m['dated_labor_semantic']} 条语义定理</strong>，衔接《劳动争议解释（二）》第 21 条与《解释（一）》第 32 条第 1 款废止边界）；其八为《民法典》合同编（526 条）的第 586—588 条定金与第 560—561 条普通还款抵充专题（{m['deposit_semantic']} 条定金语义定理、{m['payment_semantic']} 条清偿抵充定理、2 条骨架定理）；其九为《民法典》物权编（258 条）与第278条业主表决门槛（{m['voting_semantic']} 条语义定理、2 条骨架定理）；另有个税专项附加扣除模型校正（<strong>{m['income_tax_v02']} 条语义定理</strong>）；另含 <strong>{m['kernel_v02']} 条</strong>共用内核基础设施引理（<code>ArticleId.followedBy_before</code>、<code>allRefsOk_append</code>、<code>articlesContiguousFrom_go_append</code>、<code>articlesContiguousFrom_append</code>、<code>articlesStrictlyIncreasing_of_numbering_ok</code>、<code>DatedReference.unique_sound</code>、<code>DatedReference.exactEndExcluded</code>）。连同第一期 {PHASE1_THEOREMS} 条基线，全库现累计 <strong>{m['total_theorems']} 条公开定理</strong>（{m['total_corpora']} 部官方规范文本、{m['total_articles']:,} 条编号条文与 {m['total_unnumbered']} 份无条号批复正文、{m['live_refs']} 处现行有效体内互引、{m['historical_refs']} 处已废止条款历史定位及 {m['external_refs']} 处指向尚未收录条文的外部引用），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过 {m['lean_files']} 个 <code>.lean</code> 源码文件全量编译，保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 {m['total_corpora']} 份官方语料均执行 SHA-256 指纹核对，金额计算均采用整数“分”表达，刑期计算采用整数“月”表达，法定比例阈值采用精确整数交叉相乘（涉离散分摊时显式建模最大余数法尾差分配规则）。
+          本页统计含《受益所有人信息管理办法》的两条结构定理。以下列举第二阶段（v0.2）已合入成果中的九项：其一为《企业破产法》专题（<strong>{m['bankruptcy_total']} 条公开定理</strong>：{m['bankruptcy_semantic']} 条语义定理 + {m['bankruptcy_structure']} 条主法与配套解释骨架定理）；其二为 6 份劳动与人事争议司法解释增补（<strong>34 条公开定理</strong>：<code>CnLaw/Semantics/LaborDispute.lean</code> 中的 <strong>{m['labor_semantic']} 条语义定理</strong> + <strong>16 条骨架及历史引用定理</strong>）；其三为 26 件民法典配套及相关民事司法解释增补（<strong>{m['civil_total']} 条公开定理</strong>：<code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> 中的 <strong>{m['civil_semantic']} 条语义定理</strong> + <strong>52 条骨架编号定理</strong>）；其四为《劳动合同法》第20条与《实施条例》第15条试用期工资底线（{m['probation_wage']} 条定理），以及第14条与劳动争议解释（二）第10条的连续订约认定和续订条件（{m['art10_renewal']} 条定理）；其五为《中华人民共和国公司法》（2023 修订）专题（<strong>{m['company_total']} 条公开定理</strong>：公司法模块中的 <strong>{m['company_semantic']} 条语义定理</strong> + <strong>2 条骨架定理</strong>，包括资本制度、6 项登记发现、股份回购与多类别表决）；其六为《中华人民共和国刑法》第一编总则的年龄、追诉、并罚和时际适用等专题（{m['criminal_articles']} 个条号，含第 17 条之一与第 37 条之一，<strong>{m['criminal_total']} 条公开定理</strong>：{m['criminal_semantic']} 条刑法语义定理 + 2 条骨架定理）；其七为部分废止条款的按日期引用时间窗核验（<code>CnLaw/Semantics/DatedLaborReference.lean</code> 中的 <strong>{m['dated_labor_semantic']} 条语义定理</strong>，衔接《劳动争议解释（二）》第 21 条与《解释（一）》第 32 条第 1 款废止边界）；其八为《民法典》合同编（526 条）的第 586—588 条定金与第 560—561 条普通还款抵充专题（{m['deposit_semantic']} 条定金语义定理、{m['payment_semantic']} 条清偿抵充定理、2 条骨架定理）；其九为《民法典》物权编（258 条）与第278条业主表决门槛（{m['voting_semantic']} 条语义定理、2 条骨架定理）；另有个税专项附加扣除模型校正（<strong>{m['income_tax_v02']} 条语义定理</strong>）；共用内核基础设施引理包括 <code>ArticleId.followedBy_before</code>、<code>allRefsOk_append</code>、<code>articlesContiguousFrom_go_append</code>、<code>articlesContiguousFrom_append</code>、<code>articlesStrictlyIncreasing_of_numbering_ok</code>、<code>DatedReference.unique_sound</code>、<code>DatedReference.exactEndExcluded</code> 等。连同第一期 {PHASE1_THEOREMS} 条基线，全库现累计 <strong>{m['total_theorems']} 条公开定理</strong>（{m['total_corpora']} 份现行语料（民法典分编及附则分列）、{m['total_articles']:,} 条编号条文与 {m['total_unnumbered']} 份无条号批复正文、{m['live_refs']} 处现行有效体内互引、{m['historical_refs']} 处已废止条款历史定位及 {m['external_refs']} 处指向尚未收录条文的外部引用），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过 {m['lean_files']} 个 <code>.lean</code> 源码文件全量编译，保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 {m['total_corpora']} 份官方语料均执行 SHA-256 指纹核对，金额计算均采用整数“分”表达，刑期计算采用整数“月”表达，法定比例阈值采用精确整数交叉相乘（涉离散分摊时显式建模最大余数法尾差分配规则）。
         </p>
         <p>
           本专题另含《民法典》第414条第1款两笔抵押权清偿顺位增量（<code>CnLaw/Semantics/MortgagePriority.lean</code> 中的 <strong>{m['mortgage_semantic']} 条语义定理</strong>）：区分登记时间先后、登记优先与未登记债权比例，核验精确分配、守恒、不超额和严格顺位；同刻序号、适用前提未确认及零债权均交回审查，不新增法律缺陷。
@@ -1130,24 +1123,26 @@ def render_phase2_research_zh() -> str:
     """
 
     lead_html = (
-        f'<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已先后完成《中华人民共和国企业破产法》（136 条、49 处体内互引、{m["bankruptcy_total"]} 条定理与 4 项重点发现）、6 份劳动及人事争议司法解释（96 条编号条文 + 1 份无条号批复、32 处新增体内互引 + 1 处历史废止定位、34 条定理）、26 件民法典配套及相关民事司法解释（753 条编号条文、初次收录时 103 处体内互引、现有 {m["civil_total"]} 条定理）、《劳动合同法》第20条试用期工资底线（{m["probation_wage"]} 条定理与 1 项发现）及第14条与劳动争议解释（二）第10条的续订条件（{m["art10_renewal"]} 条定理）、《中华人民共和国公司法》（2023 修订，266 条、84 处法内互引 + 1 处跨法互引、{m["company_total"]} 条定理与 6 项重点发现）、《中华人民共和国刑法》第一编总则与第 69 条数罪并罚区间（{m["criminal_articles"]} 个条号、16 处体内互引、{m["criminal_total"]} 条定理{criminal_proofs}）以及部分废止条款按日期引用时间窗核验（{m["dated_labor_semantic"]} 条语义定理）、《民法典》合同编（526 条，{m["deposit_semantic"]} 条定金语义定理、{m["payment_semantic"]} 条清偿抵充定理、2 条骨架定理）、民法典物权编（258 条，{m["voting_semantic"]} 条业主表决语义定理、{m["mortgage_semantic"]} 条抵押顺位语义定理、2 条骨架定理），另含 {m["kernel_v02"]} 条共用内核基础设施引理；《民法典》分编深层语义与《刑法》总则其余条款正在持续推进中。</p>'
+        '<p class="article-lead">第二阶段完成了《民法典》七编及附则全部 1,260 条的编号和引用核验，并对各编代表性规则建立了可执行模型。'
+        '商刑专题覆盖公司出资与股份回购、企业破产清偿与重整、刑事责任年龄、追诉与数罪并罚。劳动及民事司法解释参与联核。'
+        'Z3 搜索边界输入，Lean 独立复验所得反例。<a href="../docs/roadmap.html">阶段验收清单</a>列出每项成果及其适用范围。</p>'
         '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
     )
 
     return render_shell(
         lang="zh",
-        title="第二期研究报告（v0.2 进行中）：企业破产法、公司法、刑法总则与司法解释形式化验证",
-        description="LEAN-CHINA-LAW 第二期（v0.2）研究报告增量：现行《企业破产法》136 条、《公司法》（2023 修订）266 条、《刑法》总则 103 条、6 份劳动争议司法解释、26 件民法典配套民事司法解释及《劳动合同法》第20条试用期工资底线形式化验证与法条映射索引。",
+        title="第二期研究报告（v0.2）：民法典全编、商事与刑法总则专题及司法解释核验",
+        description="核验民法典七编及附则 1,260 条、商事与刑法总则重点规则、劳动及民事司法解释，并用 Z3 搜索候选、在 Lean 中复验。",
         canonical_rel="research/phase-2.html",
         nav_active="research",
         lang_switch_href="../en/research/phase-2.html",
-        h1="第二期研究报告（v0.2 进行中）：企业破产法、公司法、刑法总则与司法解释形式化验证",
+        h1="第二期研究报告（v0.2）：民法典全编、商事与刑法总则专题及司法解释核验",
         lead_html=lead_html,
         meta_items=[
             "贡献者：Zhen Fan (Zhen1999)、Xinyuan (weartem13)、WenjieChenfromChina、Albert、Jiayi Fang (asecond001)、LianghongMo、余荫铠（Yin-Kai Yu）",
-            "研究报告系列 第二期（v0.2 进行中）",
+            "研究报告系列 第二期（v0.2）",
             "2026年12月",
-            f"v0.2 累计增量：{m['v02_corpora']} 部文本 / {m['v02_articles']:,} 条+{m['total_unnumbered']}批复 / {m['v02_refs']}+{m['historical_refs']} 互引 / {m['v02_theorems']} 条定理（全库累计 {m['total_corpora']} 部 / {m['total_articles']:,} 条+{m['total_unnumbered']}批复 / {m['total_theorems']} 条定理，零 sorry）",
+            f"相对第一期基线的全库增量：{m['v02_corpora']} 部文本 / {m['v02_articles']:,} 条+{m['total_unnumbered']}批复 / {m['v02_refs']}+{m['historical_refs']} 互引 / {m['v02_theorems']} 条定理（全库累计 {m['total_corpora']} 份语料 / {m['total_articles']:,} 条+{m['total_unnumbered']}批复 / {m['total_theorems']} 条定理，零 sorry）",
         ],
         toc=toc,
         body_html=body_html,
@@ -1157,11 +1152,6 @@ def render_phase2_research_zh() -> str:
 
 def render_phase2_research_en() -> str:
     m = compute_repo_metrics()
-    criminal_proofs_en = (
-        f": {m['criminal_semantic']} semantic + 2 skeleton"
-        if m["criminal_semantic"]
-        else ""
-    )
     findings_src = ROOT / "docs" / "en" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "en" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "en" / "legal-mapping.md"
@@ -1215,7 +1205,7 @@ def render_phase2_research_en() -> str:
       <section id="audit">
         <h2>V. Pure Kernel Axiom Audit &amp; Multi-Perspective Reviews</h2>
         <p>
-          Totals include two structural theorems for the beneficial ownership measures. The following nine examples are drawn from the verified Stage II (v0.2) contributions: the <em>Enterprise Bankruptcy Law</em> module (<strong>{m['bankruptcy_total']} new public theorems</strong>: {m['bankruptcy_semantic']} semantic + {m['bankruptcy_structure']} structural across the Act and its interpretations), six labor and public-institution judicial interpretations (<strong>34 new public theorems</strong>: <strong>{m['labor_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/LaborDispute.lean</code> and <strong>16 skeleton/historical-location theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>), 26 <em>Civil Code</em> and related civil judicial interpretations (<strong>{m['civil_total']} new public theorems</strong>: <strong>{m['civil_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> and <strong>52 skeleton theorems</strong>), the <em>Labor Contract Law</em> Art. 20 vs. <em>Implementing Regulation</em> Art. 15 probationary wage floor ({m['probation_wage']} theorems) and the two-contract and renewal conditions under Art. 14 and Labor Dispute Interpretation (II) Art. 10 ({m['art10_renewal']} theorems), the <em>Company Law of the PRC</em> (2023 Revision) module (<strong>{m['company_total']} new public theorems</strong>: <strong>{m['company_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/CompanyLaw.lean</code> covering 4 positive properties, 6 cataloged findings, and 1 scheduling note, plus <strong>2 skeleton theorems</strong>), Part I (General Provisions) of the <em>Criminal Law of the PRC</em> with Article 69 combined-punishment sentencing ranges ({m['criminal_articles']} official article numbers including inserted Arts. 17-1 and 37-1; <strong>{m['criminal_total']} new public theorems</strong>: <strong>{m['criminal_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/CriminalLaw.lean</code> + 2 skeleton theorems), dated reference windows for explicit partial-repeal clauses (<strong>{m['dated_labor_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/DatedLaborReference.lean</code> linking SPC Labor Interpretation II Art. 21 and Interpretation I Art. 32(1)), and the Civil Code Contracts Book (526 articles, {m['deposit_semantic']} earnest-money theorems, {m['payment_semantic']} ordinary payment-allocation theorems and 2 skeleton theorems), and the Real Rights Book (258 articles, {m['voting_semantic']} voting-threshold theorems and 2 skeleton theorems), the special additional income-tax deduction model correction (<strong>{m['income_tax_v02']} semantic theorems</strong>), alongside <strong>{m['kernel_v02']}</strong> shared kernel infrastructure lemmas (<code>ArticleId.followedBy_before</code>, <code>allRefsOk_append</code>, <code>articlesContiguousFrom_go_append</code>, <code>articlesContiguousFrom_append</code>, <code>articlesStrictlyIncreasing_of_numbering_ok</code>, <code>DatedReference.unique_sound</code>, <code>DatedReference.exactEndExcluded</code>). Combined with the {PHASE1_THEOREMS} Phase-1 baseline theorems, the repository now totals <strong>{m['total_theorems']} public theorems</strong> across {m['lean_files']} Lean 4 files covering {m['total_corpora']} official instruments ({m['total_articles']:,} numbered articles plus {m['total_unnumbered']} unnumbered reply, {m['live_refs']} live in-corpus cross-references, {m['historical_refs']} historical repealed-paragraph reference, and {m['external_refs']} external references to uningested provisions), compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies remain strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>, and every corpus file passes SHA-256 verification prior to each build; monetary amounts use exact integer fen, prison terms use exact integer months, statutory ratio thresholds use exact integer cross-multiplication, and discrete apportionments explicitly model Largest-Remainder (Hamilton) remainder allocation.
+          Totals include two structural theorems for the beneficial ownership measures. The following nine examples are drawn from the verified Stage II (v0.2) contributions: the <em>Enterprise Bankruptcy Law</em> module (<strong>{m['bankruptcy_total']} new public theorems</strong>: {m['bankruptcy_semantic']} semantic + {m['bankruptcy_structure']} structural across the Act and its interpretations), six labor and public-institution judicial interpretations (<strong>34 new public theorems</strong>: <strong>{m['labor_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/LaborDispute.lean</code> and <strong>16 skeleton/historical-location theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>), 26 <em>Civil Code</em> and related civil judicial interpretations (<strong>{m['civil_total']} new public theorems</strong>: <strong>{m['civil_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> and <strong>52 skeleton theorems</strong>), the <em>Labor Contract Law</em> Art. 20 vs. <em>Implementing Regulation</em> Art. 15 probationary wage floor ({m['probation_wage']} theorems) and the two-contract and renewal conditions under Art. 14 and Labor Dispute Interpretation (II) Art. 10 ({m['art10_renewal']} theorems), the <em>Company Law of the PRC</em> (2023 Revision) module (<strong>{m['company_total']} new public theorems</strong>: <strong>{m['company_semantic']} semantic theorems</strong> across the company law modules, including the capital rules, 6 cataloged findings, repurchases and multi-class votes, plus <strong>2 skeleton theorems</strong>), Part I (General Provisions) of the <em>Criminal Law of the PRC</em> covering age, prosecution periods, combined sentencing and temporal application ({m['criminal_articles']} official article numbers including inserted Arts. 17-1 and 37-1; <strong>{m['criminal_total']} new public theorems</strong>: <strong>{m['criminal_semantic']} semantic theorems</strong> across the criminal law modules + 2 skeleton theorems), dated reference windows for explicit partial-repeal clauses (<strong>{m['dated_labor_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/DatedLaborReference.lean</code> linking SPC Labor Interpretation II Art. 21 and Interpretation I Art. 32(1)), and the Civil Code Contracts Book (526 articles, {m['deposit_semantic']} earnest-money theorems, {m['payment_semantic']} ordinary payment-allocation theorems and 2 skeleton theorems), and the Real Rights Book (258 articles, {m['voting_semantic']} voting-threshold theorems and 2 skeleton theorems), the special additional income-tax deduction model correction (<strong>{m['income_tax_v02']} semantic theorems</strong>), alongside shared kernel infrastructure lemmas (including <code>ArticleId.followedBy_before</code>, <code>allRefsOk_append</code>, <code>articlesContiguousFrom_go_append</code>, <code>articlesContiguousFrom_append</code>, <code>articlesStrictlyIncreasing_of_numbering_ok</code>, <code>DatedReference.unique_sound</code>, <code>DatedReference.exactEndExcluded</code>). Combined with the {PHASE1_THEOREMS} Phase-1 baseline theorems, the repository now totals <strong>{m['total_theorems']} public theorems</strong> across {m['lean_files']} Lean 4 files covering {m['total_corpora']} current corpus entries (Civil Code books and supplementary provisions counted separately) ({m['total_articles']:,} numbered articles plus {m['total_unnumbered']} unnumbered reply, {m['live_refs']} live in-corpus cross-references, {m['historical_refs']} historical repealed-paragraph reference, and {m['external_refs']} external references to uningested provisions), compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies remain strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>, and every corpus file passes SHA-256 verification prior to each build; monetary amounts use exact integer fen, prison terms use exact integer months, statutory ratio thresholds use exact integer cross-multiplication, and discrete apportionments explicitly model Largest-Remainder (Hamilton) remainder allocation.
         </p>
         <p>
           This report also models priority between two mortgages under <em>Civil Code</em> Article 414(1) (<strong>{m['mortgage_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/MortgagePriority.lean</code>): chronological registration order, registered-over-unregistered priority and exact proportional distribution between unregistered claims, with proofs of conservation, caps and strict priority. Equal sequence numbers, unconfirmed applicability and zero claims require review; no legal-defect finding is added.
@@ -1227,24 +1217,27 @@ def render_phase2_research_en() -> str:
     """
 
     lead_html = (
-        f'<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Completed increments now include the 2006 <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, {m["bankruptcy_total"]} theorems, and 4 formally proved findings), six labor and public-institution judicial interpretations (96 numbered articles plus 1 unnumbered reply, 32 additional live in-corpus cross-references plus 1 historical repealed-paragraph location, and 34 theorems), 26 <em>Civil Code</em> and related civil judicial interpretations (753 numbered articles, 103 live in-corpus cross-references at initial intake, and currently {m["civil_total"]} theorems), the <em>Labor Contract Law</em> Art. 20 probationary wage floor ({m["probation_wage"]} theorems and 1 proved finding) and the Art. 14 renewal conditions under Labor Dispute Interpretation (II) Art. 10 ({m["art10_renewal"]} theorems), the 2023 revised <em>Company Law</em> (266 articles, 84 intra-statute + 1 cross-statute live in-corpus cross-references, {m["company_total"]} theorems, and 6 cataloged findings), Part I (General Provisions) of the <em>Criminal Law</em> with Article 69 combined-punishment sentencing ranges ({m["criminal_articles"]} official article numbers, 16 in-corpus cross-references, {m["criminal_total"]} theorems{criminal_proofs_en}), dated reference windows for explicit partial-repeal clauses ({m["dated_labor_semantic"]} semantic theorems), and the Civil Code Contracts Book (526 articles, {m["deposit_semantic"]} earnest-money theorems, {m["payment_semantic"]} ordinary payment-allocation theorems, 2 skeleton theorems), and the Real Rights Book (258 articles, {m["voting_semantic"]} voting-threshold theorems, {m["mortgage_semantic"]} mortgage-priority theorems and 2 skeleton theorems), alongside {m["kernel_v02"]} shared kernel infrastructure lemmas; deeper semantic work on the remaining Books of the <em>Civil Code</em> and additional General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
+        '<p class="article-lead">Stage II verified the numbering and references of all 1,260 Civil Code articles across seven books and the supplementary provisions, '
+        'with executable models of selected rules in each book. Commercial and criminal topics cover company capital and share repurchases, bankruptcy distributions '
+        'and reorganization, criminal responsibility by age, prosecution periods and combined sentences. Labour and civil judicial interpretations were cross-checked. '
+        'Z3 searches for boundary inputs and Lean verifies the resulting counterexamples. The <a href="../docs/roadmap.html">milestone checklist</a> links each result and its scope.</p>'
         '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
     )
 
     return render_shell(
         lang="en",
-        title="Phase-2 Research Report (v0.2 In Progress): Bankruptcy Law, Company Law, Criminal Law General Provisions & Judicial Interpretations",
-        description="Stage II (v0.2) research increments of LEAN-CHINA-LAW covering 136 articles of the Enterprise Bankruptcy Law, 266 articles of the 2023 Company Law, 103 articles of the Criminal Law General Provisions, 6 labor judicial interpretations, 26 civil judicial interpretations, and the Labor Contract Law Art. 20 probationary wage-floor supplement.",
+        title="Phase-2 Research Report (v0.2): The Civil Code, Commercial and Criminal Law, and Judicial Interpretations",
+        description="Structural verification of all 1,260 Civil Code articles, models of selected commercial and criminal rules, judicial interpretations, and a reproducible Z3-to-Lean boundary search.",
         canonical_rel="en/research/phase-2.html",
         nav_active="research",
         lang_switch_href="../../research/phase-2.html",
-        h1="Phase-2 Research Report (v0.2 In Progress): Enterprise Bankruptcy Law, Company Law, Criminal Law General Provisions & Judicial Interpretations",
+        h1="Phase-2 Research Report (v0.2): The Civil Code, Commercial and Criminal Law, and Judicial Interpretations",
         lead_html=lead_html,
         meta_items=[
             "Contributors: Zhen Fan (Zhen1999), Xinyuan (weartem13), WenjieChenfromChina, Albert, Jiayi Fang (asecond001), LianghongMo, Yin-Kai Yu (余荫铠)",
-            "Research Reports Series — Phase 2 (v0.2 In Progress)",
+            "Research Reports Series — Phase 2 (v0.2)",
             "December 2026",
-            f"v0.2 Increment: {m['v02_corpora']} Texts / {m['v02_articles']:,} Arts + {m['total_unnumbered']} Reply / {m['v02_refs']}+{m['historical_refs']} Refs / {m['v02_theorems']} Theorems (Cumulative: {m['total_corpora']} Texts / {m['total_articles']:,} Arts + {m['total_unnumbered']} Reply / {m['total_theorems']} Theorems, 0 sorry)",
+            f"Repository growth since the Phase 1 baseline: {m['v02_corpora']} Texts / {m['v02_articles']:,} Arts + {m['total_unnumbered']} Reply / {m['v02_refs']}+{m['historical_refs']} Refs / {m['v02_theorems']} Theorems (Cumulative: {m['total_corpora']} Corpus Entries / {m['total_articles']:,} Arts + {m['total_unnumbered']} Reply / {m['total_theorems']} Theorems, 0 sorry)",
         ],
         toc=toc,
         body_html=body_html,

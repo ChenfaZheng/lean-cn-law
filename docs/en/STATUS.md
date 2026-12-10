@@ -1,6 +1,6 @@
 # Project Status & Documentation Map
 
-**Snapshot Date**: 11 December 2026 · **Current Stage**: Stage II (`v0.2`) · [Verified `main` Snapshot `0e3966f`](https://github.com/lean-cn-law/lean-cn-law/tree/0e3966f70869ee8e3a3aafdac14e5bdae287dc6a) · [中文](../STATUS.md)
+**Snapshot date**: 11 December 2026 · **Current stage**: Stage III, following completion of Stage II · [Stage II milestone](https://github.com/lean-cn-law/lean-cn-law/milestone/1) · [Verified main snapshot `dbb68f9`](https://github.com/lean-cn-law/lean-cn-law/tree/dbb68f9c6253caa1d966506c0b6b54d8a5a8d85e) · [中文](../STATUS.md)
 
 ---
 
@@ -8,10 +8,11 @@
 
 | Metric | Count | Source |
 |---|---:|---|
-| Current normative texts / separately archived editions | **47 / 1 historical edition** | [Corpus manifest](../../corpus/manifest.json) |
-| Current numbered articles / unnumbered replies | **2623 + 1 reply** | [Structural audit](../../reports/skeleton_audit.json) |
-| Live in-corpus references / historical locations | **679 / 1** | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
-| Lean source files / public theorems | **98 / 722** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
+| Current corpus entries (Civil Code books and supplement counted separately) / historical editions | **52 / 1 historical edition** | [Corpus manifest](../../corpus/manifest.json) |
+| Current numbered articles / unnumbered replies | **3,054 + 1 reply** | [Structural audit](../../reports/skeleton_audit.json) |
+| Resolved in-corpus article references / historical locations / external targets | **915 / 1 / 1** (external target is Criminal Law Art. 313 in the Specific Provisions) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
+| Numbered book, chapter and section citations | **15 targets in the Code and 23 targets from 12 passages in five judicial interpretations** | [Division reference records](../../reports/civil_structure_refs.json) |
+| Lean source files / public theorems | **117 / 853** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
 | Registered findings and legal assessments | **22 total, 19 classifications retained, 3 under review** | [Current summary](../../results/summary.json). Retained classifications include **5 legislative technical defects**. |
 
 ## 2. Recent results
@@ -19,8 +20,10 @@
 | Area | Verified results |
 |---|---|
 | Legal review | The simultaneous-death model compares both parties' other heirs and examines two readings for a three-person case. All registered findings have been cross-checked against 32 judicial texts. The original reasoning and current assessments for notice pay and conflicting same-day wills are recorded. [Model revision](https://github.com/lean-cn-law/lean-cn-law/pull/25) · [Interpretation cross-check](interpretation-crosscheck.md) · [Current errata](https://github.com/lean-cn-law/lean-cn-law/pull/49) |
-| Bankruptcy and company law | Verified reorganization class votes, selected Article 87 cramdown conditions, the priority of claims arising from directors’, supervisors’ and senior executives’ return of specified wage income, the starting dates for bankruptcy avoidance periods, and the two votes required for a capital reduction with one affected share class. Four groups of provisions were compared with the second-reading bankruptcy draft. [Phase 2 research report](../../site/en/research/phase-2.html) · [Draft comparison](https://github.com/lean-cn-law/lean-cn-law/pull/52) |
-| Civil and criminal law | Merged work on security priority, liquidated damages and earnest money, guarantor recourse and guarantee periods, and commutation and parole. [Four topics and their scope](https://github.com/lean-cn-law/lean-cn-law/issues/34#issuecomment-7601532743) |
+| Bankruptcy and company law | Verified six share repurchase grounds, the contribution transition for existing companies and multiple affected classes in a capital reduction. All six Article 87 cramdown conditions now operate on the same cash plan, alongside checks on each objector's liquidation baseline, wage claim priorities and avoidance periods. Four issues are also compared with the 2026 second-reading draft. [Commercial topics](commercial-rules.md) · [Draft comparison](amendment-proposals.md) |
+| Civil Code | The seven books and supplementary provisions cover Articles 1–1260 continuously. Article references resolve across books and numbered division references resolve to specific article ranges. Representative proofs cover declarations of death and succession, security priority, payment allocation, portrait licensing, agreed divorce, multiple tortfeasors, limitation and revocation. [Statutory mapping](legal-mapping.md) · [Division references](../../reports/civil_structure_refs.json) |
+| Criminal Law General Provisions | Checked age of criminal responsibility, the more lenient law, prosecution periods and exceptions, combined execution of like and unlike sentences, commutation and parole. [Criminal law topics](https://github.com/lean-cn-law/lean-cn-law/pull/71) |
+| Search and cross-provision exceptions | Z3 finds candidate votes and bonus-pay reversals for Lean to check. The Stage III examples reproduce protected extension of a labour contract, a controlled mistranslation and mutual predecease in the archived succession model. The corrected model excludes the latter. [Developer guide](developer-guide.md) · [Two conflict checks](rule-pairs.md) |
 | Tax and filing rules | Both statutory income tax schedules are in the corpus. The comprehensive-income rates can be checked bracket by bracket. Article 3 of the beneficial ownership measures has been checked for all declaration-based exemption conditions, including capital of RMB 10 million and one fen above. [Tax schedules](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [Filing exemption](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
 | Editions and legislative competence | Two editions of the Labor Contract Law can be checked by effective date and textual position. The article index covers all 120 articles of the 2023 Legislation Law and identifies the source, applicable rules and matters requiring an authority’s judgment. [Article index](legislation-law.md). [Edition history](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [Legislation Law verification](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
