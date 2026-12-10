@@ -63,6 +63,40 @@ class CourtSourcesTest(unittest.TestCase):
         self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
                          spec.official_source.expected_text_sha256)
 
+    def test_beneficial_ownership_measures_pinned_and_self_refs_extracted(self):
+        from parsers import extract_refs_for_corpus, parse_single_markdown
+
+        root = Path(__file__).resolve().parents[2]
+        spec = next(s for s in SPECS if s.id == "beneficial_ownership_measures")
+        entries = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))["corpora"]
+        entry = next(e for e in entries if e["id"] == spec.id)
+        self.assertEqual(entry["norm_level"], "departmentalRule")
+        self.assertEqual(entry["effective_date"], "2024-11-01")
+        raw = (root / entry["local_file"]).read_text(encoding="utf-8")
+        _header, body = raw.split("<!-- INFO END -->\n\n", 1)
+        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                         spec.official_source.expected_text_sha256)
+        articles = parse_single_markdown(spec.id, root / entry["local_file"], entry["local_file"])
+        self.assertEqual([a.article_no for a in articles], list(range(1, 18)))
+        refs = extract_refs_for_corpus({spec.id: {a.article_no: a for a in articles}})
+        edges = {(r.source_article, r.source_para, r.target_article, r.target_para) for r in refs}
+        self.assertEqual(len(refs), 4)
+        self.assertTrue(all(r.resolved and not r.is_external for r in refs))
+        self.assertEqual(edges, {(6, 2, 6, 1), (8, 1, 6, None), (10, 1, 3, None), (11, 2, 6, 1)})
+
+    def test_gazette_body_excludes_surrounding_material(self):
+        spec = next(s for s in SPECS if s.id == "beneficial_ownership_measures")
+        source = replace(spec.official_source, expected_text_sha256=None)
+        html = (
+            '<p>第一条 为提高市场透明度（正文外）</p>'
+            '<div class="trs_editor_view TRS_UEDITOR"><p>令及署名</p>'
+            '<p>第一条　为提高市场透明度……</p>'
+            '<p>第十七条　<span>本办法自2024年11月1日起施行。</span></p>'
+            '<p>页尾</p></div>'
+        )
+        self.assertEqual(extract_official_text(source, html),
+                         "第一条 为提高市场透明度……\n\n第十七条 本办法自2024年11月1日起施行。\n")
+
     def test_pin_rejects_same_structure_with_changed_wording(self):
         pinned = replace(SOURCE, expected_text_sha256=hashlib.sha256(BODY.encode()).hexdigest())
         self.assertEqual(extract_official_text(pinned, HTML), BODY)

@@ -102,7 +102,7 @@ We also recognize that even familiar everyday words can become ambiguous in unfo
 
 **Q2: Statutes are concise and read alongside judicial interpretations and legislative intent—how do you avoid flagging normal wording as a "bug"?**
 
-That is a real challenge we actively work on. Statutes often leave obvious branches unstated, and coding them too literally can produce pedantic warnings—for example, legal readers pointed out that our first version of *Civil Code* Article 1121's simultaneous-death rule was too rigid, and we are revising it in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19).
+That is a real challenge we actively work on. Statutes often leave obvious branches unstated, and coding them too literally can produce pedantic warnings—for example, legal readers pointed out that our first version of *Civil Code* Article 1121's simultaneous-death rule was too rigid, and the review is documented in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19) and the proposed model revision in [#25](https://github.com/YinkaiYu/lean-cn-law/pull/25).
 
 So this project is not an automated judge replacing legal scholars. Think of it as a **systematic scanner for statutory edge cases**: it surfaces wording ambiguities, arithmetic cliffs, and broken citations with reproducible proofs, while legal scholars and practitioners help decide which findings truly merit amendment and which reflect settled practice.
 

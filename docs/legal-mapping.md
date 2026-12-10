@@ -305,3 +305,22 @@
 | **锚定理**：`420 ≤ p + q`、`p - s + q < 420`、`0 < s < 60` 时本模型第 71 条总上限严格低于第 70 条 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_strictly_below_art70_inversion` |
 | **锚定理（`decide` 零公理）**：15 年已服 10 年加 15 年（剩余最高 20 年、累计最高 30 年）、20 年已服 1 年加 15 年（上界倒挂 48 月）、5 年持平与 `none` 边界 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art70_vs_art71_concrete_exceeds_cap`, `art70_vs_art71_concrete_35y_inversion`, `art70_vs_art71_concrete_boundary_and_none` |
 | **规格刻画**：单时点输入超界 `none`、未开始执行（`servedMonths = none`）一致、区间非空与分档上限 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `effectiveServedMonths` | `art70_none_when_served_ge_prior`, `art71_none_when_served_ge_prior`, `art70_art71_agree_when_unserved`, `art70_outcome_well_formed`, `art71_outcome_well_formed` |
+
+### 主法条与配套解释复核记录
+
+本表记录已复核的具体情形，供后续发现引用。其余条目从[劳动与人事争议解释清单](labor-judicial-interpretations.md)及[民法典配套解释清单](civil-judicial-interpretations.md)对照发现登记逐项补充。[跟踪 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+
+| 发现与主法条 | 配套解释回应了什么 | 核验进度与剩余问题 |
+|---|---|---|
+| `54190c21107c` 劳动合同法第14条第2款第（三）项 | [劳动争议解释（二）第10条](../corpus/labor_dispute_interp2.md)规定四种认定“连续订立二次”的情形。 | 次数条件已与续订条件联验。劳动者意愿及法定排除情形仍须分别核定。[模型与证明 #33](https://github.com/YinkaiYu/lean-cn-law/pull/33) |
+| `7656e5a94321` 公司法第15条第3款 | [担保制度解释第10条](../corpus/civil_code_security_interp.md)明确一人有限责任公司为股东担保时，公司以违反决议程序为由否认担保责任的抗辩不能成立。 | [现有模型](../CnLaw/Semantics/CompanyLaw.lean)区分该对外责任规则与内部回避表决；一人股份公司的适用仍需核对。 |
+| `5a5903d5a125` 企业破产法第113条第3款 | [破产法规定（二）第24条第3款](https://www.court.gov.cn/fabu/xiangqing/5681.html)处理返还第1款第（二）项非正常收入形成的债权，其中高于职工平均工资的部分可作为普通破产债权清偿。 | 该情形应从“超额部分去向未规定”的表述中剔除。解释的版本化收录、发现记录勘误与联合模型待完成。[复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) |
+| `58844d14a402` 企业破产法第31、32条 | [破产法规定（二）第10条](https://www.court.gov.cn/fabu/xiangqing/5681.html)对行政清理、强制清算转入破产程序另定撤销期间起算点。 | 联合建模时须单列上述程序及普通破产申请，分别核验。 |
+
+---
+
+## 受益所有人信息管理办法（条文结构核验）
+
+中国人民银行、国家市场监督管理总局令〔2024〕第3号，落款2024年4月29日，自2024年11月1日起施行，层级为部门规章。[入库正文](../corpus/beneficial_ownership_measures.md)取自[国务院公报](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html)，与[司法部所载文本](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html)交叉核对。统一排版空白后固定正文指纹。未核实的第三方语料路径留空。
+
+编号与顺序证明覆盖第1至17条。全库引用核验覆盖本办法的4组引用，即第6条第2款指向同条第1款、第8条第1款指向第6条、第10条指向第3条、第11条第2款指向第6条第1款。同一款内多次引用同一目标只计一次。本次仅核验结构，受益所有人认定标准和具体备案结论留待另行研究。

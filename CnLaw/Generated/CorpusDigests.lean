@@ -4,7 +4,7 @@ namespace CnLaw.Generated
 def corpusDigest? : String → Option String
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
-  | "income_tax_law" => some "281d1f6961a6791a06f2b27a80177b16a545afbce4e00c3c66b7ba73d829cbc5"
+  | "income_tax_law" => some "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3"
   | "income_tax_impl" => some "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43"
   | "civil_code_property" => some "3f1403412d6146d78d0fc00e805679cbb1ff05a8b59d10491c56c075961d4c0d"
   | "civil_code_contracts" => some "364c933616570b699df229b796c8f6aa85d89587c9963d4c97fba6b80aa97363"
@@ -45,6 +45,7 @@ def corpusDigest? : String → Option String
   | "property_service_interp" => some "f9a65c06dfeb9dd1d0cf95657a7c573787d667325c74add1bd6ba7e228b6c90d"
   | "traffic_accident_interp1" => some "65ebc39af05c5b398920a0754dc7ff79f1cc0fc38044cf544e7d51f4f9ca33ef"
   | "criminal_law_general" => some "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527"
+  | "beneficial_ownership_measures" => some "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425"
   | _ => none
 
 end CnLaw.Generated

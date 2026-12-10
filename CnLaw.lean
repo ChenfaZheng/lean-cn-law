@@ -14,6 +14,7 @@ import CnLaw.Generated.CivilCodeSuccessionInterp1
 import CnLaw.Generated.EnterpriseBankruptcyLaw
 import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.CriminalLawGeneral
+import CnLaw.Generated.BeneficialOwnershipMeasures
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.LaborContract
