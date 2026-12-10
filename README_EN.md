@@ -100,11 +100,11 @@ We never ask a machine to decide what violates "public order and good morals." I
 
 We also recognize that even familiar everyday words can become ambiguous in unforeseen edge cases (like the famous dispute over whether a tomato counts as a vegetable for tariff purposes), so no keyword list can cover everything in advance. Our list of flexible phrases is only a basic indicator—in the actual models, real-world classification stays an external human input, and the machine checks the reasoning and math that follow ([Discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)).
 
-**Q2: Statutes are concise and read alongside judicial interpretations and legislative intent—how do you avoid flagging normal wording as a "bug"?**
+**Q2: How do you make sure the Lean code faithfully reflects natural-language statutes—and avoid false positives when a model misses an implicit premise?**
 
-Translating a statute faithfully is one of the hardest parts of this project. Lean can check a proof against the rule we wrote. In translating the text, we may have missed an implicit condition or encoded one disputed reading as the only rule.
+This is the hardest part of the project. For the Riemann Hypothesis, a reviewer can read the mathematical statement alongside its formalization and check whether they say the same thing. Doing that by hand for thousands of statutory provisions takes far more work. A statute can also leave premises unstated, so its wording has to be read alongside judicial interpretations and legislative intent.
 
-Asking legal specialists to review every line of code would take considerable time. We first use AI to cross-check the translation, then publish counterexamples alongside the provision, assumptions and proof. A reader familiar with the provision can focus on a concrete question: could this situation arise in practice, and would a word in the statute, a judicial interpretation or a case change the result?
+We use **funnel-style review**. We first use AI to cross-check the translation, then publish the counterexamples, arithmetic cliffs or conflicting citations we find, together with the source provision, model assumptions and reproducible proof. Legal specialists and the open-source community can then focus on concrete questions: could this situation arise in practice? Does the provision need clarification, or did our translation miss a premise?
 
 For example, our first model of the simultaneous-death presumption in Civil Code Article 1121 checked whether one person had other heirs. Readers pointed out that the clause calls for comparing both people. That observation gives us a direct check on the code: take the other person's circumstances into account and see whether the model can still presume that each died first. See the [review in #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) and the [proposed revision in #25](https://github.com/YinkaiYu/lean-cn-law/pull/25).
 
