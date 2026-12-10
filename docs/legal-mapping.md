@@ -102,7 +102,16 @@
 
 ## 七、民法典配套及相关司法解释增补（`CnLaw/Semantics/CivilProcedureAndCompensation.lean`，第二阶段 v0.2 增量）
 
-在继承编既有基础上新增 26 件民法典配套及相关民事司法解释与规定（以官方正式版本及修正重刊文本固定 SHA-256，纳入 `all_resolved_refs_sound` 全库跨条文引用验证与 `CnLaw/Semantics/CivilProcedureAndCompensation.lean` 边界核验模块，含 25 条公开定理），覆盖民法典时间效力与建工/道交/人身损害过渡边界、建工价款与动产价款超级优先权登记顺位、交通事故实际受偿上限与追偿及人身损害赔偿年限边界。完整 26 件语料清单、版本边界与规则说明见 [民法典配套及相关司法解释](civil-judicial-interpretations.md)。
+在继承编既有基础上新增 26 件民法典配套及相关民事司法解释与规定（以官方正式版本及修正重刊文本固定 SHA-256，纳入 `all_resolved_refs_sound` 全库跨条文引用验证与 `CnLaw/Semantics/CivilProcedureAndCompensation.lean` 边界核验模块，含 31 条公开定理），覆盖民法典时间效力与建工/道交/人身损害过渡边界、建工价款与动产价款超级优先权登记顺位、交通事故实际受偿上限与追偿及人身损害赔偿年限边界。完整 26 件语料清单、版本边界与规则说明见 [民法典配套及相关司法解释](civil-judicial-interpretations.md)。
+
+《担保制度解释》（法释〔2020〕28号，2021-01-01 施行）第 57 条第 1、3 款在同一动产和同一在先浮动抵押权的限定场景下有如下映射。
+
+| 条款 | 可执行规则 | 全称证明 |
+|---|---|---|
+| 第 1 款第 1–3 项 | `listedPriceClaimant` 区分出卖人抵押或保留所有权、价款融资抵押和融资租赁出租人。`art57FloatingPriority` 核对交易类型、担保合同目的、动产身份、在先浮动抵押及登记期限。 | `art57_listed_forms`、`art57_floating_priority_iff`、`art57_registration_boundary` |
+| 第 3 款 | `art57ClaimOrder` 对两项在上述场景中均具备优先资格的请求比较登记顺序。任一缺少资格、登记先后不明或时间相同，模型均不给出严格先后。 | `art57_qualified_key_iff`、`art57_claim_order_iff`、`art57_no_strict_order_iff` |
+
+调用方须核实交易事实与登记记录，按适用的期间规则认定交付后登记所处的期限日及截止时点。期限日与登记先后分别输入，同一日可以分出先后。本次核验限于第 1 款主张及其与第 3 款的衔接。
 
 ---
 
@@ -154,7 +163,7 @@
 | [`corpus/criminal_law_general.md`](../corpus/criminal_law_general.md)（[官方刊本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)） | `法律/刑法` | `CnLaw.Generated.CriminalLawGeneral` | 103 | 169 | `criminal_law_general_numbering_ok` |
 
 - 第一编（2023 年修正本）共含 103 个官方条号（第 1 至 101 条以及增设的第 17 条之一、第 37 条之一），增设条号存储于 `Sec`（`articleNo` + `articleSuffix`，节编号如 `criminal_law_general#art17_1`）并经 `Sec.articleId` 投影为内核 `ArticleId`（`base` + `suffix`）；`CnLaw.Generated.criminal_law_general_numbering_ok` 与 `criminal_law_general_increasing_ok` 核验条序，生成器另通过 `check_criminal_general_inventory` 逐项比对全部 103 个条号。
-- `all_resolved_refs_sound`（在既有 359 处基础上新增《刑法》总则 16 处体内交叉引用，全库累计 **375 处**唯一去重目标经证明全部真实存在且现行有效；另有 1 处历史废止定位与 330 处外部引用——其中《民法典》329 处、《刑法》第 37 条之一第 2 款指向分则第 313 条 1 处）。引用统计仅涵盖提取器识别的写法，例如第 12 条的章、节引用和第 17 条的“前三款”尚未展开。
+- `all_resolved_refs_sound`（在既有 359 处基础上新增《刑法》总则 16 处体内交叉引用，截至该增量累计 **375 处**唯一去重目标经证明全部真实存在且现行有效；另有 1 处历史废止定位与 330 处外部引用——其中《民法典》329 处、《刑法》第 37 条之一第 2 款指向分则第 313 条 1 处）。引用统计仅涵盖提取器识别的写法，例如第 12 条的章、节引用和第 17 条的“前三款”尚未展开。
 
 ### 2. 语义建模与证明映射（共 6 条公开语义定理 + 2 条骨架定理）
 
@@ -163,3 +172,83 @@
 | 《刑法》第69条第1款（结合第45条、第99条） | 同次判决数项普通有期徒刑的执行刑期闭区间（35 年分档上限与软件实现回归反例） | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 
 未建模事项：死刑与无期徒刑吸收、同种拘役/管制并罚上限及异种主刑并罚（第 69 条第 1–2 款）、死缓/无期徒刑减刑（第 50、78、80 条）、附加刑（第 69 条第 3 款）、漏罪与新罪裁判执行时间线（第 70、71 条）、判决执行前先行羁押折抵（第 47 条），以及法院在合法区间内的个案酌定量刑。
+
+## 十一、《民法典》合同编骨架与定金语义映射（第二阶段 v0.2 增量）
+
+### 1. 语料骨架
+
+[`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md) 对应 `lexifina/china-law` 的 `法律/民法典` 与骨架模块 `CnLaw.Generated.CivilCodeContracts`，收录第463—988条共526条、727款、101项。条号连续性由 `civil_code_contracts_numbering_ok` 证明。合同编与继承编之间的已收录目标按条号分流；未收录的总则编目标保留为外部引用，不冒充已核验目标。全部 526 个条号与 727 款均进入内核骨架。
+
+### 2. 语义与证明（`CnLaw/Semantics/ContractDeposit.lean`）
+
+金额输入单位为分；`FifthFen` 返回值单位为五分之一分。后缀用于保留20%上限的精确值，不规定不足一分的结算方式。
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《民法典》第586条第1、2款 | 实交额与20%上限；超额部分不具定金效力 | `effectiveDepositFifthFen`, `excessFifthFen` | `deposit_split_conserved`, `effective_deposit_bounds`, `effective_deposit_below_cap`, `effective_deposit_saturated`, `effective_deposit_monotone`, `effective_deposit_zero_delivery` |
+| 《民法典》第586条第2款 | 实交额高于约定、上限前后各一分及不足一分的精确边界 | `effectiveDepositFifthFen`, `excessFifthFen` | `actual_delivery_changes_agreed_amount`, `deposit_cap_one_cent_boundaries`, `deposit_fractional_cent_preserved` |
+| 《民法典》第587条 | 收受方违约时有效定金的双倍返还：本金加同额罚则 | `receiverDefaultReturnFifthFen` | `receiver_return_principal_split`, `excess_not_doubled` |
+| 《民法典》第588条第2款 | 定金不足以弥补损失时仅补差额；净救济不含本金 | `depositNetReliefFifthFen` | `deposit_net_relief_eq_max`, `deposit_net_relief_when_loss_covered`, `deposit_net_relief_when_loss_exceeds` |
+| 《民法典》第588条第1款（违约金可支持数额依第585条外部确定） | 违约金与定金救济择一，比较时分离本金 | `RemedyChoice`, `chosenNetReliefFifthFen` | `remedy_choice_no_stacking`, `liquidated_damages_choice`, `relief_comparison_excludes_principal` |
+
+**适用边界**：[《民法典》正式文本](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html)第 588 条第 1 款的选择以双方同时约定违约金与定金、一方违约后对方作出选择为前提；第 2 款的差额赔偿须由对方请求，损失金额由外部审查确定。以上17条定理是算术与选择结构证明，前提为有效主合同、普通违约定金性质及整体适用罚则已依法确认。未建模特殊定金、一般部分履行、双方均有根本违约、不可抗力、损失认定、违约金调整及超额款的返还依据。[最高人民法院合同编通则解释第67—68条](https://www.court.gov.cn/zixun/xiangqing/419382.html)仅作为法律适用边界参照。本专题不注册新的 `SEMANTIC_FAULTS`。
+
+## 十二、《民法典》第560—561条清偿抵充映射（第二阶段 v0.2 增量）
+
+本专题复用 [`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md)，不增加语料或缺陷记录。普通自愿还款的法律适用、约定与指定的效力，以及合法债务余额由外部确定。第560条的两债模型与第561条的单债模型独立，不宣称存在已经验证的全场景组合算法。
+
+### 1. 单笔债务的费用、利息、本金（`CnLaw/Semantics/ContractPayment.lean`）
+
+`DebtAmounts` 各字段及 `allocate`、`remaining`、`unappliedFen` 的输入输出均以整数分计。法定入口 `statutoryAllocation` 要求给付为正且不足额，且已确认普通还款、各项均为依法应付余额、当事人没有另行约定。这两个全称定理刻画接受与拒绝条件：`statutoryAllocation_iff`、`statutoryAllocation_none_iff`。未抵充付款的返还或其他用途另行判断。
+
+| 法定条款项 | 规范主题与边界 | Lean 4 建模符号 | 证明定理 |
+|---|---|---|---|
+| 第561条第（一）至（三）项 | 抵充总额、各项上界及付款/债务守恒 | `DebtAmounts.totalFen`, `allocate`, `remaining`, `unappliedFen` | `allocation_total`, `allocation_bounds`, `component_conservation`, `payment_conservation`, `remaining_total` |
+| 第561条第（一）至（三）项 | 前项未足额时后项不得先抵充；本金开始减少的条件 | `allocate` | `fees_before_interest_and_principal`, `interest_before_principal`, `principal_payment_iff` |
+| 第561条的固定余额算术性质 | 付款增加不降低抵充额、不增加剩余债务 | `allocate`, `remaining` | `allocation_monotone`, `remaining_antitone` |
+| 第561条的静态多次付款性质 | 两次之间没有新增本息、费用或余额调整时，分次和合并结果一致 | `allocate`, `remaining`, `unappliedFen` | `remaining_after_split_payment`, `allocation_after_split_payment`, `unapplied_after_split_payment` |
+| 第561条的计算边界 | 零付款、全额付款、1000元还款本金减700元、各顺位前后一分及多付一分 | `allocate`, `remaining`, `unappliedFen` | `zero_payment`, `full_payment`, `payment_example`, `priority_one_cent_boundaries`, `payoff_one_cent_boundary` |
+
+
+### 2. 两笔同种债务的选择与精确比例（`CnLaw/Semantics/ContractDebtAllocation.lean`）
+
+`PriorityKey` 是已确认的相对顺位：较小的 `securityOrder` 表示更缺乏担保，较小的 `burdenOrder` 表示负担更重，较小的 `dueOrder` 表示到期更早，不能用任意编号替代同顺位。法定分支仅覆盖两债均到期；合法指定还须不超过被指定债务余额。两笔余额均须为正，任一笔余额为零则交回判断。面向正数且不足额给付的法定入口为 `allocationFor`，由 `allocationFor_supported_iff` 刻画全部接受条件；不符合前提时返回 `none`（待判断），包括指定超额时的整次请求。底层 `allocate` 只核验已经选定顺序后的算术。
+
+金额输出为 `firstNum / denominator`、`secondNum / denominator` 分，另以 `unappliedFen` 记录底层记账运算中多于两债总额的付款。足额及超额给付不触发第560条的法定顺位。分母已证明恒正，零债务余额退化为分母1；不做浮点计算或分以下舍入。
+
+| 法定条款项 | 规范主题与边界 | Lean 4 建模符号 | 证明定理 |
+|---|---|---|---|
+| 第560条第1款 | 其他约定、未确认适用事实或顺位交回判断；合法指定优先；指定超额不自动跨债 | `Instruction`, `route`, `allocationFor` | `agreement_requires_review`, `unconfirmed_case_requires_review`, `unconfirmed_statutory_order_requires_review`, `designation_overrides_statutory_order`, `designation_excess_requires_review` |
+| 第560条第2款 | 已到期两债依担保、负担、到期先后比较；相等时比例分配 | `PriorityKey`, `statutoryOrder`, `route` | `less_security_first`, `heavier_burden_first`, `earlier_due_first`, `equal_priority_is_proportional`, `confirmed_statutory_route` |
+| 第560条的金额性质 | 正分母、零余额、两债冲减和付款总额守恒、不超过各债余额 | `ExactAllocation`, `allocate` | `allocation_denominator_positive`, `zero_balances_leave_payment_unapplied`, `allocation_conserved`, `payment_accounted_for`, `allocation_no_overpayment` |
+| 第560条第2款的固定顺位性质 | 优先债未清完后债不得获偿；增加付款不降低各笔精确冲减额 | `allocate` | `first_priority_not_bypassed`, `second_priority_not_bypassed`, `allocation_monotone_payment` |
+| 第560条第2款的同顺位比例 | 保持债务比例；交换债务位置仅交换输出 | `allocate` | `proportional_swap`, `proportional_ratio` |
+| 第560条的边界算例 | 6000/4000元付3000元；1分按1:2；比较层级、合法指定与待判断 | `statutoryOrder`, `allocate`, `allocationFor` | `proportional_ordinary_example`, `fractional_fen_preserved`, `priority_dimension_examples`, `designation_and_review_examples` |
+
+以上两模块共45条新增公开定理，均登记于 `CnLaw/AxiomAudit.lean`。分次付款性质只涉及第561条的静态单债余额，未延伸为第560条在顺位变化时的结果不变性。[合同编通则解释第56条](https://www.court.gov.cn/zixun/xiangqing/419382.html)仅作适用边界来源；未自动建模抵销、未到期债务的完整排序或强制执行规则，也不新增 `SEMANTIC_FAULTS`。
+
+## 《民法典》物权编骨架与第278条表决门槛
+
+### 1. 语料与现行法依据
+
+[`corpus/civil_code_property.md`](../corpus/civil_code_property.md) 通过规定的获取脚本从 LawRefBook/Laws 镜像收录，保留第205—462条正文，共258条、333款、97项。对应 `法律/民法典`、`CnLaw.Generated.CivilCodeProperty`；`civil_code_property_numbering_ok` 与 `civil_code_property_increasing_ok` 核验条号连续及严格递增。物权编81条开放纹理仅作标记。
+
+依据[官方《民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)及已收录的[建筑物区分所有权司法解释第7—9条](../corpus/condominium_ownership_interp.md)，第7条说明第278条第1款第（九）项的其他重大事项。第8、9条分别对应面积、人数输入：面积可按登记簿记载计算，未登记时暂按实测，未实测时暂按合同面积；建设单位未售或已售未交付部分、同一买受人拥有多个专有部分等依法合并计数。事项分类及这些事实由外部确认。
+
+### 2. 数量模型与21条语义定理（`CnLaw/Semantics/OwnersVoting.lean`）
+
+`Measure` 保存总量、有效参与量、同意量；`Ballot` 同时保存面积与人数。面积三项分别是全体、参与、同意业主的专有部分面积之和，采用同一个精确整数单位，不另加共有部分面积。两个维度的数字有效性要求总量正且同意量≤参与量≤总量；这些检查不代替外部确认两个维度来自同一群业主及其有效表决。`numericalResult` 对无效数字输入返回 `none`；`some true` / `some false` 仅表示数量门槛满足 / 不满足。参与比例用 `2 × 总量 ≤ 3 × 参与量`，普通同意用 `参与量 < 2 × 同意量`，较高同意用 `3 × 参与量 ≤ 4 × 同意量`，不以整数除法或浮点舍入改变边界。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第278条第1款第（六）至（八）项采用较高同意门槛，其余普通 | `Matter`, `Matter.consentKind` | `enhanced_matters_iff` |
+| 第278条第2款两层双指标及数字输入有效性 | `numericalResult`, `MeetsThresholds` | `numerical_result_true_iff`, `numerical_result_false_iff`, `numerical_result_none_iff`, `invalid_input_returns_none`, `invalid_input_examples`, `acceptance_requires_both_quorums` |
+| 总量正且参与达标时，参与分母必为正 | `Measure.Valid`, `Measure.HasQuorum` | `quorum_requires_positive_participation` |
+| 第2款三分之二、四分之三含等号，过半不含等号 | `HasQuorum`, `OrdinaryConsent`, `EnhancedConsent` | `quorum_includes_two_thirds`, `ordinary_excludes_one_half`, `enhanced_includes_three_quarters`, `consent_boundary_examples`, `participation_boundary_examples` |
+| 较高门槛蕴含普通门槛；固定参与者增加同意不会丧失达标 | `MeetsThresholds` | `enhanced_consent_implies_ordinary`, `enhanced_thresholds_imply_ordinary`, `approvals_monotone` |
+| 第1款第（五）、（六）项：120名等面积业主、80参与、45同意时，使用与筹集资金数量结论不同 | `uniformBallot`, `numericalResult` | `use_and_raise_funds_differ` |
+| 以全体替代参与者作为同意分母的实现错误 | `MeetsThresholds` | `total_denominator_rejects_eligible_votes` |
+| 遗漏任一面积或人数条件的实现错误 | `numericalResult` | `owners_only_check_is_insufficient`, `area_only_check_is_insufficient` |
+| 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
+
+**法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。

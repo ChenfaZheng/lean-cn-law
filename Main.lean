@@ -5,6 +5,8 @@ open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
+open CnLaw.Semantics.OwnersVoting
+open CnLaw.Semantics.ContractDeposit
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
@@ -19,6 +21,19 @@ private def formatFen (fen : Nat) : String :=
 private def formatFrac (f : Frac) : String :=
   let g := Nat.gcd f.num f.den
   if g == 0 then s!"{f.num}/{f.den}" else s!"{f.num / g}/{f.den / g}"
+
+/-- 五分之一分 = 千分之二元，保留三位小数，不截断不足一分的金额。 -/
+private def formatFifthFen (amount : Nat) : String :=
+  let mills := amount % 500 * 2
+  let digits := if mills < 10 then s!"00{mills}" else if mills < 100 then s!"0{mills}" else s!"{mills}"
+  s!"{amount / 500}.{digits} 元"
+
+/-- 分母来自已证明正值的精确分配；仅在可整除时转成整数分。 -/
+private def formatExactFen (num den : Nat) : String :=
+  if num % den == 0 then formatFen (num / den)
+  else
+    let g := Nat.gcd num den
+    s!"{num / g}/{den / g} 分"
 
 def main : IO Unit := do
   IO.println "======================================================================"
@@ -154,6 +169,12 @@ def main : IO Unit := do
   IO.println "[7] 民事司法解释：过渡与赔偿示例（限定场景）"
   IO.println s!"    - 2026-06-29 已受理的建工一审，建工（二）过渡条款匹配：{constructionIIArt23 20260629}；道交（二）尚未终审的案件匹配：{trafficIIArt12 none}"
   IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
+  let machine : FloatingMortgageCase := ⟨1, .purchase, true⟩
+  let seller : PriceClaim := ⟨1, .sellerMortgage, true, some ⟨10, some 102⟩⟩
+  let financier : PriceClaim := ⟨1, .priceFinancierMortgage, true, some ⟨10, some 101⟩⟩
+  let late := { financier with registration := some ⟨11, some 103⟩ }
+  IO.println s!"    - 担保制度解释第57条：价款融资抵押权人第10日登记={art57FloatingPriority machine financier}，逾期一日={art57FloatingPriority machine late}"
+  IO.println s!"      同一设备上出卖人和价款融资方的抵押均在第10日登记，融资方登记在先：融资方先受偿={art57ClaimOrder machine seller financier == some .claimant2}"
   IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
   IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
   IO.println ""
@@ -173,4 +194,37 @@ def main : IO Unit := do
     let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
       | throw (IO.userError "第69条审计算例的单项刑期超出模型范围")
     IO.println s!"    - 各罪宣告刑 {terms} 个月，合计 {terms.sum} 个月，可选 {r.lowerMonths} 至 {r.upperMonths} 个月"
+  IO.println ""
+  IO.println "[10] 《民法典》定金限额与救济择一核验（适用条件由外部法律判断确定）"
+  let deposit := effectiveDepositFifthFen 1_000_000 300_000
+  IO.println s!"    - 标的1万元、实际交付3000元: 有效定金 {formatFifthFen deposit}, 超额交付款 {formatFifthFen (excessFifthFen 1_000_000 300_000)}"
+  IO.println s!"      * 收受方违约时有效定金部分双倍返还 {formatFifthFen (receiverDefaultReturnFifthFen 1_000_000 300_000)}，其中本金 {formatFifthFen deposit}；超额款另行处理"
+  IO.println s!"    - 可赔损失2500元、可支持违约金3000元，分别选择的净救济（不含本金返还）:"
+  IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
+  IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
+  IO.println ""
+  IO.println "[11] 《民法典》普通还款抵充核验（适用条件与合法余额已确认）"
+  let debt : CnLaw.Semantics.ContractPayment.DebtAmounts := ⟨10_000, 20_000, 1_000_000⟩
+  let some paid := CnLaw.Semantics.ContractPayment.statutoryAllocation true 100_000 debt
+    | throw (IO.userError "第561条不足额给付算例应当适用")
+  let left := CnLaw.Semantics.ContractPayment.remaining 100_000 debt
+  IO.println "    - 第561条：费用100元、利息200元、本金1万元，还款1000元:"
+  IO.println s!"      * 抵充费用 {formatFen paid.feesFen} / 利息 {formatFen paid.interestFen} / 本金 {formatFen paid.principalFen}"
+  IO.println s!"      * 剩余本金 {formatFen left.principalFen}（静态余额下分次与合并付款的结果相同）"
+  IO.println s!"    - 多付一分时，本笔未抵充余额 {formatFen (CnLaw.Semantics.ContractPayment.unappliedFen 1_030_001 debt)}；返还或其他抵充依据另行确定"
+  let proportional := CnLaw.Semantics.ContractDebtAllocation.allocate .proportional 300_000 600_000 400_000
+  IO.println s!"    - 第560条：两笔同顺位债务6000元、4000元，付3000元: {formatExactFen proportional.firstNum proportional.denominator} / {formatExactFen proportional.secondNum proportional.denominator}"
+  let fractional := CnLaw.Semantics.ContractDebtAllocation.allocate .proportional 1 1 2
+  IO.println s!"      * 余额1分、2分，付1分: {formatExactFen fractional.firstNum fractional.denominator} / {formatExactFen fractional.secondNum fractional.denominator}（不擅自舍入或分派尾差）"
+  let designated := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 100 100 100
+  let unknown := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .unspecified false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 100 100 100
+  let excess := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 101 100 100
+  IO.println s!"    - 合法指定第二债优先: {repr designated}；顺位未确认: {repr unknown}；指定超额: {repr excess}（none 表示待判断）"
+  IO.println ""
+  IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
+  let ownersVote := uniformBallot 120 80 45
+  IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
+  IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
+  IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
+  IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
   IO.println "======================================================================"

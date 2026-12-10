@@ -108,3 +108,35 @@ Following Round 1 remediation, three new independent auditors sharing no context
 - **Multi-Perspective Independent Audit & Remediation**: After merging latest `main`, three independent read-only subagent tracks (**Statutory Fidelity**, **Formalization & Engineering**, and **Legislative & Bilingual Site**) performed Round 1 adversarial audits, and all findings were resolved and re-verified to convergence:
   1. **Unifying `ArticleId` with Zero-`maxRecDepth` Large-Statute Chunking**: Generalized `articlesContiguousFrom_append` and `articlesStrictlyIncreasing_of_numbering_ok` in `CnLaw/Kernel/Index.lean` (adding `articlesContiguousFrom_go_append` and deriving strict monotonicity from `ArticleId.followedBy_before`) so >150-article statutes (`CompanyLaw`, upcoming *Civil Code* Books, and full *Criminal Law*) retain zero-`maxRecDepth` chunked proofs while supporting inserted article suffixes; fixed the first-article inserted-suffix edge case in `check_article_numbering` (`scripts/build_skeleton.py`) to match Lean's `articlesContiguousFrom` head check, and expanded `scripts/tests/test_article_ids.py` to test first-article suffix rejection and 64-article chunk-boundary inserted-article proof generation.
   2. **Art. 69 Doctrinal Precision & Complete Bilingual Site Parity**: Verified all 6 integer-month Article 69 theorems (`art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total`) and `cnlaw-audit` runtime output; refined non-modeled statutory exclusion terminology in `CnLaw/Semantics/CriminalLaw.lean` and `docs/legal-mapping.md` (+ EN) (distinguishing Art. 69(1)–(2) absorption, homogeneous detention/surveillance caps, and mixed principal punishments, Arts. 50/78/80 commutations, Art. 69(3) supplementary punishments, Arts. 70–71 omitted/new offenses, and Art. 47 pre-judgment detention credit) and corrected `Sec` / `ArticleId` (`base` + `suffix`) field references; added Topic 7 to Section IV's Version Note and summary in `docs/findings-for-public.md` (+ EN), updated `README.md` / `README_EN.md` with cumulative Stage II metrics and Phase-2 report links, refined bilingual lead/portal phrasing (`scripts/build_site.py`, `site/index.html`, `site/en/index.html`), and preserved zero diff on `site/research/phase-1.html` (+ EN).
+
+---
+
+## Stage II (v0.2) review of Security Interpretation Article 57(1) and (3)
+
+On 2026-12-10, all three independent read-only reviews returned `VERDICT: CONVERGED`. The statutory review checked the three claimant categories, asset identity and prior registered floating mortgage against Fa Shi [2020] No. 28. The formal review checked six new universal theorems and independently exercised 13 examples covering both registration orders, ties, different assets, late registration and missing eligibility or registry information. The bilingual review requested an explicit citation to the interpretation and paragraphs in the public example, then verified the revision. The initial audit covered 263 public theorems. With the Company Law increment integrated, the audit covers 316 public theorems. Both Phase-1 archives match the main branch.
+
+After integration with the Criminal Law General Provisions in PR #11, the axiom audit covers 326 public theorems. Verification includes the six new Article 57 theorems and the Article 69 sentencing interval proofs.
+
+The integration with PR #18 rechecked the statutory scope, registration deadline and registry order under Article 57. The bilingual overview counts were corrected and the registration example is indexed as Topic 8. The integrated axiom audit covers 331 public theorems.
+
+## Civil Code Arts. 586–588: Earnest Money and Cross-Book References
+
+The Contracts Book contains 526 articles (463–988). Article text and punctuation match the [officially published Civil Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) with layout whitespace ignored. Numbering and references use the existing 64-entry kernel proof chunks. Routing tests cover loaded targets, missing paragraphs, unloaded books and supplementary provisions. Seventeen public deposit theorems verify the exact 20% cap, separation of principal from penalty, election of remedies and recovery of excess loss, once ordinary default earnest money and applicability have been established.
+
+The statutory review clarified the coexistence of the two remedies and the request for excess loss under Article 588. The bilingual review clarified the two parties’ roles in Article 68(1) of the SPC Contracts Interpretation: the claimant committed a minor breach and the other party’s breach defeated the purpose of the contract. The engineering review checked the exact fifth-of-a-fen unit, the 17 deposit theorems and rejection of invalid cross-book references.
+
+---
+
+## Stage II · Civil Code Articles 560–561: ordinary payment allocation
+
+The statutory entry points require insufficient payment. Article 560 also requires two outstanding balances; either zero balance returns the case for review. The arithmetic layer independently accounts for full and excess payments. Twenty-five theorems cover selecting and allocating between two debts; twenty cover costs, interest and principal within one debt. All 45 declarations are registered in the kernel audit.
+
+Engineering review identified that an actual payment must be positive. Both statutory entry points and their general specifications now exclude zero payments, with dedicated zero-payment regression proofs. The arithmetic functions still represent zero and overpayment. Legal review also identified that both Article 560 balances must be outstanding; zero in either position now returns the case for assessment.
+
+## Stage II · Real Rights Book and Article 278
+
+Compared Articles 205–462 against the official Civil Code, including punctuation. All 258 articles match after whitespace normalization. The 21 public voting theorems cover both area and headcount, including the positive, negative and invalid outcomes. The cross-reference checks cover Articles 7–9 of the SPC Condominium Ownership Interpretation.
+
+The integration keeps the positive-payment requirement for Articles 560–561 and the two-positive-balances requirement for Article 560. It also retains the conditions on Article 588 claims. The complete audit with both Civil Code Books covers 418 public theorems.
+
+Three independent reviews checked the integrated Article 278 model. The statutory review compared all nine matters and the distinct denominators for participation and consent. Engineering regression tests verified that Article 7 of the condominium interpretation refers to Article 278(1), and Articles 8 and 9 to Article 278(2). The bilingual review checked the worked examples using 120, 80, 45 and 60, distinguished using maintenance funds from raising them, and verified that the Phase 1 archives matched the default branch.
