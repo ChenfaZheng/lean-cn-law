@@ -330,3 +330,24 @@ The numbering and ordering proofs cover Articles 1–17. The shared reference ch
 Under [Article 3](../../corpus/beneficial_ownership_measures.md), registered capital or contributions must not exceed RMB 10 million (or its foreign-currency equivalent), and every shareholder or partner must be a natural person. No natural person outside that group may exercise actual control or receive benefits, and no one may exercise control or receive benefits through means other than equity or partnership interests. The exemption applies once the entity makes the declaration and all conditions hold.
 
 The [Lean model](../../CnLaw/Semantics/BeneficialOwnership.lean) takes verified facts and the RMB equivalent in fen. `exemption_iff` proves each condition necessary and the set sufficient. `capital_threshold` and `one_fen_boundary` verify that, with all other conditions met, exactly RMB 10 million qualifies and one fen above fails the test. `exemption_none_iff` gives no result if eligibility to use Article 3 has not been established. Entity classification under Article 2, the foreign branch rule in Article 8, and the reporting deadline under Article 10 require separate assessment.
+
+## Priority Between Two Mortgages under Civil Code Article 414(1)
+
+### 1. Scope and 22 Semantic Theorems (`CnLaw/Semantics/MortgagePriority.lean`)
+
+`MortgageRegistration` distinguishes a registered sequence number from an unregistered mortgage; `MortgageClaim` stores a claim in integer fen and its registration status. The public entry `distribute` requires `article414Applicable = true`, two positive claims and registration data sufficient to determine the statutory order. Sequence numbers must preserve actual registration order. Equal numbers mean that the input has not distinguished priority; they do not establish an actual simultaneous registration or a legal defect.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 414(1)(1): registered mortgages rank chronologically | `registrationOrder` | `earlier_registration_first`, `later_registration_second` |
+| Item (2): registered before unregistered; Item (3): both unregistered share proportionally | `registrationOrder` | `registered_before_unregistered`, `unregistered_pair_proportional` |
+| No arbitrary ordering on equal sequence numbers; determinate registration combinations | `HasDeterminateOrder`, `registrationOrder`, `distribute` | `same_registration_time_requires_review`, `registrationOrder_isSome_iff` |
+| Applicability, positive claims, priority routing and every `none` branch | `ValidClaims`, `distribute` | `distribute_eq_some_of_supported`, `distribute_none_iff` |
+| Positive denominator, zero/full/excess proceeds, conservation and per-claim caps | `ExactDistribution`, `allocate` | `allocation_denominator_positive`, `zero_proceeds_allocate`, `full_claims_when_proceeds_cover_total`, `allocation_conserved`, `proceeds_accounted_for`, `allocation_no_overpayment` |
+| Strict sequential priority and monotonicity in proceeds | `allocate` | `first_priority_not_bypassed`, `second_priority_not_bypassed`, `allocation_monotone_proceeds` |
+| Symmetry and cross-multiplied ratio for unregistered claims | `allocate` | `proportional_swap`, `proportional_ratio` |
+| Registration-order, proportional and sub-fen examples | `distribute` | `earlier_registered_distribution_example`, `unregistered_distribution_example`, `fractional_fen_preserved` |
+
+Outputs `firstNum / denominator` and `secondNum / denominator` are measured in fen with a shared positive denominator. `surplusFen` records proceeds above the two claims' combined amount, outside their recoveries. The arithmetic layer handles zero-claim inputs defensively, while the public statutory entry rejects them. All 22 public theorems are registered in `CnLaw/AxiomAudit.lean`.
+
+**Legal boundaries:** The model covers only two mortgages under Article 414(1). External review must establish validity of the rights and claims, identity of the property, auction or sale proceeds, registration status and actual chronological order. It does not automatically cover Article 414(2)'s reference application, an arbitrary number of security interests, Articles 415–416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments, enforcement distribution or subsequent disposition of excess proceeds. No `SEMANTIC_FAULTS` or amendment draft is added.

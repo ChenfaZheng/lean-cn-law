@@ -6,6 +6,7 @@ open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.OwnersVoting
+open CnLaw.Semantics.MortgagePriority
 open CnLaw.Semantics.ContractDeposit
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
@@ -264,4 +265,16 @@ def main : IO Unit := do
   let some o71Inv := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 240 (some 12) 180
     | throw (IO.userError "第71条35年跨档算例应当适用")
   IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
+  IO.println ""
+  IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
+  let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
+    | throw (IO.userError "第414条不同登记时间算例应当确定顺位")
+  IO.println "    - 第一笔6000元在第20序号登记、第二笔4000元在第10序号登记，变价5000元:"
+  IO.println s!"      * 第一笔 {formatExactFen earlierRegistered.firstNum earlierRegistered.denominator} / 第二笔 {formatExactFen earlierRegistered.secondNum earlierRegistered.denominator}（第二笔登记在先，先足额受偿）"
+  let some bothUnregistered := distribute true 300_000 ⟨600_000, .unregistered⟩ ⟨400_000, .unregistered⟩
+    | throw (IO.userError "第414条未登记抵押算例应当按比例分配")
+  IO.println s!"    - 两笔均未登记，债权6000元、4000元，变价3000元: {formatExactFen bothUnregistered.firstNum bothUnregistered.denominator} / {formatExactFen bothUnregistered.secondNum bothUnregistered.denominator}"
+  let fractionalMortgage := distribute true 1 ⟨1, .unregistered⟩ ⟨2, .unregistered⟩
+  let tiedRegistration := distribute true 100 ⟨1, .registered 10⟩ ⟨2, .registered 10⟩
+  IO.println s!"    - 未登记债权1分、2分，变价1分: {repr fractionalMortgage}；同刻登记: {repr tiedRegistration}（none 表示交回查明，不作任意排序）"
   IO.println "======================================================================"

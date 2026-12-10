@@ -43,6 +43,12 @@ lean-cn-law/
 
 ---
 
+### 固定引用所用的文本版本
+
+`CnLaw.CorpusPosition.pin` 接收已有的 `Loc`，在生成骨架中查找条号及款位，返回含语料 ID、清单 SHA-256、`ArticleId` 和条内路径的 `TextPosition`。刑法第十七条之一的条号是 `⟨17, 1⟩`、路径为 `[]`；第十七条第一款的条号是 `⟨17, 0⟩`、路径为 `[1]`。
+
+`CorpusPosition.resolveAt` 按指定日期查询仓库已登记的效力时间窗。当前支持条与款；未知文本版本、缺少时间窗的条款和更深的路径返回 `unknownTarget`。例如《劳动争议司法解释（一）》第 32 条第 1 款的时间窗在 2025 年 9 月 1 日结束，第 2 款仍在窗内。[接口与机检算例](../CnLaw/Semantics/CorpusPosition.lean)
+
 ## 二、开发环境与一键校验流水线
 
 - **锁定 Lean 工具链**：参见根目录 [`lean-toolchain`](../lean-toolchain)（纯 Lean 4 `v4.36.0`，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF `\n` 换行）。
