@@ -142,19 +142,19 @@
           Under the <strong>Curry–Howard correspondence</strong> that powers Lean, a legal property (such as "a progressive tax schedule never penalizes an extra 1 RMB of income") is itself a mathematical type, and a proof is a concrete logical object inhabiting that type. Only when every branch of that proof checks out mechanically does the kernel accept the theorem.
         </p>
 
-        <h3>The Essential Jurisprudential Boundary: Rigid Rules vs. Open Texture</h3>
+        <h3>Open texture: who classifies the facts, and what can Lean verify?</h3>
         <p>
           Legal scholars rightly raise an immediate question: <em>"Law is not cold arithmetic—judges weigh equity, context, and human judgment. Are you trying to replace courts with machines?"</em>
         </p>
         <p>
-          Emphatically not. Legal philosopher H. L. A. Hart famously described the <strong>open texture</strong> of law: every mature legal code combines deterministic black-letter mechanics with deliberate evaluative standards. <strong>The first discipline of LEAN-CHINA-LAW is knowing exactly where formalization must stop:</strong>
+          H. L. A. Hart’s <strong>open texture</strong> also concerns everyday words. A formula may use wages as its base, yet a new form of allowance can raise a question about what counts as wages. The model takes that classification as an external input and verifies the calculation that follows. Both steps can arise in the same article.
         </p>
 
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
-                <th>Statutory Category</th>
+                <th>What is being examined</th>
                 <th>Typical Features</th>
                 <th>How LEAN-CHINA-LAW Handles It</th>
               </tr>
@@ -166,16 +166,16 @@
                 <td>Translated verbatim into exact Lean types and functions, exhaustively audited for invariants, cliffs, and blind spots.</td>
               </tr>
               <tr>
-                <td><strong>Open-Textured Discretion</strong></td>
+                <td><strong>Express evaluative language</strong></td>
                 <td>"Serious circumstances," "reasonable period," "grossly unfair," "may adjust as appropriate"</td>
-                <td>Explicitly flagged as <code>isOpenTexture := true</code> in the statutory skeleton and preserved untouched for human judges and lawmakers.</td>
+                <td>The scanner records matching categories as <code>OpenTextureTag</code> for review. The adjudicator determines whether the facts meet the standard.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <p>
-          Across the 284 official articles in Phase 1, <strong>85 articles (29.9%)</strong> are candidly marked as open-textured human-discretion zones. Formal proof focuses strictly where black-letter law promises exact arithmetic, coherent priority rules, and unbroken cross-references.
+          In Phase 1, <strong>85 of 284 articles (29.9%)</strong> matched the keyword list. This count measures coverage of express language. An unflagged provision may still raise a question of classification in a new case, and a flagged provision may also contain an exact calculation that Lean can verify.
         </p>
       </section>
 
@@ -550,7 +550,7 @@
           ],
           notes: {
             c1: "<strong>Restraint is part of rigor:</strong> Phrases like &ldquo;serious&rdquo; and &ldquo;major damage&rdquo; exemplify Hart's open texture. LEAN-CHINA-LAW flags them explicitly so machines never usurp judicial equity.",
-            c2: "<strong>85 of 284 articles:</strong> In Phase 1, 85 articles (29.9%) are transparently documented as open-textured reserves in our public legal-mapping index.",
+            c2: "<strong>85 of 284 articles:</strong> In Phase 1, 85 articles (29.9%) matched the keyword list. Unflagged articles can still require a factual determination in a particular case.",
             c3: "<strong>Structure coexists with discretion:</strong> Even inside discretionary articles, deterministic hierarchy still holds—for example, Civil Code Art. 1125's strict rule that intentional homicide (absolute forfeiture) cannot be cured by forgiveness, unlike maltreatment (relative forfeiture), is formally proved in Lean."
           }
         }
