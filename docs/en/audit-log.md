@@ -118,3 +118,11 @@ On 2026-12-10, all three independent read-only reviews returned `VERDICT: CONVER
 After integration with the Criminal Law General Provisions in PR #11, the axiom audit covers 326 public theorems. Verification includes the six new Article 57 theorems and the Article 69 sentencing interval proofs.
 
 The integration with PR #18 rechecked the statutory scope, registration deadline and registry order under Article 57. The bilingual overview counts were corrected and the registration example is indexed as Topic 8. The integrated axiom audit covers 331 public theorems.
+
+---
+
+## Stage II (v0.2) review of Enterprise Bankruptcy Law Article 87(2)(2)
+
+- **Statutory fidelity**. The review checked Articles 82–87 against the 2006 statute in the corpus and the official text. It confirmed separate group votes, claim-by-claim nominal cash coverage in a group that has not adopted the plan, and the exclusion of other social insurance contributions under Article 83. An empty roster means the absence of claims has been confirmed. The conclusion concerns only item (2).
+- **Formalization and engineering**. An independent run checked 100 Lean examples. The condition held in 22 cases, failed in 66, and rejected 12 invalid rosters. Cases covered attendance, voting weight, multiple claims per creditor, and one-fen shortfalls. All seven new public theorems are registered, bringing the repository-wide axiom audit to 338.
+- **Legislative drafting and bilingual site**. The first review led to corrections to the voting thresholds in both roadmaps and to a theorem comment. A second check confirmed agreement between the wording, cash amounts and executable examples. Both Phase-1 research reports match the main branch byte for byte. All three reviews returned `VERDICT: CONVERGED`.
