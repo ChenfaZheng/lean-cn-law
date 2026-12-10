@@ -235,6 +235,12 @@ Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recover
 
 Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide; if liquidation yields zero fen to ordinary creditors, any non-negative plan payout (including zero) literally satisfies `0% ≥ 0%`. Where all voting groups adopt the draft plan, Article 86 applies directly without entering Article 87 review; even when Item (3) is satisfied, the court must still examine the remaining conditions under Article 87(2), including equal treatment within the group, distribution priority, and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
 
+#### Secured claims and priority under Article 87(2)(1) and (5)
+
+When the secured group has not adopted the plan, each secured claim must be paid in full from its specific collateral. On a RMB 10,000 claim, RMB 9,999.99 falls one fen short. An extra fen on another asset cannot make up the difference. The reviewer supplies the findings on fair compensation for delay and substantial impairment of the security right. When the group adopts the plan under Article 84(2), item (1) supplies a separate route. A creditor with multiple claims counts once.
+
+Item (5) also requires fair treatment within a voting group, entered as an external finding. The model checks the order **between** ranks: if all employee claims are paid and an ordinary creditor receives one fen, leaving even one fen of bankruptcy expenses unpaid fails the test. It proves that the project's Article 43/113 liquidation meets this priority condition. The employee and tax groups use the existing item (2) model. Valuation, same-rank pro rata distribution and items (4) and (6) require separate examination. [Provisions](../../corpus/enterprise_bankruptcy_law.md) · [Proofs](../../CnLaw/Semantics/Bankruptcy.lean)
+
 ---
 
 ### Topic 5: Supplement to the *Labor Contract Law*
@@ -499,6 +505,20 @@ Legal and factual review must establish the mortgages and claims, identity of th
 ### Beneficial ownership filing at exactly RMB 10 million
 
 For an entity eligible to use Article 3 of the beneficial ownership measures, exactly RMB 10 million meets the capital condition. Even if all shareholders are natural persons, a natural person outside that group receiving benefits from the company rules out the exemption. Remove that benefit, satisfy all other conditions and make the declaration, and the entity qualifies. A one-fen increase in capital then changes the outcome. [Provisions and model](legal-mapping.md)
+
+---
+
+### Civil Code Property Book Verification: Cross-Type Security Priority & Purchase-Money Super-Priority (Arts. 415, 416, 456 & Security Interp. Art. 57)
+
+These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
+
+
+Independent of the Art. 414 two-mortgage ordering topic, `CnLaw/Semantics/SecurityPriority.lean` provides a positive Lean 4 verification (15 public theorems, no new defect entries) of cross-type priority on the same movable property among **liens, purchase-money security interests (PMSI), ordinary/floating mortgages, and pledges**, together with strict-priority proceeds conservation.
+
+In a three-creditor example, a valid subsequent lien ranks first. When the price mortgage is registered on day 110, it ranks ahead of the floating mortgage registered on day 50. If registration takes place on day 111, the floating mortgage ranks second instead. If only the delivery date (day 100) is known as the registration date, the order between the mortgages requires further evidence.
+
+- **Day-10 vs. Day-11 PMSI Cliff (400,000 RMB Swing)**: Suppose a movable is delivered on day 100, a prior floating mortgage (800,000 RMB claim) was registered on day 50, a PMSI secures a 600,000 RMB purchase price, and liquidation proceeds are 1,000,000 RMB. Registering on day 110 (within the 10-day window under Art. 416 and Security Interp. Art. 57) reverses the prior floating mortgage and pays **(600,000, 400,000) RMB**; registering one day late on day 111 forfeits super-priority, degrades the PMSI to an ordinary mortgage behind day 50, and flips payouts to **(200,000, 800,000) RMB** ([`pmsi_day10_vs_day11_cliff_concrete`](../../CnLaw/Semantics/SecurityPriority.lean)).
+- **Absolute Lien Priority, Antisymmetry & Conservation**: Proves that a lien beats every non-lien right including a qualifying 10-day PMSI ([`lien_beats_all_non_lien_including_pmsi`](../../CnLaw/Semantics/SecurityPriority.lean)), that swapping arguments mirrors priority outcomes across all pairs ([`pairwise_priority_antisymmetric`](../../CnLaw/Semantics/SecurityPriority.lean)), that unregistered (`none`) mortgages lose to perfected pledges and return `proRata` against each other, and that strict-priority distribution conserves proceeds and satisfies the senior creditor first ([`distribute_conserved_and_senior_first`](../../CnLaw/Semantics/SecurityPriority.lean)).
 
 ---
 

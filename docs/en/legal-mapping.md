@@ -87,12 +87,13 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 | *Enterprise Bankruptcy Law* Art. 84(2) | Group voting on a draft reorganization plan (more than half of attendees + two thirds of the group's total claims) and the implicit attendance threshold | `art84GroupPasses` | `art84_fails_when_attendance_below_two_thirds`, `art84_unanimous_attendees_still_fail` |
 | *Enterprise Bankruptcy Law* Arts. 82(1)(2)–(3), 84(2), 87(2)(2) | Separate employee and tax votes. Each claim in a group that has not adopted the plan must receive full cash payment in the model | `PlanClaimClass`, `PlanClaim`, `PlanCreditor.toVoter`, `art87EmployeeTaxCondition` | `art87_employee_tax_none_iff`, `art87_employee_tax_pass_iff`, `art87_employee_tax_fail_iff`, `art87_employee_tax_no_claims`, `art87_employee_tax_one_fen`, `art87_employee_tax_no_offset`, `art87_employee_tax_one_vote_per_creditor` |
 | *Enterprise Bankruptcy Law* Art. 87(2)(3) | Ordinary creditors' liquidation recovery floor or adoption by their voting group | `art84GroupPasses`, `liquidate`, `art87OrdinaryCondition` | `art87_none_iff`, `art87_dissenting_group_iff`, `art87_one_fen_boundary`, `art87_zero_liquidation_floor`, `art87_assenting_group` |
+| Enterprise Bankruptcy Law Art. 87(2)(1), (5) | Secured group vote or full payment from each specific asset, conditions on delay and impairment, and priority between ranks | `SecuredPlanRow`, `art87SecuredCondition`, `planPriorityOk`, `art87PriorityCondition` | `art87_secured_none_iff`, `art87_secured_dissent_value`, `art87_secured_assenting_group`, `art87_secured_one_fen_boundary`, `art87_priority_rejects_unfair`, `liquidate_respects_113_priority`, `art87_priority_accepts_liquidation`, `art87_priority_one_fen_boundary` |
 | *Enterprise Bankruptcy Law* Art. 113(3) (and Patch) | Literal replacement of executive wages by the average wage, and the cap patch | `execWageLiteralFen`, `execWagePriorityFen`, `execWageOrdinaryFen` | `art113_exec_wage_literal_exceeds_actual_debt`, `art113_exec_wage_concrete_supervisor`, `exec_wage_patched_le_actual`, `exec_wage_patched_split_conserved`, `exec_wage_patched_eq_literal_when_high`, `exec_wage_patched_monotone` |
 | *Enterprise Bankruptcy Law* Arts. 31, 32 (and Policy Alternative) | Avoidance look-back periods anchored on the acceptance date | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
 
 Article 87(2)(2) takes two complete rosters with previously classified claims and their face amounts and proposed cash payments in fen. Each creditor counts once per group, with all of that creditor’s claims in the group summed for voting weight. An empty roster means the group has been confirmed to have no claims. Duplicate creditor IDs within a group, members without claims, misclassified entries, and zero claims return `none`. Other social insurance contributions under Article 83 have no vote and the model rejects their inclusion in either group.
 
-Not modeled: the transitional rule in Article 132, Article 82(2) small-claims subgroups and tiered, deferred, or non-cash repayment valuation, the remaining conditions for court-imposed approval under Article 87, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
+Not modeled: the transitional rule in Article 132, Article 82(2) small-claims subgroups and tiered, deferred, or non-cash repayment valuation, Article 87(2)(4) and (6) (fairness of equity-holder rights adjustment and feasibility of the business plan), the discretionary phrases "fair compensation", "substantial impairment" and "fair treatment" within the modeled items, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
 
 ---
 
@@ -354,6 +355,27 @@ The [Lean model](../../CnLaw/Semantics/BeneficialOwnership.lean) takes verified 
 Outputs `firstNum / denominator` and `secondNum / denominator` are measured in fen with a shared positive denominator. `surplusFen` records proceeds above the two claims' combined amount, outside their recoveries. The arithmetic layer handles zero-claim inputs defensively, while the public statutory entry rejects them. All 22 public theorems are registered in `CnLaw/AxiomAudit.lean`.
 
 **Legal boundaries:** The model covers only two mortgages under Article 414(1). External review must establish validity of the rights and claims, identity of the property, auction or sale proceeds, registration status and actual chronological order. It does not automatically cover Article 414(2)'s reference application, an arbitrary number of security interests, Articles 415–416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments, enforcement distribution or subsequent disposition of excess proceeds. No `SEMANTIC_FAULTS` or amendment draft is added.
+
+---
+
+## Civil Code Cross-Type Security Priority & PMSI Super-Priority (`CnLaw/Semantics/SecurityPriority.lean`)
+
+These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
+
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `corpus/civil_code_security_interp.md` (Art. 57). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 416 proviso & Art. 456: lien has absolute priority over all non-lien rights including 10-day PMSI | `SecurityRight.lien`, `pairwisePriority` | `lien_beats_all_non_lien_including_pmsi` |
+| Art. 416 & Security Interp. Art. 57(1)–(2): registration within 10 days of delivery reverses prior floating mortgage and pledge | `isQualifyingPmsi`, `effectiveNonSuperRight`, `pairwisePriority` | `pmsi_within_10_days_reverses_prior_floating_mortgage`, `pmsi_within_10_days_beats_pledge` |
+| Universal antisymmetry of pairwise priority under argument swap | `pairwisePriority`, `flipOutcome` | `pairwise_priority_antisymmetric` |
+| Proceeds conservation, non-overpayment, and senior-first satisfaction | `distributeStrictPriority` | `distribute_conserved_and_senior_first` |
+| Day-10 vs. Day-11 400k RMB cliff & Art. 415/456/57 concrete matrix (concrete `rfl`) | `pairwisePriority`, `distributeStrictPriority` | `pmsi_day10_vs_day11_cliff_concrete`, `cross_type_priority_matrix_concrete` |
+| `Option.none` unregistered branches, >10-day degradation, and multiple-PMSI registration ordering (Interp. Art. 57(3)) | `isQualifyingPmsi`, `pairwisePriority` | `pmsi_unregistered_loses_super_priority`, `unregistered_mortgages_pro_rata`, `pmsi_after_10_days_loses_to_prior_mortgage`, `multiple_pmsi_ordered_by_registration` |
+| Subsequent lien and two mortgages: day 10, day 11 and unverified order on the delivery date | `pairwisePriority` | `lien_price_floating_three_claims` |
+
+**Scope boundaries:** Competing liens, intra-day timestamp tie-breaking (`undetermined`), pre-delivery registration, bona fide acquisition, and security contract validity remain external determinations.
 
 ---
 

@@ -266,6 +266,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art87_zero_liquidation_floor
 #print axioms CnLaw.Semantics.Bankruptcy.art87_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_dissent_value
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_one_fen_boundary
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_rejects_unfair
+#print axioms CnLaw.Semantics.Bankruptcy.liquidate_respects_113_priority
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_accepts_liquidation
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_concrete_supervisor
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_le_actual
@@ -547,3 +555,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
 #print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
+-- 《民法典》第 414、415、416、456 条及《担保制度解释》第 57 条担保物权跨类竞合与超级优先权
+#print axioms CnLaw.Semantics.SecurityPriority.lien_beats_all_non_lien_including_pmsi
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_reverses_prior_floating_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_beats_pledge
+#print axioms CnLaw.Semantics.SecurityPriority.pairwise_priority_antisymmetric
+#print axioms CnLaw.Semantics.SecurityPriority.distribute_conserved_and_senior_first
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_day10_vs_day11_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.cross_type_priority_matrix_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_unregistered_loses_super_priority
+#print axioms CnLaw.Semantics.SecurityPriority.unregistered_mortgages_pro_rata
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_after_10_days_loses_to_prior_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.multiple_pmsi_ordered_by_registration
+#print axioms CnLaw.Semantics.SecurityPriority.lien_price_floating_three_claims
+#print axioms CnLaw.Semantics.SecurityPriority.prior_floating_preference_iff
+#print axioms CnLaw.Semantics.SecurityPriority.unresolved_registration_priority
+#print axioms CnLaw.Semantics.SecurityPriority.pledge_pair_requires_separate_basis
