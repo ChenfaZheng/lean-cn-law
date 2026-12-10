@@ -53,6 +53,7 @@
           <li><a href="#sec-2">2. Development Environment &amp; Verification Pipeline</a></li>
           <li><a href="#sec-3">3. Five-Step Recipe for Adding a New PRC Statute</a></li>
           <li><a href="#sec-4">4. Common Engineering Conventions &amp; Pitfalls</a></li>
+          <li><a href="#sec-5">Searching for boundary counterexamples</a></li>
       </ul>
     </aside>
 
@@ -118,6 +119,12 @@ python scripts/verify.py</code></pre>
 <hr>
 <h2 id="sec-4">4. Common Engineering Conventions &amp; Pitfalls</h2>
 <ul><li><strong>Line Endings</strong>: Always use LF (<code>\n</code>) on all tracked files so <code>--check</code> and WSL <code>lean-toolchain</code> parsing stay deterministic.</li><li><strong>PowerShell Inline Python</strong>: Pipe single-quoted here-strings (<code>@&#x27; ... &#x27;@ | python -</code>) instead of multi-line double-quoted <code>python -c &quot;...&quot;</code> strings to avoid quote stripping.</li><li><strong>GFM Raw HTML Blocks</strong>: Always leave a blank line immediately after raw HTML blocks (<code>&lt;/table&gt;</code> or <code>&lt;!-- contributors:end --&gt;</code>) in Markdown so subsequent Markdown lists render cleanly on GitHub.</li><li><strong>Dynamic Contributor Wall</strong>: Website footers load <code>site/assets/contributors.json</code> dynamically via <code>site/assets/app.js</code>, so adding new contributors requires zero HTML edits.</li></ul>
+<h2 id="sec-5">Searching for boundary counterexamples</h2>
+<p>Run the following commands in a Python virtual environment to install the pinned Z3 solver, repeat the searches and check the witnesses in Lean. After changing a search model, run <code>python scripts/search_boundaries.py</code> to regenerate the theorem file.</p>
+<pre><code>python -m pip install -r scripts/search-requirements.txt
+python scripts/search_boundaries.py --check
+lake build</code></pre>
+<p>For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority of those present that falls short of a majority of the whole body. Within contested votes with at least two-thirds attendance, the smallest counts are four members, three present and two in favour. The witness tests the denominator. The annual bonus query searches all nonnegative integer amounts in fen for which one extra fen lowers net pay under the separate-tax model. Blocking each returned input until exhaustion finds six amounts. Lean independently verifies the inequality for each pair. The model assumes a qualifying resident who elects separate taxation. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/legislation_law.md" target="_blank" rel="noopener">2023 Legislation Law</a> · <a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html" target="_blank" rel="noopener">Ministry of Finance and State Taxation Administration Notice 30 (2023), part I and schedule</a></p>
     </article>
   </main>
 

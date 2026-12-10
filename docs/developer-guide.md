@@ -106,3 +106,15 @@ python scripts/verify.py
 - **PowerShell 脚本片段**：在 PowerShell 中运行多行 Python 检查脚本时，请使用单引号 Here-String 管道（`@' ... '@ | python -`），避免双引号被 Shell 剥离。
 - **GFM 原始 HTML 块**：在 Markdown 文件中，原始 HTML 块（如 `<table>...</table>` 及其后的 `<!-- contributors:end -->`）之后必须保留至少一个空行，后续 Markdown 列表才能被 GitHub 正常渲染。
 - **动态贡献者墙**：网站所有内容页通过 `site/assets/app.js` 自动读取 `site/assets/contributors.json` 渲染页脚头像，新增贡献者时无须手改任何 HTML 文件。
+
+## 自动搜索边界反例
+
+在 Python 虚拟环境中运行以下命令。第一条安装固定版本的 Z3，第二条重新搜索并对照已提交的 Lean 定理，第三条由 Lean 内核验证定理。修改搜索模型后，运行 `python scripts/search_boundaries.py` 更新定理文件。
+
+```sh
+python -m pip install -r scripts/search-requirements.txt
+python scripts/search_boundaries.py --check
+lake build
+```
+
+《立法法》第 27、44、52 条的搜索条件是赞成票超过出席人数的一半，同时未超过全体人数的一半。约束另取至少三分之二出席且有反对或弃权者的情形。最小人数例是全体 4 人、出席 3 人、赞成 2 人，在线性的整数约束中可以复现，无须指定会议规模。示例检验表决分母。年终奖示例在所有非负整数分上搜索，多发一分钱会使单独计税模型的税后净额降低的输入共有六个。求解器每找到一个输入，就排除它并继续搜索；Lean 独立证明每一对输入的净额关系。法学复核时应保留“居民个人符合单独计税条件并选择该方式”的前提。[2023 年《立法法》](../corpus/legislation_law.md) · [财政部、税务总局公告 2023 年第 30 号第一项及附表](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
