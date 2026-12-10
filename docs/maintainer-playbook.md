@@ -1,11 +1,6 @@
-# 维护者手册与三路对抗审查规范
+# 维护者手册
 
-> **适用对象**：`lean-cn-law` 仓库维护者（Human Maintainers）与跨会话 AI 协作代理（AI Coding / Review Agents）。  
-> **文档边界**：仓库最高宪法与长期准则见 [`AGENTS.md`](../AGENTS.md)；目录架构、工具链与新增法律开发指南见 [`docs/developer-guide.md`](developer-guide.md)；本手册聚焦维护者的 PR 分流、独立审查与发布实操。
-
-随着社区贡献者规模扩大与法规体量增长，任何新会话的维护者或辅助 Agent 都应按本手册的标准流程接手 PR、组织独立对抗审查、核准外部 CI 并完成合规发版，避免凭记忆操作或误伤归档页面。
-
----
+本手册面向仓库维护者与 AI 协作代理，规范 PR 分流、独立审查、人类决策沉淀、本地核验与版本发布。仓库最高原则见 [`AGENTS.md`](../AGENTS.md)，开发架构见 [`docs/developer-guide.md`](developer-guide.md)，当前进度见 [`docs/STATUS.md`](STATUS.md)。
 
 ## 一、PR 接收与分流规范
 
@@ -27,24 +22,38 @@
 
 ---
 
-## 二、三路独立对抗审查与收敛标准
+## 二、单审三维独立对抗审查
 
-除极小纯排版修正外，所有进入 `main` 的实质性 PR 在合入前均须开启**三路相互独立、仅具只读权限的审查视角**（可在新会话中指派三位独立审查子智能体并行执行）开展对抗性审查，并在每次整改后执行新一轮确认审查，**直至三路同时给出 `VERDICT: CONVERGED`（0 严重 / 0 重要 / 0 实质性次要遗留）** 方可合入：
+为兼顾高并发社区 PR 的迭代速度与零妥协的质量底线，实质性 PR 转为 `Ready for review` 后，统一由**一名未参与撰写的独立只读审查者（可由单个独立子智能体担任）**对照目标分支审阅完整差异，在一次审查中同步覆盖以下三个维度并给出带文件/条款定位的反馈（未受影响的维度简述原因即可）。作者按反馈整改后，审查者复核整改与新增差异；实质问题全部解决后在 PR 留下审查提交哈希与 `VERDICT: CONVERGED`。
 
-1. **第一路：法定原文忠实度审查（Statutory Fidelity）**
+1. **法定原文忠实度审查（Statutory Fidelity）**
+   - 读者指出反例在实务中显然不成立时，从反例回查对应的 Lean 定义：哪一个条件来自原文，哪一个是建模时补入或省略的？结合相关司法解释、案例及其适用范围核对。修正翻译后，用原反例重跑，并选一个本来就应适用该条的场景，验证修订后的模型仍能得出应有结果。在勘误里写清哪个前提改变了结论。
    - 对照 `corpus/*.md` 逐字原文与生效日期，核查法条引用、时间边界、局部废止条款（如 `Status.repealed`）、表决组类别隔离（例如 `v.secured` 担保债权人与普通债权组隔离）与条文适用前提（如请求前提、例外条件顺序）。
+   - 审查新发现时，复查作者列出的配套解释和实施细则，对照生效版本、适用对象及例外逐项验证结论。已填补的情形改记为规则核验；部分回应的仅保留其余场景。涉及既有发现的公开定性调整，按第三节提交人类维护者决定。
    - 严格区分 `legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（规范解释空白）与 `constructiveLeave`（有意留白/制度阶梯），禁止把故意留白夸大为漏洞。
-2. **第二路：形式化与工程严谨性审查（Formalization & Engineering）**
+2. **形式化与工程严谨性审查（Formalization & Engineering）**
    - **数学与逻辑边界**：检查分支是否真无遗漏、不存在空真（vacuous truth）、`Option` 防御性 `none` 分支与零值/边界值是否均有**全称量化定理**覆盖。
    - **内核纯净度**：全库扫描零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零全局 `maxRecDepth` 膨胀（骨架交叉引用采用分块 `allRefsOk_append` + 显式右结合括号合并）；公开定理与 `CnLaw/AxiomAudit.lean` 一一对应。
    - **文件与测试卫生**：新增脚本具备 fail-closed 错误校验与单元测试；全仓库保持 **LF (`\n`) 换行**，`lean-toolchain` 为 UTF-8 无 BOM 编码。
-3. **第三路：立法技术与双语站点审查（Legislative & Bilingual Site）**
+3. **立法技术与双语站点审查（Legislative & Bilingual Site）**
    - 检查中英文文档（`docs/*.md` 与 `docs/en/*.md`）双向一致，工作算例数字在 Lean 代码、`Main.lean`、Markdown 文档与网页正文间完全吻合。
-   - 检查标题层级嵌套（如专题下级小节使用 `####`）、内链与锚点无断裂，并在 `docs/audit-log.md`（及英文版）增补本次 PR 的多轮审查收敛记录；确认 `python scripts/build_site.py --check` 零误差通过。
+   - 检查标题层级嵌套（如专题下级小节使用 `####`）、内链与锚点无断裂，并在 `docs/audit-log.md`（及英文版）记录影响研究结论的审查与勘误；确认 `python scripts/build_site.py --check` 零误差通过。
 
 ---
 
-## 三、本地核验、提交与发布检查清单
+## 三、人类维护者决策机制与开源生态对标
+
+1. **哪些问题必须请示人类维护者**
+   - 凡涉及**项目方向与覆盖范围调整、公开发现的法学定性（如撤销或降级一条已登记漏洞）、稳定数据接口或外部兼容性承诺、正式发版标签或论文投稿计划**的取舍，AI 代理与协作者不得擅自拍板，必须在对应 Issue 或 PR 中向人类维护者提问。
+   - 提问须简明高效：用一句话说清待决事项，列出可行选项、推荐方案及其对贡献者或读者的影响；等待答复期间可先推进互不阻塞的工作。
+   - **决策沉淀**：人类维护者拍板后，立即将日期、决定内容、核心理由、适用范围与讨论出处写入 [`docs/decisions.md`](decisions.md)，并同步更新受影响的指南。常规工程实现细节按既有决策自主推进即可。
+2. **对标 `lexifina/lean-us-law` 与优秀开源实践**
+   - 本项目自发起起即对标 [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)，并在语料版本上保持与 [`lexifina/china-law`](https://github.com/lexifina/china-law) 兼容。遇到法条建模、历史版本索引、跨法引用、缺陷数据结构（如 `results/SCHEMA.md`）或大规模 PR 治理难题时，优先调研 `lean-us-law` 及其他优秀开源形式化/计算法学项目的成熟方案。
+   - 借鉴外部方案时，在提案中链接对应仓库具体提交下的文件，说明中国法或本库数据的差异，并以小样例验证可行性——同时为后续与 Lexifina 等社区的数据互通和生态对接预留清晰接口。
+
+---
+
+## 四、本地核验、版本发布与状态页维护
 
 1. **禁止并发运行 `lake build`**：在 Windows/WSL 环境下切勿同时启动两个 Lake 构建进程，防止触发 Lake 文件锁冲突；统一顺序运行 `python scripts/verify.py`。
 2. **保护本地未追踪工作目录**：每次执行 Git 暂存前先运行 `git status -sb`，**严禁使用 `git add -A` 或 `git add .`**；务必使用显式路径列表 `git add -- <paths...>`，避免误把本地未追踪目录（如 `xhs_promo/`）带入暂存区。
@@ -64,13 +73,17 @@
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）
    - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
 
+7. **维护项目状态页与语义化发版**：
+   - 在里程碑交付、公开发现勘误或阶段发布时，更新 [`docs/STATUS.md`](STATUS.md)（及英文版 [`docs/en/STATUS.md`](en/STATUS.md)）：锚定已通过核验的 `main` 提交，按该提交的语料清单、骨架统计与公理审计刷新数字，链接在审 Issue/PR，并勾选路线图中已验收的待办。
+   - 阶段发版使用 GitHub Milestone 汇集验收项，在已核验提交上打语义化标签（`v0.x.0` 标记新法域/新能力增量，`v0.x.y` 标记勘误修复）；首个正式标签与兼容性承诺由人类维护者拍板。
+
 ---
 
-## 四、贡献者墙自动化治理与规模化基建
+## 五、贡献者墙自动化治理与规模化基建
 
 1. **单一数据源与平等动态展示**：
    - 贡献者名单统一由 [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) 自动汇总仓库 Commit 作者、PR 作者与非 Bot 的 Issue 作者，按 `@handle` 不区分大小写字母表平等排序，不撰写个人具体贡献文案。
-   - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，免除人工维护 24 个 HTML 文件。
+   - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，统一展示贡献者名单。
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。

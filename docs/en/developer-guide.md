@@ -1,6 +1,6 @@
 # Repository Architecture & Developer Guide
 
-> **Document Role**: The project's supreme principles and inviolable rules live in [`AGENTS.md`](../AGENTS.md); PR triage, adversarial auditing, and release procedures live in [`docs/en/maintainer-playbook.md`](maintainer-playbook.md). This guide is part of the operational documentation system and details the repository layout, toolchain setup, verification pipeline, and the 5-step recipe for adding new PRC statutes.
+> **Document Role**: The project's supreme principles and inviolable rules live in [`AGENTS.md`](../../AGENTS.md); PR triage, adversarial review, and release procedures live in [`maintainer-playbook.md`](maintainer-playbook.md); the live snapshot and recorded maintainer choices live in [`STATUS.md`](STATUS.md) and [`docs/decisions.md`](../decisions.md). This guide is part of the operational documentation system and details the repository layout, toolchain setup, verification pipeline, and the 5-step recipe for adding new PRC statutes.
 
 ---
 
@@ -43,9 +43,15 @@ lean-cn-law/
 
 ---
 
+### Pinning a citation to a corpus snapshot
+
+`CnLaw.CorpusPosition.pin` looks up an existing `Loc` in the generated skeleton. The resulting `TextPosition` carries the corpus ID, manifest SHA-256, `ArticleId` and path within the article. Criminal Law Article 17-1 has ID `⟨17, 1⟩` and path `[]`. Article 17 paragraph 1 has ID `⟨17, 0⟩` and path `[1]`.
+
+`CorpusPosition.resolveAt` queries the recorded effective windows on a given date. It currently handles articles and paragraphs. An unknown text version, a provision without a recorded window or a deeper path returns `unknownTarget`. For example, the recorded window for Article 32(1) of Labor Disputes Interpretation I ends on 1 September 2025, while Article 32(2) remains within its window. [Interface and checked examples](../../CnLaw/Semantics/CorpusPosition.lean)
+
 ## 2. Development Environment & Verification Pipeline
 
-- **Pinned Lean Toolchain**: See [`lean-toolchain`](../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
+- **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
 - **Python**: Python 3.10+ (all core scripts use the Python standard library only).
 - **Windows / WSL Note**: On Windows development machines where Lean runs inside WSL (`~/.elan/bin`), invoke verification through `python scripts/verify.py` and **never run concurrent `lake build` processes** to avoid Lake lock contention.
 
@@ -83,6 +89,8 @@ python scripts/verify.py
    - Keep development PRs separate from illustrated public reports (`site/public/`);
    - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
+
+`OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)
 
 ---
 
