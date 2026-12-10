@@ -358,6 +358,27 @@
 
 ---
 
+## 《民法典》担保物权跨类竞合与超级优先权顺位（`CnLaw/Semantics/SecurityPriority.lean`）
+
+本节比较同一动产上已核定有效的担保物权；留置权须在先前抵押或质押之后成立。第 57 条第 1 款的事实核验入口 `compareWithPriorFloatingMortgage` 复用 `art57FloatingPriority`，核对权利人身份、交易、担保债权、标的物及经核定的交付后法定期间。下列第 10/11 日例假定届满日已核定且无需顺延。交付前登记或同日先后不明，以及两项质权之间的顺位，均返回待核定。
+
+
+语料依据：`corpus/civil_code_property.md`（第 414、415、416、456 条）与 `corpus/civil_code_security_interp.md`（第 57 条）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 416 条但书、第 456 条：留置权绝对优先于包括 10 日价款超级优先权在内的所有非留置担保物权 | `SecurityRight.lien`, `pairwisePriority` | `lien_beats_all_non_lien_including_pmsi` |
+| 第 416 条、《担保制度解释》第 57 条第 1、2 款：交付后 10 日内登记反转在先浮动抵押权与质权 | `isQualifyingPmsi`, `effectiveNonSuperRight`, `pairwisePriority` | `pmsi_within_10_days_reverses_prior_floating_mortgage`, `pmsi_within_10_days_beats_pledge` |
+| 顺位判定全称反对称性（交换左右参数严格镜像翻转） | `pairwisePriority`, `flipOutcome` | `pairwise_priority_antisymmetric` |
+| 严格顺位变价款分配守恒、不超额与先顺位足额优先 | `distributeStrictPriority` | `distribute_conserved_and_senior_first` |
+| 第 10 日 vs 第 11 日 40 万元断崖算例与第 415/456/57 条全矩阵具体核验（具体数字 `rfl`） | `pairwisePriority`, `distributeStrictPriority` | `pmsi_day10_vs_day11_cliff_concrete`, `cross_type_priority_matrix_concrete` |
+| `Option.none` 未登记分支、超 10 日退化分支与多个价款优先权按登记先后排序（解释第 57 条第 3 款） | `isQualifyingPmsi`, `pairwisePriority` | `pmsi_unregistered_loses_super_priority`, `unregistered_mortgages_pro_rata`, `pmsi_after_10_days_loses_to_prior_mortgage`, `multiple_pmsi_ordered_by_registration` |
+| 后设留置权及两笔抵押的三方顺位，第十日与第十一日两种结果，交付当日登记先后待核 | `pairwisePriority` | `lien_price_floating_three_claims` |
+
+**建模边界：**未建模多个留置权竞合、同日登记与交付的微观时分秒先后（返回 `undetermined`）、交付前预先登记、善意取得与担保合同效力审查。
+
+---
+
 ## 《刑法》减刑与假释最低实际执行刑期及禁止假释边界（`CnLaw/Semantics/CriminalCommutationParole.lean`）
 
 第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。

@@ -488,6 +488,18 @@
 
 ---
 
+### 《民法典》物权编增补核验：担保物权跨类竞合与超级优先权顺位（第 415、416、456 条及担保制度解释第 57 条）
+
+本节比较同一动产上已核定有效的担保物权；留置权须在先前抵押或质押之后成立。第 57 条第 1 款的事实核验入口 `compareWithPriorFloatingMortgage` 复用 `art57FloatingPriority`，核对权利人身份、交易、担保债权、标的物及经核定的交付后法定期间。下列第 10/11 日例假定届满日已核定且无需顺延。交付前登记或同日先后不明，以及两项质权之间的顺位，均返回待核定。
+
+
+本专题独立于第 414 条“两笔抵押权内部顺位”核验，在 `CnLaw/Semantics/SecurityPriority.lean` 中对同一动产上**留置权、动产价款超级优先权、普通/浮动抵押权与质权**跨类竞合时的顺位规则及变价款分配守恒进行了 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录）。
+
+三方竞合时，若同一动产上还成立了有效的后设留置权，留置权在这两种情形中均居首位。价款抵押于第 110 日登记时，其次为价款抵押，再次为在先浮动抵押。改在第 111 日登记，第二、三位互换。若只知道登记和交付均在第 100 日，两个抵押权之间的顺位仍须查明。
+
+- **10 日超级优先权“差 1 天差 40 万”断崖算例**：设标的物于第 100 日交付，在先浮动抵押权于第 50 日登记（债权 80 万元），动产价款抵押债权 60 万元，变价款 100 万元。若于第 110 日（恰满交付后 10 日）办理登记，依法触发第 416 条与《担保制度解释》第 57 条超级优先权，反转在先浮动抵押，价款债权人足额获赔 **60 万元**、浮动抵押权人获赔 **40 万元**；若晚 1 天至第 111 日登记，则丧失超级优先权退化为普通抵押权，落于第 50 日浮动抵押之后，分配反转为价款债权人 **20 万元**、浮动抵押权人 **80 万元**（[`pmsi_day10_vs_day11_cliff_concrete`](../CnLaw/Semantics/SecurityPriority.lean)）。
+- **留置权绝对优先与跨类全矩阵**：证明留置权恒优先于包括 10 日内登记价款超级优先权在内的所有非留置担保物权（[`lien_beats_all_non_lien_including_pmsi`](../CnLaw/Semantics/SecurityPriority.lean)）；抵押权与质权按登记/交付日先后排序，未登记抵押权（`none`）落于已交付质权之后，同日返回 `undetermined`；两项均未登记抵押权返回 `proRata` 且不擅自舍入分配；全称反对称性（[`pairwise_priority_antisymmetric`](../CnLaw/Semantics/SecurityPriority.lean)）与分配守恒性（[`distribute_conserved_and_senior_first`](../CnLaw/Semantics/SecurityPriority.lean)）均获严格证明。
+
 ### 《刑法》总则增补核验：减刑与假释最低实际执行刑期及禁止假释边界（第 78、79、81 条）
 
 第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
@@ -497,6 +509,8 @@
 
 - **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月，二分之一为 7.5 个月；达到门槛的第一个整月采样值为 8，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
 - **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/CriminalCommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/CriminalCommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
+
+---
 
 ---
 

@@ -358,6 +358,27 @@ Outputs `firstNum / denominator` and `secondNum / denominator` are measured in f
 
 ---
 
+## Civil Code Cross-Type Security Priority & PMSI Super-Priority (`CnLaw/Semantics/SecurityPriority.lean`)
+
+These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
+
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `corpus/civil_code_security_interp.md` (Art. 57). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 416 proviso & Art. 456: lien has absolute priority over all non-lien rights including 10-day PMSI | `SecurityRight.lien`, `pairwisePriority` | `lien_beats_all_non_lien_including_pmsi` |
+| Art. 416 & Security Interp. Art. 57(1)–(2): registration within 10 days of delivery reverses prior floating mortgage and pledge | `isQualifyingPmsi`, `effectiveNonSuperRight`, `pairwisePriority` | `pmsi_within_10_days_reverses_prior_floating_mortgage`, `pmsi_within_10_days_beats_pledge` |
+| Universal antisymmetry of pairwise priority under argument swap | `pairwisePriority`, `flipOutcome` | `pairwise_priority_antisymmetric` |
+| Proceeds conservation, non-overpayment, and senior-first satisfaction | `distributeStrictPriority` | `distribute_conserved_and_senior_first` |
+| Day-10 vs. Day-11 400k RMB cliff & Art. 415/456/57 concrete matrix (concrete `rfl`) | `pairwisePriority`, `distributeStrictPriority` | `pmsi_day10_vs_day11_cliff_concrete`, `cross_type_priority_matrix_concrete` |
+| `Option.none` unregistered branches, >10-day degradation, and multiple-PMSI registration ordering (Interp. Art. 57(3)) | `isQualifyingPmsi`, `pairwisePriority` | `pmsi_unregistered_loses_super_priority`, `unregistered_mortgages_pro_rata`, `pmsi_after_10_days_loses_to_prior_mortgage`, `multiple_pmsi_ordered_by_registration` |
+| Subsequent lien and two mortgages: day 10, day 11 and unverified order on the delivery date | `pairwisePriority` | `lien_price_floating_three_claims` |
+
+**Scope boundaries:** Competing liens, intra-day timestamp tie-breaking (`undetermined`), pre-delivery registration, bona fide acquisition, and security contract validity remain external determinations.
+
+---
+
 ## Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
 
 Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.

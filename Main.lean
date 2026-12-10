@@ -287,6 +287,17 @@ def main : IO Unit := do
   let fractionalMortgage := distribute true 1 ⟨1, .unregistered⟩ ⟨2, .unregistered⟩
   let tiedRegistration := distribute true 100 ⟨1, .registered 10⟩ ⟨2, .registered 10⟩
   IO.println s!"    - 未登记债权1分、2分，变价1分: {repr fractionalMortgage}；同刻登记: {repr tiedRegistration}（none 表示交回查明，不作任意排序）"
+  IO.println "《民法典》第415/416/456条担保物权跨类竞合与超级优先权顺位"
+  let spFloat := CnLaw.Semantics.SecurityPriority.SecurityRight.mortgage (some 50)
+  let spDay10 := CnLaw.Semantics.SecurityPriority.SecurityRight.pmsi 100 (some 110)
+  let spDay11 := CnLaw.Semantics.SecurityPriority.SecurityRight.pmsi 100 (some 111)
+  let ord10 := CnLaw.Semantics.SecurityPriority.pairwisePriority spDay10 spFloat
+  let ord11 := CnLaw.Semantics.SecurityPriority.pairwisePriority spDay11 spFloat
+  IO.println s!"    - 同一动产、权利人资格及期限已核定且届满日不顺延；第50日浮动抵押(80万) vs 第100日交付价款抵押(60万)，变价100万元:"
+  IO.println s!"      * 第110日(恰满10日)登记: {repr ord10}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord10)}"
+  IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
+  IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
+  IO.println ""
   IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
   IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
   IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
