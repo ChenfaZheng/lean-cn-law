@@ -18,7 +18,7 @@ def corpusDigest? : String → Option String
   | "trade_union_law_interp" => some "7ccf5462b5964e7374cde5b35b90a166bc32fd0b022a8f50529c97120b0a35ff"
   | "work_injury_admin_interp" => some "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84"
   | "public_institution_personnel_interp" => some "3c50b90c28d5c656742cb07eaeeb82a6269c52f74829fee4282fc7c63898f659"
-  | "legislation_law" => some "c15d5666bd21e94e98966c71f310a424d7242e7c5804412517a031356e188c8e"
+  | "legislation_law" => some "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce"
   | "civil_code_time_effect" => some "20d6cd040de6b7a222aa964d23f7e4c227db69bbecf188705a6063eedbd64711"
   | "civil_code_general_interp" => some "1eb3db4c3ab8b3e11fe2a6cd045a6a073629c20c2ef00c0ab42d89c8a5de109c"
   | "civil_code_property_interp1" => some "0c0e8ee56494ab0c7d0e0de5e51286f25bdc5d25687aa07481f382a002bc274b"

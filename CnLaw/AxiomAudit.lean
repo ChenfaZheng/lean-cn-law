@@ -683,5 +683,110 @@ import CnLaw
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_ineligible_excluded
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_absent_eligible_amount_boundary
 
+#print axioms CnLaw.Semantics.Legislation.signatures_differ
+#print axioms CnLaw.Semantics.Legislation.passage_iff
+#print axioms CnLaw.Semantics.Legislation.attending_majority_can_fall_short
+
+#print axioms CnLaw.Semantics.Legislation.invalid_vote_iff
+
+#print axioms CnLaw.Semantics.Legislation.art2_rule_route_iff
+#print axioms CnLaw.Semantics.Legislation.art2_repeal_same_scope
+#print axioms CnLaw.Semantics.Legislation.reserved_route_iff
+#print axioms CnLaw.Semantics.Legislation.art13_report_iff
+#print axioms CnLaw.Semantics.Legislation.art13_continuation_iff
+#print axioms CnLaw.Semantics.Legislation.enacted_subject_ends_for_every_actor
+
+#print axioms CnLaw.Semantics.Legislation.joint_submission_routes
+#print axioms CnLaw.Semantics.Legislation.recess_referral_actors
+#print axioms CnLaw.Semantics.Legislation.npc_dispatch_boundary
+#print axioms CnLaw.Semantics.Legislation.requested_briefing
+#print axioms CnLaw.Semantics.Legislation.voting_text_after_both_inputs
+#print axioms CnLaw.Semantics.Legislation.withdrawal_requires_consent_and_report
+#print axioms CnLaw.Semantics.Legislation.mandate_boundary
+#print axioms CnLaw.Semantics.Legislation.publication_requires_passage
+
+#print axioms CnLaw.Semantics.Legislation.exception_preserves_invitation
+#print axioms CnLaw.Semantics.Legislation.committee_notice_boundary
+#print axioms CnLaw.Semantics.Legislation.ordinary_three_readings
+#print axioms CnLaw.Semantics.Legislation.emergency_short_bill
+#print axioms CnLaw.Semantics.Legislation.rejected_opinion_needs_feedback
+#print axioms CnLaw.Semantics.Legislation.overlapping_consultation_duties
+#print axioms CnLaw.Semantics.Legislation.ordinary_window_iff
+#print axioms CnLaw.Semantics.Legislation.clause_vote_needs_further_decision
+#print axioms CnLaw.Semantics.Legislation.deferred_bill_relisted
+#print axioms CnLaw.Semantics.Legislation.two_years_opens_choice
+#print axioms CnLaw.Semantics.Legislation.package_methods_equivalent
+
+#print axioms CnLaw.Semantics.Legislation.request_and_competence_differ
+#print axioms CnLaw.Semantics.Legislation.issued_requires_lawful_vote
+#print axioms CnLaw.Semantics.Legislation.interpretation_complete_example
+#print axioms CnLaw.Semantics.Legislation.new_facts_alone
+
+-- 2023 Legislation Law, Arts. 55–97.
+#print axioms CnLaw.Semantics.Legislation.Work.amendment_needs_comparison
+#print axioms CnLaw.Semantics.Legislation.Work.rejection_by_congress
+#print axioms CnLaw.Semantics.Legislation.Work.caption_faithful
+#print axioms CnLaw.Semantics.Legislation.Work.overdue_unissued
+#print axioms CnLaw.Semantics.Legislation.Work.issued_in_time
+#print axioms CnLaw.Semantics.Legislation.Work.overdue_late_issue
+#print axioms CnLaw.Semantics.Legislation.Work.unnumbered_iff_paragraph
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.reservation_controls
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.enacted_reserved_subject_closed
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.publication_exception_preserves_consultation
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.defense_orders
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.chapter_three_reference_iff
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.gazette_alternative
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.expired_decision
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.city_override_excludes
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.reserved_matter_excluded
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.approval_deadline_boundary
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.invalid_approval_iff
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.displacement_boundary
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.zone_outside
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.protected_targets
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.announcement_requires_approval
+#print axioms CnLaw.Semantics.Legislation.Rules.departmental_implies_personal_safeguard
+#print axioms CnLaw.Semantics.Legislation.Rules.unilateral_boundary
+#print axioms CnLaw.Semantics.Legislation.Rules.mature_matter_requires_local_regulation
+#print axioms CnLaw.Semantics.Legislation.Rules.local_request_iff
+#print axioms CnLaw.Semantics.Legislation.Rules.two_year_boundary
+#print axioms CnLaw.Semantics.Legislation.Rules.mayor_signs_iff
+
+#print axioms CnLaw.Semantics.Legislation.Supervision.constitutional_supremacy
+#print axioms CnLaw.Semantics.Legislation.Supervision.peer_scopes_independent
+#print axioms CnLaw.Semantics.Legislation.Supervision.residual_thresholds
+#print axioms CnLaw.Semantics.Legislation.Supervision.departmental_routes
+#print axioms CnLaw.Semantics.Legislation.Supervision.rule_conflict_alone_insufficient
+#print axioms CnLaw.Semantics.Legislation.Supervision.grant_revocation_requires_necessity
+#print axioms CnLaw.Semantics.Legislation.Supervision.local_supervisors_differ
+#print axioms CnLaw.Semantics.Legislation.Supervision.filing_days_iff
+#print axioms CnLaw.Semantics.Legislation.Supervision.filing_boundary
+#print axioms CnLaw.Semantics.Legislation.Supervision.missing_grant_recipient
+#print axioms CnLaw.Semantics.Legislation.Supervision.city_rule_needs_all
+
+#print axioms CnLaw.Semantics.Legislation.RecordReview.only_designated_bodies_make_requests
+#print axioms CnLaw.Semantics.Legislation.RecordReview.suggestion_referral
+#print axioms CnLaw.Semantics.Legislation.RecordReview.targeted_requires_filing_and_need
+#print axioms CnLaw.Semantics.Legislation.RecordReview.reply_window
+#print axioms CnLaw.Semantics.Legislation.RecordReview.closure_requires_compliance
+#print axioms CnLaw.Semantics.Legislation.RecordReview.escalation_requires_refusal
+#print axioms CnLaw.Semantics.Legislation.RecordReview.decision_requires_referral
+#print axioms CnLaw.Semantics.Legislation.RecordReview.publication_cannot_replace_feedback
+#print axioms CnLaw.Semantics.Legislation.RecordReview.both_tracks_transfer
+#print axioms CnLaw.Semantics.Legislation.RecordReview.military_scope
+#print axioms CnLaw.Semantics.Legislation.RecordReview.lower_court_excluded
+#print axioms CnLaw.Semantics.Legislation.RecordReview.art48_requires_referral
+#print axioms CnLaw.Semantics.Legislation.RecordReview.edition_starts_differ
+
+#print axioms CnLaw.Semantics.Legislation.Supervision.missing_iff
+#print axioms CnLaw.Semantics.Legislation.Supervision.no_route_without_conflict
+#print axioms CnLaw.Semantics.Legislation.RecordReview.feedback_scope
+
 #print axioms CnLaw.Generated.civil_code_general_numbering_ok
 #print axioms CnLaw.Generated.civil_code_general_increasing_ok
+#print axioms CnLaw.Semantics.DeclarationOfDeath.ordinary_application_iff
+#print axioms CnLaw.Semantics.DeclarationOfDeath.accident_application_iff
+#print axioms CnLaw.Semantics.DeclarationOfDeath.competing_applications_iff
+#print axioms CnLaw.Semantics.DeclarationOfDeath.succession_dates
+#print axioms CnLaw.Semantics.DeclarationOfDeath.accident_date_independent_of_judgment
+#print axioms CnLaw.Semantics.DeclarationOfDeath.application_boundaries
