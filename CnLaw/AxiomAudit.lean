@@ -260,6 +260,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art87_zero_liquidation_floor
 #print axioms CnLaw.Semantics.Bankruptcy.art87_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_dissent_value
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_assenting_group
+#print axioms CnLaw.Semantics.Bankruptcy.art87_secured_one_fen_boundary
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_rejects_unfair
+#print axioms CnLaw.Semantics.Bankruptcy.liquidate_respects_113_priority
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_accepts_liquidation
+#print axioms CnLaw.Semantics.Bankruptcy.art87_priority_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_concrete_supervisor
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_le_actual
@@ -373,6 +381,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art152_static_preserves_two_thirds_share_ratio
 #print axioms CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes
 #print axioms CnLaw.Semantics.CompanyLaw.art103_founding_meeting_exceeds_quarter
+#print axioms CnLaw.Semantics.CompanyLaw.art146_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pass_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_fail_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_minimum_yes
+#print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
@@ -547,6 +561,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.SecurityPriority.unregistered_mortgages_pro_rata
 #print axioms CnLaw.Semantics.SecurityPriority.pmsi_after_10_days_loses_to_prior_mortgage
 #print axioms CnLaw.Semantics.SecurityPriority.multiple_pmsi_ordered_by_registration
+#print axioms CnLaw.Semantics.SecurityPriority.lien_price_floating_three_claims
 #print axioms CnLaw.Semantics.SecurityPriority.prior_floating_preference_iff
 #print axioms CnLaw.Semantics.SecurityPriority.unresolved_registration_priority
 #print axioms CnLaw.Semantics.SecurityPriority.pledge_pair_requires_separate_basis

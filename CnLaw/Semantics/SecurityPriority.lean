@@ -463,4 +463,18 @@ theorem multiple_pmsi_ordered_by_registration
     pairwisePriority (.pmsi d1 (some r1)) (.pmsi d2 (some r2)) = .firstPrior := by
   simp [pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight, compareDay, hq1.1, hq1.2, hq2.1, hq2.2, Nat.not_le_of_lt hq1.1, Nat.not_le_of_lt hq2.1, hlt]
 
+/-- A valid subsequent lien, a qualifying price mortgage and a registered floating
+mortgage on one movable. The lien ranks first in both examples. The two mortgages
+exchange ranks when registration misses the verified period by one day. A date
+with no evidence of post-delivery registration leaves that pair unresolved. -/
+theorem lien_price_floating_three_claims :
+    let floating := SecurityRight.mortgage (some 50)
+    let price := fun day => SecurityRight.pmsi 100 (some day)
+    pairwisePriority .lien (price 110) = .firstPrior ∧
+    pairwisePriority (price 110) floating = .firstPrior ∧
+    pairwisePriority .lien floating = .firstPrior ∧
+    pairwisePriority .lien (price 111) = .firstPrior ∧
+    pairwisePriority floating (price 111) = .firstPrior ∧
+    pairwisePriority (price 100) floating = .undetermined := by decide
+
 end CnLaw.Semantics.SecurityPriority

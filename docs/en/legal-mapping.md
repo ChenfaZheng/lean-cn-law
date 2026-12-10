@@ -87,12 +87,13 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 | *Enterprise Bankruptcy Law* Art. 84(2) | Group voting on a draft reorganization plan (more than half of attendees + two thirds of the group's total claims) and the implicit attendance threshold | `art84GroupPasses` | `art84_fails_when_attendance_below_two_thirds`, `art84_unanimous_attendees_still_fail` |
 | *Enterprise Bankruptcy Law* Arts. 82(1)(2)–(3), 84(2), 87(2)(2) | Separate employee and tax votes. Each claim in a group that has not adopted the plan must receive full cash payment in the model | `PlanClaimClass`, `PlanClaim`, `PlanCreditor.toVoter`, `art87EmployeeTaxCondition` | `art87_employee_tax_none_iff`, `art87_employee_tax_pass_iff`, `art87_employee_tax_fail_iff`, `art87_employee_tax_no_claims`, `art87_employee_tax_one_fen`, `art87_employee_tax_no_offset`, `art87_employee_tax_one_vote_per_creditor` |
 | *Enterprise Bankruptcy Law* Art. 87(2)(3) | Ordinary creditors' liquidation recovery floor or adoption by their voting group | `art84GroupPasses`, `liquidate`, `art87OrdinaryCondition` | `art87_none_iff`, `art87_dissenting_group_iff`, `art87_one_fen_boundary`, `art87_zero_liquidation_floor`, `art87_assenting_group` |
+| Enterprise Bankruptcy Law Art. 87(2)(1), (5) | Secured group vote or full payment from each specific asset, conditions on delay and impairment, and priority between ranks | `SecuredPlanRow`, `art87SecuredCondition`, `planPriorityOk`, `art87PriorityCondition` | `art87_secured_none_iff`, `art87_secured_dissent_value`, `art87_secured_assenting_group`, `art87_secured_one_fen_boundary`, `art87_priority_rejects_unfair`, `liquidate_respects_113_priority`, `art87_priority_accepts_liquidation`, `art87_priority_one_fen_boundary` |
 | *Enterprise Bankruptcy Law* Art. 113(3) (and Patch) | Literal replacement of executive wages by the average wage, and the cap patch | `execWageLiteralFen`, `execWagePriorityFen`, `execWageOrdinaryFen` | `art113_exec_wage_literal_exceeds_actual_debt`, `art113_exec_wage_concrete_supervisor`, `exec_wage_patched_le_actual`, `exec_wage_patched_split_conserved`, `exec_wage_patched_eq_literal_when_high`, `exec_wage_patched_monotone` |
 | *Enterprise Bankruptcy Law* Arts. 31, 32 (and Policy Alternative) | Avoidance look-back periods anchored on the acceptance date | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
 
 Article 87(2)(2) takes two complete rosters with previously classified claims and their face amounts and proposed cash payments in fen. Each creditor counts once per group, with all of that creditor’s claims in the group summed for voting weight. An empty roster means the group has been confirmed to have no claims. Duplicate creditor IDs within a group, members without claims, misclassified entries, and zero claims return `none`. Other social insurance contributions under Article 83 have no vote and the model rejects their inclusion in either group.
 
-Not modeled: the transitional rule in Article 132, Article 82(2) small-claims subgroups and tiered, deferred, or non-cash repayment valuation, the remaining conditions for court-imposed approval under Article 87, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
+Not modeled: the transitional rule in Article 132, Article 82(2) small-claims subgroups and tiered, deferred, or non-cash repayment valuation, Article 87(2)(4) and (6) (fairness of equity-holder rights adjustment and feasibility of the business plan), the discretionary phrases "fair compensation", "substantial impairment" and "fair treatment" within the modeled items, the rescission deadlines for executory contracts under Article 18, and every matter requiring case-by-case discretion by the people's court.
 
 ---
 
@@ -154,7 +155,7 @@ Not modeled: collective-agreement wage scales, factual determination of position
 
 - `all_resolved_refs_sound` (adds **84** intra-statute cross-references in the *Company Law* plus **1** cross-statute reference from *Ecological Tort Interpretation* Art. 14 to *Company Law* Art. 21 to the prior 274, bringing the repository cumulative total to **359** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 329 external cross-Book *Civil Code* references).
 
-### 2. Semantic Modeling & Proof Mapping (49 Semantic + 2 Skeleton Public Theorems)
+### 2. Semantic Modeling & Proof Mapping (55 Semantic + 2 Skeleton Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
 |---|---|---|---|
@@ -168,6 +169,9 @@ Not modeled: collective-agreement wage scales, factual determination of position
 | *Company Law* Art. 15(3) (with *Security System Interp.* Art. 10 and Patch) | Specific full-recusal guarantee scenarios (`.guaranteedControllerControlsAll`) & one-person JSC gap | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
 | *Company Law* Art. 152(1) | Authorized capital 50% in 3 years: ordinary share-count ratio (static vs. hypothetical rolling & universal rejection boundary) | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
 | *Company Law* Arts. 116(2)–(3), 103, 104 | Zero statutory attendance quorum under stated preconditions vs. >50% founding-meeting quorum | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
+| *Company Law* Arts. 116(3), 146(1) | Separate two-thirds thresholds at the general meeting and the class meeting for a capital reduction that may affect the rights of one class | `MeetingVotes`, `art146CapitalReductionVote` | `art146_none_iff`, `art146_pass_iff`, `art146_fail_iff`, `art146_minimum_yes`, `art146_one_vote_boundary`, `art146_pooling_counterexample` |
+
+Article 146 takes two tallies for the same proposal. The caller establishes that the rights of exactly one class may be affected and supplies the eligible, present and affirmative voting rights for each meeting. The company’s own shares carry no vote, and class shares count with their applicable voting weight. A missing tally, more affirmative than present voting rights, or more present than eligible rights returns `none`. With two consistent records, zero voting rights present or a shortfall at either meeting returns `some false`. The model checks these two statutory voting thresholds. Convening, notice and additional charter requirements are assessed separately.
 
 Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 companies under Article 266(2) (delegated to State Council regulations), detailed multi-class share combinations under Articles 144–146, listed-company CSRC rules, and the 103 open-textured articles reserved for registry and judicial discretion.
 
@@ -359,7 +363,7 @@ Outputs `firstNum / denominator` and `secondNum / denominator` are measured in f
 These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
 
 
-Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `corpus/civil_code_security_interp.md` (Art. 57). Positive rule verification (14 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `corpus/civil_code_security_interp.md` (Art. 57). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|
@@ -369,5 +373,6 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `
 | Proceeds conservation, non-overpayment, and senior-first satisfaction | `distributeStrictPriority` | `distribute_conserved_and_senior_first` |
 | Day-10 vs. Day-11 400k RMB cliff & Art. 415/456/57 concrete matrix (concrete `rfl`) | `pairwisePriority`, `distributeStrictPriority` | `pmsi_day10_vs_day11_cliff_concrete`, `cross_type_priority_matrix_concrete` |
 | `Option.none` unregistered branches, >10-day degradation, and multiple-PMSI registration ordering (Interp. Art. 57(3)) | `isQualifyingPmsi`, `pairwisePriority` | `pmsi_unregistered_loses_super_priority`, `unregistered_mortgages_pro_rata`, `pmsi_after_10_days_loses_to_prior_mortgage`, `multiple_pmsi_ordered_by_registration` |
+| Subsequent lien and two mortgages: day 10, day 11 and unverified order on the delivery date | `pairwisePriority` | `lien_price_floating_three_claims` |
 
 **Scope boundaries:** Competing liens, intra-day timestamp tie-breaking (`undetermined`), pre-delivery registration, bona fide acquisition, and security contract validity remain external determinations.
