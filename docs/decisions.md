@@ -12,3 +12,9 @@ This log records confirmed choices made by **human maintainers** that shape arch
 - **Decision (EN)**: Streamline substantive PR audits from three separate parallel reviewers to **one independent read-only reviewer (or single subagent) covering all three dimensions**—statutory fidelity, formalization & engineering rigor, and legislative technique & bilingual communication—iterating to `VERDICT: CONVERGED`; escalate project-scope, public-classification, interface/ecosystem-compatibility, and release/publication choices to human maintainers and log confirmed rationale here.
 - **理由 / Rationale**：显著加快高并发社区 PR 的合入节奏并降低协作开销，同时保持全量核验与三个维度的完整审查覆盖；将人类维护者的方向性判断持久化，方便跨会话与多协作者保持一致。
 - **适用范围 / Scope**：自 PR #35 合入起生效，具体执行细则见 [`docs/maintainer-playbook.md`](maintainer-playbook.md)（[English](en/maintainer-playbook.md)）；既有历史审计日志保持原貌。
+
+## 2026-12-11 · 部门规章分步收录与核验 / Departmental rules in two steps
+
+部门规章的权威正文、条号和内部引用可以在独立 PR 中收录并核验，让其他贡献者能立即复用同一版本的语料。合入后在状态页标为“已收录，结构已核验”，列出下一项待证明的实质规则，尽快衔接后续建模。实质规则的定理通过公理审计后，再标明相应条款已完成语义核验。首个适用案例是《受益所有人信息管理办法》。[语料 PR #30](https://github.com/YinkaiYu/lean-cn-law/pull/30) · [当前任务](STATUS.md)
+
+A standalone PR may add a departmental rule’s official text and verify its article numbers and internal references so other contributors can reuse the same edition. Once merged, record “text included, structure verified” on the status page and identify the next substantive rule for prompt formalization. Mark the corresponding provision as semantically verified once its theorems pass the axiom audit. The first application is the *Measures for the Administration of Beneficial Ownership Information*. [Corpus PR #30](https://github.com/YinkaiYu/lean-cn-law/pull/30) · [Current work](en/STATUS.md)
