@@ -688,3 +688,33 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.attending_majority_can_fall_short
 
 #print axioms CnLaw.Semantics.Legislation.invalid_vote_iff
+
+#print axioms CnLaw.Semantics.Legislation.Supervision.constitutional_supremacy
+#print axioms CnLaw.Semantics.Legislation.Supervision.peer_scopes_independent
+#print axioms CnLaw.Semantics.Legislation.Supervision.residual_thresholds
+#print axioms CnLaw.Semantics.Legislation.Supervision.departmental_routes
+#print axioms CnLaw.Semantics.Legislation.Supervision.rule_conflict_alone_insufficient
+#print axioms CnLaw.Semantics.Legislation.Supervision.grant_revocation_requires_necessity
+#print axioms CnLaw.Semantics.Legislation.Supervision.local_supervisors_differ
+#print axioms CnLaw.Semantics.Legislation.Supervision.filing_days_iff
+#print axioms CnLaw.Semantics.Legislation.Supervision.filing_boundary
+#print axioms CnLaw.Semantics.Legislation.Supervision.missing_grant_recipient
+#print axioms CnLaw.Semantics.Legislation.Supervision.city_rule_needs_all
+
+#print axioms CnLaw.Semantics.Legislation.RecordReview.only_designated_bodies_make_requests
+#print axioms CnLaw.Semantics.Legislation.RecordReview.suggestion_referral
+#print axioms CnLaw.Semantics.Legislation.RecordReview.targeted_requires_filing_and_need
+#print axioms CnLaw.Semantics.Legislation.RecordReview.reply_window
+#print axioms CnLaw.Semantics.Legislation.RecordReview.closure_requires_compliance
+#print axioms CnLaw.Semantics.Legislation.RecordReview.escalation_requires_refusal
+#print axioms CnLaw.Semantics.Legislation.RecordReview.decision_requires_referral
+#print axioms CnLaw.Semantics.Legislation.RecordReview.publication_cannot_replace_feedback
+#print axioms CnLaw.Semantics.Legislation.RecordReview.both_tracks_transfer
+#print axioms CnLaw.Semantics.Legislation.RecordReview.military_scope
+#print axioms CnLaw.Semantics.Legislation.RecordReview.lower_court_excluded
+#print axioms CnLaw.Semantics.Legislation.RecordReview.art48_requires_referral
+#print axioms CnLaw.Semantics.Legislation.RecordReview.edition_starts_differ
+
+#print axioms CnLaw.Semantics.Legislation.Supervision.missing_iff
+#print axioms CnLaw.Semantics.Legislation.Supervision.no_route_without_conflict
+#print axioms CnLaw.Semantics.Legislation.RecordReview.feedback_scope

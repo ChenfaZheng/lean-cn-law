@@ -29,6 +29,7 @@ import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.DatedLaborReference
 import CnLaw.Semantics.Legislation.Conflict
+import CnLaw.Semantics.Legislation.RecordReview
 import CnLaw.Semantics.Legislation.Procedure
 import CnLaw.Semantics.CorpusPosition
 import CnLaw.Semantics.ContractDeposit
