@@ -188,13 +188,14 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 - Part I (2023 amended text) contains 103 official article numbers (Articles 1 through 101 plus inserted Articles 17-1 and 37-1), stored on `Sec` (`articleNo` + `articleSuffix`, with `Sec.id` such as `criminal_law_general#art17_1`) and projected via `Sec.articleId` into `ArticleId` (`base` + `suffix`). `CnLaw.Generated.criminal_law_general_numbering_ok` and `criminal_law_general_increasing_ok` verify ordering, and the generator independently checks all 103 expected article numbers via `check_criminal_general_inventory`.
 - `all_resolved_refs_sound` (adds **16** verified live in-corpus cross-references from the *Criminal Law* General Provisions to the prior 359, bringing the cumulative total at that stage to **375** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 330 external references: 329 cross-Book *Civil Code* references plus 1 from Article 37-1(2) to Article 313 of the *Criminal Law* Specific Provisions). Extracted reference counts cover patterns recognized by the parser; for example, chapter/section references in Article 12 and `"the preceding three paragraphs"` in Article 17 are not yet expanded.
 
-### 2. Semantic Modeling & Proof Mapping (6 Semantic + 2 Skeleton Public Theorems)
+### 2. Semantic Modeling & Proof Mapping (21 Semantic + 2 Skeleton Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
 |---|---|---|---|
 | *Criminal Law* Art. 69(1) (read with Arts. 45, 99) | Closed execution-term interval for multiple ordinary fixed-term imprisonment sentences in a single judgment (35-year tier threshold & pairwise-cap software counterexample) | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
+| *Criminal Law* Arts. 87, 89 | Prosecution-limitation brackets by statutory maximum, start point (date of crime / date the act ends) and recomputation upon "a new crime within the limitation period" (with external procuratorial-approval input and institutional step) | `StatutoryMax`, `art87LimitYears`, `CalendarSpan`, `art87AllowsProsecution`, `art89StartDate`, `art89InterruptionAnchor`, `art89Deadline`, `crimeChain` | `art87_limit_none_iff`, `art87_limit_boundaries`, `art87_allows_none_iff`, `art87_within_limit_allows`, `art87_expired_fixed_term_rejected`, `art87_expired_life_death_depends_spp`, `art89_start_none_iff`, `art89_start_spec`, `art89_anchor_ge_start`, `art89_anchor_perm`, `art89_reset_at_deadline_inclusive`, `art89_no_reset_one_day_later`, `art89_anchor_chain`, `art89_deadline_chain`, `art89_deadline_unbounded` |
 
-Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), adjudication and execution timelines for omitted or newly committed offenses (Arts. 70 and 71), pre-judgment detention credit (Art. 47), and case-by-case judicial sentencing within the lawful interval.
+Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), pre-judgment detention credit (Art. 47), Article 88's removal of the limitation bar for evading investigation or failure to file a case, limitation periods where the statutory maximum is only criminal detention or public surveillance, calendar-based period computation (leap years / month-based counting), and case-by-case judicial sentencing within the lawful interval.
 
 ## XI. Civil Code Contracts Skeleton and Deposit Semantics (Stage II v0.2)
 
@@ -355,6 +356,60 @@ The [Lean model](../../CnLaw/Semantics/BeneficialOwnership.lean) takes verified 
 Outputs `firstNum / denominator` and `secondNum / denominator` are measured in fen with a shared positive denominator. `surplusFen` records proceeds above the two claims' combined amount, outside their recoveries. The arithmetic layer handles zero-claim inputs defensively, while the public statutory entry rejects them. All 22 public theorems are registered in `CnLaw/AxiomAudit.lean`.
 
 **Legal boundaries:** The model covers only two mortgages under Article 414(1). External review must establish validity of the rights and claims, identity of the property, auction or sale proceeds, registration status and actual chronological order. It does not automatically cover Article 414(2)'s reference application, an arbitrary number of security interests, Articles 415–416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments, enforcement distribution or subsequent disposition of excess proceeds. No `SEMANTIC_FAULTS` or amendment draft is added.
+
+---
+
+## Civil Code Cross-Type Security Priority & PMSI Super-Priority (`CnLaw/Semantics/SecurityPriority.lean`)
+
+These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
+
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `corpus/civil_code_security_interp.md` (Art. 57). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 416 proviso & Art. 456: lien has absolute priority over all non-lien rights including 10-day PMSI | `SecurityRight.lien`, `pairwisePriority` | `lien_beats_all_non_lien_including_pmsi` |
+| Art. 416 & Security Interp. Art. 57(1)–(2): registration within 10 days of delivery reverses prior floating mortgage and pledge | `isQualifyingPmsi`, `effectiveNonSuperRight`, `pairwisePriority` | `pmsi_within_10_days_reverses_prior_floating_mortgage`, `pmsi_within_10_days_beats_pledge` |
+| Universal antisymmetry of pairwise priority under argument swap | `pairwisePriority`, `flipOutcome` | `pairwise_priority_antisymmetric` |
+| Proceeds conservation, non-overpayment, and senior-first satisfaction | `distributeStrictPriority` | `distribute_conserved_and_senior_first` |
+| Day-10 vs. Day-11 400k RMB cliff & Art. 415/456/57 concrete matrix (concrete `rfl`) | `pairwisePriority`, `distributeStrictPriority` | `pmsi_day10_vs_day11_cliff_concrete`, `cross_type_priority_matrix_concrete` |
+| `Option.none` unregistered branches, >10-day degradation, and multiple-PMSI registration ordering (Interp. Art. 57(3)) | `isQualifyingPmsi`, `pairwisePriority` | `pmsi_unregistered_loses_super_priority`, `unregistered_mortgages_pro_rata`, `pmsi_after_10_days_loses_to_prior_mortgage`, `multiple_pmsi_ordered_by_registration` |
+| Subsequent lien and two mortgages: day 10, day 11 and unverified order on the delivery date | `pairwisePriority` | `lien_price_floating_three_claims` |
+
+**Scope boundaries:** Competing liens, intra-day timestamp tie-breaking (`undetermined`), pre-delivery registration, bona fide acquisition, and security contract validity remain external determinations.
+
+---
+
+## Article 1121(2) of the *Civil Code*: v0.2 Refinement Mapping (`CnLaw/Semantics/Succession.lean`, Stage II v0.2 Increment)
+
+> This section adds only the v0.2 refinement. The Phase 1 mapping and "deadlock" wording for Article 1121 above remain unchanged as an archive.
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Civil Code* Art. 1121(2) (v0.2 erratum) | Faithful enumeration of both sentences' applicability; "neither has other heirs" located as an enumeration gap rather than mutual predecease | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
+| *Civil Code* Art. 1121(2), three-person incident | Pairwise presumption for the spouses under two scopes of “other heirs” | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
+
+Not modeled: evidentiary determination of time of death, factual determination of succession relations, concrete liquidation of creditors' and legatees' interests and ownerless-estate attribution, and case-by-case judicial discretion over the scope of "other heirs."
+
+---
+
+## Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
+
+Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.
+
+
+Corpus source: `corpus/criminal_law_general.md` (Arts. 78, 79, 81). Positive rule verification (12 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 78(2)(1): exact integer-month half-term ceiling `actual ≥ (orig + 1)/2 ↔ 2 * actual ≥ orig` | `ceilHalfMonths` | `ceilHalfMonths_exact_iff` |
+| Art. 78(2): multi-round commutation invariance by list induction | `applyOneCommutation`, `applyCommutationRounds` | `multi_round_commutation_never_breaches_half_floor` |
+| Art. 78(2)(2)–(3): life (156m) < restricted death reprieve to 25y (240m) < to life (300m) | `commutationFloorMonths` | `art78_heavy_sentence_floor_ladder` |
+| Art. 81(1)–(2): hard parole bar on recidivists & ≥10y/life enumerated violent crimes overrides SPC time-waiver | `isParoleAbsolutelyBarred`, `paroleStatutoryEligible` | `art81_hard_bar_overrides_spc_approval`, `art81_recidivist_always_barred`, `art81_spc_waives_time_when_not_barred` |
+| Concrete odd-month commutation (15→8m) and 119m vs. 120m violent-crime parole cliff (`decide`) | `applyCommutationRounds`, `paroleStatutoryEligible` | `art78_odd_month_and_multi_round_concrete`, `art81_violent_10y_cliff_concrete` |
+| `Option.none` missing served-time branch and non-applicable surveillance/detention kinds | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
+
+**Scope boundaries:** Substantive judicial assessments (repentance, meritorious service, recidivism risk, community impact), ordinary non-restricted death reprieve transitions, and parole probation/revocation (Arts. 83–86) remain external determinations.
 
 ---
 

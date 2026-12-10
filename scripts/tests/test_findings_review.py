@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
-REVIEWED_IDS = {"bd47a752954c", "7947be8b21d0"}
+REVIEWED_IDS = {"bd47a752954c", "7947be8b21d0", "a74b04053355"}
 
 
 class FindingsReviewTests(unittest.TestCase):
