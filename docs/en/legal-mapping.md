@@ -379,6 +379,19 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `
 
 ---
 
+## Article 1121(2) of the *Civil Code*: v0.2 Refinement Mapping (`CnLaw/Semantics/Succession.lean`, Stage II v0.2 Increment)
+
+> This section adds only the v0.2 refinement. The Phase 1 mapping and "deadlock" wording for Article 1121 above remain unchanged as an archive.
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Civil Code* Art. 1121(2) (v0.2 erratum) | Faithful enumeration of both sentences' applicability; "neither has other heirs" located as an enumeration gap rather than mutual predecease | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
+| *Civil Code* Art. 1121(2), three-person incident | Pairwise presumption for the spouses under two scopes of “other heirs” | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
+
+Not modeled: evidentiary determination of time of death, factual determination of succession relations, concrete liquidation of creditors' and legatees' interests and ownerless-estate attribution, and case-by-case judicial discretion over the scope of "other heirs."
+
+---
+
 ## Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
 
 Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.
