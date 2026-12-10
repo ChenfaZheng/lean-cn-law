@@ -469,3 +469,9 @@ Book I was adopted on 28 May 2020 and took effect on 1 January 2021. Structural 
 | Articles 48 and 1121(1), SPC Succession Interpretation I, Article 1 | Actual death opens succession. Under a declaration of death it opens on the date of judgment in ordinary cases or on the date of the accident in an accident-disappearance case. `succession_dates` and `accident_date_independent_of_judgment` connect the two Books. A pending application alone supplies no date. |
 
 Standing, cause of disappearance, completed statutory years, official certification and the court's declaration are factual inputs. [Model and theorems](../../CnLaw/Semantics/DeclarationOfDeath.lean) · [Succession Book](../../corpus/civil_code_succession.md) · [Succession Interpretation I](../../corpus/civil_code_succession_interp1.md)
+
+## Civil Code Book IV and portrait licensing
+
+[Book IV](../../corpus/civil_code_personality.md) covers Articles 989–1039, comprising 51 articles, 73 paragraphs and 30 items. Under Article 1022(1), either party may terminate at any time if the term is unspecified or unclear, with reasonable advance notice. Under paragraph 2 a portrait holder with proper grounds may terminate a fixed-term licence and must give reasonable advance notice. If termination causes the other party loss, the holder owes compensation unless the reasons are not attributable to the holder.
+
+`fixed_term_iff`, `indefinite_either_party` and `exercise_requires_both` distinguish entitlement and notice. Given a fixed-term termination on proper grounds, `compensation_iff` checks paragraph 2's loss and attribution exception. Proper grounds, reasonable notice, causal loss and attribution are factual inputs. Article 1023 refers name licensing to the portrait-licensing rules and natural-person voice protection to portrait-right protection. `distinct_analogies` distinguishes the two scopes. [Model and theorems](../../CnLaw/Semantics/PortraitLicence.lean)

@@ -469,3 +469,9 @@
 | 第48条、第1121条第1款、继承编解释（一）第1条 | 生理死亡时继承开始。法院作出死亡宣告时，通常取判决作出之日。因意外事件下落不明宣告死亡的，取意外事件发生之日。 `succession_dates` 和 `accident_date_independent_of_judgment` 连接两编。尚待宣告且无生理死亡事实时，模型不产生继承开始日期。 |
 
 利害关系、下落不明原因、经过的完整法定年数、有关机关的证明及法院有无作出宣告，均由案件证据提供。[模型与定理](../CnLaw/Semantics/DeclarationOfDeath.lean) · [继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）](../corpus/civil_code_succession_interp1.md)
+
+## 《民法典》第四编人格权与肖像许可使用
+
+[人格权编](../corpus/civil_code_personality.md)收录第989—1039条，共51条、73款、30项。依第1022条第1款，许可期限未约定或约定不明确时，双方均可随时解除，同时负有合理提前通知义务。第2款处理期限约定明确的情形。肖像权人有正当理由的可以解除，并应合理提前通知。解除造成对方损失时，除不可归责于肖像权人的事由外，应赔偿损失。
+
+`fixed_term_iff`、`indefinite_either_party` 与 `exercise_requires_both` 区分解除权与通知义务。第2款的末句由 `compensation_iff` 在依法解除固定期限许可的场景内验证，输入包括解除与损失间的因果关系和免责事由。正当理由、提前期限是否合理、损失及归责由个案认定。第1023条的姓名等许可使用与自然人声音保护分别参照肖像许可使用、肖像权保护的有关规定，`distinct_analogies` 区分两种参照范围。[模型与定理](../CnLaw/Semantics/PortraitLicence.lean)
