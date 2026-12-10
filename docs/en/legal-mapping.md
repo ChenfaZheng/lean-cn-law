@@ -255,7 +255,10 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 
 ## 13. Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
 
-Corpus source: `corpus/criminal_law_general.md` (Arts. 78, 79, 81). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.
+
+
+Corpus source: `corpus/criminal_law_general.md` (Arts. 78, 79, 81). Positive rule verification (12 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
 
 | Statutory provision / verification purpose | Model symbols | Theorems |
 |---|---|---|

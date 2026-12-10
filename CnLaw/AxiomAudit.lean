@@ -462,3 +462,5 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_for_surveillance_and_detention
 #print axioms CnLaw.Semantics.CriminalCommutationParole.art81_spc_waives_time_when_not_barred
 #print axioms CnLaw.Semantics.CriminalCommutationParole.art81_recidivist_always_barred
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_outside_active_term
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_input_boundary_examples

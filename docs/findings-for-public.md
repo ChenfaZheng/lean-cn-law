@@ -404,9 +404,12 @@
 
 ### 《刑法》总则增补核验：减刑与假释最低实际执行刑期及禁止假释边界（第 78、79、81 条）
 
-在 `CnLaw/Semantics/CriminalCommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
+第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
 
-- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月最低实际执行 **8 个月**而非向下取整的 7 个月，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
+
+在 `CnLaw/Semantics/CriminalCommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（12 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
+
+- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月，二分之一为 7.5 个月；达到门槛的第一个整月采样值为 8，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
 - **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/CriminalCommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/CriminalCommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
 
 ---

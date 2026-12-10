@@ -27,7 +27,7 @@ inductive SentenceKind where
 
 /-- 整月算术下“不少于原判刑期二分之一”的最小合法整月数：`⌈orig / 2⌉ = (orig + 1) / 2`。
 当原判刑期为奇数个月（如 15 个月）时，向下取整的 7 个月满足 `2 * 7 = 14 < 15`，
-严格违反“不能少于二分之一”，必须向上取整为 8 个月。 -/
+严格违反“不能少于二分之一”，二分之一是 7.5 个月，8 是达到门槛的第一个整月采样值。 -/
 def ceilHalfMonths (origMonths : Nat) : Nat :=
   (origMonths + 1) / 2
 
@@ -87,19 +87,23 @@ structure ParoleInput where
 - “十年以上”依法含本数（`origMonths ≥ 120`）；
 - 本硬性禁止条件不受第 81 条第 1 款“经最高人民法院核准”刑期例外的豁免。
 -/
-def isParoleAbsolutelyBarred (inp : ParoleInput) : Bool :=
-  if inp.isRecidivist then true
-  else if inp.isEnumeratedViolentCrime then
-    match inp.sentence with
-    | .fixedTerm m => m ≥ 120
-    | .life => true
-    | .deathReprieveRestrictedToLife => true
-    | .deathReprieveRestrictedTo25y => true
-    | _ => false
-  else false
+def isParoleAbsolutelyBarred (inp : ParoleInput) : Option Bool :=
+  match inp.sentence with
+  | .fixedTerm m => some (inp.isRecidivist || (inp.isEnumeratedViolentCrime && 120 ≤ m))
+  | .life => some (inp.isRecidivist || inp.isEnumeratedViolentCrime)
+  | _ => none
+
+/-- Outer bounds for a verified fixed sentence (including a lawful combined
+    term) that is still being executed. Its statutory basis and execution
+    status at the time of assessment must be established from the judgment. -/
+def activeFixedTerm (original served : Nat) : Prop :=
+  6 ≤ original ∧ original ≤ 300 ∧ served < original
+
+instance (original served : Nat) : Decidable (activeFixedTerm original served) :=
+  inferInstanceAs (Decidable (6 ≤ original ∧ original ≤ 300 ∧ served < original))
 
 /-- 《刑法》第 81 条假释的法定刑期与禁止性资格判定结果。
-- `none`：适用范围之外（如管制/拘役/未转换的死缓类型不适用第 81 条第 1 款有期/无期假释路径，
+- `none`：适用范围之外（如管制、拘役及死缓减刑后的两类情形在本模块中仅用于第78条，不进入本模块的第81条核验，
   或 `servedMonths = none` 未提供已服刑期）；
 - `some true`：满足第 81 条第 1 款时间条件（或经最高法核准豁免时间限制）且未触发第 2 款绝对禁止；
 - `some false`：触发第 2 款绝对禁止，或未达法定最低执行刑期且未经最高法核准。
@@ -110,11 +114,12 @@ def isParoleAbsolutelyBarred (inp : ParoleInput) : Bool :=
 def paroleStatutoryEligible (inp : ParoleInput) : Option Bool :=
   match inp.sentence, inp.servedMonths with
   | .fixedTerm m, some s =>
-      if isParoleAbsolutelyBarred inp then some false
+      if ¬ activeFixedTerm m s then none
+      else if isParoleAbsolutelyBarred inp == some true then some false
       else if inp.spcSpecialApproval then some true
       else some (2 * s ≥ m)
   | .life, some s =>
-      if isParoleAbsolutelyBarred inp then some false
+      if isParoleAbsolutelyBarred inp == some true then some false
       else if inp.spcSpecialApproval then some true
       else some (s ≥ 156)
   | _, _ => none
@@ -161,11 +166,11 @@ theorem multi_round_commutation_never_breaches_half_floor
 theorem art81_hard_bar_overrides_spc_approval
     (inp : ParoleInput) (s : Nat)
     (hServed : inp.servedMonths = some s)
-    (hKind : (∃ m, inp.sentence = .fixedTerm m) ∨ inp.sentence = .life)
-    (hBar : isParoleAbsolutelyBarred inp = true) :
+    (hKind : (∃ m, inp.sentence = .fixedTerm m ∧ activeFixedTerm m s) ∨ inp.sentence = .life)
+    (hBar : isParoleAbsolutelyBarred inp = some true) :
     paroleStatutoryEligible inp = some false := by
-  rcases hKind with ⟨m, hm⟩ | hlife
-  · simp [paroleStatutoryEligible, hm, hServed, hBar]
+  rcases hKind with ⟨m, hm, hActive⟩ | hlife
+  · simp [paroleStatutoryEligible, hm, hServed, hBar, hActive]
   · simp [paroleStatutoryEligible, hlife, hServed, hBar]
 
 /-- 【锚定理 4】无期徒刑与限制减刑死缓的法定底线严格递增阶梯：
@@ -180,7 +185,7 @@ theorem art78_heavy_sentence_floor_ladder :
   decide
 
 /-- 【锚定理 5（具体数字 `decide` 数字锚）】奇数月减刑底线与多轮连续减刑抗击穿算例：
-原判 15 个月有期徒刑，二分之一底线为 **8 个月**（7 个月不满足 `2 * 7 ≥ 15`）；
+原判 15 个月有期徒刑，二分之一为 7.5 个月，达到底线的第一个整月采样为 **8 个月**（7 个月不满足 `2 * 7 ≥ 15`）；
 连续 3 轮各申请减刑 4、5、6 个月后，实际执行刑期锁定在 8 个月；
 原判 180 个月（15 年）连减 `[36, 36, 36]` 后锁定在 90 个月（7 年半）。 -/
 theorem art78_odd_month_and_multi_round_concrete :
@@ -219,13 +224,27 @@ theorem parole_none_for_surveillance_and_detention (m : Nat) (served : Option Na
 
 /-- 非累犯、非 10 年以上暴力重罪的有期徒刑犯，经最高法特殊核准后可不受“二分之一”执行刑期限制。 -/
 theorem art81_spc_waives_time_when_not_barred (m s : Nat)
-    (hNotBar : isParoleAbsolutelyBarred ⟨.fixedTerm m, some s, false, false, true⟩ = false) :
+    (hActive : activeFixedTerm m s)
+    (hNotBar : isParoleAbsolutelyBarred ⟨.fixedTerm m, some s, false, false, true⟩ = some false) :
     paroleStatutoryEligible ⟨.fixedTerm m, some s, false, false, true⟩ = some true := by
-  simp [paroleStatutoryEligible, hNotBar]
+  simp [paroleStatutoryEligible, hNotBar, hActive]
 
 /-- 任意累犯无论原判有期徒刑长短（即使不足 10 年），均触发第 81 条第 2 款绝对禁止假释。 -/
-theorem art81_recidivist_always_barred (m s : Nat) (viol spc : Bool) :
+theorem art81_recidivist_always_barred (m s : Nat) (viol spc : Bool) (hActive : activeFixedTerm m s) :
     paroleStatutoryEligible ⟨.fixedTerm m, some s, true, viol, spc⟩ = some false := by
-  simp [paroleStatutoryEligible, isParoleAbsolutelyBarred]
+  simp [paroleStatutoryEligible, isParoleAbsolutelyBarred, hActive]
+
+theorem parole_outside_active_term (original served : Nat) (rec violent special : Bool)
+    (h : ¬ activeFixedTerm original served) :
+    paroleStatutoryEligible ⟨.fixedTerm original, some served, rec, violent, special⟩ = none := by
+  simp [paroleStatutoryEligible, h]
+
+theorem parole_input_boundary_examples :
+    paroleStatutoryEligible ⟨.fixedTerm 0, some 0, false, false, true⟩ = none ∧
+    paroleStatutoryEligible ⟨.fixedTerm 12, some 12, false, false, true⟩ = none ∧
+    paroleStatutoryEligible ⟨.fixedTerm 12, some 13, false, false, true⟩ = none ∧
+    paroleStatutoryEligible ⟨.deathReprieveRestrictedToLife, some 300, true, true, true⟩ = none ∧
+    isParoleAbsolutelyBarred ⟨.deathReprieveRestrictedTo25y, some 240, true, true, true⟩ = none := by
+  decide
 
 end CnLaw.Semantics.CriminalCommutationParole
