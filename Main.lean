@@ -6,11 +6,13 @@ open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.OwnersVoting
+open CnLaw.Semantics.MortgagePriority
 open CnLaw.Semantics.ContractDeposit
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
+open CnLaw.Semantics.PrivateLending
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -37,9 +39,6 @@ private def formatExactFen (num den : Nat) : String :=
 
 def main : IO Unit := do
   IO.println ""
-  IO.println "[13] 《刑法》第78/79/81条减刑与假释最低实际执行刑期及禁止假释边界"
-  IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
-  IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
@@ -64,6 +63,11 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  let renewal : Art14RenewalCase :=
+    { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
+      noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
+  IO.println s!"    - 第14条与解释（二）第10条：一次固定期限合同，协商累计延长恰满一年，延长期已届满。次数条件满足={twoFixedTermsEstablished renewal.actualConsecutive renewal.art10Applies renewal.events}"
+  IO.println s!"      劳动者提出续订、单位不同意、无法定排除情形。两种历史解读下应订立无固定期限合同：劳动者单方口径={mustSignOpenEndedWithArt10 .employeeUnilateral renewal}，双方同意口径={mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元
@@ -150,6 +154,15 @@ def main : IO Unit := do
     , { claimFen := 400_000_000, secured := false, attends := true, votesYes := false } ]
   IO.println s!"    - 第64条第1款分子口径分裂（3 户担保债权人同意、2 户无担保债权人反对）:"
   IO.println s!"      * 字面口径通过={art64Passes .allYesVoters voters}, 限缩口径通过={art64Passes .unsecuredYesOnly voters}, 同口径补丁通过={art64PatchedPasses voters}"
+  let employees : List PlanCreditor := [⟨1, some true, [⟨.employee, 100, 99⟩]⟩]
+  let taxes := fun paid => [PlanCreditor.mk 2 (some false) [⟨.tax, 100, paid⟩]]
+  let employeeTaxResult := fun group =>
+    match art87EmployeeTaxCondition employees group with
+    | some true => "满足"
+    | some false => "不满足"
+    | none => "名册无效"
+  IO.println s!"    - 第87条第2款第2项：职工组已通过，税款组未通过，税款债权 100 分。"
+  IO.println s!"      * 草案付 100 分：{employeeTaxResult (taxes 100)}；付 99 分：{employeeTaxResult (taxes 99)}"
   let ordinaryGroup := voters.filter (fun v => !v.secured)
   let assentingGroup := ordinaryGroup.map (fun v => { v with votesYes := true })
   let floorFen := dist.ordinaryFen
@@ -192,6 +205,15 @@ def main : IO Unit := do
   IO.println s!"    - 第15条第3款特定全员回避（含为实际控制人担保且全部股东受其支配）: 现行内部通过={art15GuaranteePasses 0 0 0}, 补丁一致书面同意={art15GuaranteePatched 0 0 0 true}"
   IO.println s!"    - 第152条授权资本股本占比（初始100股，假设动态两轮[50,75]）: 总股本={repr (applyDynamicTranches 100 [50, 75])}, 静态允许={authCapStaticValid 100 [50, 75]}"
   IO.println s!"    - 第116条股份公司无最低出席门槛（限定前提下1亿股中仅1股出席赞成2/3特别决议）: 通过={jscResolutionPasses true 100_000_000 1 1}"
+  let generalVote : MeetingVotes := ⟨500, 300, 210⟩
+  let classVote : MeetingVotes := ⟨100, 90, 59⟩
+  let voteResult := fun (classRecord : Option MeetingVotes) =>
+    match art146CapitalReductionVote (some generalVote) classRecord with
+    | none => "资料不足或票数矛盾"
+    | some true => "两场均达标"
+    | some false => "未达标"
+  IO.println "    - 第146条第1款，减资议案的股东会赞成表决权为 210/300。"
+  IO.println s!"      * 类别股会议 59/90：{voteResult (some classVote)}；60/90：{voteResult (some { classVote with yes := 60 })}；缺少记录：{voteResult none}。"
   IO.println ""
   IO.println "[9] 专题七：《刑法》第69条：同次判决中数项普通有期徒刑的执行区间"
   for terms in [[180, 120, 119], [180, 120, 120]] do
@@ -231,4 +253,41 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  IO.println "[13] 专题九：民间借贷司法解释（第25–27、29条）利率上限、砍头息与复利双约束核验"
+  let plLpr := 345
+  let plCap := lprCapBps plLpr
+  let plPrincipal := 10_000_000
+  let plComp := compoundAmountNum plPrincipal plCap 2
+  let plSimp := simpleCapAmountNum plPrincipal plCap 2
+  IO.println s!"    - 第25条 4倍LPR上限（1年期LPR=3.45%）: {plCap} bps (13.80%)"
+  IO.println s!"    - 第26条砍头息本金还原（借据10万元预扣1万元）: 实付本金 = {repr (art26ActualPrincipalFen 10_000_000 1_000_000)} 分"
+  IO.println s!"    - 第27条复利双约束（本金10万元、满额13.80%复利2期）: 第1款复利分子 = {plComp}, 第2款单利封顶分子 = {plSimp}, 最终支持 = {art27SupportedAmountNum plPrincipal plCap plLpr 2}（差额 1,904.40 元依法不予支持）"
+  IO.println s!"    - 第29条逾期利率+违约金+其他费用总封顶（10%+5%+3% = 18%）: 受保护总费率 = {art29ProtectedTotalBps (some 1000) (some 500) (some 300) plLpr} bps | 仅逾期8%（其余none）= {art29ProtectedTotalBps (some 800) none none plLpr} bps"
+  IO.println ""
+  IO.println "[14] 《刑法》第70、71条：漏罪先并后减 vs 新罪先减后并（以原判既定执行刑为输入的整月模型）"
+  let some o70Cap := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 180 (some 120) 180
+    | throw (IO.userError "第70条典型算例应当适用")
+  let some o71Cap := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 180 (some 120) 180
+    | throw (IO.userError "第71条典型算例应当适用")
+  IO.println s!"    - 原判15年已服10年另判15年 | 漏罪(第70条)总刑期 [{o70Cap.totalActualRange.lowerMonths}, {o70Cap.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Cap.totalActualRange.lowerMonths}, {o71Cap.totalActualRange.upperMonths}] 月"
+  let some o70Inv := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 240 (some 12) 180
+    | throw (IO.userError "第70条35年跨档算例应当适用")
+  let some o71Inv := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 240 (some 12) 180
+    | throw (IO.userError "第71条35年跨档算例应当适用")
+  IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
+  IO.println ""
+  IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
+  let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
+    | throw (IO.userError "第414条不同登记时间算例应当确定顺位")
+  IO.println "    - 第一笔6000元在第20序号登记、第二笔4000元在第10序号登记，变价5000元:"
+  IO.println s!"      * 第一笔 {formatExactFen earlierRegistered.firstNum earlierRegistered.denominator} / 第二笔 {formatExactFen earlierRegistered.secondNum earlierRegistered.denominator}（第二笔登记在先，先足额受偿）"
+  let some bothUnregistered := distribute true 300_000 ⟨600_000, .unregistered⟩ ⟨400_000, .unregistered⟩
+    | throw (IO.userError "第414条未登记抵押算例应当按比例分配")
+  IO.println s!"    - 两笔均未登记，债权6000元、4000元，变价3000元: {formatExactFen bothUnregistered.firstNum bothUnregistered.denominator} / {formatExactFen bothUnregistered.secondNum bothUnregistered.denominator}"
+  let fractionalMortgage := distribute true 1 ⟨1, .unregistered⟩ ⟨2, .unregistered⟩
+  let tiedRegistration := distribute true 100 ⟨1, .registered 10⟩ ⟨2, .registered 10⟩
+  IO.println s!"    - 未登记债权1分、2分，变价1分: {repr fractionalMortgage}；同刻登记: {repr tiedRegistration}（none 表示交回查明，不作任意排序）"
+  IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
+  IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
+  IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
   IO.println "======================================================================"

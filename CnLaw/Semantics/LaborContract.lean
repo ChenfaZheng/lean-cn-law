@@ -14,7 +14,7 @@
    - **修法补丁定理**：解除“双封顶”耦合（保留三倍社平基数封顶、取消十二年截断）后，
      经证明对工资与工龄均全局单调不减，彻底消除断崖；
 3. **代通知金 vs 经济补偿金基数分裂**（《实施条例》第20条 vs 《劳动合同法》第47条第3款）；
-4. **两次固定期限后无固定期限合同的司法分歧**（第14条第2款第(三)项：北京口径 vs 上海口径）；
+4. **两次固定期限后的续订**（劳动争议解释（二）第10条的次数认定，以及第14条第2款第(三)项句末的两种历史解读）；
 5. **试用期工资底线的解释口径与修法补丁**（第20条窄域/宽域字面解读 vs 《实施条例》第15条，“或者”就低/就高歧义、无相同岗位情形与精确向上取整到分保底）。
 -/
 
@@ -457,10 +457,10 @@ theorem notice_pay_patched_eq_severance_base (last12MonthsTotalFen : Nat) :
   rfl
 
 /--
-**司法解释待填补空白（《劳动合同法》第14条第2款第(三)项）**：
-“连续订立二次固定期限劳动合同……续订劳动合同的”：
-- `employeeUnilateral`（北京等多数高院口径）：只要劳动者没有第39条过错及第40条第1/2项非过错解除情形并提出续订，用人单位必须订立无固定期限合同；
-- `mutualConsentOnly`（上海传统口径）：需用人单位亦同意续订，方产生订立无固定期限合同义务；否则用人单位可依据第44条第(一)项到期终止。
+《劳动合同法》第14条第2款第(三)项句末“续订劳动合同的”的两种历史解读，
+供比较同一事实在两种假设下的结果。`employeeUnilateral` 采劳动者单方续订口径，
+`mutualConsentOnly` 另要求单位同意。二者均须满足款首和第（三）项的其他条件。
+解释（二）第10条明确了次数条件；具体案件的时际适用与续订口径由调用方核实。
 -/
 inductive Art14SecondTermInterpretation where
   | employeeUnilateral
@@ -474,15 +474,19 @@ structure SecondTermCase where
   employerConsentsRenewal : Bool
   deriving DecidableEq, Repr
 
-def mustSignOpenEnded (interp : Art14SecondTermInterpretation) (c : SecondTermCase) : Bool :=
-  c.consecutiveFixedContracts ≥ 2 &&
-  c.noArt39Or40Exclusion &&
-  c.employeeRequestsRenewal &&
+private def openEndedOnRenewal (interp : Art14SecondTermInterpretation)
+    (twoTerms noExclusion employeeWilling employerConsents : Bool) : Bool :=
+  twoTerms && noExclusion && employeeWilling &&
   match interp with
   | .employeeUnilateral => true
-  | .mutualConsentOnly => c.employerConsentsRenewal
+  | .mutualConsentOnly => employerConsents
 
-/-- 证明两地司法口径在同一客观案情下输出完全相反的法律结论。 -/
+/-- 原有的计数入口，假定劳动者未提出订立固定期限合同。 -/
+def mustSignOpenEnded (interp : Art14SecondTermInterpretation) (c : SecondTermCase) : Bool :=
+  openEndedOnRenewal interp (decide (2 ≤ c.consecutiveFixedContracts))
+    c.noArt39Or40Exclusion c.employeeRequestsRenewal c.employerConsentsRenewal
+
+/-- 同一事实在上述两种解释假设下产生不同结果。 -/
 theorem art14_interpretation_divergence :
     let caseFact : SecondTermCase :=
       { consecutiveFixedContracts := 2
@@ -491,6 +495,143 @@ theorem art14_interpretation_divergence :
         employerConsentsRenewal := false }
     mustSignOpenEnded .employeeUnilateral caseFact = true ∧
     mustSignOpenEnded .mutualConsentOnly caseFact = false := by
+  decide
+
+/-- 解释（二）第10条第（三）项。用人单位变换了订约主体后仍须逐项确认的事实。 -/
+structure SignatoryChange where
+  notForEmployeeReason : Bool
+  sameWorkplace : Bool
+  samePost : Bool
+  employerContinuesManagement : Bool
+  deriving DecidableEq, Repr
+
+/-- 四项各自的事实前提。第（一）项取依法核定的累计时长已满的整月数；
+第（二）项须有期满后自动续延的约定；第（四）项须已藉该其他行为再次订约，
+其是否构成违反诚信原则的规避，由裁判者认定。 -/
+inductive Art10Ground where
+  | negotiatedExtension (cumulativeWholeMonths : Nat)
+  | agreedAutomaticExtension
+  | changedSignatory (facts : SignatoryChange)
+  | otherRecontracting (badFaithEvasionFound : Bool)
+  deriving DecidableEq, Repr
+
+/-- 届满须对应同一事实：分别为协商延长期、约定自动续延期、变换主体或再次订约的合同期限。 -/
+structure Art10Event where
+  ground : Art10Ground
+  termExpired : Bool
+  deriving DecidableEq, Repr
+
+def Art10Event.qualifies (event : Art10Event) : Bool :=
+  event.termExpired && match event.ground with
+    | .negotiatedExtension months => decide (12 ≤ months)
+    | .agreedAutomaticExtension => true
+    | .changedSignatory f =>
+        f.notForEmployeeReason && f.sameWorkplace && f.samePost && f.employerContinuesManagement
+    | .otherRecontracting evasion => evasion
+
+/-- 仅传入本次续订所涉连续用工链的事实。普通次数须按第97条第1款起算：
+2008-01-01尚存续的施行前合同，自本法施行后续订固定期限合同时开始计次。
+普通路径满二次，或第10条适用于本案且至少一个完整情形成立，即满足次数条件。 -/
+def twoFixedTermsEstablished (actualConsecutive : Nat) (art10Applies : Bool)
+    (events : List Art10Event) : Bool :=
+  decide (2 ≤ actualConsecutive) || (art10Applies && events.any Art10Event.qualifies)
+
+inductive RenewalChoice where
+  | noRenewal
+  | proposesRenewal
+  | agreesToRenewal
+  | proposesFixedTerm
+  deriving DecidableEq, Repr
+
+structure Art14RenewalCase where
+  actualConsecutive : Nat
+  art10Applies : Bool  -- 法释〔2025〕12号自2025-09-01施行，个案适用由外部确认
+  events : List Art10Event
+  noArt39Or40Exclusion : Bool
+  employeeChoice : RenewalChoice
+  employerConsentsRenewal : Bool
+  deriving DecidableEq, Repr
+
+/-- 只判断给定口径下第14条第2款第（三）项的义务。劳动者提出订立固定期限合同时，
+应选 `proposesFixedTerm`。其他订立无固定期限合同的依据须另行审查。 -/
+def mustSignOpenEndedWithArt10 (interp : Art14SecondTermInterpretation) (c : Art14RenewalCase) : Bool :=
+  let willing := match c.employeeChoice with
+    | .proposesRenewal | .agreesToRenewal => true
+    | .noRenewal | .proposesFixedTerm => false
+  openEndedOnRenewal interp (twoFixedTermsEstablished c.actualConsecutive c.art10Applies c.events)
+    c.noArt39Or40Exclusion willing c.employerConsentsRenewal
+
+theorem art10_negotiated_extension_iff (months : Nat) (expired : Bool) :
+    (Art10Event.mk (.negotiatedExtension months) expired).qualifies = true ↔
+      12 ≤ months ∧ expired = true := by
+  simp [Art10Event.qualifies, and_comm]
+
+theorem art10_automatic_extension (expired : Bool) :
+    (Art10Event.mk .agreedAutomaticExtension expired).qualifies = expired := by
+  simp [Art10Event.qualifies]
+
+theorem art10_changed_signatory_iff (f : SignatoryChange) (expired : Bool) :
+    (Art10Event.mk (.changedSignatory f) expired).qualifies = true ↔
+      expired = true ∧ f.notForEmployeeReason = true ∧ f.sameWorkplace = true ∧
+      f.samePost = true ∧ f.employerContinuesManagement = true := by
+  simp [Art10Event.qualifies, and_assoc]
+
+theorem art10_other_recontracting_iff (evasion expired : Bool) :
+    (Art10Event.mk (.otherRecontracting evasion) expired).qualifies = true ↔
+      evasion = true ∧ expired = true := by
+  simp [Art10Event.qualifies, and_comm]
+
+theorem art10_two_terms_iff (actual : Nat) (applies : Bool) (events : List Art10Event) :
+    twoFixedTermsEstablished actual applies events = true ↔
+      2 ≤ actual ∨ (applies = true ∧ ∃ e ∈ events, e.qualifies = true) := by
+  simp [twoFixedTermsEstablished]
+
+theorem art10_two_terms_false_iff (actual : Nat) (applies : Bool) (events : List Art10Event) :
+    twoFixedTermsEstablished actual applies events = false ↔
+      actual < 2 ∧ (applies = true → ∀ e ∈ events, e.qualifies = false) := by
+  simp [twoFixedTermsEstablished]
+
+theorem art10_joint_renewal_iff (interp : Art14SecondTermInterpretation) (c : Art14RenewalCase) :
+    mustSignOpenEndedWithArt10 interp c = true ↔
+      twoFixedTermsEstablished c.actualConsecutive c.art10Applies c.events = true ∧
+      c.noArt39Or40Exclusion = true ∧
+      (c.employeeChoice = .proposesRenewal ∨ c.employeeChoice = .agreesToRenewal) ∧
+      (interp = .employeeUnilateral ∨ c.employerConsentsRenewal = true) := by
+  cases interp <;> cases h : c.employeeChoice <;>
+    simp [mustSignOpenEndedWithArt10, openEndedOnRenewal, h, and_assoc]
+
+theorem art10_fixed_term_request_excluded (interp : Art14SecondTermInterpretation) (c : Art14RenewalCase) :
+    mustSignOpenEndedWithArt10 interp { c with employeeChoice := .proposesFixedTerm } = false := by
+  simp [mustSignOpenEndedWithArt10, openEndedOnRenewal]
+
+theorem art10_consent_readings (c : Art14RenewalCase) :
+    mustSignOpenEndedWithArt10 .mutualConsentOnly c =
+      (mustSignOpenEndedWithArt10 .employeeUnilateral c && c.employerConsentsRenewal) := by
+  simp [mustSignOpenEndedWithArt10, openEndedOnRenewal]
+
+/-- 第10条不适用时，原有计数入口在其可表达的劳动者选择上逐案一致。 -/
+theorem art10_ordinary_count_compatible (interp : Art14SecondTermInterpretation)
+    (c : SecondTermCase) (events : List Art10Event) :
+    mustSignOpenEndedWithArt10 interp
+      ⟨c.consecutiveFixedContracts, false, events, c.noArt39Or40Exclusion,
+       if c.employeeRequestsRenewal then .proposesRenewal else .noRenewal, c.employerConsentsRenewal⟩ =
+      mustSignOpenEnded interp c := by
+  cases h : c.employeeRequestsRenewal <;>
+    simp [mustSignOpenEndedWithArt10, twoFixedTermsEstablished, mustSignOpenEnded, h]
+
+/-- 一个已证普通合同。第二行两件事实各缺一个条件，不能拼成一件已届满的足年延长。 -/
+theorem art10_extension_boundary_examples :
+    twoFixedTermsEstablished 1 true [⟨.negotiatedExtension 12, true⟩] = true ∧
+    twoFixedTermsEstablished 1 true
+      [⟨.negotiatedExtension 11, true⟩, ⟨.negotiatedExtension 12, false⟩] = false := by decide
+
+theorem art10_renewal_example :
+    let c : Art14RenewalCase :=
+      { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
+        noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
+    mustSignOpenEndedWithArt10 .employeeUnilateral c = true ∧
+    mustSignOpenEndedWithArt10 .mutualConsentOnly c = false ∧
+    mustSignOpenEndedWithArt10 .employeeUnilateral { c with employeeChoice := .proposesFixedTerm } = false := by
   decide
 
 /-- 未签书面劳动合同双倍工资差额封顶月数（第82条第1款 + 实施条例第6条、第7条：最多11个月）。 -/

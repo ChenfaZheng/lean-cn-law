@@ -51,6 +51,7 @@ MODULE_NAMES: Dict[str, str] = {
     "trade_union_law_interp": "TradeUnionLawInterp",
     "work_injury_admin_interp": "WorkInjuryAdminInterp",
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
+    "beneficial_ownership_measures": "BeneficialOwnershipMeasures",
 }
 
 MODULE_NAMES.update(civil_modules())
@@ -1023,6 +1024,18 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
+    digest_lines = [
+        "-- Auto-generated from corpus/manifest.json by scripts/build_skeleton.py.",
+        "namespace CnLaw.Generated",
+        "",
+        "def corpusDigest? : String → Option String",
+        *(f"  | {lean_str(c['id'])} => some {lean_str(c['sha256'])}" for c in corpora),
+        "  | _ => none",
+        "",
+        "end CnLaw.Generated",
+        "",
+    ]
+    outputs[ROOT / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
     for c in corpora:
         mod = MODULE_NAMES[c["id"]]
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
