@@ -1,6 +1,6 @@
 # Repository Architecture & Developer Guide
 
-> **Document Role**: The project's supreme principles and inviolable rules live in [`AGENTS.md`](../AGENTS.md); PR triage, adversarial auditing, and release procedures live in [`docs/en/maintainer-playbook.md`](maintainer-playbook.md). This guide is part of the operational documentation system and details the repository layout, toolchain setup, verification pipeline, and the 5-step recipe for adding new PRC statutes.
+> **Document Role**: The project's supreme principles and inviolable rules live in [`AGENTS.md`](../../AGENTS.md); PR triage, adversarial review, and release procedures live in [`maintainer-playbook.md`](maintainer-playbook.md); the live snapshot and recorded maintainer choices live in [`STATUS.md`](STATUS.md) and [`docs/decisions.md`](../decisions.md). This guide is part of the operational documentation system and details the repository layout, toolchain setup, verification pipeline, and the 5-step recipe for adding new PRC statutes.
 
 ---
 
@@ -45,7 +45,7 @@ lean-cn-law/
 
 ## 2. Development Environment & Verification Pipeline
 
-- **Pinned Lean Toolchain**: See [`lean-toolchain`](../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
+- **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
 - **Python**: Python 3.10+ (all core scripts use the Python standard library only).
 - **Windows / WSL Note**: On Windows development machines where Lean runs inside WSL (`~/.elan/bin`), invoke verification through `python scripts/verify.py` and **never run concurrent `lake build` processes** to avoid Lake lock contention.
 

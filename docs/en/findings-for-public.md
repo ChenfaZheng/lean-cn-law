@@ -221,7 +221,7 @@ Both rates use the same total claims as their denominator. Comparing the cash am
 
 ---
 
-### Topic 5: *Labor Contract Law* Supplement — Probationary Wage Floor
+### Topic 5: Supplement to the *Labor Contract Law*
 
 #### 16. [Interpretive Gap] Article 20 vs. *Implementing Regulation* Article 15: Modifier-Scope Divergence and "Or" Ambiguity
 - **Statutory Text**:
@@ -234,6 +234,12 @@ Both rates use the same total claims as their denominator. Comparing the cash am
   - **Higher-floor `max` reading** (`implArt15Max` / `statuteArt20Max`): `max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 RMB/month**.
   - **Result**: Under identical contract facts, the statutory probationary wage floor splits across **8,000, 10,000, and 12,000 RMB/month**—a **4,000 RMB/month (50% in this example)** spread.
 - **Lean 4 Proofs**: [`probation_wage_no_same_post`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_impl_le_statute`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade_max`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_impl`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_statute`](../../CnLaw/Semantics/LaborContract.lean), and [`probation_wage_or_ambiguity_concrete`](../../CnLaw/Semantics/LaborContract.lean).
+
+#### When can a single fixed-term contract meet the two-contract condition?
+
+Suppose an employee signs one fixed-term contract and the parties later agree to extend it. An expired extension totaling 11 months cannot establish the two-contract condition on this ground alone. An extension totaling exactly one year meets the condition once the extended term expires. An agreed year that has yet to expire does not qualify. A separate ground covers an agreed automatic extension on expiry of the original term. The extended term must expire, but no one-year minimum applies to that ground. Article 8 addresses automatic extensions by operation of law. [SPC Labor Dispute Interpretation (II), Arts. 8 and 10](https://www.court.gov.cn/fabu/xiangqing/472691.html)
+
+Once the count is established, the employee's proposal or agreement to renew, an express request for a fixed term, and the exclusions in Article 39 and items (1) and (2) of Article 40 still matter. In the bus company case published by the SPC, two actual contracts and the other statutory conditions were established. The court upheld the employee's request for an open-ended contract. The model retains the two historical readings for comparison. Applicability and findings of fact remain for the adjudicator. The existing finding's counting question is marked as addressed by the interpretation, with no additional defect recorded. [Labor Contract Law, Art. 14](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [SPC typical labor dispute case 2](https://www.court.gov.cn/zixun/xiangqing/431252.html)
 
 ---
 
@@ -399,6 +405,9 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+### Special additional deduction model correction (not a legislative defect)
+
+Under [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7) and [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 2 and 8, the rates effective from 2023 apply to each child's actual eligible months and the parent's 100% or 50% share. A taxpayer under the shared elderly-support regime may claim at most RMB 1,500 per month. The old model assumed twelve months for every child and a RMB 3,000 ceiling for every taxpayer. The corrected model yields RMB 2,000 for an infant born in December with a full share, and RMB 6,000 for another child eligible for six months with a half share. It rejects a shared elderly-support claim of RMB 1,500.01 per month. This is a software-model correction, not a cataloged legislative defect.
 
 ### Topic 9: *Private Lending Judicial Interpretation* Articles 25–27 & 29 — The 4× LPR Cap, Pre-Deducted Interest, and Dual Compound-Interest Ceiling (Positive Verification, Not Listed as a Defect)
 
@@ -409,6 +418,7 @@ The model's Article 278 arithmetic does not replace the interested owners' unani
   - **Equal-length multi-period compounding vs. Paragraph 2 simple-interest cap (Art. 27)**: Under the explicit assumption of **equal-length compounding periods with a uniform positive per-period rate**, induction over all `periods ≥ 2` proves that the Paragraph 1 compound numerator strictly exceeds the same-rate simple-interest numerator ([`art27_compound_strictly_exceeds_simple_cap`](../../CnLaw/Semantics/PrivateLending.lean)), so full-cap (4× LPR) compounding necessarily triggers Paragraph 2 truncation. The bidirectional `decide` anchor ([`art27_two_period_concrete_100k`](../../CnLaw/Semantics/PrivateLending.lean)) verifies on 100,000 RMB over 2 equal periods at 3.45% LPR (4× = 13.80%) that full-rate compounding yields **129,504.40 RMB** and is capped at **127,600.00 RMB** (trimming 1,904.40 RMB), whereas 6.00% compounding yields **112,360.00 RMB** and passes without truncation.
   - **Combined fee ceiling with `Option Nat` components (Art. 29)**: Modeling overdue interest, liquidated damages, and other fees as optional annualized basis-point components (`Option Nat`), the `decide` anchor verifies truncation of `10% + 5% + 3%` to `13.80%` and preservation of an `8%` overdue rate when the other two items are `none` ([`art26_art29_concrete_anchor`](../../CnLaw/Semantics/PrivateLending.lean)).
 - **Statutory Text**: [`corpus/private_lending_interp.md`](../../corpus/private_lending_interp.md) · **Lean 4 Module**: [`CnLaw/Semantics/PrivateLending.lean`](../../CnLaw/Semantics/PrivateLending.lean)
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

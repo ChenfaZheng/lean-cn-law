@@ -143,9 +143,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_base_divergence
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_patched_eq_severance_base
 #print axioms CnLaw.Semantics.LaborContract.art14_interpretation_divergence
+#print axioms CnLaw.Semantics.LaborContract.art10_negotiated_extension_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_automatic_extension
+#print axioms CnLaw.Semantics.LaborContract.art10_changed_signatory_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_other_recontracting_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_two_terms_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_two_terms_false_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_joint_renewal_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_fixed_term_request_excluded
+#print axioms CnLaw.Semantics.LaborContract.art10_consent_readings
+#print axioms CnLaw.Semantics.LaborContract.art10_ordinary_count_compatible
+#print axioms CnLaw.Semantics.LaborContract.art10_extension_boundary_examples
+#print axioms CnLaw.Semantics.LaborContract.art10_renewal_example
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
 -- Individual Income Tax Law semantics & patch theorems
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_valid_cap
+#print axioms CnLaw.Semantics.IncomeTax.only_child_elderly_valid_fixed
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_partial_year_example
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_boundary_example
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_quick_eq_bracket_sum
 #print axioms CnLaw.Semantics.IncomeTax.comprehensiveTaxQuickFen_le
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_net_monotone

@@ -221,7 +221,7 @@
 
 ---
 
-### 专题五：《劳动合同法》增补核验：试用期工资底线
+### 专题五：《劳动合同法》增补核验
 
 #### 16. 【规范解释空白】第20条 vs 《实施条例》第15条：试用期工资底线的修饰域分歧与“或者”歧义
 - **法条原文**：
@@ -234,6 +234,12 @@
   - **就高保底口径**（`implArt15Max` / `statuteArt20Max`）：`max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 元/月**。
   - **结果**：同一份劳动合同仅因修饰域与“或者”语义分歧，法定试用期底薪在 **8,000 元、10,000 元、12,000 元**间相差高达 **4,000 元/月（本例极差 50%）**。
 - **Lean 4 证明**：[`probation_wage_no_same_post`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_impl_le_statute`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_hierarchy_downgrade`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_hierarchy_downgrade_max`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_or_ambiguity_impl`](../CnLaw/Semantics/LaborContract.lean)、[`probation_wage_or_ambiguity_statute`](../CnLaw/Semantics/LaborContract.lean) 与 [`probation_wage_or_ambiguity_concrete`](../CnLaw/Semantics/LaborContract.lean)。
+
+#### 只有一份固定期限合同，何时也能认定为“连续订立二次”？
+
+设劳动者只签过一次固定期限合同，双方后来协商延长合同。累计延长11个月，即使延长期已满，单凭这次延长也不足以认定“连续二次”。累计恰满一年且延长期届满时，次数条件成立。如果已经约定延长一年，但延长期尚未届满，仍须等待届满。双方约定原合同期满后自动续延的，须等续延后的期限届满。这一项没有一年的门槛。依法自动续延的依据另见解释第八条。[最高法劳动争议司法解释（二）第八、十条](https://www.court.gov.cn/fabu/xiangqing/472691.html)
+
+次数条件成立后，还要查劳动者是否提出或同意续订、是否主动提出订立固定期限合同，以及有无第三十九条或第四十条第一项、第二项的排除情形。最高法发布的公交公司劳动合同纠纷典型案例中，两次签约和其他法定前提均已满足，法院支持劳动者订立无固定期限合同的请求。模型保留原有两种历史解读供比较，个案适用与事实认定仍由裁判者完成。本次对既有发现中有关次数的部分标记为“已有解释回应”，不新增缺陷。[《劳动合同法》第十四条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [最高法劳动争议典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html)
 
 ---
 
@@ -399,6 +405,9 @@
 
 第279条住宅改为经营性用房所涉有利害关系业主一致同意、第281条紧急维修的特别路径，以及其他适用规则与权利保护要求，不由本模型的第278条算术结论替代。最高人民法院2026年12月4日发布的[第二批涉物业纠纷典型案例](https://www.court.gov.cn/zixun/xiangqing/519391.html)亦提示多数决定仍须尊重少数业主合法权益。因此，模型输出仅为**第278条数量门槛满足与否**，不是整个决议合法有效与否。以上说明依据本次核对的现行文本及已公布解释、案例，不将典型案例当作修改法定比例的新司法解释。
 
+### 专项附加扣除模型校正（非立法缺陷）
+
+依据[国家税务总局公告2022年第7号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html)第三条第（一）、（七）项及[2023年第14号公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html)第一、二、八条，2023年起的标准应按每个子女实际符合条件的月数及父母100%或50%扣除比例计算；非独生子女每人每月分摊不得超过1500元。原模型默认每孩12个月并对所有赡养人采用3000元上限，无法表达这些边界。校正后，12月出生且由一方全额扣除的婴儿当年仅扣除2000元；另一名子女若符合6个月且该纳税人享受一半，则扣除6000元。非独生子女申报1500.01元/月会被拒绝。此为软件模型修正，不计入立法缺陷表。
 
 ### 专题九：《民间借贷司法解释》第 25–27、29 条：4 倍 LPR 上限、砍头息与复利双约束（正面核验，不计入缺陷表）
 
@@ -412,6 +421,7 @@
   - **等长多期复利与第 27 条第 2 款总封顶（第 27 条）**：在**各复利结算期等长且每期适用同一正利率**的显式前提下，经数学归纳法证明对任意正本金、正利率与 `periods ≥ 2` 期，第 1 款复利分子严格大于同利率全程单利分子（[`art27_compound_strictly_exceeds_simple_cap`](../CnLaw/Semantics/PrivateLending.lean)），故每期满额卡线 4 倍 LPR 时必然触发第 2 款二次截断。双向具体数字锚（[`art27_two_period_concrete_100k`](../CnLaw/Semantics/PrivateLending.lean)）验证 10 万元本金、3.45% LPR（4 倍 13.80%）、等长 2 期下：满额 13.80% 复利得 **129,504.40 元**，依法截断至单利封顶 **127,600.00 元**（削平 1,904.40 元）；若改按低息 6.00% 复利 2 期得 **112,360.00 元**，未超单利封顶则完整保留。
   - **逾期利率、违约金与其他费用并存总封顶（第 29 条）**：三项费用均以 `Option Nat` 建模（假设违约金与其他费用已按同年度基准折算为基点），具体数字锚验证 10%+5%+3% 拆单截断为 13.80%、单主张逾期利率 8%（其余 `none`）保持 8%（[`art26_art29_concrete_anchor`](../CnLaw/Semantics/PrivateLending.lean)）。
 - **法条原文**：[`corpus/private_lending_interp.md`](../corpus/private_lending_interp.md) · **Lean 4 模块**：[`CnLaw/Semantics/PrivateLending.lean`](../CnLaw/Semantics/PrivateLending.lean)
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
