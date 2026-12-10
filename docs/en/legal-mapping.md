@@ -207,6 +207,17 @@ Art. 12 refers to commencement on 1 October 1997. For conduct after the founding
 
 [CriminalPenaltyCombination.lean](../../CnLaw/Semantics/CriminalPenaltyCombination.lean) validates sentences on separate counts in one judgment. Capital and life sentences respectively absorb lesser principal penalties. Criminal detention and public surveillance have combined ceilings of 12 and 36 months respectively. Fixed-term imprisonment uses the existing 35-year bracket. Imprisonment absorbs detention, and public surveillance follows the custodial term. Ancillary orders of the same kind are grouped and different kinds executed separately, preserving each order's identity. The court selects a term in the returned interval. Property amounts and assets are determined under the particular orders and enforcement rules. [Criminal Law Arts. 33–35, 38, 42, 45 and 69](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) · [Reported examples of absorption](https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html)
 
+## Civil Code: payment demand and the duration of a power to revoke
+
+One person has two independent rights. On 11 March 2021 the holder knew that an ordinary receivable had been impaired and who owed it. On the same date the holder also knew of fraud in a separate transaction concluded that day. On 10 March 2022 the holder made a qualifying payment demand for the receivable. The holder neither applied to a court or arbitral tribunal to revoke the other transaction nor waived the power.
+
+| First application on 12 March 2024 | Outcome |
+|---|---|
+| Ordinary receivable | Arts. 188 and 195. The original three-year period ended on 11 March 2024. The timely demand restarted it on 10 March 2022, with a new last day of 10 March 2025. |
+| Revocation for fraud | Arts. 148, 152 and 199. The one-year period ended on 11 March 2022. A request to the proper forum on that date would have been timely. The payment demand did not exercise the power, which expired. |
+
+On expiry of ordinary limitation, the obligor may invoke a defence and the court cannot apply it of its own motion. A subsequent agreement to perform bars that defence, and voluntary performance cannot be recovered on this ground (Arts. 192–193). The example uses general limitation with no suspension or exceptional extension. The model also handles Art. 152's ninety days for material mistake, one year from the end of duress, waiver after knowledge, and five years from the act. Art. 35 of the SPC's General Provisions interpretation allows suspension and interruption of the three-year period and excludes both for the twenty-year period. The latter therefore bounds the restarted claim period. Calendar deadlines use Arts. 200–204. [Civil Code, effective 1 January 2021](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [SPC General Provisions interpretation Art. 35, effective 1 March 2022](../../corpus/civil_code_general_interp.md) · [Model and boundary proofs](../../CnLaw/Semantics/CivilTimeLimits.lean)
+
 ## XI. Civil Code Contracts Skeleton and Deposit Semantics (Stage II v0.2)
 
 ### 1. Corpus Skeleton
