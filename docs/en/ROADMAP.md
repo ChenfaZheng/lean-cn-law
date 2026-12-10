@@ -87,6 +87,30 @@ PRC law is not a collection of static islands; it is an evolving web of statutes
 - [ ] Give one inserted article and one partially repealed provision versioned identifiers. Query before and after the change and distinguish text validity from applicability to a case. [Architecture discussion #14](https://github.com/YinkaiYu/lean-cn-law/issues/14)
 - [ ] Exchange one real finding with a reader of the [Lexifina findings schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md). Show which identifiers, evidence types and proof references survive, and document how the Chinese citation and classification travel with the record.
 
+### National coverage and parallel research topics
+
+Use the [NPC catalogue of laws in force on 12 March 2026](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) as a dated starting point. The first deliverable is a comparison of the latest official catalogue with the corpus manifest, identifying ingested, missing and superseded editions across all seven branches of law in the catalogue. Inventory administrative regulations, local legislation and judicial interpretations separately and link them by authority, territory and date. The topics below group research questions and can share sources.
+
+| Topic | Initial scope | Independently reviewable deliverable |
+|---|---|---|
+| Constitution and institutions | Constitution, Legislation Law, NPC Organic Law, Election Law, organic laws of the courts and procuratorates | Map who may propose, deliberate and decide one legislative act. Give a case lacking authority. |
+| Persons and families | Civil Code general provisions, marriage and succession, protection of minors and rights of older persons | Change one family relationship in a guardianship or succession case and identify the surviving branches. |
+| Companies and insolvency | Company, Partnership Enterprise, Enterprise Bankruptcy and Securities laws | Show how a pooled vote can pass while a required class fails. |
+| Transactions and consumers | Civil Code property and contracts, consumer protection, e-commerce, insurance and negotiable instruments | Map priority, election and exceptions for competing claims. Supply two fact patterns with distinct outcomes. |
+| Intellectual property | Patent, Trademark, Copyright and Anti-Unfair Competition laws | Trace acquisition, renewal or expiry for one right and validate a date query across editions. |
+| Employment and social security | Labor, Labor Contract, Social Insurance, Trade Union, Employment Promotion and Labor Dispute Mediation and Arbitration laws | Apply eligibility, benefit or remedy rules to one employment history and identify externally established facts. |
+| Tax and public funds | Budget, Audit, Individual Income Tax, Enterprise Income Tax, VAT and Tax Collection Administration laws | Check each bracket of a schedule or exceptions to a deadline against the implementing rules. |
+| Finance and competition | Central banking, commercial banking, banking supervision, anti-monopoly and pricing laws | Identify the trigger, authority and exemptions for one reporting or approval duty. Check for overlapping branches. |
+| Administration and remedies | Administrative licensing, penalties, compulsion, reconsideration, litigation and state compensation | Trace two remedy paths for one decision, including mandatory prior proceedings, starting events and exceptions. |
+| Land, resources and ecology | Land Administration, Urban and Rural Planning, Water and Forest laws, ecological and environmental codification | Trace one permit or change of use by territory, authority and effective date. Locate a former provision in the newer text. |
+| Digital governance | Personal Information Protection, Data Security, Cybersecurity and Electronic Signature laws | Check authorization, notice and exceptions for one processing activity with explicit factual inputs. |
+| Safety and health | Work Safety, Fire Protection, Food Safety, Drug Administration and occupational disease prevention laws | Trace who must report an event and when. Check the distinct duties owed by multiple parties. |
+| Criminal law and procedure | Criminal Law and amendments, Criminal Procedure, Supervision and Legal Aid laws | Reverse the order of events in a sentencing, limitation or procedural rule and identify the applicable exceptions. |
+| Civil procedure and dispute resolution | Civil Procedure, Arbitration, People’s Mediation and choice of law for foreign-related civil relations | Model jurisdiction, agreement and deadlines for one procedural route. Exhibit both the general case and its exception. |
+| Local implementation | Local legislative regulations and two jurisdictions’ measures implementing one national law | Compare the same facts on the same date. Cite both local editions and their national authority. |
+
+A topic can yield three independent contributions: a versioned text and skeleton, one rule proved with its implementing interpretation, and one cross-version or cross-instrument regression example. Claim review work through the existing PRs on the [status page](STATUS.md). Start a new topic with an issue giving an official source, a candidate provision and an acceptance example. Track ingested texts, verified references, rules with semantic proofs and legally reviewed findings separately.
+
 ---
 
 ## V. Stage IV (`v1.0`, Long-Term Vision): Legislative Pre-Flight & a Deterministic Legal AI Kernel

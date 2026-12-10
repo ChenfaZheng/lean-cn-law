@@ -4,6 +4,8 @@ We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practit
 
 ---
 
+Before claiming a provision on the [roadmap](docs/en/ROADMAP.md), check [project status](docs/en/STATUS.md) for related work under review.
+
 ## Option 1: Submit Leads and Doctrinal Reviews via GitHub (No Coding Needed)
 
 1. **Report a Suspected Legal Loophole or Calculation Conflict**

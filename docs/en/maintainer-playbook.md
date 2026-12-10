@@ -67,6 +67,10 @@ For a difficult design choice, look for a comparable implementation in [lean-us-
 
 ---
 
+### Maintaining the status page
+
+On a milestone delivery, public correction or research release, update [project status](STATUS.md) and its [Chinese edition](../STATUS.md). Pin a verified main commit and check counts against its corpus manifest, skeleton statistics and axiom audit. Link pending work to its issue or PR and mark accepted roadmap items complete. Track day-to-day ownership on GitHub and publish research conclusions with evidence in the relevant report.
+
 ## 4. Automated Contributor Wall & Scalable Tooling Governance
 
 1. **Equal & Dynamic Contributor Wall**:
