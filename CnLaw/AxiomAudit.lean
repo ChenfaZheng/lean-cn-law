@@ -682,3 +682,9 @@ import CnLaw
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_amount_within_electorate
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_ineligible_excluded
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_absent_eligible_amount_boundary
+
+#print axioms CnLaw.Semantics.Legislation.signatures_differ
+#print axioms CnLaw.Semantics.Legislation.passage_iff
+#print axioms CnLaw.Semantics.Legislation.attending_majority_can_fall_short
+
+#print axioms CnLaw.Semantics.Legislation.invalid_vote_iff
