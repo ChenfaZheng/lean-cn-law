@@ -32,6 +32,38 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
 #print axioms CnLaw.Semantics.Legislation.department_local_routes
 
+-- Company capital, repurchases, class meetings and reorganization approval.
+#print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
+#print axioms CnLaw.Semantics.CompanyLaw.capital_reduction_all_classes
+#print axioms CnLaw.Semantics.CompanyLaw.one_class_agrees
+#print axioms CnLaw.Semantics.CompanyLaw.two_class_one_vote_short
+#print axioms CnLaw.Semantics.CompanyLaw.resolution_routes
+#print axioms CnLaw.Semantics.CompanyLaw.board_two_thresholds
+#print axioms CnLaw.Semantics.CompanyLaw.board_attendance_and_vote_boundaries
+#print axioms CnLaw.Semantics.CompanyLaw.value_protection_ground
+#print axioms CnLaw.Semantics.CompanyLaw.aggregate_tenth_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.disposal_deadline_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.listed_market_requirements
+#print axioms CnLaw.Semantics.CompanyLaw.shareholder_resolution_for_reduction
+#print axioms CnLaw.Semantics.CompanyLaw.listed_repurchase_examples
+#print axioms CnLaw.Semantics.CompanyLaw.llc_adjustment_iff
+#print axioms CnLaw.Semantics.CompanyLaw.special_consent_requires_all
+#print axioms CnLaw.Semantics.CompanyLaw.transition_cutoffs
+#print axioms CnLaw.Semantics.CompanyLaw.performance_cutoffs
+#print axioms CnLaw.Semantics.CompanyLaw.subscription_cutoff
+#print axioms CnLaw.Semantics.CompanyLaw.review_thresholds_and_finding
+#print axioms CnLaw.Semantics.Bankruptcy.investor_alternatives
+#print axioms CnLaw.Semantics.Bankruptcy.substantive_conditions_iff
+#print axioms CnLaw.Semantics.Bankruptcy.failed_condition_decisive
+#print axioms CnLaw.Semantics.Bankruptcy.six_conditions_necessary_and_sufficient
+#print axioms CnLaw.Semantics.Bankruptcy.infeasible_blocks_cramdown
+#print axioms CnLaw.Semantics.Bankruptcy.may_apply_requires_all_six
+#print axioms CnLaw.Semantics.Bankruptcy.outsiders_cannot_apply
+#print axioms CnLaw.Semantics.Bankruptcy.court_positive_review
+#print axioms CnLaw.Semantics.Bankruptcy.reviewed_approval_requires_six
+#print axioms CnLaw.Semantics.Bankruptcy.individual_floor_cannot_be_offset
+#print axioms CnLaw.Semantics.Bankruptcy.reorganization_route_examples
+
 -- Kernel invariants
 #print axioms CnLaw.NormLevel.outranks_irrefl
 #print axioms CnLaw.NormLevel.outranks_trans

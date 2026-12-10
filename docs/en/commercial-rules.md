@@ -1,0 +1,59 @@
+# Share capital, share repurchases and reorganization plans
+
+[中文](../commercial-rules.md) · [Company Law proofs](../../CnLaw/Semantics/CompanyTransactions.lean) · [Bankruptcy Law proofs](../../CnLaw/Semantics/ReorganizationPlan.lean)
+
+## 1. Several share classes voting on one capital reduction
+
+At the general meeting all 9 votes present support the proposed reduction. Three votes are present at each of the two affected class meetings. Class A unanimously approves. Only one Class B vote supports the motion. The combined count is 13/15, yet Class B needs two votes. One additional vote in Class B changes the outcome. [Company Law Art. 116](../../corpus/company_law.md#L653) · [Art. 146](../../corpus/company_law.md#L815)
+
+`capitalReductionVotes` takes the general meeting record, the complete list of affected class identifiers and a vote lookup for the same motion. Every required meeting must have consistent counts, positive voting power present, and at least two thirds of that power in favor. Duplicate class identifiers, missing records and inconsistent tallies give an unknown result. A verified empty class list leaves only the general meeting threshold. With one affected class the passing condition agrees with the existing model. Reviewers establish which classes may be affected, exclude the company's own shares, and check notice, convening, charter conditions and the identity of the motion. [Meeting proofs and boundaries](../../CnLaw/Semantics/CompanyTransactions.lean)
+
+## 2. Repurchase of a joint-stock company's own shares
+
+Article 162 prohibits a company from acquiring its own shares and specifies six exceptions. Each ground below requires verification of its statutory facts. For instance, the dissenting shareholder must have objected to the merger or division resolution and requested repurchase. Protecting company value and shareholders' interests requires a listed company and an affirmative finding of necessity. [Company Law Art. 162](../../corpus/company_law.md#L915)
+
+| Purpose | Article 162 approval route | Disposal after acquisition |
+|---|---|---|
+| Reduce registered capital | Shareholders' resolution required | Cancel within ten days of acquisition |
+| Merger with another company holding the company's shares | Shareholders' resolution required | Transfer or cancel within six months |
+| Employee share plan or equity incentive | A board resolution is available under the charter or a shareholders' mandate | Aggregate holding up to 10% of issued shares, transfer or cancel within three years |
+| Request from a shareholder dissenting from a merger or division | Paragraph 2 specifies no separate resolution for this ground | Transfer or cancel within six months |
+| Conversion of the company's convertible bonds | Same board route as for employee plans | Same aggregate 10% cap and three-year term |
+| Listed company protecting company value and shareholders' interests as necessary | Same board route as for employee plans | Same aggregate 10% cap and three-year term |
+
+In a board meeting with no recusals, at least two thirds of all directors must attend and more than half of all directors must vote in favor. On a six-director board with four attending, four must approve. The 10% cap uses the total own shares held after the transaction. With 100 issued shares, holding 10 qualifies and 11 exceeds the cap. A listed company must disclose every repurchase under the Securities Law and use open centralized trading for each of the three three-year grounds. The company may never accept its own shares as pledge collateral. The acquisition check takes verified facts and resolutions. The disposal check compares the type and date of the action with the applicable calendar deadline. The board authorization requirement for employee plans and convertible bonds also applies to unlisted companies. [Art. 124 board voting](../../corpus/company_law.md#L695) · [Art. 162 paragraphs 2–5](../../corpus/company_law.md#L929)
+
+## 3. Transition for previously registered companies
+
+Article 266(2) assigns the transition details to the State Council. State Council Order 784 took effect on 1 July 2024 and SAMR Order 95 on 10 February 2025. The following dates concern companies registered by 30 June 2024 inclusive. A special rule in a statute, administrative regulation or State Council provision takes its own route. [Company Law Art. 266](../../corpus/company_law.md#L1383) · [Order 784 Arts. 2–3](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1727) · [SAMR Order 95 Arts. 8–10](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2024/art_6580c00811be45bfa304c1273b74e294.html)
+
+| Company or circumstance | Verified rule |
+|---|---|
+| Limited liability company with unpaid capital and an original deadline after 30 June 2032 | Adjust the remaining term and enter it in the charter by 30 June 2027. The revised deadline may be no later than 30 June 2032. Shareholders must pay in full by that revised deadline. The original deadline of 30 June 2032 passes the ordinary term test, while 1 July 2032 triggers adjustment. |
+| Limited liability company with capital fully paid | No ordinary transition adjustment to the subscription term. |
+| Joint-stock company | Order 784 refers to promoters, and Order 95 Article 8(2) expressly covers promoters or shareholders. All shares subscribed must be paid in full by 30 June 2027. |
+| Request to retain the original payment term | Requires national interests or a major public interest in the company's activities, an opinion from a competent State Council department or provincial government, and SAMR consent. |
+| Existing company with a subscription term of at least 30 years, registered capital of at least RMB 1 billion, or another plainly implausible circumstance | The registrar must assess the capital's authenticity and reasonableness. A finding of a manifest anomaly contrary to those principles leads to a timely-adjustment requirement and a report to the provincial regulator. The initial thresholds trigger assessment. |
+
+Dates are verified calendar dates. The five-year interval is measured from 1 July 2027. The outer payment date follows published registration guidance. The ordinary transition and the registrar's separate anomaly review may both apply. [Registration authority's dates](https://www.yuxi.gov.cn/yxszfxxgk/tzgg2122/20260922/1681738.html) · [Term, consent and payment proofs](../../CnLaw/Semantics/CompanyTransactions.lean)
+
+## 4. The six conditions for court approval over dissent
+
+`CashPlan` uses the same secured, employee, tax and ordinary creditor records, amounts offered at each rank and proposed investor treatment across its checks. In the modeled cash scenario, all six conditions in Article 87 paragraph 2 must hold. A known failure is decisive. A missing assessment remains unknown unless another established fact determines the result. [Enterprise Bankruptcy Law Arts. 82–87](../../corpus/enterprise_bankruptcy_law.md#L473) · [Six-condition theorem](../../CnLaw/Semantics/ReorganizationPlan.lean)
+
+| Article 87 paragraph 2 | Condition |
+|---|---|
+| [(1) Secured claims](../../corpus/enterprise_bankruptcy_law.md#L505) | The class approves, or each claim receives full recovery against its specific collateral, fair compensation for delay and protection against material impairment of security. |
+| [(2) Employees and taxes](../../corpus/enterprise_bankruptcy_law.md#L507) | For each class separately, the class approves or each claim receives full payment. The same employee and tax amounts feed condition (5). Other social insurance contributions under Article 83 are separately recorded, paid in full and excluded from voting. |
+| [(3) Ordinary claims](../../corpus/enterprise_bankruptcy_law.md#L509) | The class approves, or its recovery rate reaches the liquidation rate at submission for approval. Both rates use the same ordinary claim denominator. |
+| [(4) Investors](../../corpus/enterprise_bankruptcy_law.md#L511) | If equity rights are adjusted, the adjustment must be fair and just or the investor class must have approved. Both negative findings defeat the condition. If neither alternative is established and one is unknown, the assessment stays open. Verified absence of an adjustment leaves no adjustment to assess. |
+| [(5) Class fairness and priority](../../corpus/enterprise_bankruptcy_law.md#L513) | Fair treatment within each voting class and compliance with Article 113 priority are both required. |
+| [(6) Business plan](../../corpus/enterprise_bankruptcy_law.md#L515) | Feasibility requires a case-specific assessment of operations. A finding of infeasibility defeats the plan even when all five other checks pass. |
+
+**Application.** The debtor or administrator may apply. At least one dissenting class must have declined a second vote or rejected the proposal again. Every remaining dissenting class must also complete its applicable step. A first rejection awaiting follow-up, approval by every class, or negotiations prejudicing another class cannot establish this route. Article 86 governs application following approval by all classes. The recorded second vote denotes one valid vote after consultation. The latest result for that same class also controls the class-assent alternatives above. [Arts. 86–87](../../corpus/enterprise_bankruptcy_law.md#L497)
+
+**Court review.** Upon its own positive review the court must order approval within 30 days of receiving the application, terminate reorganization and announce the order. The model computes the nominal thirtieth day. Applicable procedural extensions, including public holidays, are established separately. Paragraph 18 of the Supreme People's Court's 2018 bankruptcy trial conference minutes also calls for at least one class to approve where creditors form multiple classes, and each objector's recovery to reach that person's liquidation baseline. If multiple creditor classes all dissent and the investor class alone approves, the model refers the issue for legal review. An extra fen paid to one objector cannot cure another's one-fen shortfall. [SPC conference minutes, paragraphs 17–18](https://www.court.gov.cn/zixun/xiangqing/83802.html)
+
+**Inputs.** The model accepts complete verified voting rosters and a single ordinary class sharing a uniform cash recovery rate. Each roster includes all affected eligible members, including absentees. Mark the grouping unverified if additional unaffected claims must enter the liquidation ledger, small ordinary claims vote separately, or noncash valuation or another special classification is required. The court or competent reviewer establishes collateral value, individual liquidation interests, fairness of equity adjustment and operational feasibility from evidence. [Bankruptcy Interpretation III, Art. 11(2), 2020 amendment](https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf#page=4)
+
+**Version check, 11 December 2026.** The model uses the Enterprise Bankruptcy Law adopted in 2006 and effective 1 June 2007. The August 2026 current-law catalogue lists that edition. The August text under consultation was a second-reading draft. The laws promulgated following the 6 November session, including the decision amending fifteen laws, did not enact a revised Enterprise Bankruptcy Law. No promulgating order for a replacement was located at this check. [Current-law catalogue](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) · [November session](https://bjsupervision.gov.cn/ttxw/202611/t20261106_90576.html) · [Fifteen-law amendment](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html) · [Draft comparison](amendment-proposals.md)
