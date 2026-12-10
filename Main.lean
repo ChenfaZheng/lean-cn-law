@@ -12,6 +12,7 @@ open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
+open CnLaw.Semantics.PrivateLending
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -61,6 +62,11 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  let renewal : Art14RenewalCase :=
+    { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
+      noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
+  IO.println s!"    - 第14条与解释（二）第10条：一次固定期限合同，协商累计延长恰满一年，延长期已届满。次数条件满足={twoFixedTermsEstablished renewal.actualConsecutive renewal.art10Applies renewal.events}"
+  IO.println s!"      劳动者提出续订、单位不同意、无法定排除情形。两种历史解读下应订立无固定期限合同：劳动者单方口径={mustSignOpenEndedWithArt10 .employeeUnilateral renewal}，双方同意口径={mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元
@@ -228,8 +234,30 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  IO.println "[13] 专题九：民间借贷司法解释（第25–27、29条）利率上限、砍头息与复利双约束核验"
+  let plLpr := 345
+  let plCap := lprCapBps plLpr
+  let plPrincipal := 10_000_000
+  let plComp := compoundAmountNum plPrincipal plCap 2
+  let plSimp := simpleCapAmountNum plPrincipal plCap 2
+  IO.println s!"    - 第25条 4倍LPR上限（1年期LPR=3.45%）: {plCap} bps (13.80%)"
+  IO.println s!"    - 第26条砍头息本金还原（借据10万元预扣1万元）: 实付本金 = {repr (art26ActualPrincipalFen 10_000_000 1_000_000)} 分"
+  IO.println s!"    - 第27条复利双约束（本金10万元、满额13.80%复利2期）: 第1款复利分子 = {plComp}, 第2款单利封顶分子 = {plSimp}, 最终支持 = {art27SupportedAmountNum plPrincipal plCap plLpr 2}（差额 1,904.40 元依法不予支持）"
+  IO.println s!"    - 第29条逾期利率+违约金+其他费用总封顶（10%+5%+3% = 18%）: 受保护总费率 = {art29ProtectedTotalBps (some 1000) (some 500) (some 300) plLpr} bps | 仅逾期8%（其余none）= {art29ProtectedTotalBps (some 800) none none plLpr} bps"
   IO.println ""
-  IO.println "[13] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
+  IO.println "[14] 《刑法》第70、71条：漏罪先并后减 vs 新罪先减后并（以原判既定执行刑为输入的整月模型）"
+  let some o70Cap := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 180 (some 120) 180
+    | throw (IO.userError "第70条典型算例应当适用")
+  let some o71Cap := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 180 (some 120) 180
+    | throw (IO.userError "第71条典型算例应当适用")
+  IO.println s!"    - 原判15年已服10年另判15年 | 漏罪(第70条)总刑期 [{o70Cap.totalActualRange.lowerMonths}, {o70Cap.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Cap.totalActualRange.lowerMonths}, {o71Cap.totalActualRange.upperMonths}] 月"
+  let some o70Inv := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 240 (some 12) 180
+    | throw (IO.userError "第70条35年跨档算例应当适用")
+  let some o71Inv := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 240 (some 12) 180
+    | throw (IO.userError "第71条35年跨档算例应当适用")
+  IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
+  IO.println ""
+  IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
   let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
     | throw (IO.userError "第414条不同登记时间算例应当确定顺位")
   IO.println "    - 第一笔6000元在第20序号登记、第二笔4000元在第10序号登记，变价5000元:"

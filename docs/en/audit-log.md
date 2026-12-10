@@ -141,7 +141,15 @@ The integration keeps the positive-payment requirement for Articles 560–561 an
 
 Three independent reviews checked the integrated Article 278 model. The statutory review compared all nine matters and the distinct denominators for participation and consent. Engineering regression tests verified that Article 7 of the condominium interpretation refers to Article 278(1), and Articles 8 and 9 to Article 278(2). The bilingual review checked the worked examples using 120, 80, 45 and 60, distinguished using maintenance funds from raising them, and verified that the Phase 1 archives matched the default branch.
 
+## Stage II · Counting consecutive labor contracts and checking renewal conditions
+
+On 11 December 2026, all three independent read-only reviews returned `VERDICT: CONVERGED`. The statutory review checked Labor Contract Law Articles 14 and 97, Labor Dispute Interpretation (II) Articles 8, 10 and 21, and the SPC's bus company case. It clarified the starting point for contracts still in force when the Law took effect in 2008 and limited the inputs to the continuous employment history at issue. The bilingual review clarified that an agreed automatic extension must itself expire and checked all four grounds, the examples and their sources on both pages.
+
+The engineering review independently checked 210 boundary cases, including all conditions on a change of contracting entity, 11 and 12 months, expiry within the same event, and both readings of the renewal clause. The original count-based entry point agrees for every input it previously accepted. All 12 new theorems were registered for axiom auditing. Verification passed for all 430 public theorems, 43 corpus hashes and 52 Python tests. Both Phase I research reports match their main-branch archives.
+
 ## Stage II · Priority Between Two Mortgages under Civil Code Article 414(1)
+
+The counts below describe the original review snapshot at `af330b3`.
 
 On 2026-12-11, `CnLaw/Semantics/MortgagePriority.lean` added 22 public theorems for two mortgages under Article 414(1): chronological registration order, registered-over-unregistered priority and proportional distribution between unregistered claims. The proofs cover exact conservation, per-claim caps, strict priority, monotonicity in proceeds and proportional symmetry. Equal sequence numbers, unconfirmed applicability and zero claims return `none`; no legal-defect finding or amendment proposal is added. The repository audit now covers 440 public theorems across 67 `.lean` files, with 22 cataloged findings unchanged.
 
