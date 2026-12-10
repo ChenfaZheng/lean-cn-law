@@ -791,7 +791,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalApplicability.guardian_only_under_sixteen
 #print axioms CnLaw.Semantics.CriminalApplicability.birthday_boundaries
 #print axioms CnLaw.Semantics.CriminalApplicability.senior_boundary
-#print axioms CnLaw.Semantics.CriminalApplicability.order_required
+#print axioms CnLaw.Semantics.CriminalApplicability.same_day_requires_order
 #print axioms CnLaw.Semantics.CriminalApplicability.complaint_last_day
 #print axioms CnLaw.Semantics.CriminalApplicability.bodies_differ
 #print axioms CnLaw.Semantics.CriminalApplicability.exception_overrides_expiry
@@ -818,3 +818,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalApplicability.complaint_only_changes_across_editions
 #print axioms CnLaw.Search.vote_denominator_witness
 #print axioms CnLaw.Search.adjacent_bonus_inversions
+#print axioms CnLaw.Semantics.CriminalApplicability.different_days_govern
+#print axioms CnLaw.Semantics.CriminalApplicability.measure_without_evasion
+#print axioms CnLaw.Semantics.CriminalApplicability.old_measure_and_evasion

@@ -106,18 +106,29 @@ theorem senior_boundary (age : Nat) (h : 75 ≤ age) :
 inductive Institution where | procuratorate | police | stateSecurity | court | other
   deriving Repr, DecidableEq
 
+structure EventTime where
+  day : Nat
+  withinDay : Nat
+  deriving Repr, DecidableEq
+
+def before (a b : EventTime) : Bool :=
+  decide (a.day < b.day ∨ (a.day = b.day ∧ a.withinDay < b.withinDay))
+
+theorem different_days_govern (a b i j : Nat) (h : a < b) :
+    before ⟨a,i⟩ ⟨b,j⟩ = true ∧ before ⟨b,j⟩ ⟨a,i⟩ = false := by
+  simp [before,h, Nat.ne_of_lt h, Nat.ne_of_gt h, Nat.not_lt.mpr (Nat.le_of_lt h)]
+
 /-- Paragraph 1: the first three bodies institute investigation, the court
-accepts the case. The evasion event must follow that official step. Event
-sequence numbers order events even on the same day. -/
+accepts the case. The evasion event must follow that official step. -/
 inductive Opening where
   | investigation (byBody : Institution) | courtAcceptance
   deriving Repr, DecidableEq
 
-def evasionException (opening : Opening) (openingSeq evasionSeq : Nat) : Bool :=
+def evasionException (opening : Opening) (openingAt evasionAt : EventTime) : Bool :=
   (match opening with
    | .investigation .procuratorate | .investigation .police | .investigation .stateSecurity
    | .courtAcceptance => true
-   | _ => false) && decide (openingSeq < evasionSeq)
+   | _ => false) && before openingAt evasionAt
 
 /-- Paragraph 2: the complainant is the victim; the authority had a duty to
 register and failed. Start and last eligible day are established for the date
@@ -128,8 +139,9 @@ def complaintException (body : Institution) (victim owedRegistration didNotRegis
     victim && owedRegistration && didNotRegister &&
     decide (start ≤ complaintDay ∧ complaintDay ≤ last)
 
-theorem order_required (o : Opening) (start endSeq : Nat) (h : endSeq ≤ start) :
-    evasionException o start endSeq = false := by simp [evasionException,Nat.not_lt.mpr h]
+theorem same_day_requires_order (o : Opening) (d i j : Nat) (h : j ≤ i) :
+    evasionException o ⟨d,i⟩ ⟨d,j⟩ = false := by
+  simp [evasionException,before,Nat.not_lt.mpr h]
 
 theorem complaint_last_day (start last : Nat) (h : start ≤ last) :
     complaintException .court true true true start last last = true ∧
@@ -137,9 +149,9 @@ theorem complaint_last_day (start last : Nat) (h : start ≤ last) :
   simp [complaintException,h]
 
 theorem bodies_differ (t : Nat) :
-    evasionException (.investigation .stateSecurity) t (t+1) = true ∧
+    evasionException (.investigation .stateSecurity) ⟨t,0⟩ ⟨t,1⟩ = true ∧
     complaintException .stateSecurity true true true t t t = false := by
-  simp [evasionException, complaintException]
+  simp [evasionException, complaintException, before]
 
 inductive LimitStatus where | ordinary (within : Bool) | noLimitArt88
   deriving Repr, DecidableEq
@@ -173,13 +185,11 @@ later evasion sequence numbers. The complaint record likewise describes the
 authority's action as of that assessment. -/
 structure Evasion where
   opening : Opening
-  openingDay : Nat
-  evasionDay : Nat
+  openingAt : EventTime
+  evasionAt : EventTime
   /-- Lawful institution or acceptance at that time, including the applicable
   limitation rules. A later unlawful reopening cannot revive an expired case. -/
   lawfulAtOpening : Bool
-  openingSeq : Nat
-  evasionSeq : Nat
   deriving Repr
 
 /-- Evaluate a complaint against the time limit as it stood when it was made.
@@ -196,8 +206,8 @@ def assessLimitation (span : CalendarSpan) (m : StatutoryMax) (start nowDay : Na
       start (art89Deadline span start years (asOf c.day)) c.day
   limitation span m anchor nowDay art87Approval
     (evasion.any fun e => e.lawfulAtOpening && decide
-      (start ≤ e.openingDay ∧ e.openingDay ≤ e.evasionDay ∧ e.evasionDay ≤ nowDay) &&
-      evasionException e.opening e.openingSeq e.evasionSeq) exemptByComplaint
+      (start ≤ e.openingAt.day ∧ e.evasionAt.day ≤ nowDay) &&
+      evasionException e.opening e.openingAt e.evasionAt) exemptByComplaint
 
 /-- In a synthetic day-index example with the calendar span set to five, a
 timely qualifying complaint survives the ordinary deadline. One day late does
@@ -208,16 +218,16 @@ theorem evidence_at_deadline :
       [⟨.procuratorate,true,true,true,day⟩]
     assess 15 = some .noLimitArt88 ∧ assess 16 = some (.ordinary false) := by
   simp [assessLimitation, art87LimitYears, art89InterruptionAnchor, art89Deadline,
-    limitation, art87AllowsProsecution, complaintException, evasionException]
+    limitation, art87AllowsProsecution, complaintException, evasionException, before]
 
 theorem investigation_and_complaint_are_independent :
     let calendar : CalendarSpan := fun _ _ => 5
     assessLimitation calendar (.fixedTerm 24) 10 20 [] false
-      (some ⟨.investigation .police,11,12,true,1,2⟩) [] = some .noLimitArt88 ∧
+      (some ⟨.investigation .police,⟨11,2⟩,⟨12,1⟩,true⟩) [] = some .noLimitArt88 ∧
     assessLimitation calendar (.fixedTerm 24) 10 20 [] false
-      (some ⟨.investigation .police,11,11,true,2,1⟩) [] = some (.ordinary false) := by
+      (some ⟨.investigation .police,⟨11,2⟩,⟨11,1⟩,true⟩) [] = some (.ordinary false) := by
   simp [assessLimitation, art87LimitYears, art89InterruptionAnchor, art89Deadline,
-    limitation, art87AllowsProsecution, complaintException, evasionException]
+    limitation, art87AllowsProsecution, complaintException, evasionException, before]
 
 inductive LimitationEdition where | criminal1979 | criminal1997
   deriving Repr, DecidableEq
@@ -225,18 +235,27 @@ inductive LimitationEdition where | criminal1979 | criminal1997
 /-- For an already expired case within Art. 1 of the SPC's 1997 temporal
 interpretation: Art. 77 of the 1979 law requires evasion after a coercive
 measure taken by the court, procuratorate or police. -/
-def extraordinaryGround (edition : LimitationEdition) (measure : Institution)
-    (measureSeq evasionSeq : Nat) (measureTaken currentEvasion currentComplaint : Bool) : Bool :=
+def extraordinaryGround (edition : LimitationEdition) (measure : Option (Institution × EventTime))
+    (oldEvasion : Option EventTime) (currentEvasion currentComplaint : Bool) : Bool :=
   match edition with
   | .criminal1979 =>
-    (measure == .court || measure == .procuratorate || measure == .police) &&
-      measureTaken && decide (measureSeq < evasionSeq)
+    match measure, oldEvasion with
+    | some (body, atTime), some evadedAt =>
+      (body == .court || body == .procuratorate || body == .police) && before atTime evadedAt
+    | _, _ => false
   | .criminal1997 => currentEvasion || currentComplaint
 
-theorem complaint_only_changes_across_editions (s t : Nat) :
-    extraordinaryGround .criminal1979 .police s t false false true = false ∧
-    extraordinaryGround .criminal1997 .police s t false false true = true := by
-  simp [extraordinaryGround]
+theorem measure_without_evasion (body : Institution) (whenTaken : EventTime) (e c : Bool) :
+    extraordinaryGround .criminal1979 (some (body,whenTaken)) none e c = false := rfl
+
+theorem complaint_only_changes_across_editions :
+    extraordinaryGround .criminal1979 none none false true = false ∧
+    extraordinaryGround .criminal1997 none none false true = true := ⟨rfl,rfl⟩
+
+theorem old_measure_and_evasion (body : Institution) (m e : EventTime) :
+    extraordinaryGround .criminal1979 (some (body,m)) (some e) false false = true ↔
+    (body = .court ∨ body = .procuratorate ∨ body = .police) ∧ before m e = true := by
+  cases body <;> simp [extraordinaryGround]
 
 /-- SPC interpretation on Art. 12, Arts. 1–2: compare the applicable statutory
 band's maximum first, minimum second. Severity ranks are inputs in a common
