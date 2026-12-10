@@ -255,7 +255,10 @@
 
 ## 十三、《民法典》担保物权跨类竞合与超级优先权顺位（`CnLaw/Semantics/SecurityPriority.lean`）
 
-语料依据：`corpus/civil_code_property.md`（第 414、415、416、456 条）与 `corpus/civil_code_security_interp.md`（第 57 条）。本专题为现行规则正面实现核验（11 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+本节比较同一动产上已核定有效的担保物权；留置权须在先前抵押或质押之后成立。第 57 条第 1 款的事实核验入口 `compareWithPriorFloatingMortgage` 复用 `art57FloatingPriority`，核对权利人身份、交易、担保债权、标的物及经核定的交付后法定期间。下列第 10/11 日例假定届满日已核定且无需顺延。交付前登记或同日先后不明，以及两项质权之间的顺位，均返回待核定。
+
+
+语料依据：`corpus/civil_code_property.md`（第 414、415、416、456 条）与 `corpus/civil_code_security_interp.md`（第 57 条）。本专题为现行规则正面实现核验（14 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
 | 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
 |---|---|---|

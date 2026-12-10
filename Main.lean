@@ -43,7 +43,7 @@ def main : IO Unit := do
   let spDay11 := CnLaw.Semantics.SecurityPriority.SecurityRight.pmsi 100 (some 111)
   let ord10 := CnLaw.Semantics.SecurityPriority.pairwisePriority spDay10 spFloat
   let ord11 := CnLaw.Semantics.SecurityPriority.pairwisePriority spDay11 spFloat
-  IO.println s!"    - 第50日浮动抵押(80万) vs 第100日交付价款抵押(60万)，变价100万元:"
+  IO.println s!"    - 同一动产、权利人资格及期限已核定且届满日不顺延；第50日浮动抵押(80万) vs 第100日交付价款抵押(60万)，变价100万元:"
   IO.println s!"      * 第110日(恰满10日)登记: {repr ord10}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord10)}"
   IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
   IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"

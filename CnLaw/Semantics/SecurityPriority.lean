@@ -1,3 +1,5 @@
+import CnLaw.Semantics.CivilProcedureAndCompensation
+
 /-!
 # 《中华人民共和国民法典》担保物权跨类竞合与超级优先权顺位核验
 
@@ -16,7 +18,7 @@
 namespace CnLaw.Semantics.SecurityPriority
 
 /-- 同一动产上的四类担保物权建模。
-- `lien`：留置权（《民法典》第 456 条）。
+- `lien`：同一动产上，已在有效抵押权或质权设立后成立的有效留置权（第 456 条）。
 - `pmsi deliveryDay regDay`：动产价款抵押权/融资价款担保（《民法典》第 416 条、《担保制度解释》第 57 条），
   `deliveryDay` 为标的物交付日，`regDay : Option Nat` 为抵押登记日（`none` 表示未办理登记）。
 - `mortgage regDay`：普通动产抵押权或动产浮动抵押权（《民法典》第 414、415 条），
@@ -48,22 +50,21 @@ inductive PriorityOutcome where
 法条原文：
 - 《民法典》第四百一十六条：“动产抵押担保的主债权是抵押物的价款，标的物交付后十日内办理抵押登记的，
   该抵押权人优先于抵押物买受人的其他担保物权人受偿，但是留置权人除外。”
-- 《担保制度解释》第五十七条第一款、第二款：“……并在该动产交付后十日内办理登记，主张其权利优先于
-  在先设立的浮动抵押权的 / 买受人为他人设立的担保物权的，人民法院应予支持。”
+- 《担保制度解释》第五十七条第一款、第二款分别规定与在先浮动抵押权及买受人为他人设立的担保物权竞合时的优先条件。
 
 建模前提与边界：
-- 日期以非负整数日序号建模；`regDay = none`（未登记）返回 `false`；
-- 仅当 `deliveryDay ≤ r ∧ r ≤ deliveryDay + 10` 时认定满足“交付后十日内办理登记”；
-- 未建模交付前预先登记的特别情形（本函数要求 `deliveryDay ≤ r`）。
+- 算例假定法定期间经核定，无期末顺延；交付当日不明先后与预登记均不作顺位判断。日期以非负整数日序号建模；`regDay = none`（未登记）返回 `false`；
+- 仅当 `deliveryDay < r ∧ r ≤ deliveryDay + 10` 时认定满足“交付后十日内办理登记”；
+- 未建模交付前预先登记的特别情形（本函数要求 `deliveryDay < r`）。
 -/
 def isQualifyingPmsi : SecurityRight → Bool
-  | .pmsi deliveryDay (some r) => deliveryDay ≤ r && r ≤ deliveryDay + 10
+  | .pmsi deliveryDay (some r) => deliveryDay < r && r ≤ deliveryDay + 10
   | _ => false
 
 /-- 将不满足 10 日超级优先权条件的价款抵押权退化为普通动产抵押权；其余权利保持原样。 -/
 def effectiveNonSuperRight : SecurityRight → SecurityRight
   | .pmsi deliveryDay (some r) =>
-      if deliveryDay ≤ r && r ≤ deliveryDay + 10 then .pmsi deliveryDay (some r)
+      if deliveryDay < r && r ≤ deliveryDay + 10 then .pmsi deliveryDay (some r)
       else .mortgage (some r)
   | .pmsi _ none => .mortgage none
   | other => other
@@ -94,7 +95,7 @@ def compareDay (d1 d2 : Nat) : PriorityOutcome :=
 - 未在 10 日内登记或未登记的价款抵押权丧失超级优先权，按普通动产抵押权适用第 414、415 条；
 - 未登记抵押权与已交付质权竞合时，质权优先受偿；两项未登记抵押权返回 `proRata`。
 -/
-def pairwisePriority (a b : SecurityRight) : PriorityOutcome :=
+private def compareWithinScope (a b : SecurityRight) : PriorityOutcome :=
   match a, b with
   | .lien, .lien => .undetermined
   | .lien, _ => .firstPrior
@@ -112,8 +113,49 @@ def pairwisePriority (a b : SecurityRight) : PriorityOutcome :=
       | .mortgage none, .pledge _ => .secondPrior
       | .pledge d, .mortgage (some r) => compareDay d r
       | .pledge _, .mortgage none => .firstPrior
-      | .pledge d1, .pledge d2 => compareDay d1 d2
+      | .pledge _, .pledge _ => .undetermined
       | _, _ => .undetermined
+
+/-- A calendar date alone cannot establish post-delivery registration on the
+    delivery date. Pre-delivery registrations require a separate legal analysis. -/
+def unresolvedTiming : SecurityRight → Bool
+  | .pmsi delivery (some registered) => registered ≤ delivery
+  | _ => false
+
+/-- Compare valid interests in the same movable. A lien input represents a
+    valid subsequent lien under Art. 456. A price mortgage input assumes the
+    secured purchase-price claim and statutory eligibility have been established.
+    Day offsets represent verified legal-period days in this comparison. -/
+def pairwisePriority (a b : SecurityRight) : PriorityOutcome :=
+  if unresolvedTiming a || unresolvedTiming b then .undetermined
+  else compareWithinScope a b
+
+/-- For a claim against an earlier floating mortgage, check the statutory
+    claimant, collateral, secured price or rent, and verified post-delivery
+    registration period through the existing Art. 57(1) model. Failure to
+    establish the preference leaves the ordinary-priority inquiry open. -/
+def compareWithPriorFloatingMortgage
+    (c : CivilProcedureAndCompensation.FloatingMortgageCase)
+    (p : CivilProcedureAndCompensation.PriceClaim) : PriorityOutcome :=
+  if CivilProcedureAndCompensation.art57FloatingPriority c p then .firstPrior
+  else .undetermined
+
+theorem prior_floating_preference_iff
+    (c : CivilProcedureAndCompensation.FloatingMortgageCase)
+    (p : CivilProcedureAndCompensation.PriceClaim) :
+    compareWithPriorFloatingMortgage c p = .firstPrior ↔
+      CivilProcedureAndCompensation.art57FloatingPriority c p = true := by
+  unfold compareWithPriorFloatingMortgage
+  cases CivilProcedureAndCompensation.art57FloatingPriority c p <;> decide
+
+theorem unresolved_registration_priority (delivery reg : Nat) (h : reg ≤ delivery)
+    (other : SecurityRight) :
+    pairwisePriority (.pmsi delivery (some reg)) other = .undetermined ∧
+    pairwisePriority other (.pmsi delivery (some reg)) = .undetermined := by
+  simp [pairwisePriority, unresolvedTiming, h]
+
+theorem pledge_pair_requires_separate_basis (a b : Nat) :
+    pairwisePriority (.pledge a) (.pledge b) = .undetermined := rfl
 
 /-- 交换两项担保物权位置后对应的预期顺位结果。 -/
 def flipOutcome : PriorityOutcome → PriorityOutcome
@@ -179,7 +221,7 @@ private theorem pairwisePriority_inner_antisym (x y : SecurityRight) :
       | .mortgage none, .pledge _ => .secondPrior
       | .pledge d, .mortgage (some r) => compareDay d r
       | .pledge _, .mortgage none => .firstPrior
-      | .pledge d1, .pledge d2 => compareDay d1 d2
+      | .pledge _, .pledge _ => .undetermined
       | _, _ => .undetermined) =
     flipOutcome (match x, y with
       | .pmsi _ (some r1), .pmsi _ (some r2) => compareDay r1 r2
@@ -193,7 +235,7 @@ private theorem pairwisePriority_inner_antisym (x y : SecurityRight) :
       | .mortgage none, .pledge _ => .secondPrior
       | .pledge d, .mortgage (some r) => compareDay d r
       | .pledge _, .mortgage none => .firstPrior
-      | .pledge d1, .pledge d2 => compareDay d1 d2
+      | .pledge _, .pledge _ => .undetermined
       | _, _ => .undetermined) := by
   cases x with
   | lien => cases y with
@@ -236,17 +278,17 @@ private theorem pairwisePriority_inner_antisym (x y : SecurityRight) :
     | mortgage r2 => cases r2 with
       | none => rfl
       | some r2 => exact compareDay_antisym d1 r2
-    | pledge d2 => exact compareDay_antisym d1 d2
+    | pledge _ => rfl
 
 /-! ## 一、实质性核心锚定理（模型逻辑写错则证明必然失败） -/
 
 /-- 【锚定理 1】留置权绝对优先：无论对方是已登记抵押权、质权还是满足 10 日条件的动产价款超级优先权，
 留置权恒优先受偿（《民法典》第 416 条但书、第 456 条）。 -/
 theorem lien_beats_all_non_lien_including_pmsi (other : SecurityRight)
-    (h : other ≠ .lien) :
+    (h : other ≠ .lien) (ht : unresolvedTiming other = false) :
     pairwisePriority .lien other = .firstPrior ∧
     pairwisePriority other .lien = .secondPrior := by
-  cases other <;> simp_all [pairwisePriority]
+  cases other <;> simp_all [pairwisePriority, compareWithinScope, unresolvedTiming]
 
 /-- 【锚定理 2】10 日内登记的动产价款超级优先权恒反转在先浮动抵押权：
 即使在先动产浮动抵押权登记日 `rFloat` 严格早于价款抵押登记日 `rPmsi`，
@@ -254,64 +296,72 @@ theorem lien_beats_all_non_lien_including_pmsi (other : SecurityRight)
 （《民法典》第 416 条、《担保制度解释》第 57 条第 1 款）。 -/
 theorem pmsi_within_10_days_reverses_prior_floating_mortgage
     (rFloat deliveryDay rPmsi : Nat)
-    (hAfterDelivery : deliveryDay ≤ rPmsi)
+    (hAfterDelivery : deliveryDay < rPmsi)
     (hWithin10 : rPmsi ≤ deliveryDay + 10) :
     pairwisePriority (.pmsi deliveryDay (some rPmsi)) (.mortgage (some rFloat)) = .firstPrior ∧
     pairwisePriority (.mortgage (some rFloat)) (.pmsi deliveryDay (some rPmsi)) = .secondPrior := by
-  have h1 : decide (deliveryDay ≤ rPmsi) = true := decide_eq_true hAfterDelivery
+  have h1 : decide (deliveryDay < rPmsi) = true := decide_eq_true hAfterDelivery
   have h2 : decide (rPmsi ≤ deliveryDay + 10) = true := decide_eq_true hWithin10
-  simp [pairwisePriority, effectiveNonSuperRight, h1, h2]
+  simp [pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight, h1, h2, Nat.not_le_of_lt hAfterDelivery]
 
 /-- 【锚定理 3】10 日内登记的动产价款超级优先权同样优先于买受人为他人设立的在先动产质权
 （《民法典》第 416 条、《担保制度解释》第 57 条第 2 款）。 -/
 theorem pmsi_within_10_days_beats_pledge
     (pledgeDay deliveryDay rPmsi : Nat)
-    (hAfterDelivery : deliveryDay ≤ rPmsi)
+    (hAfterDelivery : deliveryDay < rPmsi)
     (hWithin10 : rPmsi ≤ deliveryDay + 10) :
     pairwisePriority (.pmsi deliveryDay (some rPmsi)) (.pledge pledgeDay) = .firstPrior := by
-  have h1 : decide (deliveryDay ≤ rPmsi) = true := decide_eq_true hAfterDelivery
+  have h1 : decide (deliveryDay < rPmsi) = true := decide_eq_true hAfterDelivery
   have h2 : decide (rPmsi ≤ deliveryDay + 10) = true := decide_eq_true hWithin10
-  simp [pairwisePriority, effectiveNonSuperRight, h1, h2]
+  simp [pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight, h1, h2, Nat.not_le_of_lt hAfterDelivery]
 
 /-- 【锚定理 4】全称反对称性：对任意两项担保物权交换顺序，顺位判定严格镜像翻转，
 不存在左右参数顺序依赖漏洞。 -/
-theorem pairwise_priority_antisymmetric (a b : SecurityRight) :
-    pairwisePriority b a = flipOutcome (pairwisePriority a b) := by
+private theorem compareWithinScope_antisymmetric (a b : SecurityRight) :
+    compareWithinScope b a = flipOutcome (compareWithinScope a b) := by
   cases a with
   | lien => cases b <;> rfl
   | pmsi da ra => cases b with
     | lien => rfl
     | pmsi db rb =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.pmsi da ra)) (effectiveNonSuperRight (.pmsi db rb))
     | mortgage rb =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.pmsi da ra)) (effectiveNonSuperRight (.mortgage rb))
     | pledge db =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.pmsi da ra)) (effectiveNonSuperRight (.pledge db))
   | mortgage ra => cases b with
     | lien => rfl
     | pmsi db rb =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.mortgage ra)) (effectiveNonSuperRight (.pmsi db rb))
     | mortgage rb =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.mortgage ra)) (effectiveNonSuperRight (.mortgage rb))
     | pledge db =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.mortgage ra)) (effectiveNonSuperRight (.pledge db))
   | pledge da => cases b with
     | lien => rfl
     | pmsi db rb =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.pledge da)) (effectiveNonSuperRight (.pmsi db rb))
     | mortgage rb =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.pledge da)) (effectiveNonSuperRight (.mortgage rb))
     | pledge db =>
-      simpa [pairwisePriority] using
+      simpa [compareWithinScope] using
         pairwisePriority_inner_antisym (effectiveNonSuperRight (.pledge da)) (effectiveNonSuperRight (.pledge db))
+
+theorem pairwise_priority_antisymmetric (a b : SecurityRight) :
+    pairwisePriority b a = flipOutcome (pairwisePriority a b) := by
+  unfold pairwisePriority
+  rw [Bool.or_comm (unresolvedTiming b) (unresolvedTiming a)]
+  split
+  · rfl
+  · exact compareWithinScope_antisymmetric a b
 
 /-- 【锚定理 5】严格顺位分配的金额守恒、不超额与先顺位优先受偿性。 -/
 theorem distribute_conserved_and_senior_first
@@ -342,19 +392,24 @@ theorem distribute_conserved_and_senior_first
 - 晚 1 天至第 111 日登记：丧失超级优先权退化为普通抵押权，落于第 50 日浮动抵押之后，
   浮动抵押权人足额获赔 80 万元，价款债权人仅获赔 20 万元——**迟延 1 日清偿差额达 40 万元**。 -/
 theorem pmsi_day10_vs_day11_cliff_concrete :
+    let c : CivilProcedureAndCompensation.FloatingMortgageCase := ⟨1, .purchase, true⟩
+    let claim := fun day => CivilProcedureAndCompensation.PriceClaim.mk 1 .sellerMortgage true
+      (some ⟨day, none⟩)
     let floating := SecurityRight.mortgage (some 50)
     let pmsiDay10 := SecurityRight.pmsi 100 (some 110)
     let pmsiDay11 := SecurityRight.pmsi 100 (some 111)
     let proceeds := 100_000_000
     let pmsiClaim := 60_000_000
     let floatClaim := 80_000_000
+    compareWithPriorFloatingMortgage c (claim 10) = .firstPrior ∧
+    compareWithPriorFloatingMortgage c (claim 11) = .undetermined ∧
     pairwisePriority pmsiDay10 floating = .firstPrior ∧
     distributeStrictPriority proceeds pmsiClaim floatClaim (pairwisePriority pmsiDay10 floating) =
       some ⟨60_000_000, 40_000_000, 0⟩ ∧
     pairwisePriority pmsiDay11 floating = .secondPrior ∧
     distributeStrictPriority proceeds pmsiClaim floatClaim (pairwisePriority pmsiDay11 floating) =
       some ⟨20_000_000, 80_000_000, 0⟩ :=
-  ⟨rfl, rfl, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- 【锚定理 7（具体数字 `rfl` 数字锚）】跨类竞合全矩阵具体核验：
 1. 第 415 条：登记日 20 的抵押权优先于交付日 30 的质权；交付日 15 的质权优先于登记日 20 的抵押权；
@@ -377,14 +432,14 @@ theorem pmsi_unregistered_loses_super_priority (deliveryDay rOther dPledge : Nat
     isQualifyingPmsi (.pmsi deliveryDay none) = false ∧
     pairwisePriority (.pmsi deliveryDay none) (.mortgage (some rOther)) = .secondPrior ∧
     pairwisePriority (.pmsi deliveryDay none) (.pledge dPledge) = .secondPrior := by
-  simp [isQualifyingPmsi, pairwisePriority, effectiveNonSuperRight]
+  simp [isQualifyingPmsi, pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight]
 
 /-- 两项均未登记的动产抵押权（或均未登记的价款抵押权）按第 414 条第 3 项返回 `proRata`，
 且严格顺位分配函数不擅自按先后分配（返回 `none`）。 -/
 theorem unregistered_mortgages_pro_rata (proceeds c1 c2 : Nat) :
     pairwisePriority (.mortgage none) (.mortgage none) = .proRata ∧
     distributeStrictPriority proceeds c1 c2 .proRata = none := by
-  simp [pairwisePriority, effectiveNonSuperRight, distributeStrictPriority]
+  simp [pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight, distributeStrictPriority]
 
 /-- 超过交付后 10 日才登记的价款抵押权丧失超级优先权，按第 414 条退化为普通登记抵押权，
 晚于在先登记的浮动抵押权。 -/
@@ -396,15 +451,16 @@ theorem pmsi_after_10_days_loses_to_prior_mortgage
     pairwisePriority (.pmsi deliveryDay (some rPmsi)) (.mortgage (some rFloat)) = .secondPrior := by
   have hnot : ¬ rPmsi ≤ deliveryDay + 10 := by omega
   have hnotlt : ¬ rPmsi < rFloat := by omega
-  simp [isQualifyingPmsi, pairwisePriority, effectiveNonSuperRight, compareDay, hnot, hnotlt, hPrior]
+  have hTime : ¬ rPmsi ≤ deliveryDay := by omega
+  simp [isQualifyingPmsi, pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight, compareDay, hnot, hnotlt, hPrior, hTime]
 
 /-- 同一动产上多个均满足 10 日条件的价款优先权，按登记日先后确定顺位（《担保制度解释》第 57 条第 3 款）。 -/
 theorem multiple_pmsi_ordered_by_registration
     (d1 r1 d2 r2 : Nat)
-    (hq1 : d1 ≤ r1 ∧ r1 ≤ d1 + 10)
-    (hq2 : d2 ≤ r2 ∧ r2 ≤ d2 + 10)
+    (hq1 : d1 < r1 ∧ r1 ≤ d1 + 10)
+    (hq2 : d2 < r2 ∧ r2 ≤ d2 + 10)
     (hlt : r1 < r2) :
     pairwisePriority (.pmsi d1 (some r1)) (.pmsi d2 (some r2)) = .firstPrior := by
-  simp [pairwisePriority, effectiveNonSuperRight, compareDay, hq1.1, hq1.2, hq2.1, hq2.2, hlt]
+  simp [pairwisePriority, unresolvedTiming, compareWithinScope, effectiveNonSuperRight, compareDay, hq1.1, hq1.2, hq2.1, hq2.2, Nat.not_le_of_lt hq1.1, Nat.not_le_of_lt hq2.1, hlt]
 
 end CnLaw.Semantics.SecurityPriority

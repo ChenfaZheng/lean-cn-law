@@ -463,3 +463,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.SecurityPriority.unregistered_mortgages_pro_rata
 #print axioms CnLaw.Semantics.SecurityPriority.pmsi_after_10_days_loses_to_prior_mortgage
 #print axioms CnLaw.Semantics.SecurityPriority.multiple_pmsi_ordered_by_registration
+#print axioms CnLaw.Semantics.SecurityPriority.prior_floating_preference_iff
+#print axioms CnLaw.Semantics.SecurityPriority.unresolved_registration_priority
+#print axioms CnLaw.Semantics.SecurityPriority.pledge_pair_requires_separate_basis
