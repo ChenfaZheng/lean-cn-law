@@ -802,3 +802,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.PortraitLicence.compensation_iff
 #print axioms CnLaw.Semantics.PortraitLicence.distinct_analogies
 #print axioms CnLaw.Semantics.PortraitLicence.notice_and_loss_examples
+
+#print axioms CnLaw.RulePair.conflict_iff
+#print axioms CnLaw.RulePair.blocked_has_no_effect
+#print axioms CnLaw.Semantics.ExceptionCases.expiry_routes
+#print axioms CnLaw.Semantics.ExceptionCases.extension_has_own_premises
+#print axioms CnLaw.Semantics.ExceptionCases.priority_restores_expiry
+#print axioms CnLaw.Semantics.ExceptionCases.historical_conflict_iff
+#print axioms CnLaw.Semantics.ExceptionCases.corrected_pair_consistent
+#print axioms CnLaw.Search.expiry_exception_witness
+#print axioms CnLaw.Search.archived_and_corrected_witness
