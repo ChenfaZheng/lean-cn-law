@@ -11,9 +11,7 @@
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See the [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md)) for the full-system expansion plan.
-
-Stage II (`v0.2`, in progress) has merged the *Enterprise Bankruptcy Law* (136 articles), [six judicial interpretations on labor and public-institution disputes](docs/en/labor-judicial-interpretations.md), [twenty-six *Civil Code* and related civil judicial interpretations](docs/en/civil-judicial-interpretations.md), the *Labor Contract Law* Art. 20 probationary wage-floor supplement, the 2023 revised *Company Law* (266 articles), Part I (General Provisions) of the 2023 amended *Criminal Law* (103 official article numbers including inserted Articles 17-1 and 37-1) with Article 69 combined-punishment range proofs, dated reference windows for explicit partial-repeal clauses, and [Book III (Contracts) of the Civil Code](corpus/civil_code_contracts.md) (526 articles), with proofs of the earnest-money rules in Articles 586–588 and ordinary payment allocation in Articles 560–561, and [Book II (Real Rights)](corpus/civil_code_property.md) (258 articles), with proofs of the voting thresholds in Article 278. Cumulative repository coverage now stands at **43 official texts, 2,422 numbered articles plus 1 unnumbered reply, 594 live in-corpus cross-references plus 1 historical location, 66 `.lean` files, 418 public theorems, and 22 cataloged findings** (see the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html)).
+Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II is rapidly expanding across the Books of the *Civil Code*, the *Company Law*, the *Enterprise Bankruptcy Law*, the *Criminal Law* General Provisions, and 32 SPC labor and civil judicial interpretations. Cumulative repository coverage now stands at **43 official texts, 2,422 numbered articles plus 1 unnumbered reply, 594 live in-corpus cross-references plus 1 historical location, 66 `.lean` files, 418 public theorems, and 22 cataloged findings**—see [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html) for full module details.
 
 ---
 
@@ -26,13 +24,19 @@ Stage II (`v0.2`, in progress) has merged the *Enterprise Bankruptcy Law* (136 a
 
 ---
 
-## 2. What can this project do?
+## 2. What Can This Project Do? Exposing Hidden Logical Blind Spots
 
-We turn a provision into a precise question. Do its conditions cover every case it is meant to cover? Can two applicable rules give conflicting answers? If we propose a revision, does it resolve the conflict while preserving the cases the original rule settled? A counterexample exposes a missing premise. A proof can then establish what follows for every input satisfying the stated conditions.
+Conventional software only checks concrete numbers on sampled inputs. Encoding statutory rules in Lean 4 lets us audit the **logical structure of the law itself**: Do a provision's stated branches actually exhaust every case it purports to govern? Can two concurrent rules derive contradictory outcomes? And if lawmakers propose a one-sentence patch, does it close the gap across *all* possible inputs without disturbing settled cases?
 
-**Take two conflicting wills. Which one is the last?** Article 1142(3) of the PRC Civil Code, effective 1 January 2021, gives priority to the last will where several wills conflict. Suppose two otherwise valid handwritten wills leave the same house to different children. Both record the same day, and no further evidence establishes their order. Comparing the dates in either direction gives the same answer: neither date is later. Choosing whichever document happens to be read last would let the order of the files decide who inherits. [Official text, Articles 1134 and 1142](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)
+**Consider a pure-logic example: two conflicting wills executed on the same day—which one is "the last will"?**
 
-The repository checks this counterexample and tests a proposed fallback to statutory succession for the disputed part. Lean proves that **for any two modeled wills with the same date and different beneficiaries**, exchanging their input order still selects that fallback. It also proves that when the first input has the strictly later date, the rule selects that will. These properties explain what the proposal would accomplish. Whether the evidentiary difficulty calls for a change in the law is a question for legal review. [Lean counterexample and proofs](CnLaw/Semantics/Succession.lean#L782) · [Legal review](https://github.com/YinkaiYu/lean-cn-law/issues/27)
+Under Article 1134 of the PRC *Civil Code*, a handwritten will only needs to state the **year, month, and day** (no hour or minute). Under Article 1142(3), when multiple valid wills conflict, "the last will shall prevail." Now suppose a testator leaves two formally valid handwritten wills bearing the **exact same date**—one leaving an apartment to the elder daughter, the other to the younger son—and no external evidence can establish which was written later. Under the statutory "later date" partial order, neither will is later than the other: **"the last will" has no unique maximum**. A naive program simply picks whichever document was read last, letting file order decide who inherits the house ([Official text in corpus](corpus/civil_code_succession.md)).
+
+In Lean 4, we formally exhibit this structural blind spot and **universally prove** two properties for a candidate fallback rule (reverting only the conflicting portion to statutory succession when chronological order cannot be proved, without reviving abolished notarized-will supremacy):
+- **Order-independence on ties**: For **any** two modeled valid wills with the same date and conflicting beneficiaries, swapping their input order always lands cleanly in the same statutory-succession fallback.
+- **Zero collateral impact**: Whenever one will carries a strictly later date, the revised rule selects that will identically to the existing statute.
+
+That is the essential difference between formal theorem proving and an ordinary numerical script: it lays bare structural edge cases across infinitely many inputs and stress-tests candidate amendments before enactment. Whether a given evidentiary gap calls for statutory amendment or judicial interpretation remains a question for legal scholars and lawmakers ([Lean counterexample & patch proofs](CnLaw/Semantics/Succession.lean#L782) · [Doctrinal review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27)).
 
 ---
 
@@ -45,8 +49,8 @@ The repository checks this counterexample and tests a proposed fallback to statu
 - **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping):
   - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
   - [Phase-2 Research Report (v0.2 In Progress): *Enterprise Bankruptcy Law, Company Law, Criminal Law General Provisions & Judicial Interpretations*](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html) (covering the *Enterprise Bankruptcy Law*, 2023 *Company Law*, *Criminal Law* General Provisions, 6 labor JIs, 26 civil JIs, and the *Labor Contract Law* Art. 20 supplement)
-- **Roadmap, Audit Archive & Contributing**:
-  - [Project status](docs/en/STATUS.md)
+- **Roadmap, Status & Governance**:
+  - [Project Status & Active Queue](docs/en/STATUS.md) · [Project Decisions](docs/decisions.md)
   - [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
   - [Multi-Round Independent Audit Log](https://www.yykspace.com/lean-cn-law/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
   - [Contributing Guide](https://www.yykspace.com/lean-cn-law/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
@@ -75,23 +79,35 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ---
 
-## 6. Frequently asked questions
+## 6. Frequently Asked Questions (Q&A)
 
-**How would you formalize a term like “public order and good morals”? Could even an ordinary word become ambiguous in a new case?**
+**Q1: How can you formalize open-ended legal standards like "public order and good morals" or "serious circumstances"—and doesn't even an ordinary word become ambiguous in borderline cases?**
 
-Our word list flags explicit phrases, including “reasonable” and “serious circumstances.” A familiar word can still become difficult in a new case. My current thinking is to leave the classification of the facts as an input, then check the reasoning and arithmetic once someone has made that determination. [Discussion](https://github.com/YinkaiYu/lean-cn-law/issues/20)
+We neither try nor want a machine to decide what violates "public order and good morals." In Lean 4, indeterminate standards are modeled as **abstract external decision interfaces**: human judges make the case-by-case factual and normative call, while Lean verifies the rigid downstream consequences (such as invalidity, restitution, or interaction with other articles) once that determination is supplied.
 
-**What if the problem lies in our translation into Lean?**
+We also take H. L. A. Hart's insight on **open texture** seriously: any everyday term can turn ambiguous in an unforeseen borderline case (like the classic dispute over whether a tomato counts as a vegetable for tariff purposes), so no static keyword list can ever be exhaustive. Our open-texture word list serves strictly as a **lower-bound indicator** of explicitly flexible clauses; in the Lean models themselves, real-world classification stays an external input, and the prover checks the logical and arithmetic reasoning that follows ([Open-texture discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)).
 
-A reader asked us to look again at the presumption of who died first under Civil Code Article 1121. I checked the code and found that we had encoded it too rigidly. The tool can bring up many boundary cases in wording or arithmetic. Whether they actually matter for legislative revision is where we really need legal scholars and practitioners to help us review them. [Succession review](https://github.com/YinkaiYu/lean-cn-law/issues/19)
+**Q2: Statutes are intentionally abstract and read alongside judicial interpretations and legislative intent—how do you guard against false positives caused by overly literal coding?**
 
-**Could you run past judgments through it?**
+That is a real and ongoing challenge. Statutory prose often omits obvious branches, and translating text too literally into Lean can produce overly pedantic warnings—for instance, legal readers rightly flagged that our initial encoding of *Civil Code* Article 1121's simultaneous-death presumption was too rigid, and we are actively revising it in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19).
 
-For now we’re starting with the statutory text and asking whether its rules are internally consistent. A judgment involves evidence, fact-finding and discretion. I’m still thinking about how best to use interpretations and actual cases to check whether we read a provision correctly.
+Accordingly, this project is best understood as a **high-throughput statutory boundary scanner and reproducible proof engine**, not an automated oracle: it surfaces textual ambiguities, arithmetic cliffs, and cross-reference bugs at scale, while legal scholars and practitioners help distinguish genuine legislative defects from settled interpretive conventions.
 
-**Would this also work in a common-law system?**
+**Q3: Can this project automatically decide cases or audit past court judgments?**
 
-My understanding is that wherever there are written rules, you can formalize them. Two questions come up: does this rule apply to this case, and if it does, what follows? Precedent matters to the first. The second is something a machine can check. The US project was our starting point. [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law)
+**No, and that is outside our scope.** Real adjudication involves evidence evaluation, fact-finding, equity, and judicial discretion that cannot and should not be reduced to mechanical code. This project focuses exclusively on the **statutory text itself**—checking internal logical consistency, branch completeness, arithmetic monotonicity, and citation validity to support scientific lawmaking, legal scholarship, and a deterministic rule layer for future Legal AI.
+
+**Q4: Does this approach only work for civil-law systems like China, or can it apply to common-law systems too?**
+
+Wherever there are **written statutes**, formal verification applies—only the relative scope differs. Legal reasoning splits into two distinct questions: **(1) Does this rule apply to the present case?** and **(2) If it applies, what conclusions follow?** In common-law jurisdictions, the first question depends heavily on precedent, but the second remains fully checkable by a theorem prover for detecting statutory contradictions and arithmetic bugs. Indeed, this repository was directly inspired by [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) for U.S. federal law.
+
+**Q5: Can hierarchy conflicts among the Constitution, national laws, administrative regulations, and local legislation be formalized too?**
+
+Yes—remarkably well. The normative hierarchy established by China's *Legislation Law* is mathematically a clean **finite partial order**, an ideal fit for Lean 4. Basic hierarchy checks already exist in our kernel, and full *Legislation Law* modeling across multi-tier statutory networks is a core pillar of Stage III.
+
+**Q6: Can I contribute even if I don't know Lean (or don't have a legal background)?**
+
+Absolutely. Legal and practitioner contributors are invaluable for doctrinal review, spotting false positives, and nominating high-impact statutes; engineers and mathematicians can build parsers, proofs, and automated counterexample search; and anyone can copy the AI-assistant prompt in Section 4 to turn a legal lead into a verified pull request.
 
 ---
 

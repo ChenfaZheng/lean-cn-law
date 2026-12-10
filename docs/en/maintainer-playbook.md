@@ -1,6 +1,6 @@
-# Maintainer playbook
+# Maintainer Playbook
 
-Use this guide to triage contributions, review changes and release verified work. The [repository principles](../../AGENTS.md) govern all contributions. Build instructions live in the [developer guide](developer-guide.md).
+This playbook guides repository maintainers and AI coding agents through PR triage, independent review, human decision logging, local verification, and releases. Supreme principles live in [`AGENTS.md`](../../AGENTS.md), engineering architecture in [`developer-guide.md`](developer-guide.md), and the live snapshot in [`STATUS.md`](STATUS.md).
 
 ## 1. PR Intake & Triage Rules
 
@@ -21,9 +21,9 @@ Use this guide to triage contributions, review changes and release verified work
 
 ---
 
-## 2. Independent review
+## 2. Single-Reviewer Three-Dimension Adversarial Review
 
-For each substantive PR marked ready, assign one read-only reviewer who did not author the changes. An independent subagent can fill this role. Review the full diff against its base, cover the three questions below and give the author one set of findings with file or provision references. For an unaffected area, state why. After revisions, check the fixes and any new changes. Record the reviewed commit and `VERDICT: CONVERGED` in the PR when no substantive finding remains.
+To keep fast-moving community PRs flowing without compromising rigor, each substantive PR marked `Ready for review` is audited by **one independent read-only reviewer (or a single independent subagent)** who did not author the changes. Inspect the full diff against the base branch across all three dimensions in one consolidated pass, citing exact files or statutory provisions (briefly note unaffected areas). After revisions, verify the fixes and any new diff; once no substantive issues remain, record the reviewed commit hash and `VERDICT: CONVERGED` on the PR.
 
 1. **Statutory Fidelity**
    - Verify verbatim quotations, effective dates, and partial repeals (`Status.repealed`) directly against `corpus/*.md`.
@@ -39,13 +39,19 @@ For each substantive PR marked ready, assign one read-only reviewer who did not 
 
 ---
 
-### When to ask a human maintainer
+## 3. Human Maintainer Decisions & Open-Source Benchmarking
 
-If a choice changes project scope, the public classification of a finding, a stable interface or the release and publication plan, ask in the relevant issue or PR. State the decision in one sentence, give the viable options, recommend one and explain the consequence for contributors or readers. Continue independent work while the choice is open. Once answered, add the date, rationale, scope and discussion link to the [decision record](../decisions.md) and update the affected guide. Routine implementation choices follow existing decisions.
+1. **When to Escalate to a Human Maintainer**
+   - Escalate in the relevant Issue or PR whenever a choice alters **project scope or direction, the public classification of a finding (e.g., retracting or reclassifying a registered defect), stable schemas/ecosystem compatibility commitments, or official release and paper-submission plans**.
+   - Keep escalations concise: state the decision in one sentence, present viable options with a clear recommendation, and spell out the impact on contributors or readers. Continue independent work while awaiting a reply.
+   - **Persist every decision**: Once answered, record the date, decision, rationale, scope, and discussion link in [`docs/decisions.md`](../decisions.md) and update any affected guide. Routine implementation details proceed under existing decisions.
+2. **Benchmarking `lexifina/lean-us-law` & Leading Open-Source Projects**
+   - This project was benchmarked from day one against [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) and stays data-compatible with [`lexifina/china-law`](https://github.com/lexifina/china-law). When tackling tricky design problems—such as statutory versioning, cross-code references, findings schemas (`results/SCHEMA.md`), or large-scale PR workflows—check how `lean-us-law` and other strong open-source formalization projects solve them first.
+   - Link the exact file and commit when referencing an upstream pattern, explain differences in PRC law or data, and validate with a small example—keeping schemas clean for future interoperability with Lexifina and sister projects.
 
-For a difficult design choice, look for a comparable implementation in [lean-us-law](https://github.com/lexifina/lean-us-law) or another project that solves the same problem. Link the specific file at a commit, explain the relevant difference in PRC law or data, and use a small example to test the idea. For exchange formats, start with the schema comparison in the [roadmap](ROADMAP.md).
+---
 
-## 3. Local Verification, Commit & Release Checklist
+## 4. Local Verification, Releases & Status Page Maintenance
 
 1. **No concurrent `lake build` in WSL**: Always run `python scripts/verify.py` sequentially to avoid Lake lock contention.
 2. **Protect untracked local folders**: Run `git status -sb` before staging and **never use `git add -A` or `git add .`**; always pass explicit file paths (`git add -- <paths...>`) so local untracked folders (such as `xhs_promo/`) are never staged.
@@ -65,13 +71,13 @@ For a difficult design choice, look for a comparable implementation in [lean-us-
    - `Sync Contributors Wall` (`.github/workflows/contributors.yml`)
    - `Deploy Online Technical Report to GitHub Pages` (`.github/workflows/pages.yml`)
 
+7. **Status Page & Semantic Releases**:
+   - On milestone deliveries, public errata, or research releases, refresh [`STATUS.md`](STATUS.md) and its [Chinese edition](../STATUS.md): pin the verified `main` commit, verify counts against its corpus manifest, skeleton audit, and `AxiomAudit.lean`, link active Issues/PRs, and check off completed roadmap items.
+   - Group release deliverables in GitHub Milestones and tag verified commits semantically (`v0.x.0` for new domains/capabilities, `v0.x.y` for errata fixes); human maintainers decide the initial formal tag and compatibility commitment.
+
 ---
 
-### Maintaining the status page
-
-On a milestone delivery, public correction or research release, update [project status](STATUS.md) and its [Chinese edition](../STATUS.md). Pin a verified main commit and check counts against its corpus manifest, skeleton statistics and axiom audit. Link pending work to its issue or PR and mark accepted roadmap items complete. Track day-to-day ownership on GitHub and publish research conclusions with evidence in the relevant report.
-
-## 4. Automated Contributor Wall & Scalable Tooling Governance
+## 5. Automated Contributor Wall & Scalable Tooling Governance
 
 1. **Equal & Dynamic Contributor Wall**:
    - [`scripts/sync_contributors.py`](../../scripts/sync_contributors.py) aggregates commit authors, PR authors, and non-bot issue authors, filters bots and non-human agent handles listed in `exclude` inside [`site/assets/contributors.json`](../../site/assets/contributors.json), sorts uniformly by `@handle` (case-insensitive), and refreshes [`README.md`](../../README.md) and [`README_EN.md`](../../README_EN.md) with zero per-person contribution descriptions.

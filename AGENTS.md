@@ -59,6 +59,6 @@ Lean 4 形式化证明是服务于法学价值与公共利益的确定性逻辑�
 
 - **架构、目录与开发指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
 - **维护者实操手册与审查清单**：[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)（English: [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)）
-- **阶段状态与进行中的工作**：[项目状态](docs/STATUS.md)（[English](docs/en/STATUS.md)）
+- **阶段状态与项目决策**：[`docs/STATUS.md`](docs/STATUS.md)（[English](docs/en/STATUS.md)） / [`docs/decisions.md`](docs/decisions.md)
 - **社区参与与贡献方式**：[`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CONTRIBUTING_EN.md`](CONTRIBUTING_EN.md)
 - **演进路线与历次审查归档**：[`docs/ROADMAP.md`](docs/ROADMAP.md) / [`docs/audit-log.md`](docs/audit-log.md)

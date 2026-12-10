@@ -8,7 +8,7 @@ That is only the prologue. Across four clear, pragmatic, and ambitious stages, w
 
 ![Watercolor architectural panorama progressing from three everyday-law cornerstones to the full statutory edifice of PRC law](../../site/figures/roadmap-horizon.jpg)
 
-**Track the work.** This roadmap records the goals and completed work of each stage. The [status page](STATUS.md) links to current implementation and review. To claim a task, name one provision or deliverable and give an example that would demonstrate completion in the linked issue.
+> **Collaboration Cadence & Versioning**: With modern LLM and AI-agent collaboration, statutory formalization that once required years can move at a **weekly or even daily** parallel pace. This roadmap preserves our **four-stage strategic horizon** while pairing it with **GitHub Milestones and semantic release tags (`v0.x.y` → `v1.0.0`)** (`v0.x.0` for new statutory domains or capabilities, `v0.x.y` for doctrinal errata and model refinements). See [Project Status](STATUS.md) for the live verified snapshot and active PR queue; to claim any item, comment on the linked issue with the target provision and one concrete acceptance example.
 
 ---
 
@@ -35,10 +35,10 @@ Our answer is an unambiguous yes:
 - **Completed**: 91 mathematical theorems proved in a zero-dependency pure Lean 4 kernel, cleanly distinguishing 5 technical legislative defects, 3 interpretive and regulatory gaps, and 3 trap-prone institutional asymmetries—accompanied by formally verified amendment proposals for the dual-cap severance cliff, the six annual-bonus cliffs, the simultaneous-death presumption blind spot, and same-day conflicting wills.
 - **Completed**: Published the accessible [Phase-1 Public Report](../../site/en/public/phase-1.html) for general readers alongside the technical [Phase-1 Research Report](../../site/en/research/phase-1.html) for legal scholars and lawmakers, achieving unanimous convergence across four independent multi-perspective audit rounds.
 
-### Pilot follow-up
+### Stage I Deliverables & Doctrinal Follow-Up
 
-- [x] The [archived study](../../site/en/research/phase-1.html) includes examples, legal mappings and amendment proposals.
-- [ ] Reassess the pilot’s description of a succession deadlock. Check which premise in the original encoding produces mutual precedence, then record the legal reading and any correction alongside subsequent findings. [Issue #19](https://github.com/YinkaiYu/lean-cn-law/issues/19)
+- [x] Phase-1 worked examples, statute-to-theorem mappings, and amendment comparisons are archived in the [Phase-1 Research Report](../../site/en/research/phase-1.html).
+- [ ] **Doctrinal Errata Follow-Up**: Revisit the pilot encoding of *Civil Code* Article 1121's simultaneous-death presumption, adopt the revised doctrinal model, and record the erratum transparently ([Doctrinal review #19](https://github.com/YinkaiYu/lean-cn-law/issues/19)).
 
 ---
 
@@ -62,13 +62,13 @@ With the methodology validated in Phase I, Stage II delivers our first major lea
 - **Planned: Automated Boundary Counterexample Search Engine**
   - Pair theorem proving with automated constraint solvers (SMT / Z3) so newly ingested statutes can be scanned across hundreds of millions of extreme parameter combinations from day one—proactively sniffing out non-obvious "earn more, net less" cliffs and regulatory arbitrage gaps before handing them to Lean 4 for airtight mathematical proof.
 
-### Work to claim in Stage II
+### Stage II Parallel Claimable Backlog (One PR per Slice)
 
-- [x] Contract deposits, payment allocation and owners’ voting already have merged models. [Research report](../../site/en/research/phase-2.html)
-- [ ] Ingest the General Provisions, Personality Rights, Marriage and Family, and Tort Liability books of the Civil Code, one book per contribution. Check official numbering and audit newly resolvable cross-book references. Start with Article 48 in the General Provisions.
-- [ ] Compare one registered finding with the applicable judicial interpretation. Record which cases it addresses and which remain open. Start with executive wages under Bankruptcy Law Article 113. [Issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
-- [ ] Complete one commercial or criminal boundary review. For reorganization, distinguish absent records from confirmed absence of claims. For combined sentences, give an example in which the order of operations changes the result. Check the [current PRs](STATUS.md) before claiming.
-- [ ] When a boundary search produces a candidate, reproduce its inputs in Lean and link the theorem to the provision and edition.
+- [x] *Civil Code* Book III (Contracts: deposits, payment allocation) and Book II (Real Rights: owners' collective voting) are merged on `main` (see the [Phase-2 Research Report](../../site/en/research/phase-2.html)).
+- [ ] **Complete the Remaining Four Books of the *Civil Code* (One Book per PR)**: Ingest General Provisions, Personality Rights, Marriage and Family, and Tort Liability in parallel, verify official numbering, and resolve cross-book references (starting with the Phase-1 out-of-scope pointer to General Provisions Article 48).
+- [ ] **Joint Judicial-Interpretation Review**: Cross-check all 22 registered findings against active SPC judicial interpretations, clearly separating resolved points from genuine open gaps (starting with Bankruptcy Law Art. 113 executive wages and IIT schedules; see [Issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21), [#27](https://github.com/YinkaiYu/lean-cn-law/issues/27)).
+- [ ] **Core Commercial & Criminal Boundaries**: Advance competing security-interest priorities, bankruptcy reorganization class voting and cramdown conditions, *Criminal Law* combined sentencing (including Arts. 70–71 omitted/new-offense order contrasts), and limitation-period rules (check [Project Status](STATUS.md) before claiming to avoid overlap).
+- [ ] **Automated Boundary-Search Loop**: Connect SMT / Z3 solvers to scan newly ingested statutes for extreme parameter cliffs and turn every confirmed counterexample into a pinned Lean 4 theorem.
 
 ---
 
@@ -82,34 +82,34 @@ PRC law is not a collection of static islands; it is an evolving web of statutes
 - **Planned: Compiler-Grade Cross-Code and Judicial-Interpretation Health Checks**
   - Run large-scale normative-hierarchy verification and cross-reference scans across national statutes, State Council administrative regulations, and Supreme People's Court / Supreme People's Procuratorate judicial interpretations to expose broken citations, dormant clauses, and silent definitional clashes across legal domains—filling the long-standing gap in open-source Chinese legal infrastructure between archiving raw text and verifying legal logic.
 
-### Stage III acceptance examples
+### Stage III Infrastructure Milestones
 
-- [ ] Give one inserted article and one partially repealed provision versioned identifiers. Query before and after the change and distinguish text validity from applicability to a case. [Architecture discussion #14](https://github.com/YinkaiYu/lean-cn-law/issues/14)
-- [ ] Exchange one real finding with a reader of the [Lexifina findings schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md). Show which identifiers, evidence types and proof references survive, and document how the Chinese citation and classification travel with the record.
+- [ ] **Historical Amendment & Effective-Date Timeline**: Support versioned identifiers and date-indexed queries across inserted articles and partial repeals, cleanly separating text-level validity from case-level applicability ([Architecture discussion #14](https://github.com/YinkaiYu/lean-cn-law/issues/14); PR #18 landed the first partial-repeal slice).
+- [ ] **Lexifina Ecosystem Interoperability**: Demonstrate round-trip findings exchange with the [`lexifina/lean-us-law` findings schema](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md) and alignment with `lexifina/china-law` historical revisions while preserving Chinese statutory paths and three-tier legal classifications.
 
-### National coverage and parallel research topics
+### National Statutory Coverage Matrix (15 Parallel Tracks Across All 7 PRC Legal Branches)
 
-Use the [NPC catalogue of laws in force on 12 March 2026](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) as a dated starting point. The first deliverable is a comparison of the latest official catalogue with the corpus manifest, identifying ingested, missing and superseded editions across all seven branches of law in the catalogue. Inventory administrative regulations, local legislation and judicial interpretations separately and link them by authority, territory and date. The topics below group research questions and can share sources.
+Anchored to the [NPC Catalogue of Laws in Force (12 March 2026 snapshot)](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf), Stage III scales systematically across all seven branches of PRC national law (Constitutional & Related, Civil & Commercial, Administrative, Economic, Social, Criminal, and Litigation & Non-Litigation Procedure), linking State Council administrative regulations, SPC/SPP judicial interpretations, and local legislation by issuing authority, territory, and effective date:
 
-| Topic | Initial scope | Independently reviewable deliverable |
+| Parallel Domain Track | Core Statutes (Short Names) | First High-Value Verification Targets |
 |---|---|---|
-| Constitution and institutions | Constitution, Legislation Law, NPC Organic Law, Election Law, organic laws of the courts and procuratorates | Map who may propose, deliberate and decide one legislative act. Give a case lacking authority. |
-| Persons and families | Civil Code general provisions, marriage and succession, protection of minors and rights of older persons | Change one family relationship in a guardianship or succession case and identify the surviving branches. |
-| Companies and insolvency | Company, Partnership Enterprise, Enterprise Bankruptcy and Securities laws | Show how a pooled vote can pass while a required class fails. |
-| Transactions and consumers | Civil Code property and contracts, consumer protection, e-commerce, insurance and negotiable instruments | Map priority, election and exceptions for competing claims. Supply two fact patterns with distinct outcomes. |
-| Intellectual property | Patent, Trademark, Copyright and Anti-Unfair Competition laws | Trace acquisition, renewal or expiry for one right and validate a date query across editions. |
-| Employment and social security | Labor, Labor Contract, Social Insurance, Trade Union, Employment Promotion and Labor Dispute Mediation and Arbitration laws | Apply eligibility, benefit or remedy rules to one employment history and identify externally established facts. |
-| Tax and public funds | Budget, Audit, Individual Income Tax, Enterprise Income Tax, VAT and Tax Collection Administration laws | Check each bracket of a schedule or exceptions to a deadline against the implementing rules. |
-| Finance and competition | Central banking, commercial banking, banking supervision, anti-monopoly and pricing laws | Identify the trigger, authority and exemptions for one reporting or approval duty. Check for overlapping branches. |
-| Administration and remedies | Administrative licensing, penalties, compulsion, reconsideration, litigation and state compensation | Trace two remedy paths for one decision, including mandatory prior proceedings, starting events and exceptions. |
-| Land, resources and ecology | Land Administration, Urban and Rural Planning, Water and Forest laws, ecological and environmental codification | Trace one permit or change of use by territory, authority and effective date. Locate a former provision in the newer text. |
-| Digital governance | Personal Information Protection, Data Security, Cybersecurity and Electronic Signature laws | Check authorization, notice and exceptions for one processing activity with explicit factual inputs. |
-| Safety and health | Work Safety, Fire Protection, Food Safety, Drug Administration and occupational disease prevention laws | Trace who must report an event and when. Check the distinct duties owed by multiple parties. |
-| Criminal law and procedure | Criminal Law and amendments, Criminal Procedure, Supervision and Legal Aid laws | Reverse the order of events in a sentencing, limitation or procedural rule and identify the applicable exceptions. |
-| Civil procedure and dispute resolution | Civil Procedure, Arbitration, People’s Mediation and choice of law for foreign-related civil relations | Model jurisdiction, agreement and deadlines for one procedural route. Exhibit both the general case and its exception. |
-| Local implementation | Local legislative regulations and two jurisdictions’ measures implementing one national law | Compare the same facts on the same date. Cite both local editions and their national authority. |
+| **1. Constitution, State Organs & Legislation** | Constitution, Legislation Law, NPC Organic Law, Election Law, Court & Procuratorate Organic Laws | Formalize the *Legislation Law* normative hierarchy partial order, legislative competence boundaries, and ultra vires conflict checks |
+| **2. Civil Capacity, Personality & Family** | *Civil Code* General Provisions / Personality / Marriage & Family / Succession, Minors & Elderly Protection | Guardianship order, kinship changes across succession branches, limitation vs. peremptory period boundaries |
+| **3. Corporate Governance & Insolvency** | Company Law, Partnership Enterprise Law, Enterprise Bankruptcy Law, Securities Law | Class-voting double-majority thresholds, liquidation priority conservation, multi-class share conflicts |
+| **4. Market Transactions & Consumer Finance** | *Civil Code* Property / Contracts, Consumer Protection, E-Commerce, Insurance, Negotiable Instruments | Purchase-money super-priority vs. competing security interests, liquidated damages vs. deposits, competing claims |
+| **5. Intellectual Property** | Patent, Trademark, Copyright, and Anti-Unfair Competition Laws | Acquisition, renewal, and expiry timelines; cross-edition date queries |
+| **6. Labor & Social Security** | Labor Law, Labor Contract Law, Social Insurance Law, Trade Union Law, Employment Promotion, Labor Arbitration | Tenure & contribution steps, severance/damages interaction, arbitration limitation start dates |
+| **7. Tax & Public Finance** | Budget, Audit, Individual Income Tax, Enterprise Income Tax, VAT, and Tax Collection Administration Laws | Tax-bracket monotonicity scans, preferential vs. standard rate interplay, late-fee and collection limits |
+| **8. Financial Regulation & Competition** | PBOC, Commercial Banking, Banking Supervision, Anti-Monopoly, and Pricing Laws | Merger-filing thresholds, financial approval/exemption gates, overlapping regulatory duties |
+| **9. Administrative Enforcement & Remedies** | Administrative Licensing, Penalties, Compulsion, Reconsideration, Litigation, and State Compensation Laws | Mandatory reconsideration prerequisites, filing deadlines and tolling, double-jeopardy boundaries |
+| **10. Land, Resources & Ecology** | Land Administration, Urban & Rural Planning, Water, Forest, and Ecological-Environment Codification | Tiered territorial permit authority and cross-codification article lineage tracing |
+| **11. Data & Digital Governance** | Personal Information Protection, Data Security, Cybersecurity, and Electronic Signature Laws | Lawful processing bases, notice-and-consent exceptions, cross-border transfer preconditions |
+| **12. Public Safety & Health** | Work Safety, Fire Protection, Food Safety, Drug Administration, and Occupational Disease Prevention Laws | Multi-party statutory reporting chains, trigger timelines, concurrent administrative/civil duties |
+| **13. Criminal Law & Procedure** | Criminal Law & Amendments, Criminal Procedure, Supervision, and Legal Aid Laws | Criminal-responsibility age steps, combined sentencing (Arts. 69–71), limitation interruption, *lex mitior* |
+| **14. Civil Procedure & Dispute Resolution** | Civil Procedure, Arbitration, People's Mediation, and Choice of Law for Foreign-Related Civil Relations | Exclusive vs. agreed jurisdiction priority, appeal/retrial deadlines, conflict-of-laws rules |
+| **15. Local Implementation & Cross-Region Audits** | Local legislative regulations and paired provincial measures implementing one national statute | Compare two jurisdictions on identical facts and date against their national enabling authority |
 
-A topic can yield three independent contributions: a versioned text and skeleton, one rule proved with its implementing interpretation, and one cross-version or cross-instrument regression example. Claim review work through the existing PRs on the [status page](STATUS.md). Start a new topic with an issue giving an official source, a candidate provision and an acceptance example. Track ingested texts, verified references, rules with semantic proofs and legally reviewed findings separately.
+**Atomic Contribution Units**: Each track splits cleanly into three independently mergeable PR types: (1) official text ingestion + skeleton/reference verification, (2) a bounded Lean 4 semantic proof paired with its implementing interpretation, and (3) a cross-version or cross-statute regression audit. Open an issue with the official source, target article, and acceptance example to spin up any track.
 
 ---
 
@@ -124,11 +124,13 @@ Once an open, formally verified foundation spans the core of PRC statutory law, 
   - Large language models read rapidly and write fluently, yet on exact tax computation, complex subrogated estate shares, bankruptcy waterfalls, and cumulative sentencing—where being off by a single cent or a single day is unacceptable—pure probabilistic generation carries inherent hallucination risk.
   - An open, transparent, theorem-prover-verified PRC legal foundation provides the **deterministic reasoning kernel** for next-generation trustworthy Legal AI: language models interpret real-world facts and retrieve context, while the formal kernel strictly enforces every statutory formula and logical boundary—empowering citizens, enterprises, and courts with accessible rule-of-law tools that are always grounded in statutory text and exact in arithmetic.
 
-### First deliverables for Stage IV
+### Stage IV Rapid Prototypes & Parallel Paper Track
 
-- [ ] Run one official draft or attributed research proposal against the same inputs as the current rule. Publish a reproducible comparison with the premises, both outputs and the exact revisions.
-- [ ] Build a query example for a legal AI client that returns the applicable edition, required facts, computed result and supporting theorem. Reproduce the result from that reference.
-- [ ] Prepare the first paper in parallel with coverage work. In the first week, select a positive property, a counterexample and a finding challenged in review. In the second, reproduce them at a pinned commit and draft the methods, results and limitations. The maintainer chooses the submission venue once the material is ready.
+With AI-assisted parallel development, Stage IV prototypes and academic publications do not need to wait for full-code completion—they sprint **in parallel** with Stage II and III coverage:
+
+- [ ] **Legislative Pre-Flight Prototype**: Run one official consultation draft or attributed legislative proposal against the exact same boundary inputs as current law, publishing premises, side-by-side outputs, and a reproducible pinned snapshot.
+- [ ] **Deterministic Legal AI Query Interface**: Ship a callable client/agent example (factual inputs → applicable statutory edition, exact computed output, open-texture disclaimers, and supporting Lean 4 theorem ID) enabling zero-hallucination verification.
+- [ ] **Parallel Academic Paper Sprint (1–2 Week Cadence)**: Prepare our flagship research manuscript alongside domain expansion—combining representative positive conservation laws, logical/arithmetic counterexamples, and lessons from doctrinal false-positive reviews, all reproduced at a pinned semantic release tag; human maintainers select the target venue once the artifact and draft are complete.
 
 ---
 
