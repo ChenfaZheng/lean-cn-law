@@ -111,6 +111,10 @@ import CnLaw
 #print axioms CnLaw.Generated.traffic_accident_interp1_increasing_ok
 #print axioms CnLaw.Generated.beneficial_ownership_measures_numbering_ok
 #print axioms CnLaw.Generated.beneficial_ownership_measures_increasing_ok
+#print axioms CnLaw.Generated.bankruptcy_interp2_numbering_ok
+#print axioms CnLaw.Generated.bankruptcy_interp2_increasing_ok
+#print axioms CnLaw.Generated.bankruptcy_pending_cases_numbering_ok
+#print axioms CnLaw.Generated.bankruptcy_pending_cases_increasing_ok
 #print axioms CnLaw.Generated.all_historical_refs_locate
 #print axioms CnLaw.Generated.all_historical_refs_sound
 #print axioms CnLaw.Generated.all_resolved_refs_ok
@@ -285,6 +289,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art31_window_concrete_acceptance_delay
 #print axioms CnLaw.Semantics.Bankruptcy.avoidance_patched_independent_of_acceptance
 #print axioms CnLaw.Semantics.Bankruptcy.avoidance_patched_covers_review_period
+#print axioms CnLaw.Semantics.Bankruptcy.art10_anchors
+#print axioms CnLaw.Semantics.Bankruptcy.art10_window_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art10_window_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art24_returned_wages_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art24_returned_wages_conserve
+#print axioms CnLaw.Semantics.Bankruptcy.art24_other_bases
+#print axioms CnLaw.Semantics.Bankruptcy.art24_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
 
 -- Labor dispute judicial interpretations: bounded rule cases
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary

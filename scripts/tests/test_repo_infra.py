@@ -22,7 +22,8 @@ class RepoInfraTests(unittest.TestCase):
         self.assertEqual(m["v02_corpora"], m["total_corpora"] - build_site.PHASE1_CORPORA)
         self.assertEqual(m["v02_articles"], m["total_articles"] - build_site.PHASE1_ARTICLES)
         self.assertEqual(m["v02_refs"], m["live_refs"] - build_site.PHASE1_REFS)
-        self.assertEqual(m["bankruptcy_total"], m["bankruptcy_semantic"] + 2)
+        self.assertEqual(m["bankruptcy_total"], m["bankruptcy_semantic"] + m["bankruptcy_structure"])
+        self.assertEqual(m["bankruptcy_structure"], 6)
         self.assertGreaterEqual(m["lean_files"], 53)
 
     def test_skeleton_proofs_chunked_without_max_rec_depth(self) -> None:

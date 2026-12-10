@@ -378,6 +378,52 @@ SPECS.append(
 )
 
 
+SPECS.extend([
+    CorpusSpec(
+        id="bankruptcy_interp2",
+        local_file="bankruptcy_interp2.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+        title_en="SPC Bankruptcy Interpretation II (2020 Revision)",
+        norm_level="judicialInterpretation",
+        enacted_date="2013-07-29",
+        amended_date="2020-12-23",
+        effective_date="2021-01-01",
+        expected_start_article=1,
+        parent_law_id="enterprise_bankruptcy_law",
+        official_source=OfficialSource(
+            url="https://www.court.gov.cn/fabu/xiangqing/282631.html",
+            start_marker="根据《中华人民共和国民法典》《中华人民共和国企业破产法》等相关法律",
+            end_marker="第四十八条本规定施行前本院发布的有关企业破产的司法解释",
+            expected_text_sha256="09fa10b304db0a2c3727c5a7134d3958a9016c0cfe542a5816b1a76f734c9eed",
+        ),
+        document_number="法释〔2013〕22号，依法释〔2020〕18号修正",
+    ),
+    CorpusSpec(
+        id="bankruptcy_pending_cases",
+        local_file="bankruptcy_pending_cases.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="最高人民法院关于《中华人民共和国企业破产法》施行时尚未审结的企业破产案件适用法律若干问题的规定",
+        title_en="SPC Provisions on Bankruptcy Cases Pending When the Enterprise Bankruptcy Law Took Effect",
+        norm_level="judicialInterpretation",
+        enacted_date="2007-04-23",
+        amended_date="2007-04-23",
+        effective_date="2007-06-01",
+        expected_start_article=1,
+        parent_law_id="enterprise_bankruptcy_law",
+        official_source=OfficialSource(
+            url="https://www.court.gov.cn/zixun/xiangqing/1171.html",
+            start_marker="为正确适用《中华人民共和国企业破产法》，对人民法院审理企业破产法施行前受理的",
+            end_marker="第十六条 本规定施行前本院作出的有关司法解释与本规定相抵触的",
+            expected_text_sha256="a4e9677ce1176d155e9116c09de9d7aa5669df6c5e4a8d638a911e38a41b135f",
+        ),
+        document_number="法释〔2007〕10号",
+    ),
+])
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded

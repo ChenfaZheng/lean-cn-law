@@ -43,6 +43,8 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
+    "bankruptcy_interp2": "BankruptcyInterp2",
+    "bankruptcy_pending_cases": "BankruptcyPendingCases",
     "company_law": "CompanyLaw",
     "criminal_law_general": "CriminalLawGeneral",
     "labor_dispute_interp1": "LaborDisputeInterp1",
