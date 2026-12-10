@@ -399,6 +399,16 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+
+---
+
+### Civil Code Contracts Book Verification: Liquidated Damages Adjustment & Deposit Top-Up Interaction (Arts. 585–588 & Contract General Interp. Arts. 64–65)
+
+`CnLaw/Semantics/LiquidatedDamagesAdjustment.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries, leaving `ContractDeposit.lean` untouched) linking Contract General Interp. Arts. 64–65 with Civil Code Arts. 585–588.
+
+- **Optimal Remedy Flip Between Ordinary and Malicious Breach**: On a 1,000,000 RMB contract with a 200,000 RMB deposit (20% cap), 100,000 RMB actual loss, and 250,000 RMB agreed liquidated damages, an ordinary breach with a reduction request caps liquidated damages at the 130% baseline (**130,000 RMB**) despite any no-adjustment clause (Interp. Art. 64(3)), making the **200,000 RMB** deposit clause strictly superior by 70,000 RMB; under malicious breach (Interp. Art. 65(3)), reduction is barred and liquidated damages stays at **250,000 RMB**, flipping the optimal remedy back by 50,000 RMB ([`art588_art65_optimal_remedy_flip_concrete`](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean)).
+- **Exact 1-Cent 130% Threshold & Deposit Top-Up Conservation**: Proves exact integer threshold `10 * res ≤ 13 * loss` for ordinary reductions ([`art65_ordinary_decrease_respects_130_cap`](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean)) and exact deposit top-up conservation `max(effectiveDeposit, actualLoss)` ([`art588_deposit_topup_eq_max`](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
