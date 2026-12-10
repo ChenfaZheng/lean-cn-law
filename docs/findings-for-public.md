@@ -399,6 +399,16 @@
 
 第279条住宅改为经营性用房所涉有利害关系业主一致同意、第281条紧急维修的特别路径，以及其他适用规则与权利保护要求，不由本模型的第278条算术结论替代。最高人民法院2026年12月4日发布的[第二批涉物业纠纷典型案例](https://www.court.gov.cn/zixun/xiangqing/519391.html)亦提示多数决定仍须尊重少数业主合法权益。因此，模型输出仅为**第278条数量门槛满足与否**，不是整个决议合法有效与否。以上说明依据本次核对的现行文本及已公布解释、案例，不将典型案例当作修改法定比例的新司法解释。
 
+
+---
+
+### 《刑法》总则增补核验：减刑与假释最低实际执行刑期及禁止假释边界（第 78、79、81 条）
+
+在 `CnLaw/Semantics/CriminalCommutationParole.lean` 中，本专题对《刑法》第 78 条减刑底线与第 81 条假释门槛进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录，不修改 `CriminalLaw.lean`）。
+
+- **奇数月向上取整与多轮减刑抗击穿**：证明整月算术下“不少于原判刑期二分之一”精确等价于 `ceilHalfMonths orig = (orig + 1) / 2`（如原判 15 个月最低实际执行 **8 个月**而非向下取整的 7 个月，[`ceilHalfMonths_exact_iff`](../CnLaw/Semantics/CriminalCommutationParole.lean)），并通过列表结构归纳证明无论经过多少轮减刑均无法击穿二分之一底线（[`multi_round_commutation_never_breaches_half_floor`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
+- **重刑底线阶梯与暴力重罪 10 年假释红线**：核验无期徒刑（13 年 = 156 月）< 限制减刑死缓减为 25 年有期（20 年 = 240 月）< 限制减刑死缓减为无期（25 年 = 300 月）的法定阶梯（[`art78_heavy_sentence_floor_ladder`](../CnLaw/Semantics/CriminalCommutationParole.lean)）；证明第 81 条第 2 款对累犯及 10 年以上有期/无期暴力重罪的绝对禁止假释红线凌驾于第 1 款最高人民法院特殊核准之上（[`art81_hard_bar_overrides_spc_approval`](../CnLaw/Semantics/CriminalCommutationParole.lean)）——列举暴力犯罪判 119 个月（9 年 11 月）已服 60 个月可满足时间门槛，仅加重 1 个月至 120 个月（10 年整）即永久禁止假释（[`art81_violent_10y_cliff_concrete`](../CnLaw/Semantics/CriminalCommutationParole.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

@@ -399,6 +399,16 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+
+---
+
+### Criminal Law General Provisions Verification: Commutation & Parole Statutory Floors and Hard Bars (Arts. 78, 79, 81)
+
+`CnLaw/Semantics/CriminalCommutationParole.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries, leaving `CriminalLaw.lean` untouched) of statutory minimum-service floors for commutation (Art. 78) and parole eligibility / hard bars (Art. 81).
+
+- **Odd-Month Exact Half-Term Ceiling & Multi-Round Invariant**: Proves that "not less than one-half of the original sentence" in integer months is exact iff `actual ≥ (orig + 1) / 2` (e.g., 8 months rather than truncated 7 months for a 15-month term, [`ceilHalfMonths_exact_iff`](../../CnLaw/Semantics/CriminalCommutationParole.lean)), and proves by structural induction that no arbitrary list of commutation rounds can breach this floor ([`multi_round_commutation_never_breaches_half_floor`](../../CnLaw/Semantics/CriminalCommutationParole.lean)).
+- **Heavy-Sentence Ladder & Art. 81(2) Hard Bar Overriding SPC Approval**: Verifies the statutory floor ladder of life imprisonment (13y / 156m) < restricted death reprieve commuted to 25y fixed term (20y / 240m) < restricted death reprieve commuted to life (25y / 300m), and proves that Art. 81(2)'s absolute bar on recidivists and enumerated violent offenders sentenced to ≥10y (120m) or life overrides Art. 81(1)'s SPC special time-waiver ([`art81_hard_bar_overrides_spc_approval`](../../CnLaw/Semantics/CriminalCommutationParole.lean), [`art81_violent_10y_cliff_concrete`](../../CnLaw/Semantics/CriminalCommutationParole.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

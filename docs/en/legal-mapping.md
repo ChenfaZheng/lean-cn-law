@@ -251,3 +251,19 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+---
+
+## 13. Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
+
+Corpus source: `corpus/criminal_law_general.md` (Arts. 78, 79, 81). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 78(2)(1): exact integer-month half-term ceiling `actual ≥ (orig + 1)/2 ↔ 2 * actual ≥ orig` | `ceilHalfMonths` | `ceilHalfMonths_exact_iff` |
+| Art. 78(2): multi-round commutation invariance by list induction | `applyOneCommutation`, `applyCommutationRounds` | `multi_round_commutation_never_breaches_half_floor` |
+| Art. 78(2)(2)–(3): life (156m) < restricted death reprieve to 25y (240m) < to life (300m) | `commutationFloorMonths` | `art78_heavy_sentence_floor_ladder` |
+| Art. 81(1)–(2): hard parole bar on recidivists & ≥10y/life enumerated violent crimes overrides SPC time-waiver | `isParoleAbsolutelyBarred`, `paroleStatutoryEligible` | `art81_hard_bar_overrides_spc_approval`, `art81_recidivist_always_barred`, `art81_spc_waives_time_when_not_barred` |
+| Concrete odd-month commutation (15→8m) and 119m vs. 120m violent-crime parole cliff (`decide`) | `applyCommutationRounds`, `paroleStatutoryEligible` | `art78_odd_month_and_multi_round_concrete`, `art81_violent_10y_cliff_concrete` |
+| `Option.none` missing served-time branch and non-applicable surveillance/detention kinds | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
+
+**Scope boundaries:** Substantive judicial assessments (repentance, meritorious service, recidivism risk, community impact), ordinary non-restricted death reprieve transitions, and parole probation/revocation (Arts. 83–86) remain external determinations.

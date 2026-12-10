@@ -450,3 +450,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- 《刑法》第 78、79、81 条减刑与假释最低实际执行刑期及禁止假释边界
+#print axioms CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths_exact_iff
+#print axioms CnLaw.Semantics.CriminalCommutationParole.multi_round_commutation_never_breaches_half_floor
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_hard_bar_overrides_spc_approval
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art78_heavy_sentence_floor_ladder
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art78_odd_month_and_multi_round_concrete
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_violent_10y_cliff_concrete
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_when_served_missing
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_for_surveillance_and_detention
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_spc_waives_time_when_not_barred
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_recidivist_always_barred
