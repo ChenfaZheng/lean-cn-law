@@ -782,6 +782,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.Supervision.no_route_without_conflict
 #print axioms CnLaw.Semantics.Legislation.RecordReview.feedback_scope
 
+#print axioms CnLaw.Search.vote_denominator_witness
+#print axioms CnLaw.Search.adjacent_bonus_inversions
+
 #print axioms CnLaw.Generated.civil_code_general_numbering_ok
 #print axioms CnLaw.Generated.civil_code_general_increasing_ok
 #print axioms CnLaw.Semantics.DeclarationOfDeath.ordinary_application_iff
