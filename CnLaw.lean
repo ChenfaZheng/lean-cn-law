@@ -47,3 +47,5 @@ import CnLaw.Semantics.CriminalCommutationParole
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.BankruptcyDraft20260828
+import CnLaw.Semantics.Legislation.CommitteeBills
+import CnLaw.Semantics.Legislation.StatutoryInterpretation
