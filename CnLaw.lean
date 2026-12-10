@@ -9,6 +9,7 @@ import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.CivilCodeSuccession
 import CnLaw.Generated.CivilCodeSuccessionInterp1
 import CnLaw.Generated.EnterpriseBankruptcyLaw
+import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.IncomeTax
@@ -16,3 +17,4 @@ import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.CivilProcedureAndCompensation
+import CnLaw.Semantics.CompanyLaw

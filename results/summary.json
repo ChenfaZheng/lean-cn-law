@@ -1,25 +1,31 @@
 {
-  "total_faults": 16,
-  "proved": 16,
+  "total_faults": 22,
+  "proved": 22,
   "mechanical": 0,
   "reading": 0,
   "by_taxonomy": {
-    "legislativeDefect": 6,
-    "interpretiveGap": 6,
-    "constructiveLeave": 4
+    "legislativeDefect": 8,
+    "interpretiveGap": 9,
+    "constructiveLeave": 5
   },
   "breakdown": [
     {
       "family": "logic",
       "kind": "ambiguity-or-gap",
       "basis": "proved",
-      "count": 5
+      "count": 8
     },
     {
       "family": "logic",
       "kind": "asymmetric-default",
       "basis": "proved",
-      "count": 2
+      "count": 3
+    },
+    {
+      "family": "logic",
+      "kind": "boundary-gap",
+      "basis": "proved",
+      "count": 1
     },
     {
       "family": "logic",
@@ -50,6 +56,12 @@
       "kind": "partial-order-deadlock",
       "basis": "proved",
       "count": 2
+    },
+    {
+      "family": "logic",
+      "kind": "penalty-inversion",
+      "basis": "proved",
+      "count": 1
     },
     {
       "family": "logic",
