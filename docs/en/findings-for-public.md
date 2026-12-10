@@ -139,11 +139,12 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
 | *Civil Code*, Book II (Real Rights) | National Law | 258 | 333 | 97 | 81 (31.4%) | 0 |
 | *Administrative Measures for Beneficial Ownership Information* (2024) | Departmental rule | 17 | 28 | 15 | 4 (23.5%) | 0 |
-| **v0.2 Increment Subtotal (38 texts)** | — | **2,155 (+1 reply)** | **3,314** | **943** | **780 (+1 node)** | **0** |
-| **Repository Cumulative Total (44 texts)** | — | **2,439 (+1 reply)** | **3,724** | **1,142** | **865 (+1 node)** | **0** |
+| *Legislation Law* (2023 amendment) | National Law | 120 | 210 | 39 | 54 (45.0%) | 0 |
+| **v0.2 Increment Subtotal (39 texts)** | — | **2,275 (+1 reply)** | **3,524** | **982** | **834 (+1 node)** | **0** |
+| **Repository Cumulative Total (45 texts)** | — | **2,559 (+1 reply)** | **3,934** | **1,181** | **919 (+1 node)** | **0** |
 
-- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 598 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. Another 200 references point to provisions outside the corpus.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **780** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 614 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. The Legislation Law contributes 16 in-corpus references. Another 200 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **834** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 

@@ -7,6 +7,30 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+#print axioms CnLaw.Generated.legislation_law_numbering_ok
+#print axioms CnLaw.Generated.legislation_law_increasing_ok
+
+-- 2023 Legislation Law: authority, structure, applicability and statutory referrals.
+#print axioms CnLaw.Semantics.Legislation.trial_outcomes
+#print axioms CnLaw.Semantics.Legislation.npc_partial_amendment
+#print axioms CnLaw.Semantics.Legislation.no_redelegation
+#print axioms CnLaw.Semantics.Legislation.law_ends_authorization
+#print axioms CnLaw.Semantics.Legislation.excluded_matters
+#print axioms CnLaw.Semantics.Legislation.five_year_default
+#print axioms CnLaw.Semantics.Legislation.report_boundary
+#print axioms CnLaw.Semantics.Legislation.temporary_authority_ends
+#print axioms CnLaw.Semantics.Legislation.publication_and_structure
+#print axioms CnLaw.Semantics.Legislation.tax_delegation_examples
+#print axioms CnLaw.Semantics.Legislation.local_rank_needs_territory
+#print axioms CnLaw.Semantics.Legislation.equal_rule_ranks
+#print axioms CnLaw.Semantics.Legislation.outside_variation_territory
+#print axioms CnLaw.Semantics.Legislation.aligned_preferences
+#print axioms CnLaw.Semantics.Legislation.different_issuer_no_art103_choice
+#print axioms CnLaw.Semantics.Legislation.conflicting_preferences
+#print axioms CnLaw.Semantics.Legislation.favorable_retroactivity
+#print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
+#print axioms CnLaw.Semantics.Legislation.department_local_routes
+
 -- Kernel invariants
 #print axioms CnLaw.NormLevel.outranks_irrefl
 #print axioms CnLaw.NormLevel.outranks_trans

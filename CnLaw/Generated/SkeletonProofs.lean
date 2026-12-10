@@ -16,6 +16,7 @@ import CnLaw.Generated.PublicInstitutionServiceReply
 import CnLaw.Generated.TradeUnionLawInterp
 import CnLaw.Generated.WorkInjuryAdminInterp
 import CnLaw.Generated.PublicInstitutionPersonnelInterp
+import CnLaw.Generated.LegislationLaw
 import CnLaw.Generated.CivilCodeTimeEffect
 import CnLaw.Generated.CivilCodeGeneralInterp
 import CnLaw.Generated.CivilCodePropertyInterp1
@@ -409,6 +410,22 @@ def resolvedRefs_chunk_5 : List Ref := [
   { site := { sec := CnLaw.Generated.TradeUnionLawInterp.sec_6, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LaborContractLaw.sec_47, path := "", idx := none }, words := "劳动合同法第四十六条、第四十七条" },
   { site := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_1, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_1, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_3, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.WorkInjuryAdminInterp.sec_3, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_12, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_11, path := "", idx := none }, words := "本法第十一条" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_19, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_19, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "1", idx := some 0 }, words := "本条第一款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "3", idx := some 2 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "5", idx := some 4 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "1", idx := some 0 }, words := "本条第一款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_82, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_11, path := "", idx := none }, words := "本法第十一条" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_82, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_81, path := "1", idx := some 0 }, words := "本法第八十一条第一款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_82, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_82, path := "1", idx := some 0 }, words := "本条第一款、第二款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_82, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_82, path := "2", idx := some 1 }, words := "本条第一款、第二款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_93, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_93, path := "1", idx := some 0 }, words := "本条第一款、第二款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_93, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_93, path := "2", idx := some 1 }, words := "本条第一款、第二款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_107, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_108, path := "", idx := none }, words := "本法第一百零八条" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_108, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_85, path := "2", idx := some 1 }, words := "本法第八十五条第二款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_110, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_110, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_112, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_112, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.LegislationLaw.sec_119, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LegislationLaw.sec_48, path := "2", idx := some 1 }, words := "本法第四十八条第二款" },
   { site := { sec := CnLaw.Generated.CivilCodeTimeEffect.sec_7, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_401, path := "", idx := none }, words := "民法典第四百零一条和第四百二十八条" },
   { site := { sec := CnLaw.Generated.CivilCodeTimeEffect.sec_7, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_428, path := "", idx := none }, words := "民法典第四百零一条和第四百二十八条" },
   { site := { sec := CnLaw.Generated.CivilCodeTimeEffect.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_496, path := "", idx := none }, words := "民法典第四百九十六条" },
@@ -438,6 +455,9 @@ def resolvedRefs_chunk_5 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_6, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_225, path := "", idx := none }, words := "民法典第二百二十五条" },
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_7, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_229, path := "", idx := none }, words := "民法典第二百二十九条" },
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_229, path := "", idx := none }, words := "民法典第二百二十九条至第二百三十一条" },
+]
+
+def resolvedRefs_chunk_6 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_230, path := "", idx := none }, words := "民法典第二百二十九条至第二百三十一条" },
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_231, path := "", idx := none }, words := "民法典第二百二十九条至第二百三十一条" },
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_235, path := "", idx := none }, words := "民法典第二百三十五条至第二百三十八条" },
@@ -454,9 +474,6 @@ def resolvedRefs_chunk_5 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_19, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_225, path := "", idx := none }, words := "民法典第二百二十五条" },
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_19, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_311, path := "1", idx := some 0 }, words := "民法典第三百一十一条第一款" },
   { site := { sec := CnLaw.Generated.CivilCodePropertyInterp1.sec_20, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_311, path := "", idx := none }, words := "民法典第三百一十一条" },
-]
-
-def resolvedRefs_chunk_6 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_7, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_504, path := "", idx := none }, words := "民法典第六十一条和第五百零四条" },
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_7, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_17, path := "", idx := none }, words := "本解释第十七条" },
   { site := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_8, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_8, path := "1", idx := some 0 }, words := "前款" },
@@ -505,6 +522,9 @@ def resolvedRefs_chunk_6 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_21, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_21, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_22, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_504, path := "", idx := none }, words := "民法典第五百零四条" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_24, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_24, path := "1", idx := some 0 }, words := "前款" },
+]
+
+def resolvedRefs_chunk_7 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_27, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_27, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_27, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_19, path := "", idx := none }, words := "本解释第十九条" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_28, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeSecurityInterp.sec_68, path := "", idx := none }, words := "《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》第六十八条" },
@@ -521,9 +541,6 @@ def resolvedRefs_chunk_6 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_32, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_533, path := "", idx := none }, words := "民法典第五百三十三条" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_32, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_533, path := "", idx := none }, words := "民法典第五百三十三条" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_33, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_535, path := "", idx := none }, words := "民法典第五百三十五条" },
-]
-
-def resolvedRefs_chunk_7 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_34, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_535, path := "1", idx := some 0 }, words := "民法典第五百三十五条第一款" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_35, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_535, path := "", idx := none }, words := "民法典第五百三十五条" },
   { site := { sec := CnLaw.Generated.CivilCodeContractGeneralInterp.sec_42, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_539, path := "", idx := none }, words := "民法典第五百三十九条" },
@@ -572,6 +589,9 @@ def resolvedRefs_chunk_7 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_5, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_4, path := "1", idx := some 0 }, words := "本规定第四条第一款" },
   { site := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_6, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_6, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_3, path := "", idx := none }, words := "本规定第三条" },
+]
+
+def resolvedRefs_chunk_8 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_15, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_15, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_18, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_18, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_19, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCriminalOverlap.sec_19, path := "1", idx := some 0 }, words := "前款" },
@@ -588,9 +608,6 @@ def resolvedRefs_chunk_7 : List Ref := [
   { site := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_9, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_533, path := "", idx := none }, words := "民法典第五百三十三条" },
   { site := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_11, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_793, path := "1", idx := some 0 }, words := "民法典第七百九十三条第一款" },
   { site := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_12, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_12, path := "1", idx := some 0 }, words := "前款" },
-]
-
-def resolvedRefs_chunk_8 : List Ref := [
   { site := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_13, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_13, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_18, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeContracts.sec_807, path := "", idx := none }, words := "民法典第八百零七条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp2.sec_3, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.TrafficAccidentInterp2.sec_3, path := "1", idx := some 0 }, words := "前款" },
@@ -639,6 +656,9 @@ def resolvedRefs_chunk_8 : List Ref := [
   { site := { sec := CnLaw.Generated.PrivateLendingInterp.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.PrivateLendingInterp.sec_14, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.PrivateLendingInterp.sec_25, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.PrivateLendingInterp.sec_25, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.PrivateLendingInterp.sec_27, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.PrivateLendingInterp.sec_27, path := "1", idx := some 0 }, words := "前款" },
+]
+
+def resolvedRefs_chunk_9 : List Ref := [
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_1, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_229, path := "", idx := none }, words := "民法典第二百二十九条至第二百三十一条" },
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_1, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_230, path := "", idx := none }, words := "民法典第二百二十九条至第二百三十一条" },
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_1, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_231, path := "", idx := none }, words := "民法典第二百二十九条至第二百三十一条" },
@@ -655,9 +675,6 @@ def resolvedRefs_chunk_8 : List Ref := [
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_11, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_279, path := "", idx := none }, words := "民法典第二百七十九条" },
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_12, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_280, path := "2", idx := some 1 }, words := "民法典第二百八十条第二款" },
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_14, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_14, path := "1", idx := some 0 }, words := "前款" },
-]
-
-def resolvedRefs_chunk_9 : List Ref := [
   { site := { sec := CnLaw.Generated.CondominiumOwnershipInterp.sec_15, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeProperty.sec_286, path := "2", idx := some 1 }, words := "民法典第二百八十六条第二款" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_20, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_20, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CriminalLawGeneral.sec_37_1, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CriminalLawGeneral.sec_37_1, path := "1", idx := some 0 }, words := "前款" },
@@ -689,7 +706,7 @@ def historicalRefs : List Ref := [
 ]
 
 def allStatutes : List Statute := [
-  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute
+  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute
 ]
 
 theorem labor_contract_law_numbering_ok :
@@ -867,6 +884,12 @@ theorem public_institution_personnel_interp_numbering_ok :
 
 theorem public_institution_personnel_interp_increasing_ok :
     articlesStrictlyIncreasing CnLaw.Generated.PublicInstitutionPersonnelInterp.sections = true := by decide
+
+theorem legislation_law_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.LegislationLaw.statute = true := by decide
+
+theorem legislation_law_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.LegislationLaw.sections = true := by decide
 
 theorem civil_code_time_effect_numbering_ok :
     statuteNumberingOk CnLaw.Generated.CivilCodeTimeEffect.statute = true := by decide

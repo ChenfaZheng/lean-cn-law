@@ -409,6 +409,7 @@ def parse_china_law_dir(
 
 # Regexes for Chinese statutory cross-references
 SELF_SCOPE_MAP = {
+    "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
     "income_tax_law": "本法",
