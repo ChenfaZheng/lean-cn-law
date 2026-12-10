@@ -902,3 +902,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceRegistration.actual_withdrawal_precludes_deemed
 #print axioms CnLaw.Semantics.DivorceRegistration.certificate_iff
 #print axioms CnLaw.Semantics.DivorceRegistration.calendar_boundaries
+
+#print axioms CnLaw.Generated.civil_code_tort_numbering_ok
+#print axioms CnLaw.Generated.civil_code_tort_increasing_ok
+#print axioms CnLaw.Semantics.MultipleTortfeasors.requires_multiple
+#print axioms CnLaw.Semantics.MultipleTortfeasors.dangerous_acts_identification
+#print axioms CnLaw.Semantics.MultipleTortfeasors.independent_sufficiency_controls
+#print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
+#print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
+#print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries

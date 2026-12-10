@@ -502,6 +502,21 @@ SPECS.append(CorpusSpec(
 ))
 
 
+SPECS.append(CorpusSpec(
+    id="civil_code_tort", local_file="civil_code_tort.md",
+    lawrefbook_path="", china_law_path="法律/民法典",
+    title_zh="中华人民共和国民法典（第七编 侵权责任）", title_en="Civil Code of the PRC (Book VII: Tort Liability)",
+    norm_level="nationalLaw", enacted_date="2020-05-28", amended_date="2020-05-28",
+    effective_date="2021-01-01", expected_start_article=1164,
+    document_number="中华人民共和国主席令第四十五号",
+    official_source=OfficialSource(
+        url="https://www.court.gov.cn/zixun/xiangqing/233181.html", body_selector="class:txt_txt",
+        start_marker="第七编 侵权责任", start_occurrence=2,
+        end_marker="窨井等地下设施造成他人损害，管理人不能证明尽到管理职责的，应当承担侵权责任。", expected_text_sha256="5aef384632ea490a0e21436c6a274c2977fb566599029b6e31c07ebba0e74dc9",
+    ),
+))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded

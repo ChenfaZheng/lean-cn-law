@@ -809,20 +809,37 @@
         "reasonableScope": 3
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "civil_code_tort",
+      "title_zh": "中华人民共和国民法典（第七编 侵权责任）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 95,
+      "paragraphs": 120,
+      "items": 11,
+      "open_texture_articles": 36,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 3,
+        "discretionaryMay": 21,
+        "reasonableScope": 14,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 50,
-    "articles": 2957,
+    "corpora_count": 51,
+    "articles": 3052,
     "unnumbered_sections": 1,
-    "paragraphs": 4534,
-    "items": 1354,
-    "open_texture_articles": 1053,
+    "paragraphs": 4654,
+    "items": 1365,
+    "open_texture_articles": 1089,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 854,
-    "in_scope_resolved_refs": 854,
+    "resolved_refs": 915,
+    "in_scope_resolved_refs": 915,
     "located_historical_refs": 1,
-    "external_refs": 51,
+    "external_refs": 1,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
@@ -845,256 +862,6 @@
     }
   ],
   "external_ref_details": [
-    {
-      "source": "civil_code_time_effect#art16p1",
-      "target": "civil_code_tort#art1176",
-      "words": "民法典第一千一百七十六条"
-    },
-    {
-      "source": "civil_code_time_effect#art17p1",
-      "target": "civil_code_tort#art1177",
-      "words": "民法典第一千一百七十七条"
-    },
-    {
-      "source": "civil_code_time_effect#art18p1",
-      "target": "civil_code_tort#art1217",
-      "words": "民法典第一千二百一十七条"
-    },
-    {
-      "source": "civil_code_time_effect#art19p1",
-      "target": "civil_code_tort#art1254",
-      "words": "民法典第一千二百五十四条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art2p1",
-      "target": "civil_code_tort#art1183",
-      "words": "民法典第一千一百八十三条第一款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art7p1",
-      "target": "civil_code_tort#art1188",
-      "words": "民法典第二十七条第一款、第一千零六十八条以及第一千一百八十八条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art8p1",
-      "target": "civil_code_tort#art1188",
-      "words": "民法典第一千零六十八条、第一千零八十四条以及第一千一百八十八条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art10p1",
-      "target": "civil_code_tort#art1189",
-      "words": "民法典第一千一百八十九条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art12p1",
-      "target": "civil_code_tort#art1169",
-      "words": "民法典第一千一百六十九条第二款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art14p3",
-      "target": "civil_code_tort#art1201",
-      "words": "民法典第一千二百零一条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art15p1",
-      "target": "civil_code_tort#art1191",
-      "words": "民法典第一千一百九十一条第一款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art15p2",
-      "target": "civil_code_tort#art1191",
-      "words": "民法典第一千一百九十一条第一款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art16p1",
-      "target": "civil_code_tort#art1191",
-      "words": "民法典第一千一百九十一条第二款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art17p1",
-      "target": "civil_code_tort#art1191",
-      "words": "民法典第一千一百九十一条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art18p1",
-      "target": "civil_code_tort#art1165",
-      "words": "民法典第一千一百六十五条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art18p2",
-      "target": "civil_code_tort#art1165",
-      "words": "民法典第一千一百六十五条、第一千一百九十三条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art18p2",
-      "target": "civil_code_tort#art1193",
-      "words": "民法典第一千一百六十五条、第一千一百九十三条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art19p1",
-      "target": "civil_code_tort#art1202",
-      "words": "民法典第一千二百零二条、第一千二百零三条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art19p1",
-      "target": "civil_code_tort#art1203",
-      "words": "民法典第一千二百零二条、第一千二百零三条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art24p1",
-      "target": "civil_code_tort#art1198",
-      "words": "民法典第一千一百九十八条第二款、第一千二百五十四条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art24p1",
-      "target": "civil_code_tort#art1254",
-      "words": "民法典第一千一百九十八条第二款、第一千二百五十四条"
-    },
-    {
-      "source": "civil_code_tort_interp1#art25p2",
-      "target": "civil_code_tort#art1198",
-      "words": "民法典第一千一百九十八条第二款、第一千二百五十四条第一款"
-    },
-    {
-      "source": "civil_code_tort_interp1#art25p2",
-      "target": "civil_code_tort#art1254",
-      "words": "民法典第一千一百九十八条第二款、第一千二百五十四条第一款"
-    },
-    {
-      "source": "ecological_tort_interp#art5p1",
-      "target": "civil_code_tort#art1171",
-      "words": "民法典第一千一百七十一条"
-    },
-    {
-      "source": "ecological_tort_interp#art6p1",
-      "target": "civil_code_tort#art1172",
-      "words": "民法典第一千一百七十二条"
-    },
-    {
-      "source": "ecological_tort_interp#art10p1",
-      "target": "civil_code_tort#art1169",
-      "words": "民法典第一千一百六十九条"
-    },
-    {
-      "source": "ecological_tort_interp#art13p1",
-      "target": "civil_code_tort#art1168",
-      "words": "民法典第一千一百六十八条"
-    },
-    {
-      "source": "ecological_tort_interp#art21p2",
-      "target": "civil_code_tort#art1235",
-      "words": "民法典第一千二百三十五条"
-    },
-    {
-      "source": "ecological_punitive_interp#art2p1",
-      "target": "civil_code_tort#art1232",
-      "words": "民法典第一千二百三十二条"
-    },
-    {
-      "source": "ecological_punitive_interp#art8p2",
-      "target": "civil_code_tort#art1179",
-      "words": "民法典第一千一百七十九条、第一千一百八十四条"
-    },
-    {
-      "source": "ecological_punitive_interp#art8p2",
-      "target": "civil_code_tort#art1184",
-      "words": "民法典第一千一百七十九条、第一千一百八十四条"
-    },
-    {
-      "source": "traffic_accident_interp2#art2p1",
-      "target": "civil_code_tort#art1213",
-      "words": "民法典第一千二百一十三条"
-    },
-    {
-      "source": "online_consumer_interp1#art17p1",
-      "target": "civil_code_tort#art1168",
-      "words": "民法典第一千一百六十八条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_tort#art1168",
-      "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_tort#art1169",
-      "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_tort#art1170",
-      "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p1",
-      "target": "civil_code_tort#art1171",
-      "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p2",
-      "target": "civil_code_tort#art1195",
-      "words": "民法典第一千一百九十五条、第一千一百九十六条、第一千一百九十七条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p2",
-      "target": "civil_code_tort#art1196",
-      "words": "民法典第一千一百九十五条、第一千一百九十六条、第一千一百九十七条"
-    },
-    {
-      "source": "facial_recognition_rules#art7p2",
-      "target": "civil_code_tort#art1197",
-      "words": "民法典第一千一百九十五条、第一千一百九十六条、第一千一百九十七条"
-    },
-    {
-      "source": "facial_recognition_rules#art8p1",
-      "target": "civil_code_tort#art1182",
-      "words": "民法典第一千一百八十二条"
-    },
-    {
-      "source": "facial_recognition_rules#art8p2",
-      "target": "civil_code_tort#art1182",
-      "words": "民法典第一千一百八十二条"
-    },
-    {
-      "source": "traffic_accident_interp1#art1p1",
-      "target": "civil_code_tort#art1209",
-      "words": "民法典第一千二百零九条"
-    },
-    {
-      "source": "traffic_accident_interp1#art7p2",
-      "target": "civil_code_tort#art1243",
-      "words": "民法典第一千二百四十三条"
-    },
-    {
-      "source": "traffic_accident_interp1#art10p1",
-      "target": "civil_code_tort#art1170",
-      "words": "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条"
-    },
-    {
-      "source": "traffic_accident_interp1#art10p1",
-      "target": "civil_code_tort#art1171",
-      "words": "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条"
-    },
-    {
-      "source": "traffic_accident_interp1#art10p1",
-      "target": "civil_code_tort#art1172",
-      "words": "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条"
-    },
-    {
-      "source": "traffic_accident_interp1#art11p1",
-      "target": "civil_code_tort#art1179",
-      "words": "民法典第一千一百七十九条和第一千一百八十三条"
-    },
-    {
-      "source": "traffic_accident_interp1#art11p1",
-      "target": "civil_code_tort#art1183",
-      "words": "民法典第一千一百七十九条和第一千一百八十三条"
-    },
-    {
-      "source": "traffic_accident_interp1#art13p1",
-      "target": "civil_code_tort#art1213",
-      "words": "民法典第一千二百一十三条"
-    },
     {
       "source": "criminal_law_general#art37_1p2",
       "target": "criminal_law_general#art313",
