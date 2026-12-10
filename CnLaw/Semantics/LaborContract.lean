@@ -14,7 +14,8 @@
    - **修法补丁定理**：解除“双封顶”耦合（保留三倍社平基数封顶、取消十二年截断）后，
      经证明对工资与工龄均全局单调不减，彻底消除断崖；
 3. **代通知金 vs 经济补偿金基数分裂**（《实施条例》第20条 vs 《劳动合同法》第47条第3款）；
-4. **两次固定期限后无固定期限合同的司法分歧**（第14条第2款第(三)项：北京口径 vs 上海口径）。
+4. **两次固定期限后无固定期限合同的司法分歧**（第14条第2款第(三)项：北京口径 vs 上海口径）；
+5. **试用期工资底线的解释口径与修法补丁**（第20条窄域/宽域字面解读 vs 《实施条例》第15条，“或者”就低/就高歧义、无相同岗位情形与精确向上取整到分保底）。
 -/
 
 namespace CnLaw.Semantics.LaborContract
@@ -50,9 +51,10 @@ theorem probation_cliff_at_36_months :
     maxProbationMonths (.fixedTerm 36) = 6 := by
   decide
 
-/-- 试用期工资下限（单位：分）。
-对应《劳动合同法》第20条及《劳动合同法实施条例》第15条：
-不得低于本单位相同岗位最低档工资的80%或者劳动合同约定工资的80%，并不得低于所在地最低工资标准。
+/-- 试用期工资下限历史辅助函数（单位：分，第一期既有口径，保留向下兼容性）。
+仅适用于本单位存在相同岗位且按《实施条例》第15条就低口径（`min`）向下取整到分计算的情形；
+当输入均为 5 分（含整元）倍数时，与 `probationWageFloorFen .implArt15Min a (some s) l` 恒等
+（见 `probation_wage_legacy_agrees_when_div5`）。
 -/
 def minProbationWageFen (agreedWageFen samePostMinFen localMinWageFen : Nat) : Nat :=
   let eightyAgreed := (agreedWageFen * 80) / 100
@@ -60,68 +62,166 @@ def minProbationWageFen (agreedWageFen samePostMinFen localMinWageFen : Nat) : N
   max (min eightyAgreed eightySamePost) localMinWageFen
 
 /--
+按 80%（`4/5`）**向上取整到“分”**的最小整数下限：
+对任意非负金额 `w`（分），恒满足精确法定下限不等式 `w * 80 ≤ ceilEightyPercentFen w * 100`，
+且是满足该精确不等式的最小整数分；对所有 5 分（含整元）倍数与 `(w * 80) / 100` 完全相等。
+-/
+def ceilEightyPercentFen (w : Nat) : Nat :=
+  (w * 4 + 4) / 5
+
+/--
 试用期工资底线的四种规范与解释口径（《劳动合同法》第20条 vs 《实施条例》第15条）：
-- 上位法《劳动合同法》第20条：“不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十……”
-  在句法上存在“百分之八十”仅修饰“劳动合同约定工资”的解读（同岗位最低档按 100% 计）；
-- 下位法《实施条例》第15条：“不得低于本单位相同岗位最低档工资的80%或者不得低于劳动合同约定工资的80%……”
-  将“相同岗位最低档工资”同步折算为 80%；
-- 同时，“不得低于 A 或者 B”在逻辑连接词上存在“就低满足其一（`min`）”与“就高同时不低于二者（`max`）”之分歧。
+- 《劳动合同法》第20条：“不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。”
+  在中文句法上存在两种合文字面解读：宽域解读（“百分之八十”同时修饰两项）与窄域解读（“百分之八十”仅修饰“劳动合同约定工资”，同岗位最低档按 100% 计）；
+- 国务院《实施条例》第15条：“不得低于本单位相同岗位最低档工资的80%或者不得低于劳动合同约定工资的80%，并不得低于用人单位所在地的最低工资标准。”
+  以行政法规消解了第20条的修饰域歧义（采宽域“双 80%”），相对第20条窄域字面解读将同岗位最低档折算为 80%；
+- 同时，两处条文中的“不得低于 A 或者 B”均未明示逻辑连接词取“就低满足其一（`min`）”还是“就高同时不低于二者（`max`）”。
 -/
 inductive ProbationWageRegime where
-  | statuteArt20Min  -- 上位法第20条（100%同岗 vs 80%约定）+ “或者”取就低（min）
-  | statuteArt20Max  -- 上位法第20条（100%同岗 vs 80%约定）+ “或者”取就高（max）
-  | implArt15Min     -- 下位法实施条例第15条（80%同岗 vs 80%约定）+ “或者”取就低（min）
-  | implArt15Max     -- 下位法实施条例第15条（80%同岗 vs 80%约定）+ “或者”取就高（max）
+  | statuteArt20Min  -- 第20条窄域字面解读（100%同岗 vs 80%约定）+ “或者”取就低（min）
+  | statuteArt20Max  -- 第20条窄域字面解读（100%同岗 vs 80%约定）+ “或者”取就高（max）
+  | implArt15Min     -- 《实施条例》第15条宽域双80% + “或者”取就低（min）
+  | implArt15Max     -- 《实施条例》第15条宽域双80% + “或者”取就高（max）
   deriving DecidableEq, Repr
 
-/-- 按指定规范与解释口径计算试用期法定最低工资（单位：分）。 -/
+/--
+按指定规范与解释口径计算试用期法定最低工资（单位：分，80% 基准按 `ceilEightyPercentFen` 向上取整到分）。
+`samePostMinFen : Option Nat` 显式区分本单位无相同岗位（`none`，仅适用约定工资 80% 与所在地最低工资）
+与存在相同岗位（`some s`），避免以 `0` 代指无相同岗位时在 `min` 口径下错误归零塌缩。
+-/
 def probationWageFloorFen
     (regime : ProbationWageRegime)
-    (agreedWageFen samePostMinFen localMinWageFen : Nat) : Nat :=
-  let eightyAgreed := (agreedWageFen * 80) / 100
-  let eightySamePost := (samePostMinFen * 80) / 100
+    (agreedWageFen : Nat) (samePostMinFen : Option Nat) (localMinWageFen : Nat) : Nat :=
+  let eightyAgreed := ceilEightyPercentFen agreedWageFen
   let statutoryFloor :=
-    match regime with
-    | .statuteArt20Min => min samePostMinFen eightyAgreed
-    | .statuteArt20Max => max samePostMinFen eightyAgreed
-    | .implArt15Min    => min eightySamePost eightyAgreed
-    | .implArt15Max    => max eightySamePost eightyAgreed
+    match samePostMinFen with
+    | none => eightyAgreed
+    | some s =>
+      let eightySamePost := ceilEightyPercentFen s
+      match regime with
+      | .statuteArt20Min => min s eightyAgreed
+      | .statuteArt20Max => max s eightyAgreed
+      | .implArt15Min    => min eightySamePost eightyAgreed
+      | .implArt15Max    => max eightySamePost eightyAgreed
   max statutoryFloor localMinWageFen
 
-/-- 性质证明（一）：无论采就低还是就高口径，下位《实施条例》第15条底线恒不高于上位《劳动合同法》第20条。 -/
-theorem probation_wage_impl_le_statute (a s l : Nat) :
-    probationWageFloorFen .implArt15Min a s l ≤ probationWageFloorFen .statuteArt20Min a s l ∧
-    probationWageFloorFen .implArt15Max a s l ≤ probationWageFloorFen .statuteArt20Max a s l := by
-  unfold probationWageFloorFen
+/--
+**修法建议草案模型（方案 A：双 80% + 就高保底）**：
+修订《劳动合同法》第20条并同步对齐《实施条例》第15条，以“亦不得低于”取代歧义连接词“或者”：
+试用期工资不得低于劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准；
+本单位有相同岗位的（`some s`），亦不得低于本单位相同岗位最低档工资的百分之八十。
+在定义上与 `probationWageFloorFen .implArt15Max` 一致。
+-/
+def probationWagePatchedFen
+    (agreedWageFen : Nat) (samePostMinFen : Option Nat) (localMinWageFen : Nat) : Nat :=
+  probationWageFloorFen .implArt15Max agreedWageFen samePostMinFen localMinWageFen
+
+/-- 边界定理（无相同岗位）：当 `samePostMinFen = none` 时，四种现行法口径与修法补丁一致退化为约定工资 80% 与当地最低工资就高，不发生 `min 0` 归零塌缩。 -/
+theorem probation_wage_no_same_post (r : ProbationWageRegime) (a l : Nat) :
+    probationWageFloorFen r a none l = max (ceilEightyPercentFen a) l ∧
+    probationWagePatchedFen a none l = max (ceilEightyPercentFen a) l := by
+  unfold probationWagePatchedFen probationWageFloorFen
+  simp
+
+/-- 历史兼容桥接：当约定工资与同岗位最低档均为 5 分（含整元）倍数时，第一期既有 `minProbationWageFen` 与 `.implArt15Min` 完全一致。 -/
+theorem probation_wage_legacy_agrees_when_div5
+    (a s l : Nat) (ha : a % 5 = 0) (hs : s % 5 = 0) :
+    minProbationWageFen a s l = probationWageFloorFen .implArt15Min a (some s) l := by
+  unfold minProbationWageFen probationWageFloorFen ceilEightyPercentFen
   dsimp only
   omega
 
+/-- 性质证明（一）：无论采就低还是就高口径，下位《实施条例》第15条宽域双80%底线恒不高于上位法第20条窄域字面解读。 -/
+theorem probation_wage_impl_le_statute (a : Nat) (s : Option Nat) (l : Nat) :
+    probationWageFloorFen .implArt15Min a s l ≤ probationWageFloorFen .statuteArt20Min a s l ∧
+    probationWageFloorFen .implArt15Max a s l ≤ probationWageFloorFen .statuteArt20Max a s l := by
+  cases s with
+  | none =>
+    unfold probationWageFloorFen
+    simp
+  | some sv =>
+    unfold probationWageFloorFen ceilEightyPercentFen
+    dsimp only
+    omega
+
 /--
-**核心边界定理（上下位法降格冲突）**：
-只要同岗位最低档工资不高于约定工资的 80%（`s ≤ (a * 80) / 100`）且高于当地最低工资（`l < s`），
-则在“就低”口径下，下位行政法规《实施条例》第15条产出的底线**严格低于**上位法律《劳动合同法》第20条字面底线。
+**核心边界定理（就低口径下相对第20条窄域解读的严格降格）**：
+当存在相同岗位 `some s` 且同岗位最低档的 80% 严格低于 `min s (80% 约定)`（涵盖同岗位主导及中间交叉区间），
+且当地最低工资低于该窄域底线时，《实施条例》第15条就低口径**严格低于**第20条窄域就低口径。
 -/
 theorem probation_wage_hierarchy_downgrade
     (a s l : Nat)
-    (hsa : s ≤ (a * 80) / 100)
-    (hl : l < s) :
-    probationWageFloorFen .implArt15Min a s l < probationWageFloorFen .statuteArt20Min a s l := by
-  unfold probationWageFloorFen
-  dsimp only
+    (hdrop : ceilEightyPercentFen s < min s (ceilEightyPercentFen a))
+    (hl : l < min s (ceilEightyPercentFen a)) :
+    probationWageFloorFen .implArt15Min a (some s) l <
+      probationWageFloorFen .statuteArt20Min a (some s) l := by
+  unfold probationWageFloorFen ceilEightyPercentFen at *
+  dsimp only at *
   omega
 
 /--
-**具体公众算例定理（第20条 vs 实施条例第15条与“或者”歧义）**：
+**核心边界定理（就高口径下相对第20条窄域解读的严格降格）**：
+当存在相同岗位 `some s` 且 `s ≥ 5` 分、同岗位最低档高于约定工资的 80%（含 `s = a` 与 `a < s`）且高于当地最低工资时，
+《实施条例》第15条就高口径（亦即修法方案 A）**严格低于**第20条窄域就高口径。
+-/
+theorem probation_wage_hierarchy_downgrade_max
+    (a s l : Nat)
+    (hs : 5 ≤ s)
+    (hsa : ceilEightyPercentFen a < s)
+    (hl : l < s) :
+    probationWageFloorFen .implArt15Max a (some s) l <
+      probationWageFloorFen .statuteArt20Max a (some s) l := by
+  unfold probationWageFloorFen ceilEightyPercentFen at *
+  dsimp only at *
+  omega
+
+/-- 全称序关系：无论有无相同岗位，就低口径（`min`）恒不超过对应就高口径（`max`）。 -/
+theorem probation_wage_min_le_max (a : Nat) (s : Option Nat) (l : Nat) :
+    probationWageFloorFen .implArt15Min a s l ≤ probationWageFloorFen .implArt15Max a s l ∧
+    probationWageFloorFen .statuteArt20Min a s l ≤ probationWageFloorFen .statuteArt20Max a s l := by
+  cases s with
+  | none =>
+    unfold probationWageFloorFen
+    simp
+  | some sv =>
+    unfold probationWageFloorFen ceilEightyPercentFen
+    dsimp only
+    omega
+
+/-- 全称“或者”分裂定理（《实施条例》第15条）：两项 80% 基准不等且较高项高于当地最低工资时，`min` 与 `max` 严格分裂。 -/
+theorem probation_wage_or_ambiguity_impl
+    (a s l : Nat)
+    (hne : ceilEightyPercentFen a ≠ ceilEightyPercentFen s)
+    (hl : l < max (ceilEightyPercentFen a) (ceilEightyPercentFen s)) :
+    probationWageFloorFen .implArt15Min a (some s) l <
+      probationWageFloorFen .implArt15Max a (some s) l := by
+  unfold probationWageFloorFen ceilEightyPercentFen at *
+  dsimp only at *
+  omega
+
+/-- 全称“或者”分裂定理（第20条窄域解读）：同岗位 100% 与约定 80% 不等且较高项高于当地最低工资时，`min` 与 `max` 严格分裂。 -/
+theorem probation_wage_or_ambiguity_statute
+    (a s l : Nat)
+    (hne : s ≠ ceilEightyPercentFen a)
+    (hl : l < max s (ceilEightyPercentFen a)) :
+    probationWageFloorFen .statuteArt20Min a (some s) l <
+      probationWageFloorFen .statuteArt20Max a (some s) l := by
+  unfold probationWageFloorFen ceilEightyPercentFen at *
+  dsimp only at *
+  omega
+
+/--
+**具体公众算例定理（第20条窄域解读 vs 实施条例第15条与“或者”歧义）**：
 同岗位最低档工资 10,000 元、合同约定转正工资 15,000 元、当地最低工资 2,500 元：
 - 下位法就低口径（`implArt15Min`）：8,000 元；
-- 上位法就低口径（`statuteArt20Min`）：10,000 元；
+- 第20条窄域就低口径（`statuteArt20Min`）：10,000 元；
 - 就高口径（`implArt15Max` / `statuteArt20Max`）：12,000 元。
-同一份合同因规范位阶与“或者”歧义产生 8,000 / 10,000 / 12,000 元三档分裂（极差 4,000 元/月）。
+同一份合同因修饰域与“或者”歧义产生 8,000 / 10,000 / 12,000 元三档分裂（极差 4,000 元/月）。
 -/
 theorem probation_wage_or_ambiguity_concrete :
-    let agreed := 1_500_000    -- 15,000.00 元
-    let samePost := 1_000_000  -- 10,000.00 元
-    let localMin := 250_000    -- 2,500.00 元
+    let agreed := 1_500_000          -- 15,000.00 元
+    let samePost := some 1_000_000   -- 10,000.00 元
+    let localMin := 250_000          -- 2,500.00 元
     probationWageFloorFen .implArt15Min agreed samePost localMin = 800_000 ∧
     probationWageFloorFen .statuteArt20Min agreed samePost localMin = 1_000_000 ∧
     probationWageFloorFen .implArt15Max agreed samePost localMin = 1_200_000 ∧
@@ -129,33 +229,63 @@ theorem probation_wage_or_ambiguity_concrete :
   decide
 
 /--
-**修法建议草案模型（消除上下位法分裂与“或者”歧义）**：
-修订《劳动合同法》第20条并同步对齐《实施条例》第15条，明确采用“就高保底”规则：
-试用期工资不得低于劳动合同约定工资的 80%，本单位存在相同岗位的亦不得低于相同岗位最低档工资的 80%，
-并不得低于用人单位所在地最低工资标准。
+修法补丁证明（一：精确无截断下限 + 最小紧致性）：
+`probationWagePatchedFen` 严格满足精确法定不等式（`a * 80 ≤ floor * 100`、有相同岗位 `some s` 时 `s * 80 ≤ floor * 100`、
+以及 `l ≤ floor`），且是满足上述全部精确法定下限的**最小整数分**（既不违背 80% 法定底线，也不虚高抬升）。
 -/
-def probationWagePatchedFen (agreedWageFen samePostMinFen localMinWageFen : Nat) : Nat :=
-  let eightyAgreed := (agreedWageFen * 80) / 100
-  let eightySamePost := (samePostMinFen * 80) / 100
-  max (max eightyAgreed eightySamePost) localMinWageFen
+theorem probation_wage_patched_exact_bounds_and_minimal
+    (a : Nat) (s : Option Nat) (l : Nat) :
+    let floor := probationWagePatchedFen a s l
+    a * 80 ≤ floor * 100 ∧
+    (∀ sv, s = some sv → sv * 80 ≤ floor * 100) ∧
+    l ≤ floor ∧
+    (∀ w, a * 80 ≤ w * 100 → (∀ sv, s = some sv → sv * 80 ≤ w * 100) → l ≤ w → floor ≤ w) := by
+  cases s with
+  | none =>
+    unfold probationWagePatchedFen probationWageFloorFen ceilEightyPercentFen
+    dsimp only
+    refine ⟨by omega, ?_, by omega, ?_⟩
+    · intro sv h; cases h
+    · intro w ha _ hl; omega
+  | some sv =>
+    unfold probationWagePatchedFen probationWageFloorFen ceilEightyPercentFen
+    dsimp only
+    refine ⟨by omega, ?_, by omega, ?_⟩
+    · intro sv' h
+      cases h
+      omega
+    · intro w ha hs hl
+      have hsv := hs sv rfl
+      omega
 
-/-- 修法补丁证明（一）：同时满足约定工资 80%、同岗位最低档 80% 与当地最低工资三重底线。 -/
-theorem probation_wage_patched_bounds (a s l : Nat) :
-    (a * 80) / 100 ≤ probationWagePatchedFen a s l ∧
-    (s * 80) / 100 ≤ probationWagePatchedFen a s l ∧
-    l ≤ probationWagePatchedFen a s l := by
-  unfold probationWagePatchedFen
-  dsimp only
-  omega
-
-/-- 修法补丁证明（二）：关于约定工资、同岗位最低档工资与当地最低工资均全局单调不减。 -/
+/-- 修法补丁证明（二）：关于约定工资、同岗位最低档（含由 `none` 增设 `some s`）与当地最低工资均全局单调不减。 -/
 theorem probation_wage_patched_monotone
-    (a₁ a₂ s₁ s₂ l₁ l₂ : Nat)
-    (ha : a₁ ≤ a₂) (hs : s₁ ≤ s₂) (hl : l₁ ≤ l₂) :
+    (a₁ a₂ l₁ l₂ : Nat) (s₁ s₂ : Option Nat)
+    (ha : a₁ ≤ a₂) (hl : l₁ ≤ l₂)
+    (hs : match s₁, s₂ with
+          | none, _ => True
+          | some _, none => False
+          | some x, some y => x ≤ y) :
     probationWagePatchedFen a₁ s₁ l₁ ≤ probationWagePatchedFen a₂ s₂ l₂ := by
-  unfold probationWagePatchedFen
-  dsimp only
-  omega
+  cases s₁ with
+  | none =>
+    cases s₂ with
+    | none =>
+      unfold probationWagePatchedFen probationWageFloorFen ceilEightyPercentFen
+      dsimp only
+      omega
+    | some y =>
+      unfold probationWagePatchedFen probationWageFloorFen ceilEightyPercentFen
+      dsimp only
+      omega
+  | some x =>
+    cases s₂ with
+    | none =>
+      cases hs
+    | some y =>
+      unfold probationWagePatchedFen probationWageFloorFen ceilEightyPercentFen
+      dsimp only
+      omega
 
 /-- 工作年限结构体（完整年度 + 余下未满一年月数）。 -/
 structure Tenure where
