@@ -422,3 +422,22 @@
 | 第586–588条 | 定金有效、实交且罚则适用时，净救济扣除返还本金。超额可赔损失获得支持时，净额等于有效定金与该损失的较大值，精确至五分之一分。 | `art587_no_applicable_penalty`、`art588_deposit_topup_eq_max`、`art586_art588_deposit_cap_and_topup_concrete` |
 
 [模型与证明](../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)
+
+---
+
+## 混合共同担保与保证期间
+
+[民法典物权编第 392 条](../corpus/civil_code_property.md)、[合同编第 692–694 条](../corpus/civil_code_contracts.md)、[担保制度解释第 13、14、18 条](../corpus/civil_code_security_interp.md)对应同一 [Lean 模块](../CnLaw/Semantics/MixedJointGuarantee.lean) 的 21 个公开定理。
+
+| 规则 | 模型与证明 |
+|---|---|
+| 已具备实现条件，顺序无约定或约定不明。债务人物保先行，第三人责任受上限约束。 | `art392Enforce`、`art392_conserved_and_debtor_collateral_first`、`art392_none_debtor_collateral_conserved` |
+| 两名第三人约定相互追偿并按实付额分担时，按约定份额处理。连带共同担保、约定相互追偿但未定份额，或符合第 13 条第 2 款的同一合同书签章等情形，按已核定比例分担向债务人不能追偿的部分。其余情形不支持分担请求。 | `art13Contribution`、`art13_distinct_bases`、`art13_share_within_base`、`art13_loss_evidence`。实付额和不能追偿额分别输入，后者不明或高于实付额时，比例分担结果待核定。计算以精确分数表示，3 分的二分之一为 3/2 分。 |
+| 担保人受让债权视为承担担保责任。其作为债权人的履行请求和作为担保人的分担请求有不同法律效果。 | `art14AssignedClaim`、`art14_claim_assignment_cannot_bypass_art13`、`art392_art13_art14_concrete` |
+| 约定期间早于或同时届满，视为没有约定。没有约定或约定不明时采用已依法核实的六个月届满日，约定晚于主债务期限时按约定。 | `effectiveGuaranteeEndDay`、`art692_early_or_equal_resets_to_six_months`、`art692_later_agreement_preserved`。输入按日，第 692 条第 3 款的宽限期、历月末日及法定休假日均须先行核定。 |
+| 一般保证取对债务人的首次有效起诉或仲裁；连带责任保证取首次有效请求保证人承担责任。记录不明时待核实；若查明截至保证期间届满仍无相应行为，期间要件未满足。 | `art693Timely`、`art693_general_only_uses_debtor_proceedings`、`art693_joint_only_uses_demand`、`art693_first_action_boundary`、`art693_absence_and_unknown`、`art692_art693_period_concrete` |
+| 内部分担守恒。两个互补份额以同一分母表示时，精确金额之和等于分担基数。 | `art13_two_shares_conserved` |
+| 按第 693 条及时行权后，第 694 条区分时效起算。一般保证取依法核定的拒绝权消灭日或对应解释第 28 条的起算日，连带责任保证取首次有效请求日。 | `art694StartDay`、`art694_general_trigger`、`art694_joint_first_timely_request`、`art694_requires_timely_action` |
+| 《担保制度解释》第 18 条的对象是债务人。第三人承担担保责任或赔偿责任后，以实际承担额扣除已追回的款项为剩余追偿额；同一债务仍有债务人自己的有效物保时，可在余额内行使相应物保。 | `art18DebtorRecourse`、`art18_balance_and_security`、`art18_payment_forms_and_guard`、`art694_art18_concrete` |
+
+第 392 条假定担保有效，第 13 条算例中尚无重复受偿。另定分担基数、三方以上的具体比例、撤诉等影响行权效力的情形均需另行认定。第 18 条赔偿责任须已依法承担。第 693、694 条只处理普通起诉、仲裁和请求路径；解释第 27 条公证债权文书直接执行等特别情形另行处理。第 28 条涉及的执行裁定送达、一年期间与可供执行财产及知道或应当知道等起算事实，须由外部查明；本模型限定该日期晚于主债务期限。

@@ -622,3 +622,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art587_no_applicable_penalty
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
+
+-- Mixed joint guarantees and guarantee periods
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_conserved_and_debtor_collateral_first
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_share_within_base
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_distinct_bases
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_loss_evidence
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art14_claim_assignment_cannot_bypass_art13
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_early_or_equal_resets_to_six_months
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_later_agreement_preserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_general_only_uses_debtor_proceedings
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_joint_only_uses_demand
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_first_action_boundary
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_absence_and_unknown
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_two_shares_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_general_trigger
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_joint_first_timely_request
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_requires_timely_action
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_balance_and_security
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_payment_forms_and_guard
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_art18_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete

@@ -521,6 +521,15 @@ Legal and factual review must establish the mortgages and claims, identity of th
 
 For an entity eligible to use Article 3 of the beneficial ownership measures, exactly RMB 10 million meets the capital condition. Even if all shareholders are natural persons, a natural person outside that group receiving benefits from the company rules out the exemption. Remove that benefit, satisfy all other conditions and make the declaration, and the entity qualifies. A one-fen increase in capital then changes the outcome. [Provisions and model](legal-mapping.md)
 
+### Mixed security, contribution after assignment, and guarantee periods
+
+A debtor secures a RMB 1 million debt with its own property and a third party guarantees it. Suppose enforcement is available and the parties have no clear agreement on the order of enforcement. If the property covers RMB 600,000, Civil Code Article 392 puts that recovery first. RMB 400,000 remains for the third party.
+
+- **Why could the other guarantor's share be RMB 200,000 or RMB 50,000?** Two third-party guarantors may agree on mutual recourse and equal shares of the amount paid. On a payment of RMB 400,000 that yields RMB 200,000. Under the proportional route of Article 13 of the SPC Security Interpretation, the base is the amount established as uncollectible from the debtor. If that amount is RMB 100,000, a one-half share yields RMB 50,000. An unpaid balance alone does not establish uncollectibility. Under Article 14 an assignee guarantor's demand for performance as creditor is rejected. A request for contribution as guarantor is determined under Article 13.
+- **One day can change the result within the same month.** A principal debt falls due on June 1 and an agreed guarantee period ends on June 29. This is later than the principal due date. If the creditor effectively sues the debtor on June 29 and makes the first effective demand on the guarantor on June 30, the Article 693 requirement is met for a general guarantee and missed for a joint-and-several guarantee. A later reminder leaves the first effective action date unchanged.
+- **The guarantee period and limitation period have separate roles.** If the creditor sued on time under a general guarantee and the legally established right-to-refuse trigger is day 260, limitation begins on day 260. If a joint-and-several guarantor received the first effective demand on day 180 within the period, limitation starts on day 180. Interpretation Article 18 governs recourse against the debtor. A third party that paid RMB 400,000 and recovered RMB 100,000 has RMB 300,000 left to recover, including through any surviving debtor collateral securing the same debt. [Model and authorities](legal-mapping.md)
+
+
 ---
 
 ### Civil Code Property Book Verification: Cross-Type Security Priority & Purchase-Money Super-Priority (Arts. 415, 416, 456 & Security Interp. Art. 57)
