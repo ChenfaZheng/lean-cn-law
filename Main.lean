@@ -167,4 +167,10 @@ def main : IO Unit := do
   IO.println s!"    - 第15条第3款特定全员回避（含为实际控制人担保且全部股东受其支配）: 现行内部通过={art15GuaranteePasses 0 0 0}, 补丁一致书面同意={art15GuaranteePatched 0 0 0 true}"
   IO.println s!"    - 第152条授权资本股本占比（初始100股，假设动态两轮[50,75]）: 总股本={repr (applyDynamicTranches 100 [50, 75])}, 静态允许={authCapStaticValid 100 [50, 75]}"
   IO.println s!"    - 第116条股份公司无最低出席门槛（限定前提下1亿股中仅1股出席赞成2/3特别决议）: 通过={jscResolutionPasses true 100_000_000 1 1}"
+  IO.println ""
+  IO.println "[9] 专题七：《刑法》第69条：同次判决中数项普通有期徒刑的执行区间"
+  for terms in [[180, 120, 119], [180, 120, 120]] do
+    let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
+      | throw (IO.userError "第69条审计算例的单项刑期超出模型范围")
+    IO.println s!"    - 各罪宣告刑 {terms} 个月，合计 {terms.sum} 个月，可选 {r.lowerMonths} 至 {r.upperMonths} 个月"
   IO.println "======================================================================"

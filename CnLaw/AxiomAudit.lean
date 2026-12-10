@@ -15,8 +15,10 @@ import CnLaw
 #print axioms CnLaw.Loc.valid_has
 #print axioms CnLaw.Loc.inForce_live
 #print axioms CnLaw.Ref.ok_sound
+#print axioms CnLaw.ArticleId.followedBy_before
 #print axioms CnLaw.allRefsOk_sound
 #print axioms CnLaw.allRefsOk_append
+#print axioms CnLaw.articlesContiguousFrom_go_append
 #print axioms CnLaw.articlesContiguousFrom_append
 #print axioms CnLaw.articlesStrictlyIncreasing_of_numbering_ok
 
@@ -37,6 +39,8 @@ import CnLaw
 #print axioms CnLaw.Generated.enterprise_bankruptcy_law_increasing_ok
 #print axioms CnLaw.Generated.company_law_numbering_ok
 #print axioms CnLaw.Generated.company_law_increasing_ok
+#print axioms CnLaw.Generated.criminal_law_general_numbering_ok
+#print axioms CnLaw.Generated.criminal_law_general_increasing_ok
 #print axioms CnLaw.Generated.labor_dispute_interp1_numbering_ok
 #print axioms CnLaw.Generated.labor_dispute_interp1_increasing_ok
 #print axioms CnLaw.Generated.labor_dispute_interp2_numbering_ok
@@ -282,7 +286,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryYears_antitone_and_piecewise
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.deathCompensationBaseline_bounds
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.personalInjuryAgeCutoffs
-
 -- Company Law (2023 Revision) semantics & legislative patch proofs
 #print axioms CnLaw.Semantics.CompanyLaw.art214_conversion_equity_conserved
 #print axioms CnLaw.Semantics.CompanyLaw.art214_max_conversion_bound
@@ -333,3 +336,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art152_static_preserves_two_thirds_share_ratio
 #print axioms CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes
 #print axioms CnLaw.Semantics.CompanyLaw.art103_founding_meeting_exceeds_quarter
+
+-- Criminal Law (General Provisions) Art. 69 combined-punishment range
+#print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art69_range_spec
+#print axioms CnLaw.Semantics.CriminalLaw.art69_range_nonempty
+#print axioms CnLaw.Semantics.CriminalLaw.art69_range_perm
+#print axioms CnLaw.Semantics.CriminalLaw.art69_35_year_boundary
+#print axioms CnLaw.Semantics.CriminalLaw.art69_pairwise_cap_loses_total

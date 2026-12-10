@@ -8,14 +8,16 @@ import urllib.request
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn"}
+OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn",
+                  "fgk.chinatax.gov.cn"}
 DEFAULT_BODY_SELECTORS = ("class:txt_txt", "id:zoom", "class:TRS_Editor")
 BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
           "h6", "li", "p", "section", "td", "th"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
         "param", "source", "track", "wbr"}
 IGNORED = {"script", "style", "noscript"}
-ARTICLE = re.compile(r"^(第[零〇一二三四五六七八九十百千万两0-9]+条)(?=\S)")
+NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
+ARTICLE = re.compile(rf"^(第{NUMERAL}条(?:之{NUMERAL})?)\s*")
 HEADING = re.compile(r"^(?:[一二三四五六七八九十]+[、．.]\s*[^。；]{1,36}|第[一二三四五六七八九十]+[章节编]\s*[^。；]{0,36})$")
 WHITESPACE = re.compile(r"[\t\n\r\f \u3000\u00a0]+")
 
@@ -128,7 +130,7 @@ def extract_official_text(source: OfficialSource, raw: str) -> str:
     last = _select(lines, source.end_marker, source.end_occurrence, first)
     result = []
     for line in lines[first:last + 1]:
-        line = ARTICLE.sub(r"\1 ", line)
+        line = ARTICLE.sub(r"\1 ", line).rstrip()
         if source.mark_headings and HEADING.fullmatch(line):
             line = "## " + line
         result.append(line)
