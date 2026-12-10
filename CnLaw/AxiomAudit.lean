@@ -383,6 +383,9 @@ import CnLaw
 -- Dated reference windows & partial-repeal liveness (Issue #14 first slice)
 #print axioms CnLaw.DatedReference.unique_sound
 #print axioms CnLaw.DatedReference.exactEndExcluded
+#print axioms CnLaw.TextPosition.other_snapshot_not_resolved
+#print axioms CnLaw.CorpusPosition.criminal_inserted_article_and_paragraph
+#print axioms CnLaw.CorpusPosition.labor_partial_repeal
 #print axioms CnLaw.Semantics.DatedLaborReference.partial_repeal_authority_recorded
 #print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
 #print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees

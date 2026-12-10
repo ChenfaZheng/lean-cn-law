@@ -43,6 +43,12 @@ lean-cn-law/
 
 ---
 
+### Pinning a citation to a corpus snapshot
+
+`CnLaw.CorpusPosition.pin` looks up an existing `Loc` in the generated skeleton. The resulting `TextPosition` carries the corpus ID, manifest SHA-256, `ArticleId` and path within the article. Criminal Law Article 17-1 has ID `⟨17, 1⟩` and path `[]`. Article 17 paragraph 1 has ID `⟨17, 0⟩` and path `[1]`.
+
+`CorpusPosition.resolveAt` queries the recorded effective windows on a given date. It currently handles articles and paragraphs. An unknown text version, a provision without a recorded window or a deeper path returns `unknownTarget`. For example, the recorded window for Article 32(1) of Labor Disputes Interpretation I ends on 1 September 2025, while Article 32(2) remains within its window. [Interface and checked examples](../../CnLaw/Semantics/CorpusPosition.lean)
+
 ## 2. Development Environment & Verification Pipeline
 
 - **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
