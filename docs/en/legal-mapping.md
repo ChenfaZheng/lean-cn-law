@@ -268,3 +268,12 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+
+## Annual special additional deduction boundary correction
+
+| Provision | Lean 4 symbols | Core theorems |
+|---|---|---|
+| [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7); [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 8 | `ChildDeduction`, `ChildDeduction.annualFen` | `child_deduction_exact`, `child_deduction_annual_bound`, `child_deduction_partial_year_example` |
+| STA Announcement 2023 No. 14 items 2, 8 | `elderlyMonthlyCapFen`, `SpecialAdditionalDeductions.valid` | `shared_elderly_valid_cap`, `only_child_elderly_valid_fixed`, `shared_elderly_boundary_example` |
+
+The model computes individual annual claims at rates effective from 2023. Actual eligible months, legal status and household allocations (including no duplicate entries for the same child, parental allocation, and the aggregate allowance across joint supporters), and multi-year limits on other items remain caller responsibilities. This correction changes neither the official corpus skeleton nor the legislative-defect catalog.

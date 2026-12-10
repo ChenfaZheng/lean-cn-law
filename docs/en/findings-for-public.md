@@ -405,6 +405,10 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+### Special additional deduction model correction (not a legislative defect)
+
+Under [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7) and [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 2 and 8, the rates effective from 2023 apply to each child's actual eligible months and the parent's 100% or 50% share. A taxpayer under the shared elderly-support regime may claim at most RMB 1,500 per month. The old model assumed twelve months for every child and a RMB 3,000 ceiling for every taxpayer. The corrected model yields RMB 2,000 for an infant born in December with a full share, and RMB 6,000 for another child eligible for six months with a half share. It rejects a shared elderly-support claim of RMB 1,500.01 per month. This is a software-model correction, not a cataloged legislative defect.
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

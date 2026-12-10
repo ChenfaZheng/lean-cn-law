@@ -48,42 +48,109 @@ def rentDeductionMonthlyFen : RentTier → Nat
   | .tier1100 => 110_000
   | .tier800 => 80_000
 
+/-- 单个子女在本纳税年度内某一扣除项目的申报参数。
+符合条件的月数由调用方依国家税务总局公告2022年第7号第三条核定；
+按2023年第14号公告第一条，父母一方全额或双方各半扣除。
+未申报的子女不列入清单；同一子女的同一项目不得重复列入。 -/
+structure ChildDeduction where
+  eligibleMonths : Nat
+  halfShare : Bool
+  deriving DecidableEq, Repr
+
+def ChildDeduction.annualFen (c : ChildDeduction) : Nat :=
+  min c.eligibleMonths 12 * (if c.halfShare then 100_000 else 200_000)
+
+/-- 2023年第14号公告第二条：独生子女定额3000元，非独生子女个人上限1500元。
+身份、赡养资格与共同赡养人的合计分摊由调用方核定。 -/
+def elderlyMonthlyCapFen (onlyChild : Bool) : Nat :=
+  if onlyChild then 300_000 else 150_000
+
 /--
-现行七项个人所得税专项附加扣除年度申报参数（含 2023 年国发〔2023〕13号提高后标准）。
+现行七项个人所得税专项附加扣除年度申报参数（2023年及以后标准）。
+本模型核验个人申报的算术边界，不负责核定实际资格、家庭跨人分摊或跨年累计期限。
 -/
 structure SpecialAdditionalDeductions where
-  infantCareCount : Nat        -- 3岁以下婴幼儿照护子女数（2000元/月/孩）
-  childEduCount : Nat          -- 子女教育子女数（2000元/月/孩）
+  infantCare : List ChildDeduction -- 3岁以下婴幼儿照护，逐孩、逐年核定月数
+  childEdu : List ChildDeduction   -- 子女教育，逐孩、逐年核定月数
   degreeEduMonths : Nat        -- 学历（学位）继续教育月数（≤12，400元/月）
   hasVocationalCert : Bool     -- 当年取得职业资格证书（定额3600元）
   majorMedicalExcessFen : Nat  -- 大病医疗自付超15000元部分（年上限80000元）
   housingLoanMonths : Nat      -- 首套房贷利息月数（≤12，1000元/月）
   rentTier : RentTier          -- 住房租金档位
   rentMonths : Nat             -- 住房租金月数（≤12）
-  elderlyMonthlyFen : Nat      -- 赡养老人月扣除额（独生3000元；非独生分摊≤1500元）
+  elderlyOnlyChild : Bool      -- 经核定适用独生子女扣除口径
+  elderlyMonthlyFen : Nat      -- 独生3000元；非独生分摊≤1500元
   elderlyMonths : Nat          -- 赡养老人适用月数（≤12）
   deriving DecidableEq, Repr
 
-/-- 合法性校验：房贷利息与住房租金不得同时享受（《暂行办法》第20条）。 -/
+/-- 申报参数的局部合法性校验（非完整资格审查）。 -/
 def SpecialAdditionalDeductions.valid (d : SpecialAdditionalDeductions) : Bool :=
+  d.infantCare.all (fun c => c.eligibleMonths ≤ 12) &&
+  d.childEdu.all (fun c => c.eligibleMonths ≤ 12) &&
   d.degreeEduMonths ≤ 12 &&
   d.housingLoanMonths ≤ 12 &&
   d.rentMonths ≤ 12 &&
   d.elderlyMonths ≤ 12 &&
-  d.elderlyMonthlyFen ≤ 300_000 &&
+  d.elderlyMonthlyFen ≤ elderlyMonthlyCapFen d.elderlyOnlyChild &&
+  (!d.elderlyOnlyChild || d.elderlyMonths == 0 || d.elderlyMonthlyFen == 300_000) &&
   !(d.housingLoanMonths > 0 && d.rentMonths > 0 && d.rentTier != .none)
 
-/-- 计算年度专项附加扣除总额（单位：分；调用方需确保输入已满足 `d.valid = true`，即房贷与房租不重复申报）。 -/
+/-- 计算年度专项附加扣除总额（分）；调用方须先确认 valid，并核定实际资格及分摊。
+对超范围月数和赡养老人金额保留防御性上限，不表示非法申报可获准。 -/
 def specialAdditionalTotalFen (d : SpecialAdditionalDeductions) : Nat :=
-  let infant := d.infantCareCount * 12 * 200_000
-  let child := d.childEduCount * 12 * 200_000
+  let infant := (d.infantCare.map ChildDeduction.annualFen).sum
+  let child := (d.childEdu.map ChildDeduction.annualFen).sum
   let degree := min d.degreeEduMonths 12 * 40_000
   let cert := if d.hasVocationalCert then 360_000 else 0
   let medical := min d.majorMedicalExcessFen 8_000_000
   let loan := min d.housingLoanMonths 12 * 100_000
   let rent := min d.rentMonths 12 * rentDeductionMonthlyFen d.rentTier
-  let elderly := min d.elderlyMonths 12 * min d.elderlyMonthlyFen 300_000
+  let elderly := min d.elderlyMonths 12 * min d.elderlyMonthlyFen (elderlyMonthlyCapFen d.elderlyOnlyChild)
   infant + child + degree + cert + medical + loan + rent + elderly
+
+/-- 对任意合法月数，全额及半额均按实际月数计算。 -/
+theorem child_deduction_exact (m : Nat) (h : m ≤ 12) :
+    ChildDeduction.annualFen ⟨m, false⟩ = m * 200_000 ∧
+    ChildDeduction.annualFen ⟨m, true⟩ = m * 100_000 := by
+  simp [ChildDeduction.annualFen, Nat.min_eq_left h]
+
+/-- 任意输入均不超过单孩年度全额上限。 -/
+theorem child_deduction_annual_bound (c : ChildDeduction) :
+    c.annualFen ≤ 2_400_000 := by
+  have h := Nat.min_le_right c.eligibleMonths 12
+  cases c with
+  | mk m share =>
+    cases share <;> simp [ChildDeduction.annualFen] at * <;> omega
+
+/-- 非独生子女的合法申报不得超过每月1500元。 -/
+theorem shared_elderly_valid_cap (d : SpecialAdditionalDeductions)
+    (h : d.valid = true) (hs : d.elderlyOnlyChild = false) :
+    d.elderlyMonthlyFen ≤ 150_000 := by
+  simp [SpecialAdditionalDeductions.valid, elderlyMonthlyCapFen, hs] at h
+  omega
+
+/-- 独生子女有适用月数时，合法申报须按每月3000元定额。 -/
+theorem only_child_elderly_valid_fixed (d : SpecialAdditionalDeductions)
+    (h : d.valid = true) (hs : d.elderlyOnlyChild = true) (hm : 0 < d.elderlyMonths) :
+    d.elderlyMonthlyFen = 300_000 := by
+  simp [SpecialAdditionalDeductions.valid, elderlyMonthlyCapFen, hs] at h
+  omega
+
+private def deductionRegressionBase : SpecialAdditionalDeductions :=
+  ⟨[], [], 0, false, 0, 0, .none, 0, false, 0, 0⟩
+
+/-- 12月出生且由一方全额扣除；另一个孩子教育仅符合6个月且双方各半。 -/
+theorem child_deduction_partial_year_example :
+    let d := { deductionRegressionBase with infantCare := [⟨1, false⟩], childEdu := [⟨6, true⟩] }
+    d.valid = true ∧ specialAdditionalTotalFen d = 800_000 := by
+  decide
+
+/-- 非独生子女越过1500元上限一分即被拒绝。 -/
+theorem shared_elderly_boundary_example :
+    let d := { deductionRegressionBase with elderlyMonths := 12, elderlyMonthlyFen := 150_000 }
+    d.valid = true ∧ specialAdditionalTotalFen d = 1_800_000 ∧
+    ({ d with elderlyMonthlyFen := 150_001 }).valid = false := by
+  decide
 
 /-- 《个人所得税法》第六条第一款第（一）项：全年应纳税所得额（单位：分，最低为 0）。 -/
 def comprehensiveTaxableIncomeFen
