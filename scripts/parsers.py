@@ -421,10 +421,11 @@ SELF_SCOPE_MAP = {
     "trade_union_law_interp": "本解释",
     "work_injury_admin_interp": "本规定",
     "public_institution_personnel_interp": "本规定",
+    "beneficial_ownership_measures": "本办法",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())
-SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定"}
+SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
     "劳动合同法实施条例": "labor_contract_law_impl",

@@ -251,3 +251,11 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+
+---
+
+## Beneficial ownership information (structural checks)
+
+PBOC and SAMR Order No. 3 of 2024, dated 29 April 2024 and effective 1 November 2024, is a departmental rule. The [corpus](../../corpus/beneficial_ownership_measures.md) follows the [State Council Gazette](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html). Its text was cross-checked against the [Ministry of Justice copy](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html). Whitespace is normalized before hashing. No third-party corpus path is asserted.
+
+The numbering and ordering proofs cover Articles 1–17. The shared reference check resolves four distinct links. Article 6(2) points to 6(1), Article 8(1) to 6, Article 10 to 3, and Article 11(2) to 6(1). Repeated mentions of the same target within one paragraph count once. These checks establish structure only. Identification criteria and filing outcomes remain outside scope.

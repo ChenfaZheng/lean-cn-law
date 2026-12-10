@@ -127,7 +127,7 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462) and III (Contracts, Articles 463–988) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462) and III (Contracts, Articles 463–988) of the *Civil Code*, along with the *Administrative Measures for Beneficial Ownership Information* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
@@ -138,11 +138,12 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *Criminal Law of the People's Republic of China*, Part I (2023 Amended Text) | National Law | 103 | 169 | 52 | 33 (32.0%) | 0 |
 | *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
 | *Civil Code*, Book II (Real Rights) | National Law | 258 | 333 | 97 | 81 (31.4%) | 0 |
-| **v0.2 Increment Subtotal (37 texts)** | — | **2,138 (+1 reply)** | **3,286** | **928** | **776 (+1 node)** | **0** |
-| **Repository Cumulative Total (43 texts)** | — | **2,422 (+1 reply)** | **3,696** | **1,127** | **861 (+1 node)** | **0** |
+| *Administrative Measures for Beneficial Ownership Information* (2024) | Departmental rule | 17 | 28 | 15 | 4 (23.5%) | 0 |
+| **v0.2 Increment Subtotal (38 texts)** | — | **2,155 (+1 reply)** | **3,314** | **943** | **780 (+1 node)** | **0** |
+| **Repository Cumulative Total (44 texts)** | — | **2,439 (+1 reply)** | **3,724** | **1,142** | **865 (+1 node)** | **0** |
 
-- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 594 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. Another 200 references point to provisions outside the corpus.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **776** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 598 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. Another 200 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **780** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 

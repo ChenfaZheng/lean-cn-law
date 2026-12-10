@@ -43,6 +43,7 @@ import CnLaw.Generated.CondominiumOwnershipInterp
 import CnLaw.Generated.PropertyServiceInterp
 import CnLaw.Generated.TrafficAccidentInterp1
 import CnLaw.Generated.CriminalLawGeneral
+import CnLaw.Generated.BeneficialOwnershipMeasures
 
 /-!
 # CnLaw.Generated.SkeletonProofs — 全量语料内核级结构与引用证明
@@ -675,6 +676,10 @@ def resolvedRefs_chunk_9 : List Ref := [
   { site := { sec := CnLaw.Generated.CriminalLawGeneral.sec_86, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CriminalLawGeneral.sec_71, path := "", idx := none }, words := "本法第七十一条" },
   { site := { sec := CnLaw.Generated.CriminalLawGeneral.sec_86, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CriminalLawGeneral.sec_70, path := "", idx := none }, words := "本法第七十条" },
   { site := { sec := CnLaw.Generated.CriminalLawGeneral.sec_100, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CriminalLawGeneral.sec_100, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_6, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_6, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_8, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_6, path := "", idx := none }, words := "本办法第六条" },
+  { site := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_10, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_3, path := "", idx := none }, words := "本办法第三条" },
+  { site := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_11, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.BeneficialOwnershipMeasures.sec_6, path := "1", idx := some 0 }, words := "本办法第六条第一款" },
 ]
 
 def resolvedRefs : List Ref := resolvedRefs_chunk_0 ++ (resolvedRefs_chunk_1 ++ (resolvedRefs_chunk_2 ++ (resolvedRefs_chunk_3 ++ (resolvedRefs_chunk_4 ++ (resolvedRefs_chunk_5 ++ (resolvedRefs_chunk_6 ++ (resolvedRefs_chunk_7 ++ (resolvedRefs_chunk_8 ++ resolvedRefs_chunk_9))))))))
@@ -684,7 +689,7 @@ def historicalRefs : List Ref := [
 ]
 
 def allStatutes : List Statute := [
-  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute
+  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute
 ]
 
 theorem labor_contract_law_numbering_ok :
@@ -1024,6 +1029,12 @@ theorem criminal_law_general_numbering_ok :
 
 theorem criminal_law_general_increasing_ok :
     articlesStrictlyIncreasing CnLaw.Generated.CriminalLawGeneral.sections = true := by decide
+
+theorem beneficial_ownership_measures_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.BeneficialOwnershipMeasures.statute = true := by decide
+
+theorem beneficial_ownership_measures_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.BeneficialOwnershipMeasures.sections = true := by decide
 
 theorem all_historical_refs_locate :
     historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide

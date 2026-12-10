@@ -352,6 +352,31 @@ SPECS.append(
     )
 )
 
+SPECS.append(
+    CorpusSpec(
+        id="beneficial_ownership_measures",
+        local_file="beneficial_ownership_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="受益所有人信息管理办法",
+        title_en="Administrative Measures for Beneficial Ownership Information",
+        norm_level="departmentalRule",
+        enacted_date="2024-04-29",
+        amended_date="2024-04-29",
+        effective_date="2024-11-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html",
+            body_selector="class:trs_editor_view",
+            start_marker="第一条 为提高市场透明度",
+            end_marker="第十七条 本办法自2024年11月1日起施行。",
+            expected_text_sha256="af9c87b735fa65d9909ca264d47ca60adff6ae95dd53517f55c675e578feb448",
+        ),
+        document_number="中国人民银行 国家市场监督管理总局令〔2024〕第3号",
+    )
+)
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
