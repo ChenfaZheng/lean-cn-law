@@ -142,11 +142,11 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 
 ---
 
-## IV. Stage II (v0.2) New Topic: The *Enterprise Bankruptcy Law* (4 New Findings)
+## IV. Stage II (v0.2) New Topics & Supplemental Findings (5 New Findings)
 
-> **Version Note**: This topic covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline.
+> **Version Note**: Topic 4 covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline. Topic 5 follows up on the Phase-1 note to formalize the probationary wage floor divergence between Article 20 of the *Labor Contract Law* and Article 15 of its *Implementing Regulation*.
 
-Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries to [`results/faults.json`](../../results/faults.json) (15 in total): **1 legislative technical defect**, **2 interpretive gaps**, and **1 institutional step design**.
+Beyond the 11 Phase-1 findings, Stage II adds **5** machine-verified entries to [`results/faults.json`](../../results/faults.json) (16 in total): **1 legislative technical defect**, **3 interpretive gaps**, and **1 institutional step design**.
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
 
@@ -214,6 +214,22 @@ Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recover
 | Adopted (when another group dissents and Article 87 cramdown applies) | RMB 1,199,999.99 | Satisfied by the group vote |
 
 Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide; if liquidation yields zero fen to ordinary creditors, any non-negative plan payout (including zero) literally satisfies `0% ≥ 0%`. Where all voting groups adopt the draft plan, Article 86 applies directly without entering Article 87 review; even when Item (3) is satisfied, the court must still examine the remaining conditions under Article 87(2), including equal treatment within the group, distribution priority, and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
+
+---
+
+### Topic 5: *Labor Contract Law* Supplement — Probationary Wage Floor
+
+#### 16. [Interpretive Gap] Article 20 vs. *Implementing Regulation* Article 15: Modifier-Scope Divergence and "Or" Ambiguity
+- **Statutory Text**:
+  - *Labor Contract Law*, Article 20: "An employee's wage during the probationary period shall not be lower than the lowest wage grade for the same position in the employer or 80 percent of the wage stipulated in the employment contract, and shall not be lower than the minimum wage standard where the employer is located."
+  - *Implementing Regulation*, Article 15: "An employee's wage during the probationary period shall not be lower than 80% of the lowest wage grade for the same position in the employer or not lower than 80% of the wage stipulated in the employment contract, and shall not be lower than the minimum wage standard where the employer is located."
+- **Where the Gap Lies**: Following up on the Phase-1 note on Article 20, two layered ambiguities persist. First, Article 20 admits both a wide-scope literal reading ("80 percent" modifying both clauses) and a narrow-scope literal reading ("80 percent" modifying only the stipulated contract wage); Article 15 of the *Implementing Regulation* resolves the scope ambiguity in favor of the wide-scope dual-80% rule, which strictly lowers the floor relative to Article 20's **narrow-scope literal reading** whenever the same-position benchmark governs. Second, "not lower than A or B" in both provisions still fails to specify whether the floor takes the **lower** (`min`) or the **higher** (`max`) of the two benchmarks.
+- **Worked Example** (contractual post-probation wage **15,000 RMB/month**, lowest same-position wage **10,000 RMB/month**, local minimum wage **2,500 RMB/month**):
+  - **Lower-tier `min` reading** (`implArt15Min`): `min(8,000, 12,000) =` **8,000 RMB/month**;
+  - **Article 20 narrow-scope `min` reading** (`statuteArt20Min`): `min(10,000, 12,000) =` **10,000 RMB/month**;
+  - **Higher-floor `max` reading** (`implArt15Max` / `statuteArt20Max`): `max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 RMB/month**.
+  - **Result**: Under identical contract facts, the statutory probationary wage floor splits across **8,000, 10,000, and 12,000 RMB/month**—a **4,000 RMB/month (50% in this example)** spread.
+- **Lean 4 Proofs**: [`probation_wage_no_same_post`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_impl_le_statute`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade_max`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_impl`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_statute`](../../CnLaw/Semantics/LaborContract.lean), and [`probation_wage_or_ambiguity_concrete`](../../CnLaw/Semantics/LaborContract.lean).
 
 ---
 

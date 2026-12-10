@@ -109,6 +109,17 @@ import CnLaw
 
 -- Labor Contract Law semantics & patch theorems
 #print axioms CnLaw.Semantics.LaborContract.probation_cliff_at_36_months
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_no_same_post
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_legacy_agrees_when_div5
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_impl_le_statute
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade_max
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_min_le_max
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_or_ambiguity_impl
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_or_ambiguity_statute
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_or_ambiguity_concrete
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_patched_exact_bounds_and_minimal
+#print axioms CnLaw.Semantics.LaborContract.probation_wage_patched_monotone
 #print axioms CnLaw.Semantics.LaborContract.severance_monotone_when_tenure_le_12y
 #print axioms CnLaw.Semantics.LaborContract.severance_non_monotone_cliff
 #print axioms CnLaw.Semantics.LaborContract.unlawful_damages_eq_two_times_severance

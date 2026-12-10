@@ -102,3 +102,13 @@ Following the Phase-1 pilot, 6 judicial interpretations and replies on labor and
 ## VII. Supplement for *Civil Code* & Related Civil Judicial Interpretations (`CnLaw/Semantics/CivilProcedureAndCompensation.lean`, Stage II v0.2 Increment)
 
 Building on the existing Book VI (Succession) *Interpretation (I)*, this increment adds 26 officially promulgated *Civil Code* and related civil judicial interpretations and provisions (pinned by SHA-256 to the official promulgated or republished amended editions, integrated into `all_resolved_refs_sound`, and paired with 25 public theorems in `CnLaw/Semantics/CivilProcedureAndCompensation.lean`), covering Civil Code temporal effect and transitional rules (Construction II, Traffic II, Personal Injury), construction-price vs. mortgage and 10-day movable purchase-money super-priority gates, Traffic II actual-receipt caps and excess recourse, and personal-injury compensation-year age boundaries. See [Civil Code and Related Judicial Interpretations](civil-judicial-interpretations.md) for the complete 26-instrument register, version boundaries, and modeled-rule scope.
+
+---
+
+## VIII. Supplement for *Labor Contract Law* Probationary Wage Floor (`CnLaw/Semantics/LaborContract.lean`, Stage II v0.2 Increment)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Labor Contract Law* Art. 20 + *Implementing Regulation* Art. 15 | Probationary wage floor (Art. 20 narrow/wide-scope readings vs. Impl. Reg. Art. 15, `"or"` `min`/`max` split, `Option Nat` no-same-position fallback, and exact ceiling-to-fen conjunctive patch) | `ceilEightyPercentFen`, `ProbationWageRegime`, `probationWageFloorFen`, `probationWagePatchedFen` | `probation_wage_no_same_post`, `probation_wage_legacy_agrees_when_div5`, `probation_wage_impl_le_statute`, `probation_wage_hierarchy_downgrade`, `probation_wage_hierarchy_downgrade_max`, `probation_wage_min_le_max`, `probation_wage_or_ambiguity_impl`, `probation_wage_or_ambiguity_statute`, `probation_wage_or_ambiguity_concrete`, `probation_wage_patched_exact_bounds_and_minimal`, `probation_wage_patched_monotone` |
+
+Not modeled: collective-agreement wage scales, factual determination of position comparability, choice between place-of-performance and employer-registration minimum wage standards (*Implementing Regulation* Art. 14), and post-probation wage adjustment when 80% of the same-position minimum exceeds the stipulated regular wage under Option A.
