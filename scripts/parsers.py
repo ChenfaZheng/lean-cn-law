@@ -415,6 +415,8 @@ SELF_SCOPE_MAP = {
     "income_tax_impl": "本条例",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
+    "bankruptcy_interp2": "本规定",
+    "bankruptcy_pending_cases": "本规定",
     "company_law": "本法",
     "criminal_law_general": {"本法", "本编"},
     "labor_dispute_interp1": "本解释",
@@ -429,6 +431,7 @@ SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",

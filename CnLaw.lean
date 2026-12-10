@@ -12,6 +12,8 @@ import CnLaw.Generated.CivilCodeSuccession
 import CnLaw.Generated.CivilCodeProperty
 import CnLaw.Generated.CivilCodeSuccessionInterp1
 import CnLaw.Generated.EnterpriseBankruptcyLaw
+import CnLaw.Generated.BankruptcyInterp2
+import CnLaw.Generated.BankruptcyPendingCases
 import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.CriminalLawGeneral
 import CnLaw.Generated.BeneficialOwnershipMeasures
