@@ -777,20 +777,36 @@
         "discretionaryMay": 41
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "civil_code_personality",
+      "title_zh": "中华人民共和国民法典（第四编 人格权）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 51,
+      "paragraphs": 73,
+      "items": 30,
+      "open_texture_articles": 22,
+      "open_texture_breakdown": {
+        "discretionaryMay": 12,
+        "reasonableScope": 14,
+        "publicOrderGoodMorals": 8
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 48,
-    "articles": 2827,
+    "corpora_count": 49,
+    "articles": 2878,
     "unnumbered_sections": 1,
-    "paragraphs": 4334,
-    "items": 1288,
-    "open_texture_articles": 1001,
+    "paragraphs": 4407,
+    "items": 1318,
+    "open_texture_articles": 1023,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 767,
-    "in_scope_resolved_refs": 767,
+    "resolved_refs": 777,
+    "in_scope_resolved_refs": 777,
     "located_historical_refs": 1,
-    "external_refs": 117,
+    "external_refs": 112,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
@@ -872,11 +888,6 @@
       "source": "civil_code_family_interp2#art10p1",
       "target": "civil_code_family#art1087",
       "words": "民法典第一千零八十七条"
-    },
-    {
-      "source": "civil_code_family_interp2#art12p1",
-      "target": "civil_code_personality#art997",
-      "words": "民法典第九百九十七条"
     },
     {
       "source": "civil_code_family_interp2#art13p1",
@@ -1289,21 +1300,6 @@
       "words": "民法典第一千一百六十八条"
     },
     {
-      "source": "facial_recognition_rules#art1p3",
-      "target": "civil_code_personality#art1034",
-      "words": "民法典第一千零三十四条"
-    },
-    {
-      "source": "facial_recognition_rules#art3p1",
-      "target": "civil_code_personality#art998",
-      "words": "民法典第九百九十八条"
-    },
-    {
-      "source": "facial_recognition_rules#art6p2",
-      "target": "civil_code_personality#art1035",
-      "words": "民法典第一千零三十五条第一款"
-    },
-    {
       "source": "facial_recognition_rules#art7p1",
       "target": "civil_code_tort#art1168",
       "words": "民法典第一千一百六十八条、第一千一百六十九条第一款、第一千一百七十条、第一千一百七十一条"
@@ -1347,11 +1343,6 @@
       "source": "facial_recognition_rules#art8p2",
       "target": "civil_code_tort#art1182",
       "words": "民法典第一千一百八十二条"
-    },
-    {
-      "source": "facial_recognition_rules#art15p1",
-      "target": "civil_code_personality#art994",
-      "words": "民法典第九百九十四条"
     },
     {
       "source": "traffic_accident_interp1#art1p1",
