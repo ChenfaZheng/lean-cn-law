@@ -54,3 +54,4 @@ import CnLaw.Semantics.Legislation.LegislativeWork
 import CnLaw.Semantics.Legislation.Rules
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.PortraitLicence
+import CnLaw.Semantics.DivorceRegistration

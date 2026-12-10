@@ -487,6 +487,21 @@ SPECS.append(CorpusSpec(
 ))
 
 
+SPECS.append(CorpusSpec(
+    id="civil_code_family", local_file="civil_code_family.md",
+    lawrefbook_path="", china_law_path="法律/民法典",
+    title_zh="中华人民共和国民法典（第五编 婚姻家庭）", title_en="Civil Code of the PRC (Book V: Marriage and Family)",
+    norm_level="nationalLaw", enacted_date="2020-05-28", amended_date="2020-05-28",
+    effective_date="2021-01-01", expected_start_article=1040,
+    document_number="中华人民共和国主席令第四十五号",
+    official_source=OfficialSource(
+        url="https://www.court.gov.cn/zixun/xiangqing/233181.html", body_selector="class:txt_txt",
+        start_marker="第五编 婚姻家庭", start_occurrence=2,
+        end_marker="生父母要求解除收养关系的，养父母可以要求生父母适当补偿收养期间支出的抚养费；但是", expected_text_sha256="9e04ab093b4e3d613a89781b68ad4cc25704e645d89397cfa6026d47ac17f407",
+    ),
+))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
