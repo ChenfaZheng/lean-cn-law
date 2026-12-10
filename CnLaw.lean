@@ -55,3 +55,4 @@ import CnLaw.Semantics.Legislation.Rules
 import CnLaw.Generated.BoundaryWitnesses
 
 import CnLaw.Semantics.DeclarationOfDeath
+import CnLaw.Semantics.PortraitLicence
