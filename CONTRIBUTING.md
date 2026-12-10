@@ -4,6 +4,8 @@
 
 ---
 
+选题前先看[项目状态](docs/STATUS.md)中的在审工作，再从[路线图](docs/ROADMAP.md)认领尚待完成的条款。
+
 ## 方式一：通过网页提交线索与法学复核（无需编程）
 
 1. **提交疑似法律逻辑漏洞或算例冲突线索**
@@ -18,12 +20,12 @@
 
 ---
 
-## 方式二：借助 AI 助手参与补充
+## 方式二：借助 AI 助手参与共建
 
-将下方括号内的内容换成您的想法，直接发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek、Claude Code、Codex 或 Cursor）即可：
+直接复制下方提示词发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek、Claude Code、Codex 或 Cursor）即可；如果您已有想补充的具体法条或想法，直接附在后面就行：
 
 ```text
-请帮我向开源项目 https://github.com/YinkaiYu/lean-cn-law 贡献以下内容：【填写想补充的法律法规、法条模型或修改意见】。请先拉取仓库并阅读 AGENTS.md 与 docs/maintainer-playbook.md，按规范完成修改与全量核验后再提交 PR（注意不要在开发 PR 中混写图文公众报告）。
+请帮我参与开源项目 https://github.com/YinkaiYu/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、docs/STATUS.md 和 docs/ROADMAP.md，避开已在审的工作，结合路线图主动为我挑一个高价值、可落地的增量贡献方向（例如补齐一部新法规的形式化验证、排查某条法条的边界逻辑，或复核已有发现），向我简单确认后按仓库规范完成修改、跑通全部核验并帮我提交 PR（注意不要在开发 PR 中混写图文公众报告）。
 ```
 
 ---
@@ -52,5 +54,5 @@
      ```
    - 若修改了 `docs/` Markdown，请先运行 `python scripts/build_site.py` 重新生成 HTML 页面；若修改了语料或 `scripts/build_skeleton.py`，请运行 `python scripts/build_skeleton.py` 更新自动生成文件（严禁手改 `CnLaw/Generated/`、`reports/` 与 `results/`）。
 4. **PR 审查流程与文档体系**
-   - 提交非草稿 PR 后，维护者会组织**法定原文忠实度、形式化与工程严谨性、立法技术与双语站点**三路独立只读审查，并与您协同迭代至全部收敛后合入；外部 Fork PR 的 GitHub Actions 在审阅确认安全后由维护者核准放行。
+   - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。
    - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构与新增法律 5 步指南见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。

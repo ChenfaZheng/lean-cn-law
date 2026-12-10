@@ -11,36 +11,49 @@
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See the [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md)) for the full-system expansion plan.
-
-Stage II (`v0.2`, in progress) has merged the *Enterprise Bankruptcy Law* (136 articles), [six judicial interpretations on labor and public-institution disputes](docs/en/labor-judicial-interpretations.md), [twenty-six *Civil Code* and related civil judicial interpretations](docs/en/civil-judicial-interpretations.md), the *Labor Contract Law* Art. 20 probationary wage-floor supplement, the 2023 revised *Company Law* (266 articles), Part I (General Provisions) of the 2023 amended *Criminal Law* (103 official article numbers including inserted Articles 17-1 and 37-1) with Article 69 combined-punishment range proofs, and dated reference windows for explicit partial-repeal clauses. Cumulative repository coverage now stands at **41 official texts, 1,638 numbered articles plus 1 unnumbered reply, 375 live in-corpus cross-references plus 1 historical location, 60 `.lean` files, 338 public theorems, and 22 cataloged findings** (see the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html)).
+Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II is rapidly expanding across the Books of the *Civil Code*, the *Company Law*, the *Enterprise Bankruptcy Law*, the *Criminal Law* General Provisions, and 32 SPC labor and civil judicial interpretations. Cumulative repository coverage now stands at **43 official texts, 2,422 numbered articles plus 1 unnumbered reply, 594 live in-corpus cross-references plus 1 historical location, 66 `.lean` files, 418 public theorems, and 22 cataloged findings**—see [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html) for full module details.
 
 ---
 
-## What Is Lean & Legal Formalization—and Why Now?
+## 1. What Is Lean & Legal Formalization—and Why Now?
 
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.
 - **Legal Formalization with Jurisprudential Restraint**: We translate rigid statutory mechanics (formulas, caps, tax schedules, succession tiers, cross-references) into unambiguous Lean types and functions, while explicitly flagging **open-textured clauses** (such as "serious circumstances" or "reasonable period") as human-discretion preserves—never usurping judicial equity.
-- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 1,638 articles + 1 reply / 375 live in-corpus refs); (3) **Exact Arithmetic Semantics** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals (`Frac`), proving defects, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 338 cumulative public theorems.
+- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 2,422 articles + 1 reply / 594 live in-corpus refs); (3) **Exact Arithmetic Semantics** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals (`Frac`), proving defects, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 418 cumulative public theorems.
 - **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html).
 
 ---
 
-## Phase-1 Pilot Findings (6 Official Texts / 284 Articles / 410 Paragraphs / 199 Items)
+## 2. What Can This Project Do?
 
-Using pure formal theorem proving (Lean 4.36.0, zero external math dependencies, zero `sorry`, zero custom axioms) across verbatim statutory texts sourced from the National Laws and Regulations Database (`284` articles audited with contiguous numbering, `90` unique in-corpus cross-references proved live and valid plus `1` out-of-scope reference to Civil Code Art. 48, and `85` articles transparently flagged as open-texture human discretion), we proved **11** key findings—classified cleanly into **5 technical legislative defects**, **3 interpretive/administrative gaps**, and **3 intentional threshold/asymmetric designs**:
+In plain terms, we translate the rigid rules of active PRC statutes into machine-checkable logic so a theorem prover can do four things:
 
-1. **Labor Contract Law Art. 47(2) Dual-Cap Severance Cliff**: Simultaneous triggering of the 3× local average wage cap and the 12-year tenure cap produces a sharp backward drop: for 20 years tenure under a 10,000 RMB local average wage, earning **30,001 RMB/month** cuts statutory severance from **600,000 RMB** to **360,000 RMB** (a 240,000 RMB loss—or 480,000 RMB for unlawful termination double damages). Both coherent reforms (**Option A**: removing the 12-year tenure cap; **Option B**: uniform 36× total payout cap) are formally proved globally monotone.
-2. **Labor Contract Law Art. 14(2)(iii), Impl. Reg. Art. 20, and Art. 19(1)**: Formalizes the longstanding Beijing vs. traditional Shanghai split over post-second-term open-ended contract renewal (alongside SPC 2025 Interpretation II), the notice-pay (last single month) vs. severance (12-month average) wage-base mismatch, and the 35-vs-36-month probation jump (`2` months to `6` months).
-3. **IIT Comprehensive Tax Integrity vs. 6 Year-End Bonus Cliffs**: Proves the statutory 7-bracket comprehensive income tax table itself has **zero cliffs** (every +1 RMB gross strictly increases net pay). In contrast, the separate annual-bonus shortcut (dividing by 12 to select the tax bracket while subtracting only 1× monthly quick deduction, extended through December 31, 2027) causes **all 6 thresholds** (36k / 144k / 300k / 420k / 660k / 960k RMB) to lose between **2,309.10 RMB** and **87,999.45 RMB** net when a bonus rises by 1 RMB. Both **post-2027 integration into comprehensive income** and **12× annual quick-deduction reform** are proved cliff-free, alongside the low-income filing trap (`900 RMB` separate tax vs. `0 RMB` combined tax for 50k salary + 84k deductions + 30k bonus).
-4. **Civil Code Book VI (Succession) Share Conservation & Blind Spots**: Under the Art. 1130(1) equal-share baseline across arbitrary generational subrogation trees, Art. 1129 widowed in-laws, Art. 1155 fetus reserves, and Art. 1160 escheat, distributed shares **always conserve 100% (`1/1`)**. Against that baseline, the proofs uncover two concrete textual defects and two policy asymmetries:
-   - **Art. 1121(2) Mutual-Predecease Deadlock**: Omitting the case where *neither* deceased party has other heirs lets literal application infer both die before each other, while 3+-party accidents expose non-transitivity of statutory kinship eligibility.
-   - **Art. 1142(3) Same-Day Conflicting Wills**: Because formal wills only require Y-M-D dates, multiple conflicting valid wills executed on the same day lack a unique maximum (resolved without reviving abolished notarized-will supremacy).
-   - **Arts. 1124 & 1128 Policy Asymmetries**: Opposite silence defaults (heirs implicitly accept if no written renunciation before estate division vs. non-heir legatees implicitly renounce after 60 days from knowledge) and infinite direct-line subrogation vs. depth-1 collateral subrogation.
+- **Health-check the statute book**: Automatically verify article numbering, catch broken or outdated cross-references across laws and judicial interpretations, and check whether lower-level rules conflict with higher-level laws.
+- **Uncover hidden traps**: Check eligibility rules, payment priorities, voting thresholds, and tax or severance formulas across all possible inputs to catch procedural deadlocks, missing branches, and "earn 1 RMB more, lose hundreds of thousands" cliffs.
+- **Test draft amendments before they take effect**: Mathematically verify whether a proposed statutory change or judicial interpretation truly fixes the problem without breaking settled cases.
+- **Build a reliable rule layer for Legal AI**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a foundation that never miscalculates or invents citations.
+
+### A Real Example: A Defaulting Major Shareholder Loses Equity, Yet Compliant Shareholders Can Never Vote to Cancel It
+
+Two provisions in China's 2023 revised *Company Law* each look completely reasonable on their own ([Official text in corpus](corpus/company_law.md#L259)):
+
+- **Article 52(2)**: When a shareholder fails to pay subscribed capital on time and loses that equity ("forfeiture"), the company must transfer it or **reduce registered capital and cancel the equity** within six months; otherwise, the remaining compliant shareholders must cover the unpaid amount pro rata.
+- **Article 66(3)**: Any resolution by a limited liability company to **reduce registered capital** requires approval by shareholders holding **at least two-thirds of total voting rights**.
+
+Put the two articles together and a real gap appears: **the statute never says whether forfeited equity is removed from the voting-rights total.**
+
+Suppose a major shareholder subscribed 40% of capital, refused to pay, and forfeited that equity—leaving compliant shareholders with 60% of voting rights. If the forfeited equity stays in the denominator, even **100% unanimous approval** by all compliant shareholders (60% < 2/3) can never pass the capital-reduction vote. If no buyer appears within six months, innocent minority shareholders are forced to pay for the defaulting shareholder's shares.
+
+In Lean 4, we mathematically proved two things ([View Lean proofs](CnLaw/Semantics/CompanyLaw.lean#L444)):
+
+- **The deadlock is unavoidable**: Whenever forfeited equity exceeds one-third of total voting rights and remains in the denominator, unanimous approval by compliant shareholders can never pass—no matter the capital size or ownership split.
+- **The fix works universally**: Once a judicial interpretation or amendment excludes forfeited equity from the voting-rights total, unanimous approval by remaining shareholders passes for every possible ownership structure.
+
+For more machine-verified findings and draft proposals, see the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html).
 
 ---
 
-## Reading Guide (From Foundations to Full Proofs)
+## 3. Reading Guide (From Foundations to Full Proofs)
 
 - **Online Portal (Bilingual EN / ZH)**: [**https://www.yykspace.com/lean-cn-law/en/**](https://www.yykspace.com/lean-cn-law/en/)
 - **Start Here (Zero-Prerequisite Primer)**: [What Is Lean: Principles, Architecture & Vision](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html)
@@ -49,27 +62,28 @@ Using pure formal theorem proving (Lean 4.36.0, zero external math dependencies,
 - **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping):
   - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
   - [Phase-2 Research Report (v0.2 In Progress): *Enterprise Bankruptcy Law, Company Law, Criminal Law General Provisions & Judicial Interpretations*](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html) (covering the *Enterprise Bankruptcy Law*, 2023 *Company Law*, *Criminal Law* General Provisions, 6 labor JIs, 26 civil JIs, and the *Labor Contract Law* Art. 20 supplement)
-- **Roadmap, Audit Archive & Contributing**:
+- **Roadmap, Status & Governance**:
+  - [Project Status & Active Queue](docs/en/STATUS.md) · [Project Decisions](docs/decisions.md)
   - [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
   - [Multi-Round Independent Audit Log](https://www.yykspace.com/lean-cn-law/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
   - [Contributing Guide](https://www.yykspace.com/lean-cn-law/en/docs/contributing.html) ([Markdown](CONTRIBUTING_EN.md))
 
 ---
 
-## How to Contribute
+## 4. How to Contribute
 
 Legal scholars, lawmakers, practitioners, and interested readers can contribute in two ways:
 
 1. **Submit a Legal Lead or Doctrinal Review**: Open an issue using our [Legal Loophole Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md), [Legal Review Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md), or [New Statute Proposal Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md).
-2. **Contribute via an AI Assistant**: Replace the bracketed note below and send it to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Cursor):
+2. **Contribute via an AI Assistant**: Copy and paste the prompt below to your AI assistant (e.g., Qwen Office / 千问办公, Workbuddy, Doubao, DeepSeek Harness, Claude Code, Codex, or Cursor)—if you already have a specific statute or idea in mind, just append it at the end:
 
 ```text
-Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, loophole example, or review fix]. Please clone the repository, read its AGENTS.md first, follow its workflow and checks, and prepare a PR.
+Please help me contribute to https://github.com/YinkaiYu/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a PR.
 ```
 
 ---
 
-## Related Open-Source Projects
+## 5. Related Open-Source Projects
 
 - **[`lexifina/china-law`](https://github.com/lexifina/china-law)**: Preserves historical revisions of PRC statutes in Git, with its bug-detection directory still marked unrun.
 - **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)**: Formalizes U.S. federal statutory law in Lean 4.
@@ -78,7 +92,39 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ---
 
-## Contributors, License & Disclaimer
+## 6. Frequently Asked Questions (Q&A)
+
+**Q1: How can a machine handle vague legal concepts like "public order and good morals" or "serious circumstances"—and don't ordinary words also turn ambiguous in new cases?**
+
+We never ask a machine to decide what violates "public order and good morals." In our code, those flexible judgments are left as open inputs for human judges; once a judge supplies a "yes" or "no" determination, the prover checks whether the downstream consequences (such as invalidity, restitution, or interactions with other clauses) stay logically consistent.
+
+We also recognize that even familiar everyday words can become ambiguous in unforeseen edge cases (like the famous dispute over whether a tomato counts as a vegetable for tariff purposes), so no keyword list can cover everything in advance. Our list of flexible phrases is only a basic indicator—in the actual models, real-world classification stays an external human input, and the machine checks the reasoning and math that follow ([Discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)).
+
+**Q2: Statutes are concise and read alongside judicial interpretations and legislative intent—how do you avoid flagging normal wording as a "bug"?**
+
+That is a real challenge we actively work on. Statutes often leave obvious branches unstated, and coding them too literally can produce pedantic warnings—for example, legal readers pointed out that our first version of *Civil Code* Article 1121's simultaneous-death rule was too rigid, and we are revising it in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19).
+
+So this project is not an automated judge replacing legal scholars. Think of it as a **systematic scanner for statutory edge cases**: it surfaces wording ambiguities, arithmetic cliffs, and broken citations with reproducible proofs, while legal scholars and practitioners help decide which findings truly merit amendment and which reflect settled practice.
+
+**Q3: Can this project automatically decide cases or grade past court judgments?**
+
+No, and we don't try to. Real court decisions involve evidence, fact-finding, fairness, and judicial discretion that go far beyond pure rule checking. This project focuses strictly on the **statutory text itself**—checking for logical contradictions, missing branches, arithmetic bugs, and outdated citations to support better lawmaking and legal research.
+
+**Q4: Does this only work for civil-law countries like China, or can it work in common-law systems too?**
+
+Wherever there are written statutes, formal verification works—only the scope differs. Legal reasoning has two steps: first, *does this rule apply to this case?* and second, *if it applies, what follows?* In common-law systems, the first step relies heavily on precedent, but the second can still be checked rigorously by a machine to catch statutory contradictions and math bugs. In fact, this project was directly inspired by [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law) for U.S. federal law.
+
+**Q5: Can it also check conflicts between the Constitution, national laws, administrative regulations, and local rules?**
+
+Yes—very naturally. The hierarchy of laws set out in China's *Legislation Law* is a clear tiered system that fits formal logic well. Basic hierarchy checks are already in our core library, and we plan to bring in the *Legislation Law* and multi-tier regulations for cross-level conflict checks.
+
+**Q6: Can I contribute if I don't know Lean or coding—or if I don't have a legal background?**
+
+Absolutely. Readers with legal backgrounds can review whether our models match statutory intent, catch false positives, and nominate new laws; engineers and mathematicians can build parsers and proofs; and even with no coding background, you can paste the prompt in Section 4 into your AI assistant to make your first contribution.
+
+---
+
+## 7. Contributors, License & Disclaimer
 
 This project is co-built equally by the open-source community. We sincerely thank every contributor to formal modeling, doctrinal review, issue reporting, and statutory curation (automatically synced in alphabetical order by GitHub username; see [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live graph):
 
@@ -86,9 +132,27 @@ This project is co-built equally by the open-source community. We sincerely than
 <table>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/alan-yahya">
+        <img src="https://avatars.githubusercontent.com/u/67372285?v=4&amp;s=96" width="64" height="64" alt="alan-yahya" /><br />
+        <sub><b>@alan-yahya</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/alexfanzong">
+        <img src="https://avatars.githubusercontent.com/u/252719942?v=4&amp;s=96" width="64" height="64" alt="alexfanzong" /><br />
+        <sub><b>@alexfanzong</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/asecond001">
         <img src="https://avatars.githubusercontent.com/u/45568874?v=4&amp;s=96" width="64" height="64" alt="asecond001" /><br />
         <sub><b>@asecond001</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/congwen-dotcom">
+        <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
+        <sub><b>@congwen-dotcom</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -97,6 +161,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@crazywoola</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/LianghongMo">
         <img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="64" height="64" alt="LianghongMo" /><br />
@@ -115,8 +181,26 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@messyqokee</b></sub>
       </a>
     </td>
+    <td align="center" width="145">
+      <a href="https://github.com/picasso250">
+        <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
+        <sub><b>@picasso250</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/scruple2026">
+        <img src="https://avatars.githubusercontent.com/u/281195729?v=4&amp;s=96" width="64" height="64" alt="scruple2026" /><br />
+        <sub><b>@scruple2026</b></sub>
+      </a>
+    </td>
   </tr>
   <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/taohuang1998th-droid">
+        <img src="https://avatars.githubusercontent.com/u/269095561?v=4&amp;s=96" width="64" height="64" alt="taohuang1998th-droid" /><br />
+        <sub><b>@taohuang1998th-droid</b></sub>
+      </a>
+    </td>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
         <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
@@ -147,3 +231,7 @@ This project is co-built equally by the open-source community. We sincerely than
 
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.
+
+## 8. Star History
+
+[![GitHub stars over time](https://api.star-history.com/svg?repos=YinkaiYu/lean-cn-law&type=Date)](https://www.star-history.com/#YinkaiYu/lean-cn-law&Date)

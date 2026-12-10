@@ -5,10 +5,13 @@ open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
+open CnLaw.Semantics.OwnersVoting
+open CnLaw.Semantics.ContractDeposit
 open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
+open CnLaw.Semantics.PrivateLending
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -19,6 +22,19 @@ private def formatFen (fen : Nat) : String :=
 private def formatFrac (f : Frac) : String :=
   let g := Nat.gcd f.num f.den
   if g == 0 then s!"{f.num}/{f.den}" else s!"{f.num / g}/{f.den / g}"
+
+/-- 五分之一分 = 千分之二元，保留三位小数，不截断不足一分的金额。 -/
+private def formatFifthFen (amount : Nat) : String :=
+  let mills := amount % 500 * 2
+  let digits := if mills < 10 then s!"00{mills}" else if mills < 100 then s!"0{mills}" else s!"{mills}"
+  s!"{amount / 500}.{digits} 元"
+
+/-- 分母来自已证明正值的精确分配；仅在可整除时转成整数分。 -/
+private def formatExactFen (num den : Nat) : String :=
+  if num % den == 0 then formatFen (num / den)
+  else
+    let g := Nat.gcd num den
+    s!"{num / g}/{den / g} 分"
 
 def main : IO Unit := do
   IO.println "======================================================================"
@@ -45,6 +61,11 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  let renewal : Art14RenewalCase :=
+    { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
+      noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
+  IO.println s!"    - 第14条与解释（二）第10条：一次固定期限合同，协商累计延长恰满一年，延长期已届满。次数条件满足={twoFixedTermsEstablished renewal.actualConsecutive renewal.art10Applies renewal.events}"
+  IO.println s!"      劳动者提出续订、单位不同意、无法定排除情形。两种历史解读下应订立无固定期限合同：劳动者单方口径={mustSignOpenEndedWithArt10 .employeeUnilateral renewal}，双方同意口径={mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元
@@ -188,4 +209,59 @@ def main : IO Unit := do
     let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
       | throw (IO.userError "第69条审计算例的单项刑期超出模型范围")
     IO.println s!"    - 各罪宣告刑 {terms} 个月，合计 {terms.sum} 个月，可选 {r.lowerMonths} 至 {r.upperMonths} 个月"
+  IO.println ""
+  IO.println "[10] 《民法典》定金限额与救济择一核验（适用条件由外部法律判断确定）"
+  let deposit := effectiveDepositFifthFen 1_000_000 300_000
+  IO.println s!"    - 标的1万元、实际交付3000元: 有效定金 {formatFifthFen deposit}, 超额交付款 {formatFifthFen (excessFifthFen 1_000_000 300_000)}"
+  IO.println s!"      * 收受方违约时有效定金部分双倍返还 {formatFifthFen (receiverDefaultReturnFifthFen 1_000_000 300_000)}，其中本金 {formatFifthFen deposit}；超额款另行处理"
+  IO.println s!"    - 可赔损失2500元、可支持违约金3000元，分别选择的净救济（不含本金返还）:"
+  IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
+  IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
+  IO.println ""
+  IO.println "[11] 《民法典》普通还款抵充核验（适用条件与合法余额已确认）"
+  let debt : CnLaw.Semantics.ContractPayment.DebtAmounts := ⟨10_000, 20_000, 1_000_000⟩
+  let some paid := CnLaw.Semantics.ContractPayment.statutoryAllocation true 100_000 debt
+    | throw (IO.userError "第561条不足额给付算例应当适用")
+  let left := CnLaw.Semantics.ContractPayment.remaining 100_000 debt
+  IO.println "    - 第561条：费用100元、利息200元、本金1万元，还款1000元:"
+  IO.println s!"      * 抵充费用 {formatFen paid.feesFen} / 利息 {formatFen paid.interestFen} / 本金 {formatFen paid.principalFen}"
+  IO.println s!"      * 剩余本金 {formatFen left.principalFen}（静态余额下分次与合并付款的结果相同）"
+  IO.println s!"    - 多付一分时，本笔未抵充余额 {formatFen (CnLaw.Semantics.ContractPayment.unappliedFen 1_030_001 debt)}；返还或其他抵充依据另行确定"
+  let proportional := CnLaw.Semantics.ContractDebtAllocation.allocate .proportional 300_000 600_000 400_000
+  IO.println s!"    - 第560条：两笔同顺位债务6000元、4000元，付3000元: {formatExactFen proportional.firstNum proportional.denominator} / {formatExactFen proportional.secondNum proportional.denominator}"
+  let fractional := CnLaw.Semantics.ContractDebtAllocation.allocate .proportional 1 1 2
+  IO.println s!"      * 余额1分、2分，付1分: {formatExactFen fractional.firstNum fractional.denominator} / {formatExactFen fractional.secondNum fractional.denominator}（不擅自舍入或分派尾差）"
+  let designated := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 100 100 100
+  let unknown := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .unspecified false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 100 100 100
+  let excess := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 101 100 100
+  IO.println s!"    - 合法指定第二债优先: {repr designated}；顺位未确认: {repr unknown}；指定超额: {repr excess}（none 表示待判断）"
+  IO.println ""
+  IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
+  let ownersVote := uniformBallot 120 80 45
+  IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
+  IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
+  IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
+  IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  IO.println "[13] 专题九：民间借贷司法解释（第25–27、29条）利率上限、砍头息与复利双约束核验"
+  let plLpr := 345
+  let plCap := lprCapBps plLpr
+  let plPrincipal := 10_000_000
+  let plComp := compoundAmountNum plPrincipal plCap 2
+  let plSimp := simpleCapAmountNum plPrincipal plCap 2
+  IO.println s!"    - 第25条 4倍LPR上限（1年期LPR=3.45%）: {plCap} bps (13.80%)"
+  IO.println s!"    - 第26条砍头息本金还原（借据10万元预扣1万元）: 实付本金 = {repr (art26ActualPrincipalFen 10_000_000 1_000_000)} 分"
+  IO.println s!"    - 第27条复利双约束（本金10万元、满额13.80%复利2期）: 第1款复利分子 = {plComp}, 第2款单利封顶分子 = {plSimp}, 最终支持 = {art27SupportedAmountNum plPrincipal plCap plLpr 2}（差额 1,904.40 元依法不予支持）"
+  IO.println s!"    - 第29条逾期利率+违约金+其他费用总封顶（10%+5%+3% = 18%）: 受保护总费率 = {art29ProtectedTotalBps (some 1000) (some 500) (some 300) plLpr} bps | 仅逾期8%（其余none）= {art29ProtectedTotalBps (some 800) none none plLpr} bps"
+  IO.println ""
+  IO.println "[14] 《刑法》第70、71条：漏罪先并后减 vs 新罪先减后并（以原判既定执行刑为输入的整月模型）"
+  let some o70Cap := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 180 (some 120) 180
+    | throw (IO.userError "第70条典型算例应当适用")
+  let some o71Cap := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 180 (some 120) 180
+    | throw (IO.userError "第71条典型算例应当适用")
+  IO.println s!"    - 原判15年已服10年另判15年 | 漏罪(第70条)总刑期 [{o70Cap.totalActualRange.lowerMonths}, {o70Cap.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Cap.totalActualRange.lowerMonths}, {o71Cap.totalActualRange.upperMonths}] 月"
+  let some o70Inv := CnLaw.Semantics.CriminalSentenceMerge.art70OmittedCrimeMerge 240 (some 12) 180
+    | throw (IO.userError "第70条35年跨档算例应当适用")
+  let some o71Inv := CnLaw.Semantics.CriminalSentenceMerge.art71NewCrimeMerge 240 (some 12) 180
+    | throw (IO.userError "第71条35年跨档算例应当适用")
+  IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
   IO.println "======================================================================"

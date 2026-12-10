@@ -127,7 +127,7 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), and Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1) (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462) and III (Contracts, Articles 463–988) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
@@ -136,11 +136,13 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *Civil Code* & Related Civil Judicial Interpretations (26 instruments) | Judicial Interpretation | 753 | 1,194 | 315 | 249 (33.1%) | 0 |
 | *Company Law of the People's Republic of China* (2023 Revision) | National Law | 266 | 490 | 170 | 103 (38.7%) | 0 |
 | *Criminal Law of the People's Republic of China*, Part I (2023 Amended Text) | National Law | 103 | 169 | 52 | 33 (32.0%) | 0 |
-| **v0.2 Increment Subtotal (35 texts)** | — | **1,354 (+1 reply)** | **2,226** | **730** | **463 (+1 node)** | **0** |
-| **Repository Cumulative Total (41 texts)** | — | **1,638 (+1 reply)** | **2,636** | **929** | **548 (+1 node)** | **0** |
+| *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
+| *Civil Code*, Book II (Real Rights) | National Law | 258 | 333 | 97 | 81 (31.4%) | 0 |
+| **v0.2 Increment Subtotal (37 texts)** | — | **2,138 (+1 reply)** | **3,286** | **928** | **776 (+1 node)** | **0** |
+| **Repository Cumulative Total (43 texts)** | — | **2,422 (+1 reply)** | **3,696** | **1,127** | **861 (+1 node)** | **0** |
 
-- **Cross-Reference Integrity**: Across the five Stage II corpus increments, **285** live unique in-corpus cross-references were extracted (49 in the *Enterprise Bankruptcy Law*, 32 in labor judicial interpretations, 103 in civil judicial interpretations, 84 intra-statute in the *Company Law* plus 1 cross-statute edge from *Ecological Tort Interpretation* Art. 14 to *Company Law* Art. 21, and 16 in the *Criminal Law* General Provisions), bringing the repository cumulative total to **375** live in-corpus references all proved valid by `all_resolved_refs_sound`, alongside **1** repealed-provision historical reference proved locatable by `all_historical_refs_sound` (plus 330 external references to uningested provisions: 329 in other Books of the *Civil Code* and 1 to Article 313 of the *Criminal Law* Specific Provisions), with zero numbering or delimiter errors.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **463** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 594 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. Another 200 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **776** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 
@@ -148,7 +150,7 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 
 > **Version Note**: Topic 4 covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline. Topic 5 follows up on the Phase-1 note to formalize the probationary wage floor divergence between Article 20 of the *Labor Contract Law* and Article 15 of its *Implementing Regulation*. Topic 6 examines the 2023 revised *Company Law of the PRC* (effective 1 July 2024, 266 articles) alongside the enacted 2020 SPC *Security System Interpretation*, without formalizing or assessing the SPC's September 2025 draft Company Law judicial interpretation. Topic 7 examines Part I (General Provisions) of the *Criminal Law of the PRC* as amended by Amendment XII (adopted 29 December 2023, effective 1 March 2024; 103 official article numbers including inserted Articles 17-1 and 37-1), focusing on positive verification of single-judgment ordinary fixed-term combined sentencing intervals under Article 69(1).
 
-Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus three uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation).
+Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus six uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation, the Contracts Book checks on earnest money and ordinary payment allocation, and the Real Rights Book owner-voting thresholds).
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
 
@@ -225,7 +227,7 @@ Both rates use the same total claims as their denominator. Comparing the cash am
 
 ---
 
-### Topic 5: *Labor Contract Law* Supplement — Probationary Wage Floor
+### Topic 5: Supplement to the *Labor Contract Law*
 
 #### 16. [Interpretive Gap] Article 20 vs. *Implementing Regulation* Article 15: Modifier-Scope Divergence and "Or" Ambiguity
 - **Statutory Text**:
@@ -238,6 +240,12 @@ Both rates use the same total claims as their denominator. Comparing the cash am
   - **Higher-floor `max` reading** (`implArt15Max` / `statuteArt20Max`): `max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 RMB/month**.
   - **Result**: Under identical contract facts, the statutory probationary wage floor splits across **8,000, 10,000, and 12,000 RMB/month**—a **4,000 RMB/month (50% in this example)** spread.
 - **Lean 4 Proofs**: [`probation_wage_no_same_post`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_impl_le_statute`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade_max`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_impl`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_statute`](../../CnLaw/Semantics/LaborContract.lean), and [`probation_wage_or_ambiguity_concrete`](../../CnLaw/Semantics/LaborContract.lean).
+
+#### When can a single fixed-term contract meet the two-contract condition?
+
+Suppose an employee signs one fixed-term contract and the parties later agree to extend it. An expired extension totaling 11 months cannot establish the two-contract condition on this ground alone. An extension totaling exactly one year meets the condition once the extended term expires. An agreed year that has yet to expire does not qualify. A separate ground covers an agreed automatic extension on expiry of the original term. The extended term must expire, but no one-year minimum applies to that ground. Article 8 addresses automatic extensions by operation of law. [SPC Labor Dispute Interpretation (II), Arts. 8 and 10](https://www.court.gov.cn/fabu/xiangqing/472691.html)
+
+Once the count is established, the employee's proposal or agreement to renew, an express request for a fixed term, and the exclusions in Article 39 and items (1) and (2) of Article 40 still matter. In the bus company case published by the SPC, two actual contracts and the other statutory conditions were established. The court upheld the employee's request for an open-ended contract. The model retains the two historical readings for comparison. Applicability and findings of fact remain for the adjudicator. The existing finding's counting question is marked as addressed by the interpretation, with no additional defect recorded. [Labor Contract Law, Art. 14](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [SPC typical labor dispute case 2](https://www.court.gov.cn/zixun/xiangqing/431252.html)
 
 ---
 
@@ -314,6 +322,116 @@ Both rates use the same total claims as their denominator. Comparing the cash am
 Article 57(1) of the Supreme People's Court's Interpretation on the Security System of the Civil Code (Fa Shi [2020] No. 28) identifies who may claim priority over a prior floating mortgage. Article 57(3) orders multiple purchase-money priorities on the same movable.
 
 A business buys a machine after a floating mortgage has been created and registered. The seller takes a mortgage over the machine for the unpaid balance. A lender finances the rest of the purchase price and takes a mortgage over the same machine. Both have security agreements and claim priority. Suppose day 10 is the legal deadline in this case. Both register before the cutoff that day, and the register records the lender first. The lender ranks ahead of the seller for this machine. If the lender registers one day late, its claim to priority over the earlier floating mortgage under Article 57(1) fails the timing condition. A general working-capital loan would fail the purchase-financing condition even with an earlier registration.
+
+### Contracts Topic 1: Earnest-Money Cap, Double Return and Choice of Remedy
+
+This increment ingests all of Book III (Contracts) of the *Civil Code of the PRC* (Articles 463–988, 526 articles), with semantic modeling focused on Articles 586–588. It checks implementation boundaries of existing rules; **it introduces no legislative-defect finding and does not increase the defect count**. See the [verbatim corpus](../../corpus/civil_code_contracts.md) and [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean).
+
+#### 1. The 20% Cap Limits Deposit Effect; Actual Delivery Can Change the Agreed Amount
+
+Article 586(2) limits the amount having earnest-money effect to 20% of the principal contract amount and treats a larger or smaller actual delivery as changing the agreed amount. For funds already legally identified as earnest money, the model therefore takes the **minimum of actual delivery and 20% of the principal contract amount**, without imposing the original agreed amount as another cap. Any excess above the statutory cap lacks earnest-money effect.
+
+For a principal contract of RMB 10,000, an agreed deposit of RMB 1,000 and actual delivery of RMB 1,500 produce an effective deposit of RMB 1,500. If RMB 3,000 is delivered, RMB 2,000 has deposit effect and the remaining RMB 1,000 does not. The two parts sum to the actual delivery.
+
+**Precision boundary:** Inputs are in fen; internal values use one fifth of a fen to express 20% exactly, without preliminary integer division. For a principal contract of RMB 100.01, the exact cap is RMB 20.002. The model preserves that value; it neither silently truncates it to RMB 20.00 nor prescribes how a court or payment system must settle sub-fen amounts.
+
+#### 2. Double Return Includes Principal, Not Two Units of Additional Compensation
+
+Where recipient default triggers Article 587, a RMB 2,000 effective deposit entails a double return of RMB 4,000, comprising RMB 2,000 in principal and RMB 2,000 in penalty. Restitution or credit of the RMB 1,000 excess payment requires a separate legal basis.
+
+The model represents effective-deposit principal separately from relief excluding principal, and proves conservation of that split. This prevents returned principal from being mistaken for additional compensation when comparing deposit and liquidated-damages clauses.
+
+#### 3. Choose One Remedy; Supplement Only Loss Beyond the Deposit
+
+Where both clauses were agreed and one party breaches, Article 588(1) permits the other party to choose between the amount of liquidated damages already determined to be legally supportable, or deposit relief. There is no third branch stacking both penalties, and no automatic rule adjusting stipulated damages to a fixed percentage of loss.
+
+When the injured party claims the loss exceeding the effective deposit under Article 588(2), the supplement equals the amount of that excess. A RMB 2,000 effective deposit and RMB 2,500 in recoverable loss yield RMB 2,500 in net relief. If RMB 3,000 in liquidated damages is supportable, the party may elect that amount instead. Principal is accounted for separately.
+
+#### 4. Legal Applicability Must Be Established Before Using the Arithmetic
+
+The model covers ordinary default earnest money under a valid principal contract where the penalty applies to the whole contract. Legal and factual determinations supply the deposit's nature, frustration of the contractual purpose by breach, and supportable loss and liquidated-damages amounts. It does not classify advances, security deposits or funds lacking an agreed earnest-money nature, or cover contract-formation or withdrawal deposits, ordinary proportionate treatment of partial performance, or exclusions such as purpose-defeating breaches by both parties or force majeure. Under Article 68(1) of the SPC Interpretation on the General Provisions of the Contracts Book, if one party’s breach defeats the purpose of the contract and the other party claims the earnest-money penalty despite a minor breach of its own, the court rejects a defense based solely on that minor breach.
+
+These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized.
+
+### Contracts Topic 2: Ordinary Payment Allocation and Exact Proportions
+
+When a payment cannot discharge every obligation, which balances should decrease? Based on the ingested [Civil Code Contracts Book, Articles 560–561](../../corpus/civil_code_contracts.md), this topic separately models allocation between two debts in [`ContractDebtAllocation.lean`](../../CnLaw/Semantics/ContractDebtAllocation.lean) and allocation within one debt between costs, interest and principal in [`ContractPayment.lean`](../../CnLaw/Semantics/ContractPayment.lean). This is **verification of the calculation implementing existing rules**. It adds no legal-defect record or proposed statutory amendment.
+
+#### 1. Paying RMB 1,000 Does Not Necessarily Reduce Principal by RMB 1,000
+
+For an ordinary voluntary payment, with no different agreement and legally established recovery costs and interest, Article 561 applies payment first to the relevant costs of enforcing the claim, then interest, then principal. With costs of RMB 100, interest of RMB 200 and principal of RMB 10,000, a payment of RMB 1,000 reduces those components by RMB 100, RMB 200 and RMB 700 respectively. **Remaining principal is RMB 9,300.** Deducting the whole payment directly from principal would incorrectly record RMB 9,000.
+
+The model records amounts applied, remaining debt and payment unapplied to this debt separately. Its checks address component caps, conservation of payment and the requirement to exhaust an earlier component before paying a later one. Comparing split payments with a single combined payment assumes that no additional interest, costs or other debt changes arise between payments; it does not imply that actual payment timing cannot affect interest.
+
+#### 2. Input Order Must Not Decide Which of Two Debts Is Paid First
+
+Article 560 first respects the parties' agreement; in the absence of a different agreement, the debtor's legally effective designation at payment takes precedence over the statutory order. This model covers only **two monetary debts of the same kind owed to the same creditor**. Its statutory-order branch further assumes that both debts are already due and that the relative security, burden on the debtor and order of maturity have been independently established. It first compares the absence or lesser degree of security, then the heavier burden where security is equal, then earlier maturity where the burden is equal; equal conditions lead to proportional allocation.
+
+An unmodeled agreement, an unconfirmed designation or ranking fact, or a case outside that maturity scope requires legal assessment rather than an assumed order. Designating one debt does not automatically authorize applying payment beyond its balance to the other debt; this version returns an allocation only when payment does not exceed the designated balance. Otherwise the entire request is returned for assessment, without an automatic partial allocation. Different outcomes under a valid designation and the statutory order reflect the choice of applicable rule, not a legislative defect. This module is not a complete ranking engine for an arbitrary number of debts.
+
+#### 3. Preserve Exact Amounts in Proportional Allocation
+
+For two legally equal-ranking debts with balances of RMB 6,000 and RMB 4,000, a payment of RMB 3,000 is allocated as RMB 1,800 and RMB 1,200. Checks address conservation, the cap at each debt's balance, and symmetry: exchanging the debts' positions in the input exchanges their corresponding results.
+
+Inputs are in fen; proportional outputs retain an exact value through integer numerators and a shared positive denominator. For equal-ranking balances of one fen and two fen, payment of one fen yields **one third of a fen and two thirds of a fen**. The program neither rounds both amounts down to zero nor invents a rule awarding the remaining fen to either debt. Actual payment precision and settlement of remainders need an independently established basis; preserving sub-fen mathematical values is not itself a settlement policy.
+
+#### 4. Separate Models with External Legal and Factual Premises
+
+Both provisions presuppose a positive payment below the total owed. Article 560 also requires two positive outstanding balances. The statutory entry points return `none` for zero, full or excess payment; the arithmetic layer still accounts for the amount discharged and any unapplied payment. Allocation between two debts and allocation within a single debt are modeled separately. This does not establish a unique combined algorithm for every multi-debt principal-and-interest case under Articles 560 and 561. The existence and balances of debts, effect of agreements and designations, comparison of security and burdens, and legally recoverable costs and interest are external inputs, not facts inferred from amounts.
+
+[Article 56 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) permits courts to refer to these provisions in the corresponding disputes about set-off order. It is cited here to delimit scope, without automatically extending ordinary payment calculations to all set-off cases. Additional interest for delayed performance in compulsory enforcement is also outside this topic.
+
+### Real Rights: Owners’ Collective Voting Thresholds under Civil Code Article 278
+
+This increment ingests all of Book II (Real Rights) of the *Civil Code of the PRC* (Articles 205–462, 258 articles), with semantic modeling limited to Article 278's numerical conditions. It helps check whether voting software uses the wrong denominator, omits the area requirement or confuses thresholds for different matters. **It identifies no legislative defect and adds neither a defect finding nor an amendment proposal.** See the [verbatim corpus](../../corpus/civil_code_property.md) and [`OwnersVoting.lean`](../../CnLaw/Semantics/OwnersVoting.lean).
+
+#### 1. Check Participation Before Approval, Using Both Area and Headcount
+
+Article 278(2) sets two stages of numerical requirements. Both stages check the area of exclusively owned parts and the number of owners:
+
+| Numerical condition | Area requirement | Headcount requirement |
+|---|---|---|
+| Participation | Participants represent at least 2/3 of the total area | Participants are at least 2/3 of the total owner count |
+| Approval for Paragraph 1, Items 6–8: raising maintenance funds; reconstructing or rebuilding buildings and ancillary facilities; changing the use of common parts or using them for business | Approvers represent at least 3/4 of participating area | Approvers are at least 3/4 of participating owners |
+| Approval for other matters, including using maintenance funds and selecting or dismissing property service providers or other managers | Approvers represent more than 1/2 of participating area | Approvers are more than 1/2 of participating owners |
+
+The area total is the sum of all owners' exclusive-part areas, without adding common-part area; participating and approving areas sum the corresponding owners' exclusive parts. Thus participation uses **total quantities** as denominators, while approval uses **participating quantities**. Exactly 2/3 or 3/4 satisfies the corresponding inclusive threshold; exactly one half does not satisfy a strict majority. Counting approving owners alone, or relying only on approving area, cannot replace the dual requirements.
+
+#### 2. With 80 Participants and 45 Approvers, Using and Raising Maintenance Funds Differ
+
+Suppose the legally established owner count is 120, each owner corresponds to the same area of exclusively owned property, 80 validly participate and 45 approve. Participation reaches exactly 2/3 on both measures. For the ordinary matter of using maintenance funds, 45 exceeds half of 80 (40), and the area proportion also exceeds one half: **the numerical conditions are met**. Raising maintenance funds requires at least 3/4 of participants (60 owners) and the corresponding area; 45 is insufficient: **the numerical conditions are not met**. This difference is an existing institutional design, not a legislative defect.
+
+The model also checks examples where a wrong denominator or an omitted area condition changes the result. With participation fixed, increasing approving headcount and area cannot undo satisfaction of a threshold, provided the data remain valid. This does not mean that greater participation always helps approval: if approvers remain unchanged while participation grows, the approval proportion may fall. Participation and approval must be recorded separately.
+
+#### 3. Exact Numerical Checks Do Not Determine Facts or Overall Resolution Validity
+
+Headcounts must be legally established and deduplicated. All area inputs use one common integer unit that represents them exactly; ratios are compared by integer multiplication, without floating point or preliminary truncation. Total owner count and total area must be positive, approval must not exceed participation, and participation must not exceed the total.
+
+Owner eligibility, counting unsold or undelivered developer units and multiple units held by the same buyer, area sources, valid participation, proxies and ballot validity, classification of the matter and meeting procedure are external legal and factual determinations. The area and headcount boundaries refer to [Articles 8–9 of the Supreme People's Court interpretation on building condominium ownership disputes](../../corpus/condominium_ownership_interp.md). This topic cites that interpretation as a scope source without ingesting it again, and does not automatically treat delivery of a notice as valid participation.
+
+The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
+
+### Special additional deduction model correction (not a legislative defect)
+
+Under [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7) and [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 2 and 8, the rates effective from 2023 apply to each child's actual eligible months and the parent's 100% or 50% share. A taxpayer under the shared elderly-support regime may claim at most RMB 1,500 per month. The old model assumed twelve months for every child and a RMB 3,000 ceiling for every taxpayer. The corrected model yields RMB 2,000 for an infant born in December with a full share, and RMB 6,000 for another child eligible for six months with a half share. It rejects a shared elderly-support claim of RMB 1,500.01 per month. This is a software-model correction, not a cataloged legislative defect.
+
+### Topic 9: *Private Lending Judicial Interpretation* Articles 25–27 & 29 — The 4× LPR Cap, Pre-Deducted Interest, and Dual Compound-Interest Ceiling (Positive Verification, Not Listed as a Defect)
+
+- **Statutory Text** (*Provisions of the Supreme People's Court on Several Issues Concerning the Application of Law in the Trial of Private Lending Cases*, second amending decision adopted on 23 December 2020, published on 29 December 2020 and effective from 1 January 2021, Fa Shi [2020] No. 17, Articles 25–27 and 29):
+  - Article 25(1) caps court-protected agreed interest at **4× the one-year LPR** at contract formation; Article 26 restores **actual disbursed principal** when interest is pre-deducted; Article 27 permits rolling lawful period interest (`≤ 4× LPR`) into subsequent principal (Paragraph 1) subject to a **simple-interest ceiling on initial principal at 4× LPR over the entire term** (Paragraph 2); Article 29 caps combined overdue interest, liquidated damages, and other fees at **4× LPR**.
+- **Explicit Assumptions & Anti-Vacuity Anchor Proofs** (13 public theorems total: **4 substantive anchor theorems** + 9 interface/`Option.none` specification lemmas, kept distinct):
+  - **Pre-deduction under the 4× LPR cap (Art. 26)**: Under a valid positive disbursed principal (`art26ActualPrincipalFen ... = some actualFen`), positive pre-deduction, and `lprBps > 0`, we prove in exact integer cross-multiplication that the nominal-principal interest numerator at 4× LPR strictly exceeds the actual-principal 4× LPR ceiling numerator ([`art26_pre_deduction_exceeds_four_lpr_cap`](../../CnLaw/Semantics/PrivateLending.lean)). The concrete `decide` anchor ([`art26_art29_concrete_anchor`](../../CnLaw/Semantics/PrivateLending.lean)) checks 100,000 RMB face principal with 10,000 RMB pre-deducted (restored to 90,000 RMB; 100,000 RMB pre-deducted yields `none`), giving 13,800 RMB nominal vs. 12,420 RMB capped interest at 13.80% (4× 3.45% LPR).
+  - **Equal-length multi-period compounding vs. Paragraph 2 simple-interest cap (Art. 27)**: Under the explicit assumption of **equal-length compounding periods with a uniform positive per-period rate**, induction over all `periods ≥ 2` proves that the Paragraph 1 compound numerator strictly exceeds the same-rate simple-interest numerator ([`art27_compound_strictly_exceeds_simple_cap`](../../CnLaw/Semantics/PrivateLending.lean)), so full-cap (4× LPR) compounding necessarily triggers Paragraph 2 truncation. The bidirectional `decide` anchor ([`art27_two_period_concrete_100k`](../../CnLaw/Semantics/PrivateLending.lean)) verifies on 100,000 RMB over 2 equal periods at 3.45% LPR (4× = 13.80%) that full-rate compounding yields **129,504.40 RMB** and is capped at **127,600.00 RMB** (trimming 1,904.40 RMB), whereas 6.00% compounding yields **112,360.00 RMB** and passes without truncation.
+  - **Combined fee ceiling with `Option Nat` components (Art. 29)**: Modeling overdue interest, liquidated damages, and other fees as optional annualized basis-point components (`Option Nat`), the `decide` anchor verifies truncation of `10% + 5% + 3%` to `13.80%` and preservation of an `8%` overdue rate when the other two items are `none` ([`art26_art29_concrete_anchor`](../../CnLaw/Semantics/PrivateLending.lean)).
+- **Statutory Text**: [`corpus/private_lending_interp.md`](../../corpus/private_lending_interp.md) · **Lean 4 Module**: [`CnLaw/Semantics/PrivateLending.lean`](../../CnLaw/Semantics/PrivateLending.lean)
+
+### Incremental Topic: PRC Criminal Law Arts. 70–71 — Omitted Crime ("Merge-Then-Subtract") vs. New Crime ("Subtract-Then-Merge") (v0.2)
+
+If a court has already combined several sentences, which term enters the next calculation? This model takes the term previously ordered for execution, `p`. For an omitted offense, it combines `p` with the additional sentence `q` and then subtracts time served, `s`. For a new offense, it first subtracts `s` from `p` and then combines the balance with `q`. A competing interpretation uses the sentences for the individual counts to select the cap. That requires information beyond `p`. [Discussion of the two interpretations](https://www.shupl.edu.cn/xbbjb/2019/1022/c2265a65095/page.htm)
+
+1. **Time already served and the remaining sentence.** Suppose the prior sentence for a single offense was 15 years, 10 years have been served, and the additional sentence is 15 years. The omitted-offense model gives a cumulative range of 15–20 years. The new-offense model gives a remaining range of 15–20 years, for a cumulative 25–30 years. The Article 69 cap still applies to the remaining sentence at the second sentencing.
+2. **Under the prior-execution-term interpretation, the upper bounds can reverse.** Suppose the prior combined term is 20 years, one year has been served, and the additional sentence is 15 years. For an omitted offense, 20 + 15 reaches the 35-year threshold, giving a cumulative maximum of 25 years. For a new offense, 19 + 15 falls below that threshold, giving a remaining maximum of 20 years and a cumulative maximum of 21. The four-year difference concerns the model’s upper bounds. The court determines the sentence in the applicable range.
+3. **Scope of the 11 theorems.** The prior term is 6–240 months, the additional single-count term is 6–180 months, and time served is less than the prior term. The legally relevant event is discovery of an omitted offense under Article 70 or commission of a new offense under Article 71. The examples use the same whole-month figure at that event and at the sentence calculation. If an offense was discovered during execution but judgment followed expiry of the prior term, those dates need separate treatment. Partial months, custody credits, commutation and parole are outside the model. [Case concerning the timing of discovery and judgment](https://www.tzfyw.gov.cn/InfoPub/ArticleView.aspx?ID=6843)
 
 ---
 
