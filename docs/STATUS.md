@@ -1,6 +1,6 @@
 # 项目状态与文档分工
 
-**快照日期**：2026 年 12 月 11 日 · **当前阶段**：第二阶段（v0.2） · [已核验主干快照 `71e161e`](https://github.com/YinkaiYu/lean-cn-law/tree/71e161e194c4b35f0a51675b1affca14294f3f35) · [English](en/STATUS.md)
+**快照日期**：2026 年 12 月 11 日 · **当前阶段**：第二阶段（v0.2） · [已核验主干快照 `1978c2e`](https://github.com/YinkaiYu/lean-cn-law/tree/1978c2e51878441e4c2e5d0f1aec7be61055548d) · [English](en/STATUS.md)
 
 ---
 
@@ -11,17 +11,19 @@
 | 官方规范文本 | **43 部** | `corpus/manifest.json` |
 | 编号条文 / 无条号批复 | **2,422 条 + 1 份批复** | `reports/skeleton_audit.json` |
 | 体内有效互引 / 历史定位 | **594 处 + 1 处** | `CnLaw/Generated/SkeletonProofs.lean` |
-| Lean 4 源码文件 / 公开定理 | **66 个文件 / 418 条定理** | `CnLaw/AxiomAudit.lean`（零 `sorry`、零 `maxRecDepth`） |
+| Lean 4 源码文件 / 公开定理 | **68 个文件 / 460 条定理** | `CnLaw/AxiomAudit.lean`（零 `sorry`、零 `maxRecDepth`） |
 | 登记发现（`results/faults.json`） | **22 项** | [第二期研究报告](../site/research/phase-2.html) |
+
+本轮合入[劳动合同续订条件](https://github.com/YinkaiYu/lean-cn-law/pull/33)、[个税专项附加扣除修正](https://github.com/YinkaiYu/lean-cn-law/pull/26)、[民间借贷利息保护上限](https://github.com/YinkaiYu/lean-cn-law/pull/28)和[漏罪、新罪的并罚区间](https://github.com/YinkaiYu/lean-cn-law/pull/32)。
 
 ## 二、正在推进的重点工作
 
 | 工作方向 | 关联讨论与 PR |
 |---|---|
 | 复核并修订《民法典》第 1121 条同时死亡推定模型 | [法学复核 #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) · [模型修订 #25](https://github.com/YinkaiYu/lean-cn-law/pull/25) |
-| 对照最新司法解释复核个税附表与破产法发现 | [四项复核意见 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) · [配套解释联核 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21) |
+| 补齐个税法两张税率附表，并据配套司法解释复核破产法发现 | [四项复核意见 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) · [配套解释联核 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21) |
 | 破产重整分组表决、强制批准与担保物权清偿顺位 | [重整表决 #22](https://github.com/YinkaiYu/lean-cn-law/pull/22) · [强批条件 #23](https://github.com/YinkaiYu/lean-cn-law/pull/23) · [顺位选题 #34](https://github.com/YinkaiYu/lean-cn-law/issues/34) |
-| 刑法数罪并罚扩展与劳动合同续订规则核验 | [数罪并罚 #32](https://github.com/YinkaiYu/lean-cn-law/pull/32) · [劳动合同续订 #33](https://github.com/YinkaiYu/lean-cn-law/pull/33) |
+| 《受益所有人信息管理办法》语料与结构核验待审；后续优先建模第 3 条承诺免报。对适用的备案主体证明全部条件共同成立时才可免报，并核验其他条件相同、资本恰为 1,000 万元与高出 1 分的边界。 | [语料 #30](https://github.com/YinkaiYu/lean-cn-law/pull/30) · [司法部公布文本](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html) |
 
 最新认领与进度以 [GitHub Issues](https://github.com/YinkaiYu/lean-cn-law/issues) 与 [PR 队列](https://github.com/YinkaiYu/lean-cn-law/pulls) 为准。
 
