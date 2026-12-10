@@ -38,19 +38,25 @@ def allocate (paymentFen : Nat) (debt : DebtAmounts) : DebtAmounts :=
 /-- 仅在普通给付、没有另行约定且各项合法余额已经确认时，适用第561条的不足额抵充顺序。 -/
 def statutoryAllocation (ordinaryTermsConfirmed : Bool) (paymentFen : Nat) (debt : DebtAmounts) :
     Option DebtAmounts :=
-  if ordinaryTermsConfirmed && decide (paymentFen < debt.totalFen) then
+  if ordinaryTermsConfirmed && decide (0 < paymentFen ∧ paymentFen < debt.totalFen) then
     some (allocate paymentFen debt)
   else none
 
 theorem statutoryAllocation_iff (confirmed : Bool) (payment : Nat) (debt paid : DebtAmounts) :
     statutoryAllocation confirmed payment debt = some paid ↔
-      confirmed = true ∧ payment < debt.totalFen ∧ allocate payment debt = paid := by
-  by_cases h : payment < debt.totalFen <;> cases confirmed <;> simp [statutoryAllocation, h]
+      confirmed = true ∧ 0 < payment ∧ payment < debt.totalFen ∧ allocate payment debt = paid := by
+  by_cases h₁ : payment = 0 <;> by_cases h₂ : payment < debt.totalFen <;>
+    cases confirmed <;> simp_all [statutoryAllocation, Nat.pos_iff_ne_zero]
 
 theorem statutoryAllocation_none_iff (confirmed : Bool) (payment : Nat) (debt : DebtAmounts) :
     statutoryAllocation confirmed payment debt = none ↔
-      confirmed = false ∨ debt.totalFen ≤ payment := by
-  by_cases h : payment < debt.totalFen <;> cases confirmed <;> simp_all [statutoryAllocation]
+      confirmed = false ∨ payment = 0 ∨ debt.totalFen ≤ payment := by
+  by_cases h₁ : payment = 0 <;> by_cases h₂ : payment < debt.totalFen <;>
+    cases confirmed <;> simp_all [statutoryAllocation, Nat.pos_iff_ne_zero]
+
+/-- 零付款保留在记账层，不能触发第561条的法定顺位。 -/
+example (c : Bool) (debt : DebtAmounts) : statutoryAllocation c 0 debt = none := by
+  simp [statutoryAllocation]
 
 /-- 抵充后本笔债务的余额；不包含两次付款之间可能新增的合法利息或费用。 -/
 def remaining (paymentFen : Nat) (debt : DebtAmounts) : DebtAmounts :=

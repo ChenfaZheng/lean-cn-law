@@ -198,7 +198,7 @@ This topic reuses [`corpus/civil_code_contracts.md`](../../corpus/civil_code_con
 
 ### 1. Costs, Interest and Principal Within One Debt (`CnLaw/Semantics/ContractPayment.lean`)
 
-All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining` and `unappliedFen` use integer fen. The statutory entry point `statutoryAllocation` requires an insufficient payment and verified ordinary terms, including no different agreement and legally payable balances. `statutoryAllocation_iff` and `statutoryAllocation_none_iff` characterize all accepted and rejected cases. Restitution or another application of unapplied payment requires a separate basis.
+All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining` and `unappliedFen` use integer fen. The statutory entry point `statutoryAllocation` requires a positive, insufficient payment and verified ordinary terms, including no different agreement and legally payable balances. `statutoryAllocation_iff` and `statutoryAllocation_none_iff` characterize all accepted and rejected cases. Restitution or another application of unapplied payment requires a separate basis.
 
 | Provision | Rule and boundary | Lean 4 symbols | Theorems |
 |---|---|---|---|
@@ -213,7 +213,7 @@ All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining
 
 `PriorityKey` records independently confirmed relative priorities: a smaller `securityOrder` means less security, a smaller `burdenOrder` means a heavier burden, and a smaller `dueOrder` means earlier maturity. Arbitrary identifiers cannot replace equal priority. The statutory branch requires both debts to be due; a valid designation also requires payment not to exceed the designated balance. The caller-facing entry point is `allocationFor`, which returns `none` for assessment when premises are missing, including the whole request when a designated balance is exceeded. The underlying `allocate` only verifies arithmetic after an order has been selected.
 
-`allocationFor_supported_iff` characterizes the public entry point, including the insufficient-payment condition. Both debts must have a positive outstanding balance. Inputs with either balance zero return `none`. Outputs are `firstNum / denominator` and `secondNum / denominator` fen. `unappliedFen` separately records payment exceeding the two debts' combined balance in the arithmetic layer. Full and excess payments do not trigger the statutory priority of Article 560. The denominator is proved positive, including a denominator of one for zero balances. No floating-point calculation or sub-fen rounding is used.
+`allocationFor_supported_iff` characterizes the public entry point, including the positive, insufficient-payment condition. Both debts must have a positive outstanding balance. Inputs with either balance zero return `none`. Outputs are `firstNum / denominator` and `secondNum / denominator` fen. `unappliedFen` separately records payment exceeding the two debts' combined balance in the arithmetic layer. Full and excess payments do not trigger the statutory priority of Article 560. The denominator is proved positive, including a denominator of one for zero balances. No floating-point calculation or sub-fen rounding is used.
 
 | Provision | Rule and boundary | Lean 4 symbols | Theorems |
 |---|---|---|---|
