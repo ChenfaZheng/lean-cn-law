@@ -687,6 +687,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
 
+#print axioms CnLaw.Semantics.CivilTimeLimits.deadline_limited_by_both
+#print axioms CnLaw.Semantics.CivilTimeLimits.five_year_cap_even_if_ground_learned_late
+#print axioms CnLaw.Semantics.CivilTimeLimits.missing_relative_calendar
+#print axioms CnLaw.Semantics.CivilTimeLimits.request_window
+#print axioms CnLaw.Semantics.CivilTimeLimits.demand_does_not_exercise
+#print axioms CnLaw.Semantics.CivilTimeLimits.timely_demand_restarts
+#print axioms CnLaw.Semantics.CivilTimeLimits.late_demand_preserves_deadline
+#print axioms CnLaw.Semantics.CivilTimeLimits.waiver_defeats_timely_request
+#print axioms CnLaw.Semantics.CivilTimeLimits.expiry_consequences
+#print axioms CnLaw.Semantics.CivilTimeLimits.march_claim_and_revocation
+
 -- Mixed joint guarantees and guarantee periods
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art392_conserved_and_debtor_collateral_first
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
