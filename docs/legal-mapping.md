@@ -85,9 +85,12 @@
 | 《企业破产法》第41条、第42条、第43条第1款 vs 第2款（及补丁） | “随时清偿”与“先行清偿破产费用”的到期先后依赖 | `ExpenseEvent`, `payAsYouGo`, `expensesByPriority` | `art43_pay_as_you_go_path_dependence`, `art43_patched_order_independent`, `art43_patched_fees_first` |
 | 《企业破产法》第59条第3款、第61条第1款、第64条第1款（及补丁） | 一般决议双重门槛与债权额分子口径分裂 | `Voter`, `Art64AmountReading`, `art64Passes`, `art64PatchedPasses` | `art64_secured_voter_amount_divergence`, `art64_unsecured_only_ratio_le_one`, `art64_patched_ratio_le_one`, `art64_patched_agrees_when_no_secured`, `amountWhere_mono`, `amountWhere_congr` |
 | 《企业破产法》第84条第2款 | 重整计划草案分组表决（出席人数过半 + 该组债权总额三分之二）与隐含出席门槛 | `art84GroupPasses` | `art84_fails_when_attendance_below_two_thirds`, `art84_unanimous_attendees_still_fail` |
+| 《企业破产法》第82条第1款第2、3项、第84条第2款、第87条第2款第2项 | 职工债权与税款分别表决。未通过的组逐笔核验足额现金给付 | `PlanClaimClass`、`PlanClaim`、`PlanCreditor.toVoter`、`art87EmployeeTaxCondition` | `art87_employee_tax_none_iff`、`art87_employee_tax_pass_iff`、`art87_employee_tax_fail_iff`、`art87_employee_tax_no_claims`、`art87_employee_tax_one_fen`、`art87_employee_tax_no_offset`、`art87_employee_tax_one_vote_per_creditor` |
 | 《企业破产法》第87条第2款第3项 | 普通债权清偿比例的清算底线，或普通债权组已通过 | `art84GroupPasses`, `liquidate`, `art87OrdinaryCondition` | `art87_none_iff`, `art87_dissenting_group_iff`, `art87_one_fen_boundary`, `art87_zero_liquidation_floor`, `art87_assenting_group` |
 | 《企业破产法》第113条第3款（及补丁） | 董事、监事和高级管理人员工资“按照平均工资计算”的字面替换与封顶补丁 | `execWageLiteralFen`, `execWagePriorityFen`, `execWageOrdinaryFen` | `art113_exec_wage_literal_exceeds_actual_debt`, `art113_exec_wage_concrete_supervisor`, `exec_wage_patched_le_actual`, `exec_wage_patched_split_conserved`, `exec_wage_patched_eq_literal_when_high`, `exec_wage_patched_monotone` |
 | 《企业破产法》第31条、第32条（及政策备选） | 撤销权临界期以受理日为锚 | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
+
+第87条第2款第2项的输入是两组完整名册及逐笔核定的债权类别、债权额和草案现金给付额（分）。同组同一债权人只占一个人数席位，各笔债权额合并计入该人的表决权重。空名册表示已核实该类无债权。重复的组内债权人编号、无债权记录的成员、错组或零额债权返回 `none`。第83条规定的其他社会保险费用不参与表决，模型拒绝将它们计入这两组。
 
 未建模事项：第132条历史过渡规则、第82条第2款小额债权组与阶梯/延期/非现金清偿估值、第87条强制批准的其余条件、第18条待履行合同的解除期限，以及一切需要人民法院个案裁量的事项。
 
@@ -96,6 +99,23 @@
 ## 六、劳动与人事争议司法解释增补（`CnLaw/Semantics/LaborDispute.lean`，第二阶段 v0.2 增量）
 
 第一期试点之后新增 6 份劳动与人事争议司法解释及批复（共 96 条编号条文 + 1 份保留原分段的无条号批复），涵盖《劳动争议司法解释（一）》第 32 条第 1 款自 2025-09-01 废止的局部时效追溯与历史引用定位，以及《劳动争议司法解释（二）》第 18–20 条、事业单位全日制学历教育服务期批复（法释〔2026〕14 号）、《工伤保险行政案件规定》第 3 条的小范围规则模型（18 条公开定理）。完整语料来源、版本边界与核心规则说明见 [劳动与人事争议：司法解释增补](labor-judicial-interpretations.md)。
+
+---
+
+### 解释（二）第10条与《劳动合同法》第14条第2款第（三）项
+
+解释（二）（法释〔2025〕12号，2025年9月1日起施行）已回应“哪些情形可以认定为连续订立二次”的问题。以下四项任一项须在同一劳动关系历史中具备全部事实条件。个案时际适用、期间计算、用工管理和诚信事实均须先核实。[最高法解释第10、21条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [仓内《劳动合同法》第14、97条](../corpus/labor_contract_law.md)
+
+| 第10条 | 次数认定所需事实 | Lean 证明 |
+|---|---|---|
+| 第（一）项 | 双方协商延长，全部延长期间累计已满一年，延长期届满。模型接收累计时长核定后的整月数，恰满12个月即达标，不逐段舍去零月。 | `art10_negotiated_extension_iff` |
+| 第（二）项 | 双方约定合同期满后自动续延，该续延期届满。此项没有一年门槛。 | `art10_automatic_extension` |
+| 第（三）项 | 单位变换订约主体，劳动者非因本人原因仍在原工作场所、原工作岗位工作，原单位继续对其劳动管理，合同期限届满。 | `art10_changed_signatory_iff` |
+| 第（四）项 | 已以其他违反诚信原则的规避行为再次订立劳动合同，该合同期限届满。规避行为由裁判者认定。 | `art10_other_recontracting_iff` |
+
+`twoFixedTermsEstablished` 接收普通路径已证成的连续订立次数，以及本案可适用第10条时的事实记录。两类输入均限于本次续订所涉的连续用工链。对本法施行前已依法订立、2008年1月1日仍存续的合同，第97条第1款规定从施行后续订固定期限合同时开始计次。每份记录的届满状态只对该记录生效。普通次数达到二次，或至少一份记录独立满足整项条件，即满足次数门槛；多条不完整记录不能拼接或累加。`art10_two_terms_iff`、`art10_two_terms_false_iff` 覆盖成立及未证成两种结果，`art10_extension_boundary_examples` 核对11个月届满与12个月未届满并存的情形。
+
+`mustSignOpenEndedWithArt10` 将次数接入第14条，区分劳动者提出续订、同意续订、提出固定期限与未提出亦未同意四种选择，并核验第39条及第40条第一、二项排除情形。`art10_joint_renewal_iff`、`art10_fixed_term_request_excluded`、`art10_consent_readings` 和 `art10_renewal_example` 对应款首例外及句末两种历史解读。`art10_ordinary_count_compatible` 证明在原入口可表达的事实范围内结果一致。输出仅针对本项，其他订立依据须分别审查。[劳动合同模型](../CnLaw/Semantics/LaborContract.lean) · [公理审计](../CnLaw/AxiomAudit.lean)
 
 ---
 
@@ -252,6 +272,59 @@
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
 
+## 专项附加扣除年度申报边界校正
+
+| 法定条款 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|
+| [国家税务总局公告2022年第7号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) 第三条第（一）、（七）项；[2023年第14号公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) 第一、八条 | `ChildDeduction`, `ChildDeduction.annualFen` | `child_deduction_exact`, `child_deduction_annual_bound`, `child_deduction_partial_year_example` |
+| 2023年第14号公告第二、八条 | `elderlyMonthlyCapFen`, `SpecialAdditionalDeductions.valid` | `shared_elderly_valid_cap`, `only_child_elderly_valid_fixed`, `shared_elderly_boundary_example` |
+
+模型仅计算2023年起的个人年度申报金额，调用方仍须核定实际符合条件的月份、身份与家庭分摊（包括同一子女不重复申报、父母分配比例、共同赡养人合计额度），以及其他项目的跨年累计期限。本次修正不改变官方语料骨架，不新增立法缺陷。
+
+---
+
+## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
+|---|---|---|---|
+| 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | 规格刻画：`art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
+| 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与卡线 4 倍 LPR 精确交叉相乘超限 | `art26ActualPrincipalFen` | **反空洞锚**：`art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`；规格刻画：`art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
+| 《民间借贷司法解释》第27条第1款、第2款 | 等长周期复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与 `periods ≥ 2` 归纳） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **反空洞锚**：`art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`；规格刻画：`art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用（`Option Nat` 可选约定项）并存的 4 倍 LPR 总封顶 | `art29ProtectedTotalBps` | **反空洞锚**：`art26_art29_concrete_anchor`；规格刻画：`art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
+
+显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、借期内利息未约定或约定不明（第24条）、逾期利率未约定或约定不明（第28条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
+
+## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/CriminalSentenceMerge.lean`）
+
+依据已收录的[《中华人民共和国刑法》（第一编 总则）](../corpus/criminal_law_general.md)第六十九条第一款、第七十条、第七十一条，在 `priorMonths ∈ [6, 240]`、`additionalMonths ∈ [6, 180]` 且 `served < priorMonths` 的整月范围内建立 `art70OmittedCrimeMerge` 与 `art71NewCrimeMerge`（已执行刑期参数采用 `Option Nat`，越界一律返回 `none`），共 11 条公开定理。下表均以原判既定执行刑为输入，按发现漏罪或实施新罪之时与刑期核算时相同的已服月数计算。若按原判各罪的宣告刑重新分档，还需输入这些刑期。
+
+| 类别 / 法条依据 | 建模符号 | 证明定理 |
+|---|---|---|
+| **锚定理**：第 70 vs 71 条实际总服刑下限支配与严格高于条件 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art71_total_lower_ge_art70` |
+| **锚定理**：非 35 年跨档回落（或已服满 5 年）时总服刑上限支配 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_ge_art70_when_no_threshold_drop` |
+| **锚定理**：`420 ≤ p + q`、`p - s + q < 420`、`0 < s < 60` 时本模型第 71 条总上限严格低于第 70 条 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_strictly_below_art70_inversion` |
+| **锚定理（`decide` 零公理）**：15 年已服 10 年加 15 年（剩余最高 20 年、累计最高 30 年）、20 年已服 1 年加 15 年（上界倒挂 48 月）、5 年持平与 `none` 边界 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art70_vs_art71_concrete_exceeds_cap`, `art70_vs_art71_concrete_35y_inversion`, `art70_vs_art71_concrete_boundary_and_none` |
+| **规格刻画**：单时点输入超界 `none`、未开始执行（`servedMonths = none`）一致、区间非空与分档上限 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `effectiveServedMonths` | `art70_none_when_served_ge_prior`, `art71_none_when_served_ge_prior`, `art70_art71_agree_when_unserved`, `art70_outcome_well_formed`, `art71_outcome_well_formed` |
+
+### 主法条与配套解释复核记录
+
+本表记录已复核的具体情形，供后续发现引用。其余条目从[劳动与人事争议解释清单](labor-judicial-interpretations.md)及[民法典配套解释清单](civil-judicial-interpretations.md)对照发现登记逐项补充。[跟踪 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+
+| 发现与主法条 | 配套解释回应了什么 | 核验进度与剩余问题 |
+|---|---|---|
+| `54190c21107c` 劳动合同法第14条第2款第（三）项 | [劳动争议解释（二）第10条](../corpus/labor_dispute_interp2.md)规定四种认定“连续订立二次”的情形。 | 次数条件已与续订条件联验。劳动者意愿及法定排除情形仍须分别核定。[模型与证明 #33](https://github.com/YinkaiYu/lean-cn-law/pull/33) |
+| `7656e5a94321` 公司法第15条第3款 | [担保制度解释第10条](../corpus/civil_code_security_interp.md)明确一人有限责任公司为股东担保时，公司以违反决议程序为由否认担保责任的抗辩不能成立。 | [现有模型](../CnLaw/Semantics/CompanyLaw.lean)区分该对外责任规则与内部回避表决；一人股份公司的适用仍需核对。 |
+| `5a5903d5a125` 企业破产法第113条第3款 | [破产法规定（二）第24条第3款](https://www.court.gov.cn/fabu/xiangqing/5681.html)处理返还第1款第（二）项非正常收入形成的债权，其中高于职工平均工资的部分可作为普通破产债权清偿。 | 该情形应从“超额部分去向未规定”的表述中剔除。解释的版本化收录、发现记录勘误与联合模型待完成。[复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) |
+| `58844d14a402` 企业破产法第31、32条 | [破产法规定（二）第10条](https://www.court.gov.cn/fabu/xiangqing/5681.html)对行政清理、强制清算转入破产程序另定撤销期间起算点。 | 联合建模时须单列上述程序及普通破产申请，分别核验。 |
+
+---
+
+## 受益所有人信息管理办法（条文结构核验）
+
+中国人民银行、国家市场监督管理总局令〔2024〕第3号，落款2024年4月29日，自2024年11月1日起施行，层级为部门规章。[入库正文](../corpus/beneficial_ownership_measures.md)取自[国务院公报](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html)，与[司法部所载文本](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html)交叉核对。统一排版空白后固定正文指纹。未核实的第三方语料路径留空。
+
+编号与顺序证明覆盖第1至17条。全库引用核验覆盖本办法的4组引用，即第6条第2款指向同条第1款、第8条第1款指向第6条、第10条指向第3条、第11条第2款指向第6条第1款。同一款内多次引用同一目标只计一次。本次仅核验结构，受益所有人认定标准和具体备案结论留待另行研究。
+
 ---
 
 ## 十三、《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/Succession.lean`，第二阶段 v0.2 增量）
@@ -261,6 +334,6 @@
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
 | 《民法典》第1121条第2款（v0.2 勘误） | 忠实枚举两句适用条件；“均无其他继承人”定位为文本枚举不完备而非互推死锁 | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
-| 《民法典》第1121条第2款（三人算例） | “其他继承人”排除范围不同导致 H—W—M 链式遗产分配分歧 | `AccidentPerson`, `OtherHeirScope`, `hasOtherHeirsUnder`, `pairDeathOrder`, `applyPairEstate`, `allocateChain` | `art1121_three_person_heir_scope_divergence` |
+| 《民法典》第1121条第2款（三人事故） | 两种“其他继承人”范围下的夫妻成对推定 | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
 
 未建模事项：事故死亡时间的证据认定、继承关系的事实认定、债权人/受遗赠人利益与无人继承遗产归属的具体清算，以及法院对“其他继承人”范围的个案裁量。

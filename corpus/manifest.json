@@ -53,9 +53,10 @@
       "effective_date": "2019-01-01",
       "expected_start_article": 1,
       "parent_law_id": null,
-      "sha256": "281d1f6961a6791a06f2b27a80177b16a545afbce4e00c3c66b7ba73d829cbc5",
-      "bytes": 13160,
-      "lines": 195
+      "sha256": "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3",
+      "bytes": 13836,
+      "lines": 213,
+      "schedule_source_url": "https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3517131.html"
     },
     {
       "id": "income_tax_impl",
@@ -818,6 +819,25 @@
       "sha256": "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527",
       "bytes": 30718,
       "lines": 501
+    },
+    {
+      "id": "beneficial_ownership_measures",
+      "local_file": "corpus/beneficial_ownership_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html",
+      "title_zh": "受益所有人信息管理办法",
+      "title_en": "Administrative Measures for Beneficial Ownership Information",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2024-04-29",
+      "amended_date": "2024-04-29",
+      "effective_date": "2024-11-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425",
+      "bytes": 6138,
+      "lines": 93,
+      "document_number": "中国人民银行 国家市场监督管理总局令〔2024〕第3号"
     }
   ]
 }
