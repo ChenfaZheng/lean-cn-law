@@ -1,5 +1,3 @@
-import Lean
-
 namespace CnLaw.DatedReference
 
 /-- Chronologically sortable, already validated YYYYMMDD keys. -/

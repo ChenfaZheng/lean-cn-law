@@ -18,8 +18,9 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
     events = []
 
     def key(law, art, para):
-        # Keep a suffix slot separate, compatible with ordinary article identity.
-        return f'⟨{json.dumps(law, ensure_ascii=False)}, {art}, 0, {para}⟩'
+        # Keep a suffix slot separate, compatible with ordinary and inserted ArticleId identity.
+        base, suffix = (art.base, art.suffix) if hasattr(art, "base") else (art, 0)
+        return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     def put(t, start, end=None):
         row = (start, end)

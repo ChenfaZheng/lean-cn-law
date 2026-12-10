@@ -112,3 +112,53 @@ Building on the existing Book VI (Succession) *Interpretation (I)*, this increme
 | *Labor Contract Law* Art. 20 + *Implementing Regulation* Art. 15 | Probationary wage floor (Art. 20 narrow/wide-scope readings vs. Impl. Reg. Art. 15, `"or"` `min`/`max` split, `Option Nat` no-same-position fallback, and exact ceiling-to-fen conjunctive patch) | `ceilEightyPercentFen`, `ProbationWageRegime`, `probationWageFloorFen`, `probationWagePatchedFen` | `probation_wage_no_same_post`, `probation_wage_legacy_agrees_when_div5`, `probation_wage_impl_le_statute`, `probation_wage_hierarchy_downgrade`, `probation_wage_hierarchy_downgrade_max`, `probation_wage_min_le_max`, `probation_wage_or_ambiguity_impl`, `probation_wage_or_ambiguity_statute`, `probation_wage_or_ambiguity_concrete`, `probation_wage_patched_exact_bounds_and_minimal`, `probation_wage_patched_monotone` |
 
 Not modeled: collective-agreement wage scales, factual determination of position comparability, choice between place-of-performance and employer-registration minimum wage standards (*Implementing Regulation* Art. 14), and post-probation wage adjustment when 80% of the same-position minimum exceeds the stipulated regular wage under Option A.
+
+---
+
+## IX. *Company Law of the PRC* (2023 Revision) Skeleton & Semantic Mapping (`CnLaw/Semantics/CompanyLaw.lean`, Stage II v0.2 Increment)
+
+### 1. Corpus Skeleton & Cross-Reference Verification
+
+| Official Corpus File | `lexifina/china-law` Path | Lean 4 Skeleton Module | Articles | Paragraphs | Numbering Theorem |
+|---|---|---|---:|---:|---|
+| [`corpus/company_law.md`](../../corpus/company_law.md) | `法律/公司法` | `CnLaw.Generated.CompanyLaw` | 266 | 490 | `company_law_numbering_ok` |
+
+- `all_resolved_refs_sound` (adds **84** intra-statute cross-references in the *Company Law* plus **1** cross-statute reference from *Ecological Tort Interpretation* Art. 14 to *Company Law* Art. 21 to the prior 274, bringing the repository cumulative total to **359** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 329 external cross-Book *Civil Code* references).
+
+### 2. Semantic Modeling & Proof Mapping (49 Semantic + 2 Skeleton Public Theorems)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Company Law* Art. 214(3) | Statutory-reserve conversion 25% retention floor and arbitrary finite-round anti-splitting | `reserveConversionValid`, `reserveConversionRoundsValid` | `art214_conversion_equity_conserved`, `art214_max_conversion_bound`, `art214_splitting_cannot_exceed_single_round`, `art214_arbitrary_rounds_cannot_exceed_single_round`, `art214_arbitrary_rounds_equity_conserved` |
+| *Company Law* Arts. 142(3), 213 | No-par share minimum 1/2 registered-capital credit and capital-reserve conservation | `noParSplitValid`, `noParCapitalReserve` | `art142_no_par_conserved` |
+| *Company Law* Arts. 236(2), 237 | Non-bankruptcy liquidation priority conservation, full prior satisfaction & Art. 237 insolvency branch | `LiquidationClaims`, `LiquidationDist`, `art237MustApplyBankruptcy`, `liquidateCompany` | `art236_liquidation_conserved`, `art236_shareholders_paid_implies_all_creditors_full`, `art236_solvent_liquidation_full_payment`, `art237_insolvent_leaves_zero_for_shareholders` |
+| *Company Law* Art. 265(2) (vs. 2018 Art. 216(2) and Patch) | Exact 50% blind spot in strict literal model and monotonic patch | `isControllingLiteral`, `isControlling2018`, `isControllingPatched` | `art265_exact_half_excluded`, `art265_non_monotone_at_half`, `art265_2018_had_no_half_gap`, `art265_patched_monotone`, `art265_patched_exact_half_semantics`, `art265_patched_agrees_away_from_half` |
+| *Company Law* Art. 252 (and Policy Option Patch) | Potential statutory penalty-range inversion via exact cross-multiplication and fen ceil/floor bounds | `art252OrdinaryFineValid`, `art252SeriousFineValid`, `art252SeriousMinCeilFen`, `art252SeriousMaxFloorFen`, `art252SeriousFinePatchedValid` | `art252_discrete_bounds_iff`, `art252_disjoint_penalty_inversion`, `art252_ceiling_inversion`, `art252_concrete_inversion`, `art252_patched_no_inversion`, `art252_patched_nonempty`, `art252_patched_iff_original_above_4m` |
+| *Company Law* Arts. 115(1), 159(2) (Scheduling Observation, Not Listed as a Defect) | 15-day minimum EGM notice vs. 20-day share-register freeze overlap & `>= 20`-day compatibility | `MeetingKind`, `minNoticeDays`, `noticeValid`, `inRegisterFreezeLiteral`, `inRegisterFreezePatched` | `art159_egm_15day_overlaps_freeze_window`, `art159_egm_20day_notice_avoids_overlap`, `art159_concrete_scheduling_contrast`, `art159_patched_no_overlap_before_notice` |
+| *Company Law* Arts. 52(2), 66(3) (with Largest-Remainder Allocation) | Conditional forfeited-equity supermajority deadlock and backfill conservation with Hamilton fen allocation | `llcSpecialResolutionLiteral`, `llcSpecialResolutionPatched`, `backfillNumerator`, `backfillFloorFen`, `maxRem`, `countPosRem`, `bumpFirstEq`, `applyBumps`, `backfillExactFen` | `art52_art66_reduction_deadlock_if_unadjusted`, `art52_art66_concrete_deadlock`, `art52_art66_patched_unanimous_passes`, `art52_backfill_empty_others_impossible`, `art52_raw_ratio_shortfall`, `art52_renormalized_rational_conserved`, `art52_floor_sum_le_forfeited`, `art52_exact_fen_conserved`, `art52_exact_fen_pointwise_bracket`, `art52_exact_fen_zero_weight_pays_zero`, `art52_backfill_concrete` |
+| *Company Law* Art. 15(3) (with *Security System Interp.* Art. 10 and Patch) | Specific full-recusal guarantee scenarios (`.guaranteedControllerControlsAll`) & one-person JSC gap | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
+| *Company Law* Art. 152(1) | Authorized capital 50% in 3 years: ordinary share-count ratio (static vs. hypothetical rolling & universal rejection boundary) | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
+| *Company Law* Arts. 116(2)–(3), 103, 104 | Zero statutory attendance quorum under stated preconditions vs. >50% founding-meeting quorum | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
+
+Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 companies under Article 266(2) (delegated to State Council regulations), detailed multi-class share combinations under Articles 144–146, listed-company CSRC rules, and the 103 open-textured articles reserved for registry and judicial discretion.
+
+---
+
+## X. *Criminal Law of the PRC* (Part I: General Provisions) Skeleton & Article 69 Mapping (`CnLaw/Semantics/CriminalLaw.lean`, Stage II v0.2 Increment)
+
+### 1. Corpus Skeleton & Inserted Article Numbering
+
+| Official Corpus File | `lexifina/china-law` Path | Lean 4 Skeleton Module | Article Numbers | Paragraphs | Numbering Theorem |
+|---|---|---|---:|---:|---|
+| [`corpus/criminal_law_general.md`](../../corpus/criminal_law_general.md) ([Official edition](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)) | `法律/刑法` | `CnLaw.Generated.CriminalLawGeneral` | 103 | 169 | `criminal_law_general_numbering_ok` |
+
+- Part I (2023 amended text) contains 103 official article numbers (Articles 1 through 101 plus inserted Articles 17-1 and 37-1), stored on `Sec` (`articleNo` + `articleSuffix`, with `Sec.id` such as `criminal_law_general#art17_1`) and projected via `Sec.articleId` into `ArticleId` (`base` + `suffix`). `CnLaw.Generated.criminal_law_general_numbering_ok` and `criminal_law_general_increasing_ok` verify ordering, and the generator independently checks all 103 expected article numbers via `check_criminal_general_inventory`.
+- `all_resolved_refs_sound` (adds **16** verified live in-corpus cross-references from the *Criminal Law* General Provisions to the prior 359, bringing the repository cumulative total to **375** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 330 external references: 329 cross-Book *Civil Code* references plus 1 from Article 37-1(2) to Article 313 of the *Criminal Law* Specific Provisions). Extracted reference counts cover patterns recognized by the parser; for example, chapter/section references in Article 12 and `"the preceding three paragraphs"` in Article 17 are not yet expanded.
+
+### 2. Semantic Modeling & Proof Mapping (6 Semantic + 2 Skeleton Public Theorems)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Criminal Law* Art. 69(1) (read with Arts. 45, 99) | Closed execution-term interval for multiple ordinary fixed-term imprisonment sentences in a single judgment (35-year tier threshold & pairwise-cap software counterexample) | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
+
+Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), adjudication and execution timelines for omitted or newly committed offenses (Arts. 70 and 71), pre-judgment detention credit (Art. 47), and case-by-case judicial sentencing within the lawful interval.

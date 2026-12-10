@@ -122,6 +122,25 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "company_law",
+      "title_zh": "中华人民共和国公司法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/公司法",
+      "articles": 266,
+      "paragraphs": 490,
+      "items": 170,
+      "open_texture_articles": 103,
+      "open_texture_breakdown": {
+        "discretionaryMay": 88,
+        "publicOrderGoodMorals": 4,
+        "reasonableScope": 18,
+        "indeterminateStandard": 2,
+        "fairnessOrGoodFaith": 1,
+        "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_dispute_interp1",
       "title_zh": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
       "norm_level": "judicialInterpretation",
@@ -623,20 +642,37 @@
         "discretionaryMay": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "criminal_law_general",
+      "title_zh": "中华人民共和国刑法（第一编 总则）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/刑法",
+      "articles": 103,
+      "paragraphs": 169,
+      "items": 52,
+      "open_texture_articles": 33,
+      "open_texture_breakdown": {
+        "discretionaryMay": 28,
+        "severityThreshold": 5,
+        "reasonableScope": 3,
+        "publicOrderGoodMorals": 2
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 39,
-    "articles": 1269,
+    "corpora_count": 41,
+    "articles": 1638,
     "unnumbered_sections": 1,
-    "paragraphs": 1977,
-    "items": 707,
-    "open_texture_articles": 412,
+    "paragraphs": 2636,
+    "items": 929,
+    "open_texture_articles": 548,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 274,
-    "in_scope_resolved_refs": 274,
+    "resolved_refs": 375,
+    "in_scope_resolved_refs": 375,
     "located_historical_refs": 1,
-    "external_refs": 329,
+    "external_refs": 330,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
@@ -2303,6 +2339,11 @@
       "source": "traffic_accident_interp1#art13p1",
       "target": "civil_code_succession#art1213",
       "words": "民法典第一千二百一十三条"
+    },
+    {
+      "source": "criminal_law_general#art37_1p2",
+      "target": "criminal_law_general#art313",
+      "words": "本法第三百一十三条"
     }
   ],
   "parenthesis_issue_details": [],
