@@ -17,9 +17,11 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
     endpoints = {}
     events = []
 
-    def key(law, art, para):
-        # Keep a suffix slot separate, compatible with ordinary and inserted ArticleId identity.
+    def norm(law, art, para):
         base, suffix = (art.base, art.suffix) if hasattr(art, "base") else (art, 0)
+        return (law, base, suffix, para)
+
+    def key(law, base, suffix, para):
         return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     def put(t, start, end=None):
@@ -30,26 +32,31 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
 
     cutoffs = {}
     for row in repeal_rows:
-        k = (row["law_id"], row["article"], row["paragraph"])
+        k = norm(row["law_id"], row["article"], row["paragraph"])
         if k in cutoffs:
             raise ValueError(f"Duplicate repeal endpoint {k}")
         cutoffs[k] = day_key(row["effective_date"])
 
     for row in repeal_rows:
         law, a, p = row["law_id"], row["article"], row["paragraph"]
-        change = cutoffs[law, a, p]
+        target_key = norm(law, a, p)
+        change = cutoffs[target_key]
         authority, aa = row["authority_id"], row["authority_article"]
         first = day_key(by_id[law]["effective_date"])
         authority_first = day_key(by_id[authority]["effective_date"])
         if not first < change or authority_first > change:
             raise ValueError(f"Invalid commencement/repeal timeline for {row}")
+        parsed_target = {para.para_no for para in statutes[law][a].paragraphs}
+        if p not in parsed_target:
+            raise ValueError(f"Missing target paragraph for {row}")
         for para in statutes[law][a].paragraphs:
-            ep = (law, a, para.para_no)
+            ep = norm(law, a, para.para_no)
             put(ep, first, cutoffs.get(ep))
         # Unlike a current citation, authority may point to an endpoint ending on its start.
+        authority_art_key = norm(authority, aa, 0)[:3]
         edges = [r for r in historical_refs
-                 if (r.target_law_id,r.target_article,r.target_para)==(law,a,p)
-                 and (r.source_law_id,r.source_article)==(authority,aa)]
+                 if norm(r.target_law_id, r.target_article, r.target_para) == target_key
+                 and norm(r.source_law_id, r.source_article, 0)[:3] == authority_art_key]
         candidates = {r.source_para for r in edges}
         parsed_authority = {para.para_no for para in statutes[authority][aa].paragraphs}
         if not candidates <= parsed_authority:
@@ -57,9 +64,9 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
         # The manifest pins the authority article even if the reference parser
         # cannot uniquely refine its paragraph. 0 denotes the article root.
         source_para = next(iter(candidates)) if len(candidates) == 1 else 0
-        ep = (authority, aa, source_para)
+        ep = norm(authority, aa, source_para)
         put(ep, authority_first, cutoffs.get(ep))
-        events.append((ep,(law,a,p),change))
+        events.append((ep, target_key, change))
 
     lines = ["import CnLaw.Kernel.DatedReference",
              "", "-- Auto-generated from explicit corpus repeal and resolved authority records.",

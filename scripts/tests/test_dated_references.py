@@ -1,6 +1,11 @@
+from pathlib import Path
+import sys
 from types import SimpleNamespace as S
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dated_references import day_key, render_dated_references
+from parsers import ArticleId
 
 
 class DatedReferencesTest(unittest.TestCase):
@@ -34,9 +39,34 @@ class DatedReferencesTest(unittest.TestCase):
     def test_bad_date_rejected(self):
         for v in ('2025-02-29','20250901','2025-9-1'):
             with self.subTest(v=v),self.assertRaises(ValueError):day_key(v)
-        self.r[0]['effective_date']='2020-02-29'
-        with self.assertRaisesRegex(ValueError,'Invalid commencement'):self.output()
+        for bad in ('2020-02-29', '2025-08-31'):
+            with self.subTest(effective_date=bad):
+                self.r[0]['effective_date']=bad
+                with self.assertRaisesRegex(ValueError,'Invalid commencement'):self.output()
 
     def test_duplicate_repeal_rejected(self):
         self.r.append(dict(self.r[0]))
         with self.assertRaisesRegex(ValueError,'Duplicate repeal'):self.output()
+
+    def test_missing_target_paragraph_rejected(self):
+        self.r[0]['paragraph']=99
+        with self.assertRaisesRegex(ValueError,'Missing target paragraph'):self.output()
+
+    def test_inserted_article_id_sorts_and_renders_with_integer_articles(self):
+        inserted = ArticleId(17, 1)
+        self.s['older'][17] = S(paragraphs=[S(para_no=1)])
+        self.s['older'][inserted] = S(paragraphs=[S(para_no=1), S(para_no=2)])
+        self.r = [
+            dict(law_id='older', article=inserted, paragraph=1, authority_id='newer',
+                 authority_article=21, effective_date='2025-09-01'),
+            dict(law_id='older', article=17, paragraph=1, authority_id='newer',
+                 authority_article=21, effective_date='2025-09-01'),
+        ]
+        got = self.output([])
+        self.assertIn('⟨⟨"older", 17, 0, 1⟩, 20200229, some 20250901⟩', got)
+        self.assertIn('⟨⟨"older", 17, 1, 1⟩, 20200229, some 20250901⟩', got)
+        self.assertIn('⟨⟨"older", 17, 1, 2⟩, 20200229, none⟩', got)
+        self.assertLess(
+            got.index('⟨"older", 17, 0, 1⟩'),
+            got.index('⟨"older", 17, 1, 1⟩'),
+        )
