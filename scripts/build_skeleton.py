@@ -46,6 +46,7 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_personality": "CivilCodePersonality",
     "civil_code_family": "CivilCodeFamily",
     "civil_code_tort": "CivilCodeTort",
+    "civil_code_supplementary": "CivilCodeSupplementary",
     "civil_code_property": "CivilCodeProperty",
     "civil_code_contracts": "CivilCodeContracts",
     "civil_code_succession": "CivilCodeSuccession",

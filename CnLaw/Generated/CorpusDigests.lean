@@ -53,6 +53,7 @@ def corpusDigest? : String → Option String
   | "civil_code_personality" => some "2257c553755c426f65985fcd5fbcf244fc70c1209e0685567396d69b2b5bb618"
   | "civil_code_family" => some "ad1407cfa0907d6dce6ffe3e2b5d56a5bcfdd6f73c8c6b6dd9e911c3682e378c"
   | "civil_code_tort" => some "ce526dd7aadba1d8cf201b994a473a8ea5591d93ff3d842b0aa66a34ce0ad77c"
+  | "civil_code_supplementary" => some "e3cd6c133271edc2f682f08a1b32b68c9f2c228ab0ae4b5aa6d1ce9f96085a53"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
 

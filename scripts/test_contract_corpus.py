@@ -94,6 +94,13 @@ class CivilCodeReferenceTests(unittest.TestCase):
         self.assertTrue(all(r.is_external for r in refs))
         self.assertTrue(all(r.target_law_id == "civil_code_supplementary" for r in refs))
 
+    def test_supplementary_provisions_have_whole_code_but_no_book_self_scope(self):
+        law = "civil_code_supplementary"
+        refs = self.refs("本法第五百八十六条。本编第一千二百五十九条。", law)
+        self.assertTrue(refs[0].resolved and not refs[0].is_external)
+        self.assertEqual((refs[0].target_law_id, refs[0].target_article), ("civil_code_contracts", 586))
+        self.assertFalse(refs[1].resolved or refs[1].is_external)
+
     def test_interpretation_does_not_acquire_whole_code_self_scope(self):
         ref = self.refs("本法第五百八十六条。", "civil_code_succession_interp1")[0]
         self.assertFalse(ref.resolved)
