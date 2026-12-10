@@ -85,7 +85,7 @@
 
 ### 第三阶段基础设施里程碑
 
-- [x] **历史版本首例**：劳动合同法 2007 年原文与 2012 年修正版已按日期核验，支持款、项、目定位及修法事件映射。《立法法》首批权限、授权与规范冲突规则已建模。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法模型](https://github.com/lean-cn-law/lean-cn-law/pull/57)
+- [x] **历史版本首例**：劳动合同法 2007 年原文与 2012 年修正版已按日期核验，支持款、项、目定位及修法事件映射。2023 年修正的《立法法》已逐条核对 120 条。可按条查阅法源、规则和需要有权机关认定的事实。[逐条核验表](legislation-law.md)。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法模型](https://github.com/lean-cn-law/lean-cn-law/pull/57)
 - [ ] **历史修订与生效时间轴**：将已验证的跨版定位与局部废止规则扩展到其他法律，继续区分文本效力与具体案件的时际适用。[架构讨论 #14](https://github.com/lean-cn-law/lean-cn-law/issues/14)
 - [ ] **跨法条冲突样例**：认领一组法条及其例外，固定适用版本、主体与事实，由外部工具生成候选情形。用 Lean 分别核验两类结果：例外阻断某条规则时，该规则不产生结论；两条规则在处理例外和法定优先关系后仍同时适用，且结论互斥时，才得到模型冲突的反例。提交可复现输入及两项证明。[Athanasy-uni 在 #14 的建议](https://github.com/lean-cn-law/lean-cn-law/issues/14#issuecomment-7601123280)
 - [ ] **Lexifina 生态数据互通**：完成与 [`lexifina/lean-us-law` 发现表规范](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md) 及 `lexifina/china-law` 历史版本目录的双向字段映射与真实样例交换，保留中文法条路径与三类法学定性。已公开单条劳动合同法的[跨库定位与发现表字段样例](external-identifiers.md)。
