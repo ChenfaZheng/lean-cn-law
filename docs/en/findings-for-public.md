@@ -234,6 +234,12 @@ Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recover
 
 Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide; if liquidation yields zero fen to ordinary creditors, any non-negative plan payout (including zero) literally satisfies `0% ≥ 0%`. Where all voting groups adopt the draft plan, Article 86 applies directly without entering Article 87 review; even when Item (3) is satisfied, the court must still examine the remaining conditions under Article 87(2), including equal treatment within the group, distribution priority, and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
 
+#### Secured claims and priority under Article 87(2)(1) and (5)
+
+When the secured group has not adopted the plan, each secured claim must be paid in full from its specific collateral. On a RMB 10,000 claim, RMB 9,999.99 falls one fen short. An extra fen on another asset cannot make up the difference. The reviewer supplies the findings on fair compensation for delay and substantial impairment of the security right. When the group adopts the plan under Article 84(2), item (1) supplies a separate route. A creditor with multiple claims counts once.
+
+Item (5) also requires fair treatment within a voting group, entered as an external finding. The model checks the order **between** ranks: if all employee claims are paid and an ordinary creditor receives one fen, leaving even one fen of bankruptcy expenses unpaid fails the test. It proves that the project's Article 43/113 liquidation meets this priority condition. The employee and tax groups use the existing item (2) model. Valuation, same-rank pro rata distribution and items (4) and (6) require separate examination. [Provisions](../../corpus/enterprise_bankruptcy_law.md) · [Proofs](../../CnLaw/Semantics/Bankruptcy.lean)
+
 ---
 
 ### Topic 5: Supplement to the *Labor Contract Law*
