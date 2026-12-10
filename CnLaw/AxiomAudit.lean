@@ -809,5 +809,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceRegistration.uncertified_if_withdrawn
 #print axioms CnLaw.Semantics.DivorceRegistration.timely_filing_prevents_lapse
 #print axioms CnLaw.Semantics.DivorceRegistration.late_without_joint_filing
+#print axioms CnLaw.Semantics.DivorceRegistration.actual_withdrawal_precludes_deemed
 #print axioms CnLaw.Semantics.DivorceRegistration.certificate_iff
 #print axioms CnLaw.Semantics.DivorceRegistration.calendar_boundaries
