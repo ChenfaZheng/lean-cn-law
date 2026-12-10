@@ -48,6 +48,7 @@ def corpusDigest? : String → Option String
   | "beneficial_ownership_measures" => some "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425"
   | "bankruptcy_interp2" => some "6926b99a0a09c27bf3aa5f3271c9602a1e9fcedff53d61ff7c9b02bd264a0b23"
   | "bankruptcy_pending_cases" => some "182da7523f5f69d0093002308d2dfc002185d92d6abaef13770adbaeef5e9de7"
+  | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
 
 end CnLaw.Generated

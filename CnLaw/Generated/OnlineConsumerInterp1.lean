@@ -17,6 +17,7 @@ def sec_1 : Sec :=
     articleNo := 1
     status := Status.inForce
     subs := [("1", Status.inForce)]
+    childPaths := [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]]
     openTexture := [OpenTextureTag.fairnessOrGoodFaith, OpenTextureTag.reasonableScope]
     sourceFile := "corpus/online_consumer_interp1.md"
     lineNo := 11 }

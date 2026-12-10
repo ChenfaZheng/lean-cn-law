@@ -27,6 +27,17 @@ def ofLoc? (digestFor : String → Option String) (l : Loc) : Option TextPositio
       pure [i + 1]
   return ⟨l.sec.lawId, digest, l.sec.articleId, path⟩
 
+/-- Validate an article-relative path against the edition's actual source structure. -/
+def ofPath? (digestFor : String → Option String) (sec : Sec) (path : List Nat) :
+    Option TextPosition := do
+  let digest ← digestFor sec.lawId
+  let present : Bool := match path with
+    | [] => true
+    | [n + 1] => sec.has (toString (n + 1))
+    | _ => sec.childPaths.contains path
+  guard present
+  return ⟨sec.lawId, digest, sec.articleId, path⟩
+
 /-- Adapt a position to the existing article/paragraph window lookup.
 A different text, a deeper path, and an invalid paragraph cannot fall back
 to a nearby row. A legacy target uses paragraph zero for the article root. -/

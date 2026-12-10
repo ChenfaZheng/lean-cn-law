@@ -439,6 +439,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
 #print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees
 
+#print axioms CnLaw.Edition.unique_sound
+#print axioms CnLaw.Edition.unique_of_singleton
+#print axioms CnLaw.Edition.successor_iff
+#print axioms CnLaw.Edition.end_date_excluded
+#print axioms CnLaw.CorpusPosition.income_tax_subitem_path
+#print axioms CnLaw.CorpusPosition.labor_amendment_cutover
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds

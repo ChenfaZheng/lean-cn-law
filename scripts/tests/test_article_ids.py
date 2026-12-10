@@ -66,6 +66,12 @@ class ArticleIdTests(unittest.TestCase):
         self.assertEqual({r.target_article for r in refs if r.source_article == 18}, {one, two})
         self.assertTrue(all(r.resolved for r in refs))
 
+    def test_preceding_article_at_incomplete_boundaries(self):
+        law = self.parse("第十七条 参见前条。\n第十九条 参见前条。\n第十九条之二 参见前条。")
+        refs = extract_refs_for_corpus({"criminal_law_general": law})
+        self.assertEqual([r.source_article for r in refs], [17, 19, ArticleId(19, 2)])
+        self.assertTrue(all(not r.resolved for r in refs))
+
     def test_out_of_scope_and_unresolved_are_distinct(self):
         law = self.parse(
             "第十七条 参见本法第一百二十条之一、本法第十七条之一。\n"

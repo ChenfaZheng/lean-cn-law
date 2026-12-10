@@ -17,6 +17,7 @@ def sec_1 : Sec :=
     articleNo := 1
     status := Status.inForce
     subs := [("1", Status.inForce)]
+    childPaths := [[1, 1], [1, 2], [1, 3], [1, 4]]
     openTexture := []
     sourceFile := "corpus/bankruptcy_pending_cases.md"
     lineNo := 11 }

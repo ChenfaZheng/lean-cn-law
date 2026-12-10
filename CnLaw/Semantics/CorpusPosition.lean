@@ -1,4 +1,5 @@
 import CnLaw.Kernel.TextPosition
+import CnLaw.Generated.EditionHistory
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
@@ -11,6 +12,19 @@ def pin (l : Loc) : Option TextPosition := do
   let statute ← Generated.allStatutes.find? (fun s => s.id == l.sec.lawId)
   let sec ← statute.sections.find? (fun s => s.articleId == l.sec.articleId)
   TextPosition.ofLoc? Generated.corpusDigest? { l with sec := sec }
+
+/-- Pin an article, paragraph, item or subitem in a current or archived source. -/
+def pinPath (corpusId : String) (article : ArticleId) (path : List Nat) : Option TextPosition := do
+  let statute ← (Generated.allStatutes ++ Generated.EditionHistory.archivedStatutes).find?
+    (fun s => s.id == corpusId)
+  let sec ← statute.sections.find? (fun s => s.articleId == article)
+  TextPosition.ofPath? Generated.corpusDigest? sec path
+
+/-- Resolve a dated edition first, then check the actual article and path in that source. -/
+def pinAt (instrument : String) (day : Edition.Day) (article : ArticleId) (path : List Nat) :
+    Option TextPosition := do
+  let .unique v := Edition.lookup Generated.EditionHistory.versions instrument day | none
+  pinPath v.corpusId article path
 
 /-- Query recorded time windows for the pinned text. A known position can still
 have no window in the current corpus. -/
@@ -38,5 +52,23 @@ theorem labor_partial_repeal :
     query "1" 0 20250831 = some (.unique first) ∧
     query "1" 0 20250901 = some .outsideKnownWindows ∧
     query "2" 1 20250901 = some (.unique second) := by decide
+
+/-- The four printed subitems of Income Tax Implementation Regulations Art. 6(1)(5)
+include subitem four. A fifth subitem and a nonexistent item are absent. -/
+theorem income_tax_subitem_path :
+    (pinPath "income_tax_impl" ⟨6, 0⟩ [1, 5, 4]).map TextPosition.path = some [1, 5, 4] ∧
+    pinPath "income_tax_impl" ⟨6, 0⟩ [1, 5, 5] = none ∧
+    pinPath "income_tax_impl" ⟨6, 0⟩ [1, 10] = none := by decide
+
+/-- Article 57 in the law of 2007 applies as a text version until 30 June 2013.
+Its successor contains four new items. Contract-specific transitions are separate. -/
+theorem labor_amendment_cutover :
+    (pinAt "labor_contract_law" 20121228 ⟨57, 0⟩ []).map TextPosition.corpusId =
+      some "labor_contract_law_2007" ∧
+    (pinAt "labor_contract_law" 20130630 ⟨57, 0⟩ []).map TextPosition.corpusId =
+      some "labor_contract_law_2007" ∧
+    pinAt "labor_contract_law" 20130630 ⟨57, 0⟩ [1, 1] = none ∧
+    (pinAt "labor_contract_law" 20130701 ⟨57, 0⟩ [1, 4]).map TextPosition.corpusId =
+      some "labor_contract_law" := by decide
 
 end CnLaw.CorpusPosition

@@ -57,6 +57,7 @@ class CorpusSpec:
     document_number: str | None = None
     corpus_format: str = "single_md"
     repealed_paragraphs: tuple[ParagraphRepeal, ...] = ()
+    historical_edition_of: str | None = None
 
 
 SPECS: List[CorpusSpec] = [
@@ -423,6 +424,21 @@ SPECS.extend([
     ),
 ])
 
+SPECS.append(CorpusSpec(
+    id="labor_contract_law_2007", local_file="labor_contract_law_2007.md",
+    lawrefbook_path="", china_law_path="", title_zh="中华人民共和国劳动合同法",
+    title_en="Labor Contract Law of the People's Republic of China (2007 edition)",
+    norm_level="nationalLaw", enacted_date="2007-06-29", amended_date="2007-06-29",
+    effective_date="2008-01-01", expected_start_article=1,
+    document_number="中华人民共和国主席令第六十五号", historical_edition_of="labor_contract_law",
+    official_source=OfficialSource(
+        url="https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html",
+        body_selector="class:TRS_Editor", start_marker="第一条 为了完善劳动合同制度",
+        end_marker="第九十八条 本法自2008年1月1日起施行。",
+        expected_text_sha256="9830645825866b75bff449da51019183179b6cc7000cc8f415839c113c4ee171",
+    ),
+))
+
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
@@ -463,9 +479,8 @@ def main() -> None:
     manifest_path = CORPUS_DIR / "manifest.json"
     previous = {}
     if selected:
-        previous = {c["id"]: c for c in json.loads(
-            manifest_path.read_text(encoding="utf-8")
-        )["corpora"]}
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        previous = {c["id"]: c for c in prior["corpora"] + prior.get("historical_editions", [])}
     CORPUS_DIR.mkdir(parents=True, exist_ok=True)
     entries = []
     pending: list[tuple[pathlib.Path, bytes]] = []
@@ -534,6 +549,8 @@ def main() -> None:
             entry["schedule_source_url"] = SCHEDULE_SOURCE.url
         if spec.document_number:
             entry["document_number"] = spec.document_number
+        if spec.historical_edition_of:
+            entry["historical_edition_of"] = spec.historical_edition_of
         if spec.corpus_format != "single_md":
             entry["format"] = spec.corpus_format
         if spec.repealed_paragraphs:
@@ -545,7 +562,8 @@ def main() -> None:
         "schema_version": "0.1.0",
         "source_authority": "国家法律法规数据库 via LawRefBook/Laws；最高人民法院官方发布及政府转载（见各条 source_url）",
         "lexifina_alignment": "lexifina/china-law",
-        "corpora": entries,
+        "corpora": [entry for entry in entries if "historical_edition_of" not in entry],
+        "historical_editions": [entry for entry in entries if "historical_edition_of" in entry],
     }
     manifest_path = CORPUS_DIR / "manifest.json"
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
