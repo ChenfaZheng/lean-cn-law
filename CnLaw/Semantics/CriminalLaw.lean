@@ -6,9 +6,8 @@ import Init.Data.List.Sort.Lemmas
 
 第六十九条第一款，结合第四十五条、第九十九条。输入是一次判决所处理的数罪
 各自宣告的普通有期徒刑，以整月计。适用本条的案件事实及各罪宣告刑由外部确定。
-死刑与无期徒刑吸收、同种拘役/管制并罚上限及异种主刑并罚（第 69 条第 1–2 款）、
-死缓/无期徒刑减刑（第 50、78、80 条）、附加刑（第 69 条第 3 款）、漏罪与新罪
-（第 70、71 条）以及判决执行前先行羁押折抵（第 47 条）均在本模型范围外。
+主刑吸收、同种拘役和管制的并罚上限、异种主刑与附加刑的执行分组见
+`CriminalPenaltyCombination`。漏罪与新罪见 `CriminalSentenceMerge`。
 -/
 
 namespace CnLaw.Semantics.CriminalLaw
@@ -39,13 +38,13 @@ theorem art69_supported_iff (terms : List Nat) :
   unfold art69FixedTermRange
   split <;> simp_all [ordinaryFixedTerm]
 
-private theorem longest_le_iff (terms : List Nat) (n : Nat) :
+theorem longest_le_iff (terms : List Nat) (n : Nat) :
     terms.foldr Nat.max 0 ≤ n ↔ ∀ m ∈ terms, m ≤ n := by
   induction terms with
   | nil => simp
   | cons m rest ih => simp [List.foldr, Nat.max_le, ih]
 
-private theorem longest_le_sum (terms : List Nat) : terms.foldr Nat.max 0 ≤ terms.sum := by
+theorem longest_le_sum (terms : List Nat) : terms.foldr Nat.max 0 ≤ terms.sum := by
   induction terms with
   | nil => decide
   | cons m rest ih =>
@@ -109,10 +108,8 @@ theorem art69_pairwise_cap_loses_total :
 将该日与起点的日序差作为输入。第87条按法定最高刑分档，第89条第1款区分一般犯罪
 与连续/继续状态犯罪的起算点，第89条第2款把“期限以内又犯罪”建模为重新起算。
 
-第88条“逃避侦查或者审判”“应当立案而不予立案”导致不受追诉期限限制，以及第87条
-第（四）项“二十年以后认为必须追诉”是否报请核准，均属有权机关认定；模型只把核准
-结果作为外部布尔输入，不代替机关判断。法定最高刑仅有拘役、管制而未达有期徒刑的
-情形不在本分档模型内。
+第88条两款事实与本模型的组合见 `CriminalApplicability.assessLimitation`。
+本模块以外部输入记录二十年档的最高检核准，法定最高刑的输入类型包括有期徒刑、无期徒刑和死刑。
 -/
 
 /-- 第87条分档所用的法定最高刑；有期徒刑以整月计（第45条：6 个月以上 15 年以下）。 -/
