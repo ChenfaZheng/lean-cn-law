@@ -721,3 +721,33 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.issued_requires_lawful_vote
 #print axioms CnLaw.Semantics.Legislation.interpretation_complete_example
 #print axioms CnLaw.Semantics.Legislation.new_facts_alone
+
+-- 2023 Legislation Law, Arts. 55–97.
+#print axioms CnLaw.Semantics.Legislation.Work.amendment_needs_comparison
+#print axioms CnLaw.Semantics.Legislation.Work.rejection_by_congress
+#print axioms CnLaw.Semantics.Legislation.Work.caption_faithful
+#print axioms CnLaw.Semantics.Legislation.Work.overdue_unissued
+#print axioms CnLaw.Semantics.Legislation.Work.issued_in_time
+#print axioms CnLaw.Semantics.Legislation.Work.overdue_late_issue
+#print axioms CnLaw.Semantics.Legislation.Work.unnumbered_iff_paragraph
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.reservation_controls
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.enacted_reserved_subject_closed
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.publication_exception_preserves_consultation
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.defense_orders
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.chapter_three_reference_iff
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.gazette_alternative
+#print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.expired_decision
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.city_override_excludes
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.reserved_matter_excluded
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.approval_deadline_boundary
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.invalid_approval_iff
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.displacement_boundary
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.zone_outside
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.protected_targets
+#print axioms CnLaw.Semantics.Legislation.LocalLegislation.announcement_requires_approval
+#print axioms CnLaw.Semantics.Legislation.Rules.departmental_implies_personal_safeguard
+#print axioms CnLaw.Semantics.Legislation.Rules.unilateral_boundary
+#print axioms CnLaw.Semantics.Legislation.Rules.mature_matter_requires_local_regulation
+#print axioms CnLaw.Semantics.Legislation.Rules.local_request_iff
+#print axioms CnLaw.Semantics.Legislation.Rules.two_year_boundary
+#print axioms CnLaw.Semantics.Legislation.Rules.mayor_signs_iff

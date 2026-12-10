@@ -453,3 +453,5 @@ For joint submissions, Arts. 18 and 30 require at least 30 NPC deputies or 10 St
 [Articles 1–16 by provision](legislation-foundations.md)
 
 See the [article concordance for NPC and Standing Committee proceedings](legislation-npc.md) for the submission, review, consultation, voting and interpretation rules in Articles 17–54.
+
+[Articles 55–97 by paragraph](legislation-local.md) cover implementing deadlines, State Council and local legislation, the Art. 81 approval gate and the Art. 93 two-year rule.
