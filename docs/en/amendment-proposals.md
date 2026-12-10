@@ -79,3 +79,41 @@
 ## VII. Implementation Verification Note on Article 69 of the *Criminal Law* (No Statutory Amendment Proposed)
 
 The 35-year tier under Article 69(1) is a deliberate statutory threshold, and this verification proposes no legislative amendment. For sentencing-support and judicial-statistics software, the engineering takeaway is to preserve every original individual sentence—or retain both the unclipped sum and the maximum single term during aggregation—and apply the statutory cap once at the end; `art69_pairwise_cap_loses_total` proves that folding pairwise caps drops the original total and yields an erroneous ceiling.
+
+## VIII. Civil Code Articles 586–588: Implementation Verification, No New Amendment Proposal
+
+This deposit topic verifies the amount boundaries established by current law. It identifies no logical defect requiring amendment of these provisions, so implementation mistakes are not recorded as legislative defects and no draft amendment is proposed. Legal calculation tools should observe these constraints:
+
+| Implementation mistake to avoid | Requirement under existing rules | Formal verification |
+|---|---|---|
+| Taking the minimum of actual delivery, the original agreement and the 20% cap | Under Article 586(2), actual delivery changes the agreed amount; once its deposit nature is established, compare actual delivery with the statutory cap | Conservation of effective and excess amounts, both upper bounds, and stability once capped |
+| Applying the deposit penalty to amounts above 20% | The excess has no deposit effect; restitution or price credit requires separate legal determination | Double return uses only the effective deposit and splits into principal and penalty |
+| Treating all double return as compensation or stacking liquidated damages and the deposit penalty | Article 588(1) requires a choice; Paragraph 2 supplements only determined loss above the deposit | Mutually exclusive remedy branches; deposit relief excluding principal equals the greater of effective deposit and loss |
+| Truncating the sub-fen portion of the 20% threshold through integer division | Preserve the statutory ratio exactly and leave settlement precision to separately determined rules | A one-fifth-fen representation with no floating point or implicit rounding policy |
+
+See [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean), the [public explanation](findings-for-public.md), and [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) for the scope concerning valid contracts, deposit nature, partial performance, bilateral breach, force majeure and discretion. These are implementation requirements for existing law, not proposed normative provisions.
+
+## IX. Civil Code Articles 560–561: Payment-Allocation Implementation Constraints, No New Amendment Proposal
+
+This topic verifies calculations implementing existing payment-allocation rules. Incorrect ordering, reductions or implicit rounding policies are not recorded as legislative defects, and no interpretive-gap or institutional-design finding is added. The following requirements check implementation; they do not propose changes to statutory wording.
+
+| Implementation mistake to avoid | Requirement under existing rules | Verification scope |
+|---|---|---|
+| Ignoring a different agreement or valid designation and using input order | Establish the applicable agreement and designation under Article 560(1) before using the statutory order in Paragraph 2; do not automatically redirect payment exceeding the designated debt's balance | Two monetary debts of the same kind; statutory ranking requires both to be due and the comparison facts to be confirmed; unallocated amounts are retained or require further assessment |
+| Deducting all payment from principal while costs or interest remain unpaid | Article 561 orders the relevant costs, interest and principal; a different agreement requires separate treatment | Per-component caps, priority and conservation within one debt; remaining debt and unapplied payment recorded separately |
+| Rounding each proportional result down or inventing who receives a remainder | Preserve the exact proportional value under Article 560(2); actual settlement needs a separate basis | Integer numerators and a shared positive denominator, without a default sub-fen settlement policy |
+
+Debts, agreements, designations, relative security and burdens, and legally supportable costs, interest and principal require external determination. The two articles are modeled separately, without claiming coverage of every combined multi-debt case. Set-off by reference under [Article 56 of the Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) and compulsory enforcement are not automatically included. See the [public explanation](findings-for-public.md), [`ContractDebtAllocation.lean`](../../CnLaw/Semantics/ContractDebtAllocation.lean) and [`ContractPayment.lean`](../../CnLaw/Semantics/ContractPayment.lean).
+
+## Civil Code Article 278: Implementing the Voting Thresholds
+
+The distinctions between participation and approval, headcount and area, and ordinary matters and Paragraph 1, Items 6–8 come from existing law. This topic does not classify those differences as legislative defects or invent amendment proposals for software mistakes.
+
+| Implementation mistake to avoid | Requirement under existing rules | Formal verification and boundary |
+|---|---|---|
+| Using total headcount or area for approval, or participating quantities for the participation threshold | The dual 2/3 participation threshold uses totals; the dual strict-majority or 3/4 approval threshold uses participating quantities | Wrong-denominator examples and exact ratio comparisons |
+| Checking only approving headcount while omitting area or participation | Participation and approval must each meet both area and headcount conditions | Both measures are necessary; approval ≤ participation ≤ total, with positive totals |
+| Treating exactly one half as a strict majority, or requiring more than rather than at least 3/4 | Ordinary matters require more than one half; Items 6–8 require at least 3/4; participation requires at least 2/3 | Strict versus inclusive boundaries and examples distinguishing use from raising of maintenance funds |
+| Rounding area proportions or treating numerical success as overall resolution validity | Compare using one exact integer area unit; determine facts, procedure and protection of rights separately | No floating point or preliminary truncation; no replacement for Article 279 unanimity, Article 281 emergency repairs or other applicability decisions |
+
+See [`OwnersVoting.lean`](../../CnLaw/Semantics/OwnersVoting.lean) and the [public explanation](findings-for-public.md) for factual boundaries and judicial-interpretation sources. Approval monotonicity with participation fixed does not imply that increasing participation always makes approval easier. A changing denominator is an institutional effect, not a new defect finding.
