@@ -313,7 +313,7 @@
 
 ### 主法条与配套解释复核记录
 
-本表记录已复核的具体情形，供后续发现引用。其余条目从[劳动与人事争议解释清单](labor-judicial-interpretations.md)及[民法典配套解释清单](civil-judicial-interpretations.md)对照发现登记逐项补充。[跟踪 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+本轮[逐件交叉核销清单](interpretation-crosscheck.md)覆盖 6 件劳动与人事争议文本、26 件民事解释及 22 项登记发现。下表提供其中四项通往语义模型的入口。
 
 | 发现与主法条 | 配套解释回应了什么 | 核验进度与剩余问题 |
 |---|---|---|
@@ -390,3 +390,35 @@
 | 《民法典》第1121条第2款（三人事故） | 两种“其他继承人”范围下的夫妻成对推定 | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
 
 未建模事项：事故死亡时间的证据认定、继承关系的事实认定、债权人/受遗赠人利益与无人继承遗产归属的具体清算，以及法院对“其他继承人”范围的个案裁量。
+
+---
+
+## 《刑法》减刑与假释最低实际执行刑期及禁止假释边界（`CnLaw/Semantics/CriminalCommutationParole.lean`）
+
+第 79 条是办理程序背景。本模块在第 81 条下只判断已经核实且仍在执行的有期或无期徒刑的时间与禁止条件。有期徒刑的 6 至 300 月涵盖普通及数罪并罚刑期的外部界限，具体判决、刑期折抵及正在执行的状态由调用方核定；已服月数达到或超过原判值返回未适用。两项限制减刑死缓转换情形只核验第 78 条执行底线；假释入口与禁止条件查询对这两类输入均返回未适用。
+
+
+语料依据：`corpus/criminal_law_general.md`（第 78、79、81 条）。本专题为现行规则正面实现核验（12 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 78 条第 2 款第（一）项：二分之一底线整月向上取整精确等价 `2 * actual ≥ orig` | `ceilHalfMonths` | `ceilHalfMonths_exact_iff` |
+| 第 78 条第 2 款：任意多轮连续减刑不击穿二分之一底线（列表归纳） | `applyOneCommutation`, `applyCommutationRounds` | `multi_round_commutation_never_breaches_half_floor` |
+| 第 78 条第 2 款第（二）（三）项：无期 13 年（156 月）< 限制减刑死缓减为 25 年有期（240 月）< 减为无期（300 月） | `commutationFloorMonths` | `art78_heavy_sentence_floor_ladder` |
+| 第 81 条第 1、2 款：累犯与 10 年以上暴力重罪绝对禁止假释凌驾于最高法特殊核准之上 | `isParoleAbsolutelyBarred`, `paroleStatutoryEligible` | `art81_hard_bar_overrides_spc_approval`, `art81_recidivist_always_barred`, `art81_spc_waives_time_when_not_barred` |
+| 奇数月减刑（15→8 月）与暴力重罪 119 月 vs 120 月假释红线具体算例（`decide`） | `applyCommutationRounds`, `paroleStatutoryEligible` | `art78_odd_month_and_multi_round_concrete`, `art81_violent_10y_cliff_concrete` |
+| `Option.none` 缺失已服刑期分支及管制/拘役非适用刑种返回 `none` | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
+
+**建模边界：**悔改表现、立功/重大立功、再犯罪危险、社区影响等实质裁量要件由外部司法认定；未建模非限制减刑普通死缓衔接及假释考验期/撤销规则（第 83–86 条）。
+
+---
+
+## 违约金调整与定金救济（民法典第585–588条）
+
+| 条文 | 前提与核验结果 | Lean 定理 |
+|---|---|---|
+| 第585条第2款、合同编通则解释第64条第3款 | 减额或增额须有请求，裁决金额由外部给出，并核对调整方向。单凭禁止调整的约定不能阻却调整。 | `art585_decrease_award_iff`、`art585_increase_award_iff`、`art585_no_request_preserves_agreed`、`art64_exclusion_alone_does_not_change_award` |
+| 解释第65条 | 用整数交叉乘法精确检验约定额是否严格超过损失的130%。法院结合个案情形裁量，恶意违约请求减少的一般不予支持。裁决金额另行输入。 | `art65_high_reference_iff`、`art65_reference_floor`、`art588_art65_optimal_remedy_flip_concrete` |
+| 第586–588条 | 定金有效、实交且罚则适用时，净救济扣除返还本金。超额可赔损失获得支持时，净额等于有效定金与该损失的较大值，精确至五分之一分。 | `art587_no_applicable_penalty`、`art588_deposit_topup_eq_max`、`art586_art588_deposit_cap_and_topup_concrete` |
+
+[模型与证明](../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)

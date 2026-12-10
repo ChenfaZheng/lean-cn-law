@@ -297,4 +297,18 @@ def main : IO Unit := do
   IO.println s!"      * 第110日(恰满10日)登记: {repr ord10}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord10)}"
   IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
   IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
+  IO.println ""
+  IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
+  IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
+  IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
+  IO.println ""
+  IO.println "《民法典》第585–588条：同一合同下，裁决金额怎样影响救济选择"
+  let ld : CnLaw.Semantics.LiquidatedDamagesAdjustment.LdAdjustmentInput :=
+    ⟨some 25_000_000, 10_000_000, .decrease, true, false, some 13_000_000⟩
+  let compareRemedy := fun choice input =>
+    ((CnLaw.Semantics.LiquidatedDamagesAdjustment.chosenRemedyNetReliefFifthFen
+      choice 100_000_000 20_000_000 ⟨true, true⟩ input).map formatFifthFen).getD "待裁决"
+  IO.println "    - 标的100万元，实交定金20万元，罚则适用，实际损失10万元，约定违约金25万元。"
+  IO.println s!"    - 如裁决支持13万元违约金，选择违约金得 {compareRemedy .liquidatedDamages ld}，选择定金得 {compareRemedy .depositClause ld}。"
+  IO.println s!"    - 如裁决维持原约定，选择违约金得 {compareRemedy .liquidatedDamages {ld with awardFen := some 25_000_000}}。"
   IO.println "======================================================================"
