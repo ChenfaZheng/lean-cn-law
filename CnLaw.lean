@@ -27,4 +27,7 @@ import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.DatedLaborReference
 import CnLaw.Semantics.ContractDeposit
 
+import CnLaw.Semantics.ContractDebtAllocation
+import CnLaw.Semantics.ContractPayment
+
 import CnLaw.Semantics.OwnersVoting

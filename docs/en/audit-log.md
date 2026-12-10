@@ -123,6 +123,18 @@ The integration with PR #18 rechecked the statutory scope, registration deadline
 
 The Contracts Book contains 526 articles (463–988). Article text and punctuation match the [officially published Civil Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) with layout whitespace ignored. Numbering and references use the existing 64-entry kernel proof chunks. Routing tests cover loaded targets, missing paragraphs, unloaded books and supplementary provisions. Seventeen public deposit theorems verify the exact 20% cap, separation of principal from penalty, election of remedies and recovery of excess loss, once ordinary default earnest money and applicability have been established.
 
+The statutory review clarified the coexistence of the two remedies and the request for excess loss under Article 588. The bilingual review clarified the two parties’ roles in Article 68(1) of the SPC Contracts Interpretation: the claimant committed a minor breach and the other party’s breach defeated the purpose of the contract. The engineering review checked the exact fifth-of-a-fen unit, the 17 deposit theorems and rejection of invalid cross-book references.
+
+---
+
+## Stage II · Civil Code Articles 560–561: ordinary payment allocation
+
+The statutory entry points require insufficient payment. Article 560 also requires two outstanding balances; either zero balance returns the case for review. The arithmetic layer independently accounts for full and excess payments. Twenty-five theorems cover selecting and allocating between two debts; twenty cover costs, interest and principal within one debt. All 45 declarations are registered in the kernel audit.
+
+Engineering review identified that an actual payment must be positive. Both statutory entry points and their general specifications now exclude zero payments, with dedicated zero-payment regression proofs. The arithmetic functions still represent zero and overpayment. Legal review also identified that both Article 560 balances must be outstanding; zero in either position now returns the case for assessment.
+
 ## Stage II · Real Rights Book and Article 278
 
 Compared Articles 205–462 against the official Civil Code, including punctuation. All 258 articles match after whitespace normalization. The 21 public voting theorems cover both area and headcount, including the positive, negative and invalid outcomes. The cross-reference checks cover Articles 7–9 of the SPC Condominium Ownership Interpretation.
+
+The integration keeps the positive-payment requirement for Articles 560–561 and the two-positive-balances requirement for Article 560. It also retains the conditions on Article 588 claims. The complete audit with both Civil Code Books covers 418 public theorems.

@@ -381,6 +381,53 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDeposit.excess_not_doubled
 #print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal
 
+-- Civil Code ordinary payment allocation: separate Articles 560 and 561 models
+#print axioms CnLaw.Semantics.ContractDebtAllocation.allocationFor_supported_iff
+#print axioms CnLaw.Semantics.ContractDebtAllocation.agreement_requires_review
+#print axioms CnLaw.Semantics.ContractDebtAllocation.unconfirmed_case_requires_review
+#print axioms CnLaw.Semantics.ContractDebtAllocation.unconfirmed_statutory_order_requires_review
+#print axioms CnLaw.Semantics.ContractDebtAllocation.designation_overrides_statutory_order
+#print axioms CnLaw.Semantics.ContractDebtAllocation.designation_excess_requires_review
+#print axioms CnLaw.Semantics.ContractDebtAllocation.less_security_first
+#print axioms CnLaw.Semantics.ContractDebtAllocation.heavier_burden_first
+#print axioms CnLaw.Semantics.ContractDebtAllocation.earlier_due_first
+#print axioms CnLaw.Semantics.ContractDebtAllocation.equal_priority_is_proportional
+#print axioms CnLaw.Semantics.ContractDebtAllocation.confirmed_statutory_route
+#print axioms CnLaw.Semantics.ContractDebtAllocation.allocation_denominator_positive
+#print axioms CnLaw.Semantics.ContractDebtAllocation.zero_balances_leave_payment_unapplied
+#print axioms CnLaw.Semantics.ContractDebtAllocation.allocation_conserved
+#print axioms CnLaw.Semantics.ContractDebtAllocation.payment_accounted_for
+#print axioms CnLaw.Semantics.ContractDebtAllocation.allocation_no_overpayment
+#print axioms CnLaw.Semantics.ContractDebtAllocation.first_priority_not_bypassed
+#print axioms CnLaw.Semantics.ContractDebtAllocation.second_priority_not_bypassed
+#print axioms CnLaw.Semantics.ContractDebtAllocation.allocation_monotone_payment
+#print axioms CnLaw.Semantics.ContractDebtAllocation.proportional_swap
+#print axioms CnLaw.Semantics.ContractDebtAllocation.proportional_ratio
+#print axioms CnLaw.Semantics.ContractDebtAllocation.proportional_ordinary_example
+#print axioms CnLaw.Semantics.ContractDebtAllocation.fractional_fen_preserved
+#print axioms CnLaw.Semantics.ContractDebtAllocation.priority_dimension_examples
+#print axioms CnLaw.Semantics.ContractDebtAllocation.designation_and_review_examples
+#print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_iff
+#print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_none_iff
+#print axioms CnLaw.Semantics.ContractPayment.allocation_total
+#print axioms CnLaw.Semantics.ContractPayment.allocation_bounds
+#print axioms CnLaw.Semantics.ContractPayment.component_conservation
+#print axioms CnLaw.Semantics.ContractPayment.payment_conservation
+#print axioms CnLaw.Semantics.ContractPayment.remaining_total
+#print axioms CnLaw.Semantics.ContractPayment.fees_before_interest_and_principal
+#print axioms CnLaw.Semantics.ContractPayment.interest_before_principal
+#print axioms CnLaw.Semantics.ContractPayment.principal_payment_iff
+#print axioms CnLaw.Semantics.ContractPayment.allocation_monotone
+#print axioms CnLaw.Semantics.ContractPayment.remaining_antitone
+#print axioms CnLaw.Semantics.ContractPayment.remaining_after_split_payment
+#print axioms CnLaw.Semantics.ContractPayment.allocation_after_split_payment
+#print axioms CnLaw.Semantics.ContractPayment.unapplied_after_split_payment
+#print axioms CnLaw.Semantics.ContractPayment.zero_payment
+#print axioms CnLaw.Semantics.ContractPayment.full_payment
+#print axioms CnLaw.Semantics.ContractPayment.payment_example
+#print axioms CnLaw.Semantics.ContractPayment.priority_one_cent_boundaries
+#print axioms CnLaw.Semantics.ContractPayment.payoff_one_cent_boundary
+
 -- 《民法典》第 278 条业主表决的数量门槛
 #print axioms CnLaw.Semantics.OwnersVoting.enhanced_matters_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_true_iff

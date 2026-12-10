@@ -192,6 +192,40 @@ Inputs are in fen; return values named `FifthFen` are in fifths of a fen. This p
 
 **Scope:** Under [the published Civil Code](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html), Article 588(1) presupposes both clauses were agreed and, following breach by one party, the other elects a remedy. Under paragraph (2) the other party must claim the excess loss, and recoverability is determined externally. These 17 theorems prove arithmetic and choice structure, assuming a valid principal contract, ordinary default earnest money, and legally established applicability of the whole-contract penalty. Special deposit types, ordinary partial performance, purpose-defeating breaches by both parties, force majeure, assessment of loss, adjustment of liquidated damages, and the restitution basis for excess payments are not modeled. [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) provide scope guidance only. This topic registers no new `SEMANTIC_FAULTS`.
 
+## XII. Civil Code Payment Allocation, Articles 560–561 (Stage II v0.2)
+
+This topic reuses [`corpus/civil_code_contracts.md`](../../corpus/civil_code_contracts.md), without adding a corpus text or defect record. Legal applicability to voluntary payment, the effect of agreements and designations, and lawful balances are established externally. The two-debt Article 560 model and the single-debt Article 561 model are independent, not a verified combined algorithm for every case.
+
+### 1. Costs, Interest and Principal Within One Debt (`CnLaw/Semantics/ContractPayment.lean`)
+
+All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining` and `unappliedFen` use integer fen. The statutory entry point `statutoryAllocation` requires a positive, insufficient payment and verified ordinary terms, including no different agreement and legally payable balances. `statutoryAllocation_iff` and `statutoryAllocation_none_iff` characterize all accepted and rejected cases. Restitution or another application of unapplied payment requires a separate basis.
+
+| Provision | Rule and boundary | Lean 4 symbols | Theorems |
+|---|---|---|---|
+| Art. 561, Items (1)–(3) | Allocation total, per-component bounds, and payment/debt conservation | `DebtAmounts.totalFen`, `allocate`, `remaining`, `unappliedFen` | `allocation_total`, `allocation_bounds`, `component_conservation`, `payment_conservation`, `remaining_total` |
+| Art. 561, Items (1)–(3) | No payment to a junior component before a senior one is paid; condition for reducing principal | `allocate` | `fees_before_interest_and_principal`, `interest_before_principal`, `principal_payment_iff` |
+| Art. 561, fixed balances | A larger payment cannot reduce any allocation or increase any remaining balance | `allocate`, `remaining` | `allocation_monotone`, `remaining_antitone` |
+| Art. 561, repeated payments on static balances | Splitting and combining payments agree only with no intervening accrual, costs or balance adjustments | `allocate`, `remaining`, `unappliedFen` | `remaining_after_split_payment`, `allocation_after_split_payment`, `unapplied_after_split_payment` |
+| Art. 561, computational boundaries | Zero/full payment; RMB 1,000 reduces principal by RMB 700; one-fen priority and overpayment boundaries | `allocate`, `remaining`, `unappliedFen` | `zero_payment`, `full_payment`, `payment_example`, `priority_one_cent_boundaries`, `payoff_one_cent_boundary` |
+
+
+### 2. Selection and Exact Proportions Between Two Debts (`CnLaw/Semantics/ContractDebtAllocation.lean`)
+
+`PriorityKey` records independently confirmed relative priorities: a smaller `securityOrder` means less security, a smaller `burdenOrder` means a heavier burden, and a smaller `dueOrder` means earlier maturity. Arbitrary identifiers cannot replace equal priority. The statutory branch requires both debts to be due; a valid designation also requires payment not to exceed the designated balance. The caller-facing entry point is `allocationFor`, which returns `none` for assessment when premises are missing, including the whole request when a designated balance is exceeded. The underlying `allocate` only verifies arithmetic after an order has been selected.
+
+`allocationFor_supported_iff` characterizes the public entry point, including the positive, insufficient-payment condition. Both debts must have a positive outstanding balance. Inputs with either balance zero return `none`. Outputs are `firstNum / denominator` and `secondNum / denominator` fen. `unappliedFen` separately records payment exceeding the two debts' combined balance in the arithmetic layer. Full and excess payments do not trigger the statutory priority of Article 560. The denominator is proved positive, including a denominator of one for zero balances. No floating-point calculation or sub-fen rounding is used.
+
+| Provision | Rule and boundary | Lean 4 symbols | Theorems |
+|---|---|---|---|
+| Art. 560(1) | Refer different agreements or unconfirmed premises/ranks for assessment; a valid designation takes priority; no automatic spillover of excess designated payment | `Instruction`, `route`, `allocationFor` | `agreement_requires_review`, `unconfirmed_case_requires_review`, `unconfirmed_statutory_order_requires_review`, `designation_overrides_statutory_order`, `designation_excess_requires_review` |
+| Art. 560(2) | Compare two due debts by security, burden, then maturity; allocate proportionally on a tie | `PriorityKey`, `statutoryOrder`, `route` | `less_security_first`, `heavier_burden_first`, `earlier_due_first`, `equal_priority_is_proportional`, `confirmed_statutory_route` |
+| Art. 560, amount properties | Positive denominator, zero balances, conservation of allocations and total payment, and per-debt caps | `ExactAllocation`, `allocate` | `allocation_denominator_positive`, `zero_balances_leave_payment_unapplied`, `allocation_conserved`, `payment_accounted_for`, `allocation_no_overpayment` |
+| Art. 560(2), fixed priorities | No junior allocation before the senior debt is paid; a larger payment cannot lower either exact allocation | `allocate` | `first_priority_not_bypassed`, `second_priority_not_bypassed`, `allocation_monotone_payment` |
+| Art. 560(2), equal priority | Preserve the debt ratio; exchanging debts only exchanges outputs | `allocate` | `proportional_swap`, `proportional_ratio` |
+| Art. 560, boundary examples | RMB 3,000 against 6,000/4,000; one fen at 1:2; ranking dimensions, designation and assessment gates | `statutoryOrder`, `allocate`, `allocationFor` | `proportional_ordinary_example`, `fractional_fen_preserved`, `priority_dimension_examples`, `designation_and_review_examples` |
+
+The two modules add 45 public theorems, all registered in `CnLaw/AxiomAudit.lean`. Split-payment properties concern only Article 561's static single-debt balances; they do not assert invariance when Article 560 priorities change. [Article 56 of the Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) is cited only to delimit scope. Set-off, comprehensive ordering of unmatured debts and compulsory enforcement are not automatically modeled. No `SEMANTIC_FAULTS` are added.
+
 ## Civil Code Real Rights and Article 278 Voting Thresholds
 
 ### 1. Corpus and Current-Law Sources

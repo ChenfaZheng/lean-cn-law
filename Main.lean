@@ -28,6 +28,13 @@ private def formatFifthFen (amount : Nat) : String :=
   let digits := if mills < 10 then s!"00{mills}" else if mills < 100 then s!"0{mills}" else s!"{mills}"
   s!"{amount / 500}.{digits} 元"
 
+/-- 分母来自已证明正值的精确分配；仅在可整除时转成整数分。 -/
+private def formatExactFen (num den : Nat) : String :=
+  if num % den == 0 then formatFen (num / den)
+  else
+    let g := Nat.gcd num den
+    s!"{num / g}/{den / g} 分"
+
 def main : IO Unit := do
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
@@ -196,7 +203,25 @@ def main : IO Unit := do
   IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
   IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
   IO.println ""
-  IO.println "《民法典》第278条业主共同决定的数量门槛"
+  IO.println "[11] 《民法典》普通还款抵充核验（适用条件与合法余额已确认）"
+  let debt : CnLaw.Semantics.ContractPayment.DebtAmounts := ⟨10_000, 20_000, 1_000_000⟩
+  let some paid := CnLaw.Semantics.ContractPayment.statutoryAllocation true 100_000 debt
+    | throw (IO.userError "第561条不足额给付算例应当适用")
+  let left := CnLaw.Semantics.ContractPayment.remaining 100_000 debt
+  IO.println "    - 第561条：费用100元、利息200元、本金1万元，还款1000元:"
+  IO.println s!"      * 抵充费用 {formatFen paid.feesFen} / 利息 {formatFen paid.interestFen} / 本金 {formatFen paid.principalFen}"
+  IO.println s!"      * 剩余本金 {formatFen left.principalFen}（静态余额下分次与合并付款的结果相同）"
+  IO.println s!"    - 多付一分时，本笔未抵充余额 {formatFen (CnLaw.Semantics.ContractPayment.unappliedFen 1_030_001 debt)}；返还或其他抵充依据另行确定"
+  let proportional := CnLaw.Semantics.ContractDebtAllocation.allocate .proportional 300_000 600_000 400_000
+  IO.println s!"    - 第560条：两笔同顺位债务6000元、4000元，付3000元: {formatExactFen proportional.firstNum proportional.denominator} / {formatExactFen proportional.secondNum proportional.denominator}"
+  let fractional := CnLaw.Semantics.ContractDebtAllocation.allocate .proportional 1 1 2
+  IO.println s!"      * 余额1分、2分，付1分: {formatExactFen fractional.firstNum fractional.denominator} / {formatExactFen fractional.secondNum fractional.denominator}（不擅自舍入或分派尾差）"
+  let designated := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 100 100 100
+  let unknown := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .unspecified false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 100 100 100
+  let excess := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 101 100 100
+  IO.println s!"    - 合法指定第二债优先: {repr designated}；顺位未确认: {repr unknown}；指定超额: {repr excess}（none 表示待判断）"
+  IO.println ""
+  IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
