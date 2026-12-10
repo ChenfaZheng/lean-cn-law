@@ -566,7 +566,13 @@ def extract_refs_for_corpus(
 
     for law_id, art_map in statute_articles.items():
         printed = list(art_map)
-        predecessor = dict(zip(printed[1:], printed))
+        predecessor = {}
+        for previous, current in zip(printed, printed[1:]):
+            base, suffix = article_parts(previous)
+            next_base, next_suffix = article_parts(current)
+            if ((next_base == base and next_suffix == suffix + 1)
+                    or (next_base == base + 1 and next_suffix == 0)):
+                predecessor[current] = previous
         expected_self_kw = SELF_SCOPE_MAP.get(law_id)
         for art_no in sorted(art_map, key=article_parts):
             art = art_map[art_no]

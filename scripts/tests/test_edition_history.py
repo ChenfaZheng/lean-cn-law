@@ -43,6 +43,15 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(self.event["effective"], self.current["effective_date"])
         self.assertNotEqual(self.old["sha256"], self.current["sha256"])
 
+    def test_amendment_requires_both_ends_and_unique_origin(self):
+        for missing in ("old_editions", "new_editions"):
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "edition sets"):
+                self.build(dict(self.event, **{missing: []}, changes=[]))
+        extra = dict(self.event, event_id="second_enactment", kind="enactment", old_editions=[], changes=[])
+        with self.assertRaisesRegex(ValueError, "multiple events"):
+            render_history([self.old, self.current], [self.old], self.texts, [self.event, extra],
+                           {self.old["id"]: "LaborContractLaw2007"})
+
     def test_split_merge_and_missing_location(self):
         old, new = self.old["id"], self.current["id"]
         change = {"from": [[old, 57, 0, []], [old, 63, 0, []]],

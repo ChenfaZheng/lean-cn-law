@@ -41,6 +41,7 @@ def render_history(editions, archived, articles, events, modules):
     old_ends = {}
     histories = set()
     seen_events = set()
+    introduced = set()
     event_rows = []
     for event in events:
         ident = event["event_id"]
@@ -51,7 +52,8 @@ def render_history(editions, archived, articles, events, modules):
                 or decided > effective or not (old or new) or set(old) & set(new)):
             raise ValueError(f"Invalid legislative event {ident}")
         seen_events.add(ident)
-        if ((kind == "enactment" and old) or (kind in {"expiry", "repeal"} and new)
+        if ((kind == "amendment" and not (old and new)) or (kind == "enactment" and old)
+                or (kind in {"expiry", "repeal"} and new)
                 or len(set(old)) != len(old) or len(set(new)) != len(new)):
             raise ValueError(f"Invalid old and new edition sets for {ident}")
         if any(key not in meta for key in old + new):
@@ -60,6 +62,9 @@ def render_history(editions, archived, articles, events, modules):
             raise ValueError(f"New edition effective date disagrees with {ident}")
         if any(key in old_ends or day(meta[key]["effective_date"]) >= effective for key in old):
             raise ValueError(f"Invalid or duplicate end date for {ident}")
+        if introduced.intersection(new):
+            raise ValueError(f"An edition is introduced by multiple events: {ident}")
+        introduced.update(new)
         histories.update(old + new)
         end_reason = {"amendment": "superseded", "repeal": "repealed", "expiry": "expired"}
         for key in old:
