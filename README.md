@@ -98,6 +98,12 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 <table>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/asecond001">
+        <img src="https://avatars.githubusercontent.com/u/45568874?v=4&amp;s=96" width="64" height="64" alt="asecond001" /><br />
+        <sub><b>@asecond001</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
         <sub><b>@crazywoola</b></sub>
@@ -110,15 +116,29 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/maix00">
+        <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
+        <sub><b>@maix00</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/messyqokee">
         <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
         <sub><b>@messyqokee</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
         <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
         <sub><b>@weartem13</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/WenjieChenfromChina">
+        <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
+        <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -127,8 +147,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@YinkaiYu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />

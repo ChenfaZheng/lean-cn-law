@@ -931,6 +931,62 @@ theorem art152_dynamic_two_tranches_dilutes_below_half :
     2 * 100 < 225 := by
   decide
 
+/-- 全称股本守恒：动态逐次发行序列通过时，最终已发行股本恒等于初始股本加上全部批次发行量之和。 -/
+theorem art152_dynamic_tranches_some_eq (current : Nat) (ts : List Nat) (final : Nat)
+    (h : applyDynamicTranches current ts = some final) :
+    final = current + ts.sum := by
+  induction ts generalizing current with
+  | nil =>
+    simp [applyDynamicTranches] at h ⊢
+    omega
+  | cons t rest ih =>
+    by_cases hcap : 2 * t ≤ current
+    · simp only [applyDynamicTranches, hcap, ↓reduceIte] at h
+      have hrest := ih (current + t) h
+      simp only [List.sum_cons]
+      omega
+    · simp [applyDynamicTranches, hcap] at h
+
+/-- 全称分段组合与错误传播：任意两段批次 `xs ++ ys` 的动态执行等价于先执行 `xs`，若前段已超限返回 `none`，则整体必返回 `none`。 -/
+theorem art152_dynamic_tranches_append (current : Nat) (xs ys : List Nat) :
+    applyDynamicTranches current (xs ++ ys) =
+      (applyDynamicTranches current xs).bind (fun mid => applyDynamicTranches mid ys) := by
+  induction xs generalizing current with
+  | nil => rfl
+  | cons t rest ih =>
+    by_cases hcap : 2 * t ≤ current
+    · simp [applyDynamicTranches, hcap, ih]
+    · simp [applyDynamicTranches, hcap]
+
+/-- 全称拒否充要刻画：动态逐次发行序列返回 `none`，当且仅当存在某个合法前缀 `pre`、超限当期发行量 `t` 与后续列表 `suf` 使得 `ts = pre ++ t :: suf`，且在累计股本 `current + pre.sum` 下满足 `2 * t > current + pre.sum`。 -/
+theorem art152_dynamic_tranches_none_iff (current : Nat) (ts : List Nat) :
+    applyDynamicTranches current ts = none ↔
+      ∃ pre t suf, ts = pre ++ t :: suf ∧
+        applyDynamicTranches current pre = some (current + pre.sum) ∧
+        2 * t > current + pre.sum := by
+  constructor
+  · intro h
+    induction ts generalizing current with
+    | nil =>
+      simp [applyDynamicTranches] at h
+    | cons t rest ih =>
+      by_cases hcap : 2 * t ≤ current
+      · simp only [applyDynamicTranches, hcap, ↓reduceIte] at h
+        rcases ih (current + t) h with ⟨pre, t', suf, hrest, hpre, hgt⟩
+        refine ⟨t :: pre, t', suf, by simp [hrest], ?_, ?_⟩
+        · simp only [applyDynamicTranches, hcap, ↓reduceIte, List.sum_cons]
+          simpa [Nat.add_assoc] using hpre
+        · simp only [List.sum_cons]
+          omega
+      · refine ⟨[], t, rest, rfl, ?_, ?_⟩
+        · simp [applyDynamicTranches]
+        · simp only [List.sum_nil]
+          omega
+  · rintro ⟨pre, t, suf, rfl, hpre, hgt⟩
+    rw [art152_dynamic_tranches_append, hpre]
+    have hnot : ¬ (2 * t ≤ current + pre.sum) := by omega
+    simp [Option.bind, applyDynamicTranches, hnot]
+
 /-- 性质证明（二，静态累计口径）：在静态累计上限下，无论董事会分多少批发行，原有股份总数的股本数量占比永不低于三分之二（`2/3`）。 -/
 theorem art152_static_preserves_two_thirds_share_ratio (initialShares : Nat) (tranches : List Nat)
     (h : authCapStaticValid initialShares tranches = true) :

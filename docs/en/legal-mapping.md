@@ -105,7 +105,17 @@ Building on the existing Book VI (Succession) *Interpretation (I)*, this increme
 
 ---
 
-## VIII. *Company Law of the PRC* (2023 Revision) Skeleton & Semantic Mapping (`CnLaw/Semantics/CompanyLaw.lean`, Stage II v0.2 Increment)
+## VIII. Supplement for *Labor Contract Law* Probationary Wage Floor (`CnLaw/Semantics/LaborContract.lean`, Stage II v0.2 Increment)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Labor Contract Law* Art. 20 + *Implementing Regulation* Art. 15 | Probationary wage floor (Art. 20 narrow/wide-scope readings vs. Impl. Reg. Art. 15, `"or"` `min`/`max` split, `Option Nat` no-same-position fallback, and exact ceiling-to-fen conjunctive patch) | `ceilEightyPercentFen`, `ProbationWageRegime`, `probationWageFloorFen`, `probationWagePatchedFen` | `probation_wage_no_same_post`, `probation_wage_legacy_agrees_when_div5`, `probation_wage_impl_le_statute`, `probation_wage_hierarchy_downgrade`, `probation_wage_hierarchy_downgrade_max`, `probation_wage_min_le_max`, `probation_wage_or_ambiguity_impl`, `probation_wage_or_ambiguity_statute`, `probation_wage_or_ambiguity_concrete`, `probation_wage_patched_exact_bounds_and_minimal`, `probation_wage_patched_monotone` |
+
+Not modeled: collective-agreement wage scales, factual determination of position comparability, choice between place-of-performance and employer-registration minimum wage standards (*Implementing Regulation* Art. 14), and post-probation wage adjustment when 80% of the same-position minimum exceeds the stipulated regular wage under Option A.
+
+---
+
+## IX. *Company Law of the PRC* (2023 Revision) Skeleton & Semantic Mapping (`CnLaw/Semantics/CompanyLaw.lean`, Stage II v0.2 Increment)
 
 ### 1. Corpus Skeleton & Cross-Reference Verification
 
@@ -115,7 +125,7 @@ Building on the existing Book VI (Succession) *Interpretation (I)*, this increme
 
 - `all_resolved_refs_sound` (adds **84** verified live in-corpus cross-references from the *Company Law* to the prior 274, bringing the repository cumulative total to **358** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 329 external cross-Book *Civil Code* references).
 
-### 2. Semantic Modeling & Proof Mapping (46 Semantic + 2 Skeleton Public Theorems)
+### 2. Semantic Modeling & Proof Mapping (49 Semantic + 2 Skeleton Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
 |---|---|---|---|
@@ -127,7 +137,7 @@ Building on the existing Book VI (Succession) *Interpretation (I)*, this increme
 | *Company Law* Arts. 115(1), 159(2) (Scheduling Observation, Not Listed as a Defect) | 15-day minimum EGM notice vs. 20-day share-register freeze overlap & `>= 20`-day compatibility | `MeetingKind`, `minNoticeDays`, `noticeValid`, `inRegisterFreezeLiteral`, `inRegisterFreezePatched` | `art159_egm_15day_overlaps_freeze_window`, `art159_egm_20day_notice_avoids_overlap`, `art159_concrete_scheduling_contrast`, `art159_patched_no_overlap_before_notice` |
 | *Company Law* Arts. 52(2), 66(3) (with Largest-Remainder Allocation) | Conditional forfeited-equity supermajority deadlock and backfill conservation with Hamilton fen allocation | `llcSpecialResolutionLiteral`, `llcSpecialResolutionPatched`, `backfillNumerator`, `backfillFloorFen`, `maxRem`, `countPosRem`, `bumpFirstEq`, `applyBumps`, `backfillExactFen` | `art52_art66_reduction_deadlock_if_unadjusted`, `art52_art66_concrete_deadlock`, `art52_art66_patched_unanimous_passes`, `art52_backfill_empty_others_impossible`, `art52_raw_ratio_shortfall`, `art52_renormalized_rational_conserved`, `art52_floor_sum_le_forfeited`, `art52_exact_fen_conserved`, `art52_exact_fen_pointwise_bracket`, `art52_exact_fen_zero_weight_pays_zero`, `art52_backfill_concrete` |
 | *Company Law* Art. 15(3) (with *Security System Interp.* Art. 10 and Patch) | Specific full-recusal guarantee scenarios (`.guaranteedControllerControlsAll`) & one-person JSC gap | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
-| *Company Law* Art. 152(1) | Authorized capital 50% in 3 years: ordinary share-count ratio (static vs. hypothetical rolling) | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_static_preserves_two_thirds_share_ratio` |
+| *Company Law* Art. 152(1) | Authorized capital 50% in 3 years: ordinary share-count ratio (static vs. hypothetical rolling & universal rejection boundary) | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
 | *Company Law* Arts. 116(2)–(3), 103, 104 | Zero statutory attendance quorum under stated preconditions vs. >50% founding-meeting quorum | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
 
 Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 companies under Article 266(2) (delegated to State Council regulations), detailed multi-class share combinations under Articles 144–146, listed-company CSRC rules, and the 103 open-textured articles reserved for registry and judicial discretion.
