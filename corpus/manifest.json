@@ -130,6 +130,24 @@
       "lines": 721
     },
     {
+      "id": "company_law",
+      "local_file": "corpus/company_law.md",
+      "lawrefbook_path": "民法商法/公司法(2023-12-29).md",
+      "china_law_path": "法律/公司法",
+      "source_url": "https://raw.githubusercontent.com/LawRefBook/Laws/master/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E5%85%AC%E5%8F%B8%E6%B3%95%282023-12-29%29.md",
+      "title_zh": "中华人民共和国公司法",
+      "title_en": "Company Law of the People's Republic of China",
+      "norm_level": "nationalLaw",
+      "enacted_date": "1993-12-29",
+      "amended_date": "2023-12-29",
+      "effective_date": "2024-07-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "9eb5d5fff2cb4f6afddb839bd5b3bd69c84c263916029c4f635455d5bac1d22f",
+      "bytes": 95329,
+      "lines": 1385
+    },
+    {
       "id": "labor_dispute_interp1",
       "local_file": "corpus/labor_dispute_interp1.md",
       "lawrefbook_path": "司法解释/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）(2020-12-29).md",

@@ -30,26 +30,40 @@ class RepoInfraTests(unittest.TestCase):
         self.assertNotIn("maxRecDepth", skel)
         self.assertIn("resolvedRefs_chunk_0", skel)
         self.assertIn("allRefsOk_append", skel)
+        self.assertIn("sections_chunk_0", skel)
+        self.assertIn("articlesContiguousFrom_append", skel)
+        self.assertIn("articlesContiguousFrom_go_append", skel)
+
+    def test_company_law_cross_statute_ref_extracted(self) -> None:
+        skel = (ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean").read_text(encoding="utf-8")
+        self.assertTrue(
+            any(
+                "sec := CnLaw.Generated.EcologicalTortInterp.sec_14," in line
+                and "sec := CnLaw.Generated.CompanyLaw.sec_21," in line
+                for line in skel.splitlines()
+            ),
+            "Missing EcologicalTortInterp.sec_14 -> CompanyLaw.sec_21 edge in SkeletonProofs.lean",
+        )
 
     def test_phase2_reports_match_current_criminal_and_total_coverage(self) -> None:
         metrics = build_site.compute_repo_metrics()
-        for lang, render in (
-            ("zh", build_site.render_phase2_research_zh),
-            ("en", build_site.render_phase2_research_en),
-        ):
-            with self.subTest(lang=lang):
-                page = render()
-                skeleton = page.split('<section id="skeleton">', 1)[1].split("</section>", 1)[0]
-                total = f'{metrics["total_articles"]:,} (+{metrics["total_unnumbered"]} 批复)'
-                self.assertIn(f"<strong>{total}</strong>", skeleton)
-                count = metrics["criminal_articles"]
-                self.assertIn(f"{count} 个条号", page)
-                if metrics["criminal_semantic"]:
-                    theorems = metrics["criminal_semantic"]
-                    self.assertIn(f"{theorems} 条刑法语义定理", page)
-                    findings = page.split('<section id="findings">', 1)[1].split("</section>", 1)[0]
-                    self.assertIn("15 至 20 年", findings)
-                    self.assertIn("15 至 25 年", findings)
+        zh = build_site.render_phase2_research_zh()
+        zh_skel = zh.split('<section id="skeleton">', 1)[1].split("</section>", 1)[0]
+        self.assertIn(f'<strong>{metrics["total_articles"]:,} (+{metrics["total_unnumbered"]} 批复)</strong>', zh_skel)
+        self.assertIn(f'{metrics["criminal_articles"]} 个条号', zh)
+        self.assertIn(f'{metrics["criminal_semantic"]} 条刑法语义定理', zh)
+        zh_findings = zh.split('<section id="findings">', 1)[1].split("</section>", 1)[0]
+        self.assertIn("15 至 20 年", zh_findings)
+        self.assertIn("15 至 25 年", zh_findings)
+
+        en = build_site.render_phase2_research_en()
+        en_skel = en.split('<section id="skeleton">', 1)[1].split("</section>", 1)[0]
+        self.assertIn(f'<strong>{metrics["total_articles"]:,} (+{metrics["total_unnumbered"]} reply)</strong>', en_skel)
+        self.assertIn(f'{metrics["criminal_articles"]} official article numbers', en)
+        self.assertIn(f'{metrics["criminal_semantic"]} semantic theorems', en)
+        en_findings = en.split('<section id="findings">', 1)[1].split("</section>", 1)[0]
+        self.assertIn("15 to 20 years", en_findings)
+        self.assertIn("15 to 25 years", en_findings)
 
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (

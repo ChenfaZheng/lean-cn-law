@@ -81,10 +81,31 @@
   2. **边界定理完备化**：新增全称定理 `art87_none_iff`（完整刻画四类非法输入返回 `none` 的充要条件）与 `art87_zero_liquidation_floor`（显式刻画清算可得为 0 分时字面口径 `0% ≥ 0%` 边界），并与 `art87_dissenting_group_iff`、`art87_one_fen_boundary`、`art87_assenting_group` 一并纳入 `CnLaw/AxiomAudit.lean` 公理审计。
   3. **法定原文引用、边界说明与双语站点同步**：在 `docs/findings-for-public.md`（及英文版）补全第87条第2款第3项逐字原文、零底线及第86条/第87条适用衔接说明，将小节标题统一为专题四下级 `####`；在 `docs/legal-mapping.md`（及英文版）补全全部 5 条定理映射与第82条第2款小额债权组/延期非现金估值未建模边界；在 `scripts/build_site.py`、第二期研究报告与中英门户首页同步更新 43 / 154 / 245 定理计数及平等贡献者墙，且保持第一期研究报告归档纯度零改动。
 
-## 第二阶段增量 · 刑法总则条号
+---
 
-按 2023 年修正本收录刑法第一编。逐项对照 103 个条号并校验语料 SHA-256。回归用例覆盖增设条文的正文归属、跨条号范围、前条和带款号的引用，以及不存在的增设条号。
+## 第二阶段（v0.2）PR #16 增补审查记录（《劳动合同法》第20条 vs 《实施条例》第15条试用期工资底线）
 
-### 第 69 条并罚区间
+- **背景与核验范围**：社区贡献者 `WenjieChenfromChina` 通过 PR #16 承接第一期附注线索，在 `CnLaw/Semantics/LaborContract.lean` 中形式化《劳动合同法》第20条与《劳动合同法实施条例》第15条试用期工资底线的四种解释口径与修法补丁，并新增 1 项登记发现（全库 `results/` 增至 16 项；经审查加固后本增补含 11 条公开定理，连同内核分块引用引理 `allRefsOk_append`，全库累计 **257 条公开定理**，53 个 `.lean` 文件，零 `sorry`/自定义 `axiom`）。
+- **多视角独立审查与迭代整改**：合入前由三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）开展对抗性审查，完成以下闭环修改并确认全部收敛：
+  1. **第一期归档隔离与双语站点同步**：将 PR #16 的专题说明、修法草案与法条映射统一迁至 `<!-- phase:v0.2 -->` 下方（专题五 / 第 16 项发现 / 第八节映射），恢复 `site/research/phase-1.html` 及英文版与 `main` 逐字节零差异；在 `scripts/build_site.py` 增加动态指标 `labor_contract_v02`、独立列明 `allRefsOk_append` 归属并同步更新导语、元描述与门户首页计数。
+  2. **无相同岗位 `Option Nat` 防御与精确向上取整到分**：将 `samePostMinFen` 升级为 `Option Nat`（`none` 代表本单位无相同岗位，经 `probation_wage_no_same_post` 证明四口径与补丁一致退化为约定工资 80% 与当地最低工资就高，消除 `min 0` 归零塌缩）；改用 `ceilEightyPercentFen`（`(w * 4 + 4) / 5`）向上取整到分，借 `probation_wage_patched_exact_bounds_and_minimal` 证明精确无截断不等式 `w * 80 ≤ floor * 100` 及最小紧致性，并补齐历史 `minProbationWageFen` 等价桥接定理（`probation_wage_legacy_agrees_when_div5`）、`Max` 降格定理（`probation_wage_hierarchy_downgrade_max`）及全称“或者”分裂定理（`probation_wage_or_ambiguity_impl` / `probation_wage_or_ambiguity_statute` / `probation_wage_min_le_max`）。
+  3. **法理精准定性与立法技术草案打磨**：将第20条与《实施条例》第15条差异精准限定为相对第20条窄域字面解读（与第一期附注口径统一）；修正修法建议草案分号语序，将两项无条件底线置于分号前避免“所在地最低工资”被误读为附条件适用，补齐方案 A（就高保底，含 `80%同岗 > 约定工资` 倒挂权衡）与方案 B（明确就低）政策对照及双方逐字原文引证。
 
-以月为单位检查 419 与 420 个月的边界，验证任意合法输入的闭区间规范、非空性和输入顺序无关性。六项公开定理均注册到 `CnLaw/AxiomAudit.lean`，`cnlaw-audit` 输出门槛两侧的可执行算例。
+---
+
+## 第二阶段（v0.2）PR #13 增补审查记录（《中华人民共和国公司法》2023 修订）
+
+- **背景与核验范围**：社区贡献者 `Jiayi Fang (asecond001)` 通过 PR #13 收录 2023 年 12 月 29 日第二次修订、2024 年 7 月 1 日施行的现行《中华人民共和国公司法》（266 条、490 款、170 项、103 条开放纹理条款、84 处法内互引及 1 处跨法互引，0 括号/编号错误；全库累计 40 部规范文本、1,535 条编号条文 + 1 份无条号批复、55 个 `.lean` 文件、359 处现行体内互引 + 1 处历史引用 + 329 处《民法典》跨编外部引用），建立 `CnLaw/Semantics/CompanyLaw.lean`（经审查加固至 49 条语义定理 + 2 条骨架定理；配合 `CnLaw/Kernel/Index.lean` 中 `articlesContiguousFrom_append` 与 `articlesStrictlyIncreasing_of_numbering_ok` 2 条可扩展分块引理，全库累计 **310 条**公开定理），并在 `results/` 中新增 6 项机器验证发现（2 项 `legislativeDefect`、3 项 `interpretiveGap`、1 项 `constructiveLeave`，全库累计 **22 项**），另附第 115/159 条排期窗口附注。
+- **多视角独立审查与迭代整改**：合入前结合自动化审查意见与三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）多轮对抗性复核，完成以下闭环修改并确认全部收敛：
+  1. **跨法引用补全与分块生成器加固**：在 `scripts/parsers.py` 补全 `"公司法": "company_law"` 跨法映射，纳入《生态环境侵权司法解释》第 14 条指向《公司法》第 21 条的 1 处体内有效互引（全库增至 **359 处**）；在 `scripts/build_skeleton.py` 统一使用 `parsed_articles` 长度计算分块，并通过对 `sections_chunk_0` 作情形分析直接复用 `hne` 以消除未使用的绑定与大列表 `simp` 展开；在 `art52_backfill_empty_others_impossible` 中同步证成 `(backfillExactFen [] forfeited).sum = 0` 与 `< forfeited` 并补全 `scripts/tests/test_repo_infra.py` 回归测试。
+  2. **补全第 152 条动态发行 `none` 失败分支全称刻画与法条引文精校**：针对自动化审查与三路首轮审查指出的问题，在 `CnLaw/Semantics/CompanyLaw.lean` 新增 `art152_dynamic_tranches_some_eq`、`art152_dynamic_tranches_append` 与 `art152_dynamic_tranches_none_iff` 三条全称定理并全部纳入 `CnLaw/AxiomAudit.lean`；修正 `docs/amendment-proposals.md`（及英文版）第 116 条第 2、3 款逐款引文及章程出席门槛法条依据（改引《公司法》第 5 条、第 27 条第（三）项、第 95 条第（十三）项并对照第 103 条第 1 款与第 104 条第 2 款）；将第 15 条第 3 款与第 152 条第 1 款建议依《立法法》分轨列明全国人大常委会修法与最高法司法解释权限并补全债权人保护权衡；校准 2018 年旧法第 216 条第（二）项“不足/低于”历史措辞、第 15 条第 3 款“所持表决权的”逐字引文、《担保制度解释》第 9 条“上市公司及其已公开披露的控股子公司”范围、第 252 条无括注标准草案及 `provision_id` 单款/跨款路径。
+  3. **可扩展零 `maxRecDepth` 构建与第一期归档纯度**：`CompanyLaw`（266 条）采用 64 条分块（`sections_chunk_0..4`）与 `articlesContiguousFrom_append`、`articlesStrictlyIncreasing_of_numbering_ok` 在 `CnLaw/Generated/SkeletonProofs.lean` 中实现**零 `maxRecDepth`**纯内核证明；全部 310 条公开定理在纯 Lean 4.36.0 下编译零 `sorry`/`admit`/`native_decide`/自定义 `axiom`，公理依赖严格限于 `{propext, Classical.choice, Quot.sound}`；同步合并 PR #16 后的专题六（第 17–22 项发现）、第六节草案、第九节映射与门户首页累计统计，`site/research/phase-1.html` 及英文版保持对第一期归档零差异。
+
+---
+
+## 第二阶段（v0.2）PR #11 增补审查记录（《刑法》总则、增设条号 `ArticleId` 与第 69 条并罚区间）
+
+- **背景与核验范围**：社区贡献者 `LianghongMo` 通过 PR #11（完整包含 PR #12 的增设条号提交 `acb28b2` 及第 69 条数罪并罚提交 `e4a1b80`）在内核 `CnLaw/Kernel/Basic.lean` 引入 `ArticleId`（支持“之一/之二”等增设条号），收录 2023 年修正本《中华人民共和国刑法》第一编总则（103 个官方条号含第 17 条之一与第 37 条之一、169 款、52 项、33 条开放纹理、16 处体内互引与 1 处指向分则第 313 条的外部引用；全库累计 41 部规范文本、1,638 条编号条文 + 1 份无条号批复、57 个 `.lean` 文件、375 处体内有效互引 + 1 处历史定位 + 330 处外部引用），并建立 `CnLaw/Semantics/CriminalLaw.lean`（6 条公开语义定理 + 2 条骨架定理，配合内核引理 `ArticleId.followedBy_before` 与 `articlesContiguousFrom_go_append`，全库累计 **320 条公开定理**，保持 22 项登记发现）。
+- **多视角独立审查与迭代整改**：合并最新 `main` 后，由三路独立只读子智能体（**法定原文忠实度**、**形式化与工程严谨性**、**立法技术与双语站点**）开展对抗性复核并完成闭环收敛：
+  1. **增设条号与大部法律零 `maxRecDepth` 分块内核融合**：将 `CnLaw/Kernel/Index.lean` 中的 `articlesContiguousFrom_append` 与 `articlesStrictlyIncreasing_of_numbering_ok` 升级为完整支持 `ArticleId`（新增 `articlesContiguousFrom_go_append` 并由 `ArticleId.followedBy_before` 推导递增性），使超过 150 条的大部法律（如《公司法》266 条及后续《民法典》分编与完整《刑法》）在兼容增设条号的同时保持零 `maxRecDepth` 纯内核证明；回归用例 `scripts/tests/test_article_ids.py` 覆盖增设条文归属、跨条号区间、前条/带款号引用与缺失条号校验。
+  2. **第 69 条并罚区间精确边界与双语站点完整性**：以整月为单位全称证明 `art69_supported_iff`、`art69_range_spec`、`art69_range_nonempty`、`art69_range_perm` 与 419/420 个月分界及软件逐对截断反例；补全英文文档（`docs/en/*.md`）与 `scripts/build_site.py` 英文第二期研究报告对《刑法》总则与第 69 条的完整英文译文、专题七原文引证与第十节映射，修复 `test_repo_infra.py` 中英双语回归断言，并确保第一期研究报告归档纯度零改动。

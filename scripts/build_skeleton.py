@@ -41,6 +41,7 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
+    "company_law": "CompanyLaw",
     "criminal_law_general": "CriminalLawGeneral",
     "labor_dispute_interp1": "LaborDisputeInterp1",
     "labor_dispute_interp2": "LaborDisputeInterp2",
@@ -84,6 +85,22 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "三年临界点处存在阶梯跳变：35个月合同试用期上限为2个月，36个月合同试用期上限骤增至6个月，实践中常诱发企业刻意签36个月合同以换取超长试用期。",
         "explanation_en": "Step jump at the 36-month boundary: maximum probation leaps from 2 months (35-month contract) to 6 months (36-month contract).",
         "lean_decl": "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
+        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "featured": False,
+    },
+    {
+        "seed": "labor-20-vs-impl-15-probation-wage",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《劳动合同法》第二十条与《劳动合同法实施条例》第十五条",
+        "provision_id": "/cn/law/labor_contract_law/art20",
+        "words": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。 / 劳动者在试用期的工资不得低于本单位相同岗位最低档工资的80%或者不得低于劳动合同约定工资的80%，并不得低于用人单位所在地的最低工资标准。",
+        "target_citation": "《劳动合同法实施条例》第十五条",
+        "explanation_zh": "上位法第二十条“百分之八十”是否修饰“相同岗位最低档工资”存在宽域/窄域句法歧义，下位《实施条例》第十五条采宽域双80%后相对第二十条窄域字面解读在同岗主导区间严格降低底线；同时两处条文中的“不得低于A或者B”均未明示取就低(min)还是就高(max)，同案算例底线在8,000/10,000/12,000元间分裂。",
+        "explanation_en": "Syntactic scope ambiguity in Art. 20 over whether '80%' modifies the lowest same-position wage—resolved by Impl. Reg. Art. 15 toward the lower dual-80% reading—combined with unresolved 'or' (min vs. max) ambiguity creates a 50% floor split in the worked example (8,000 vs. 10,000 vs. 12,000 RMB).",
+        "lean_decl": "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
         "lean_file": "CnLaw/Semantics/LaborContract.lean",
         "featured": False,
     },
@@ -295,6 +312,102 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
         "featured": False,
     },
+    {
+        "seed": "company-265-controlling-shareholder-half-gap",
+        "family": "logic",
+        "kind": "boundary-gap",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《公司法》第二百六十五条第（二）项",
+        "provision_id": "/cn/law/company_law/art265",
+        "words": "（二）控股股东，是指其出资额占有限责任公司资本总额超过百分之五十或者其持有的股份占股份有限公司股本总额超过百分之五十的股东；出资额或者持有股份的比例虽然低于百分之五十，但依其出资额或者持有的股份所享有的表决权已足以对股东会的决议产生重大影响的股东。",
+        "target_citation": "",
+        "explanation_zh": "2023年修法将控股股东绝对持股门槛由2018年第216条第（二）项“50%以上”收紧为“超过50%”，后段则将“不足50%”改写为“低于50%”（仍为严格小于50%）。按严格字面文义，持股恰好50%且对股东会决议具重大影响的股东在两段之间落空（算例：49%构成、50%不构成、51%恢复）。",
+        "explanation_en": "The 2023 revision tightened Art. 265(2)'s first prong from '>=50%' (2018 Art. 216(2)) to '>50%' while rewriting 'less than 50%' as 'below 50%' (still strictly '<50%'). Literally read, an exact 50% stake with material voting influence fits neither prong (49% qualifies, 50% drops out, 51% qualifies again).",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art265_non_monotone_at_half",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": True,
+    },
+    {
+        "seed": "company-252-capital-default-penalty-inversion",
+        "family": "logic",
+        "kind": "penalty-inversion",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《公司法》第二百五十二条",
+        "provision_id": "/cn/law/company_law/art252",
+        "words": "公司的发起人、股东虚假出资，未交付或者未按期交付作为出资的货币或者非货币财产的，由公司登记机关责令改正，可以处以五万元以上二十万元以下的罚款；情节严重的，处以虚假出资或者未出资金额百分之五以上百分之十五以下的罚款；对直接负责的主管人员和其他直接责任人员处以一万元以上十万元以下的罚款。",
+        "target_citation": "",
+        "explanation_zh": "一般情形罚款为5万至20万元（用“可以”），情节严重改按未出资额5%至15%处罚而未设保底额，形成法定区间顺位倒挂：未出资低于333,333.34元时，情节严重上限低于一般下限（算例：10万元对应5,000–1.5万元 < 5万元）；低于1,333,333.34元时，上限仍低于一般上限。",
+        "explanation_en": "Art. 252 sets a 50,000–200,000 RMB range (with 'may') for ordinary defaults but switches to an unfloored 5%–15% range for 'serious' cases, creating a statutory range inversion below 1,333,333.34 RMB (and below 333,333.34 RMB the serious ceiling lies strictly below the ordinary 50k floor).",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art252_disjoint_penalty_inversion",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": True,
+    },
+    {
+        "seed": "company-52-66-forfeiture-denominator-and-backfill-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第五十二条第二款（结合第六十六条第三款）",
+        "provision_id": "/cn/law/company_law/art52/p2",
+        "words": "依照前款规定丧失的股权应当依法转让，或者相应减少注册资本并注销该股权；六个月内未转让或者注销的，由公司其他股东按照其出资比例足额缴纳相应出资。",
+        "target_citation": "《公司法》第六十六条第三款",
+        "explanation_zh": "一是条件僵局：若失权股权仍留在第66条第3款表决权分母内，失权超1/3时其余股东全票也达不到2/3；二是“按其出资比例足额缴纳”未明确分母与按分尾差规则——按原总资本分摊必然缺口，无其他出资股东时无法补缴；在存在其他有出资股东的前提下，按相对比例并采用最大余数法分配尾差，可以同时保证零权重分得零、每户位于[向下取整, 向上取整]闭区间内（含端点）且总额精确守恒。",
+        "explanation_en": "First, if forfeited equity remains in the Art. 66(3) denominator, >1/3 forfeiture blocks even 100% consent of compliant holders; second, Art. 52(2) leaves unspecified the backfill denominator and fen-rounding rule (raw total capital falls short; given positive remaining weights, renormalized proportions with largest-remainder allocation ensure zero weight pays zero, each charge lies in its closed [floor, ceil] interval, and total collections conserve the shortfall).",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art52_art66_reduction_deadlock_if_unadjusted",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": True,
+    },
+    {
+        "seed": "company-15-all-recused-empty-set-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第十五条第三款（联动《民法典担保制度解释》第十条）",
+        "provision_id": "/cn/law/company_law/art15/p3",
+        "words": "前款规定的股东或者受前款规定的实际控制人支配的股东，不得参加前款规定事项的表决。该项表决由出席会议的其他股东所持表决权的过半数通过。",
+        "target_citation": "《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》第十条",
+        "explanation_zh": "公司为唯一股东（含第92条一人股份公司）担保，或为实际控制人担保且全部股东均受该实际控制人支配时，全体股东均须回避，“其他股东”为空集，内部表决规则恒无法通过（对外合同效力另受善意规则约束）；2020年《担保制度解释》第10条仅覆盖一人有限责任公司，尚未涵盖一人股份公司与上述全员回避的实际控制人担保情形。",
+        "explanation_en": "When a company guarantees its sole shareholder (including a one-person JSC under Art. 92) or guarantees its actual controller while all shareholders are controlled by that controller, all holders must recuse and 'other shareholders' is empty, so internal voting never passes (external validity remains governed by good-faith rules); Art. 10 of the 2020 Security Interpretation covers only one-person LLCs.",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art15_empty_eligible_impossible",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": False,
+    },
+    {
+        "seed": "company-152-authorized-capital-baseline-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第一百五十二条第一款",
+        "provision_id": "/cn/law/company_law/art152/p1",
+        "words": "公司章程或者股东会可以授权董事会在三年内决定发行不超过已发行股份百分之五十的股份。但以非货币财产作价出资的应当经股东会决议。",
+        "target_citation": "",
+        "explanation_zh": "授权发行“不超过已发行股份百分之五十”未明定是以授权时股本为静态累计上限，还是每次发行前滚动计算。在普通股总股本数量比例模型下（不含类别股），静态累计口径保底不低于2/3；若按逐轮滚动计算，两轮发行（100→150→225股）即可使原股份占比跌破50%。",
+        "explanation_en": "Art. 152(1) does not specify whether the 50% ceiling is static at authorization or rolling before each tranche. In an ordinary share-count model (excluding class shares), a static cap preserves at least 2/3, whereas two rolling tranches (100 -> 150 -> 225) reduce the original share-count ratio below 50%.",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art152_dynamic_two_tranches_dilutes_below_half",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": False,
+    },
+    {
+        "seed": "company-116-jsc-zero-quorum-design",
+        "family": "logic",
+        "kind": "asymmetric-default",
+        "basis": "proved",
+        "taxonomy": "constructiveLeave",
+        "citation_zh": "《公司法》第一百一十六条第二款、第三款（对照第一百零三条、第六十六条）",
+        "provision_id": "/cn/law/company_law/art116",
+        "words": "股东会作出决议，应当经出席会议的股东所持表决权过半数通过。\n股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经出席会议的股东所持表决权的三分之二以上通过。",
+        "target_citation": "《公司法》第一百零三条第一款、第六十六条",
+        "explanation_zh": "在依法通知、章程未设门槛且无特别表决规则时，股份公司股东会仅依出席表决权计票、未设最低出席门槛（对比第103条成立大会过半出席、第66条有限公司总表决权分母），极端情形下1亿股中1股出席即可通过2/3特别决议；属非对称制度设计，可由章程自治增设出席门槛。",
+        "explanation_en": "Given lawful notice, no charter quorum floor, and no special voting rules, JSC general meetings count attending voting rights without a statutory attendance quorum (unlike Art. 66 LLCs or >50% founding-meeting quorums under Art. 103), allowing even 1 attending share out of 100M to meet the 2/3 threshold—an institutional asymmetry customizable by charter.",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": False,
+    },
 ]
 
 
@@ -382,11 +495,39 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
             ]
         )
 
+    if len(sec_names) <= 150:
+        lines.extend(
+            [
+                "def sections : List Sec :=",
+                f"  [{', '.join(sec_names)}]",
+                "",
+            ]
+        )
+    else:
+        chunk_size = 64
+        sec_chunks = [sec_names[i : i + chunk_size] for i in range(0, len(sec_names), chunk_size)]
+        for cidx, chunk in enumerate(sec_chunks):
+            lines.extend(
+                [
+                    f"def sections_chunk_{cidx} : List Sec :=",
+                    f"  [{', '.join(chunk)}]",
+                    "",
+                ]
+            )
+        expr = f"sections_chunk_{len(sec_chunks) - 1}"
+        for cidx in range(len(sec_chunks) - 2, -1, -1):
+            expr = f"(sections_chunk_{cidx} ++ {expr})"
+        if expr.startswith("(") and expr.endswith(")"):
+            expr = expr[1:-1]
+        lines.extend(
+            [
+                f"def sections : List Sec := {expr}",
+                "",
+            ]
+        )
+
     lines.extend(
         [
-            "def sections : List Sec :=",
-            f"  [{', '.join(sec_names)}]",
-            "",
             "def statute : Statute :=",
             f'  {{ id := {lean_str(meta["id"])}',
             f'    titleZh := {lean_str(meta["title_zh"])}',
@@ -417,6 +558,7 @@ def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_
 def render_skeleton_proofs(
     corpora: List[Dict[str, Any]],
     statutes: Dict[str, Dict[ArticleNumber, Article]],
+    parsed_articles: Dict[str, List[Article]],
     resolved_refs: List[ExtractedRef],
     historical_refs: List[ExtractedRef],
 ) -> str:
@@ -483,16 +625,69 @@ def render_skeleton_proofs(
 
     for c in corpora:
         mod = MODULE_NAMES[c["id"]]
-        lines.extend(
-            [
-                f"theorem {c['id']}_numbering_ok :",
-                f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by decide",
-                "",
-                f"theorem {c['id']}_increasing_ok :",
-                f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true := by decide",
-                "",
-            ]
-        )
+        arts_list = parsed_articles[c["id"]]
+        n_secs = len(arts_list)
+        if n_secs <= 150:
+            lines.extend(
+                [
+                    f"theorem {c['id']}_numbering_ok :",
+                    f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by decide",
+                    "",
+                    f"theorem {c['id']}_increasing_ok :",
+                    f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true := by decide",
+                    "",
+                ]
+            )
+        else:
+            chunk_size = 64
+            art_chunks = [arts_list[i : i + chunk_size] for i in range(0, n_secs, chunk_size)]
+            n_chunks = len(art_chunks)
+            lines.append(f"theorem {c['id']}_numbering_ok :")
+            lines.append(f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by")
+            lines.append(
+                f"  unfold statuteNumberingOk CnLaw.Generated.{mod}.statute CnLaw.Generated.{mod}.sections"
+            )
+            lines.append("  dsimp only")
+            lines.append(f"  have hne : !CnLaw.Generated.{mod}.sections_chunk_0.isEmpty = true := by decide")
+            lines.append(
+                f"  have h0 : articlesContiguousFrom {c['expected_start_article']} CnLaw.Generated.{mod}.sections_chunk_0 = true := by decide"
+            )
+            prev_last = article_parts(art_chunks[0][-1].article_no)
+            lines.append(
+                f"  have hlast0 : CnLaw.Generated.{mod}.sections_chunk_0.getLast?.map Sec.articleId = some ⟨{prev_last[0]}, {prev_last[1]}⟩ := by decide"
+            )
+            for cidx in range(1, n_chunks):
+                lines.append(
+                    f"  have h{cidx} : articlesContiguousFrom.go ⟨{prev_last[0]}, {prev_last[1]}⟩ CnLaw.Generated.{mod}.sections_chunk_{cidx} = true := by decide"
+                )
+                if cidx < n_chunks - 1:
+                    cur_last = article_parts(art_chunks[cidx][-1].article_no)
+                    lines.append(
+                        f"  have hlast{cidx} : CnLaw.Generated.{mod}.sections_chunk_{cidx}.getLast?.map Sec.articleId = some ⟨{cur_last[0]}, {cur_last[1]}⟩ := by decide"
+                    )
+                    prev_last = cur_last
+            expr = f"h{n_chunks - 1}"
+            for cidx in range(n_chunks - 2, 0, -1):
+                expr = f"articlesContiguousFrom_go_append hlast{cidx} h{cidx} ({expr})"
+            expr = f"articlesContiguousFrom_append hlast0 h0 ({expr})"
+            lines.append(f"  have hcont : articlesContiguousFrom {c['expected_start_article']} CnLaw.Generated.{mod}.sections = true := by")
+            lines.append(f"    unfold CnLaw.Generated.{mod}.sections")
+            lines.append(f"    exact {expr}")
+            lines.append(f"  unfold CnLaw.Generated.{mod}.sections at hcont")
+            lines.append(f"  have hne_full : !CnLaw.Generated.{mod}.sections.isEmpty = true := by")
+            lines.append(f"    unfold CnLaw.Generated.{mod}.sections")
+            lines.append(f"    cases hc0 : CnLaw.Generated.{mod}.sections_chunk_0 with")
+            lines.append("    | nil => simp [hc0] at hne")
+            lines.append("    | cons _ _ => rfl")
+            lines.append("  simp only [Bool.and_eq_true]")
+            lines.append("  exact ⟨hne_full, hcont⟩")
+            lines.append("")
+            lines.append(f"theorem {c['id']}_increasing_ok :")
+            lines.append(f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true :=")
+            lines.append(
+                f"  articlesStrictlyIncreasing_of_numbering_ok CnLaw.Generated.{mod}.statute CnLaw.Generated.{mod}.sections rfl {c['id']}_numbering_ok"
+            )
+            lines.append("")
 
     lines.extend(
         [
@@ -597,7 +792,7 @@ def render_results_schema() -> str:
 |---|---|---|
 | `id` | `string` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
 | `family` | `string` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
-| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
+| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`boundary-gap`、`penalty-inversion`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
 | `basis` | `string` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
 | `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白 / 制度性阶梯与不对称设计） |
 | `citation_zh` | `string` | 中文法定条文/政策引用（如《劳动合同法》第四十七条第二款） |
@@ -816,7 +1011,7 @@ def main() -> int:
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
-        corpora, statutes, in_scope_resolved, historical_refs
+        corpora, statutes, parsed_articles, in_scope_resolved, historical_refs
     )
 
     audit_report = {
