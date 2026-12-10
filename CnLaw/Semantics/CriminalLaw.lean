@@ -1,4 +1,5 @@
 import Init.Data.List.Perm
+import Init.Data.List.Sort.Lemmas
 
 /-!
 # 刑法总则：数项有期徒刑的并罚区间
@@ -104,8 +105,8 @@ theorem art69_pairwise_cap_loses_total :
 
 /-! ### 第87条、第89条：追诉时效期限、起算与中断
 
-以“日序号”表示时间，按本仓库既有约定 **1 年 = 365 日**；具体期间的日历计算规则
-（闰年、按月计算等）不在模型内。第87条按法定最高刑分档，第89条第1款区分一般犯罪
+日期用日序号表示。调用者对每一起点、法定年数按适用的日历规则核定最后可追诉日，
+将该日与起点的日序差作为输入。第87条按法定最高刑分档，第89条第1款区分一般犯罪
 与连续/继续状态犯罪的起算点，第89条第2款把“期限以内又犯罪”建模为重新起算。
 
 第88条“逃避侦查或者审判”“应当立案而不予立案”导致不受追诉期限限制，以及第87条
@@ -162,26 +163,29 @@ theorem art87_limit_boundaries :
     art87LimitYears .death = some 20 := by
   decide
 
+/-- 经外部核定的日历期限：起点、法定年数映射到最后可追诉日与起点的日序差。 -/
+abbrev CalendarSpan := Nat → Nat → Nat
+
 /--
 第87条时效核验：在截止日前（含当日）均可追诉；20 年档期满后是否继续追诉，
 由外部布尔输入 `sppApproval` 表示最高人民检察院核准结果。
 日期早于犯罪日视为非法输入，返回 `none`。
 -/
-def art87AllowsProsecution (m : StatutoryMax) (startDay currentDay : Nat)
+def art87AllowsProsecution (span : CalendarSpan) (m : StatutoryMax) (startDay currentDay : Nat)
     (sppApproval : Bool) : Option Bool :=
   if currentDay < startDay then none else
   match art87LimitYears m with
   | none => none
   | some years =>
-      let deadline := startDay + years * 365
+      let deadline := startDay + span startDay years
       if currentDay ≤ deadline then some true
       else if decide (m = .life ∨ m = .death) && sppApproval then some true
       else some false
 
 /-- 返回 `none` 恰为日期倒挂或法定最高刑输入越界。 -/
-theorem art87_allows_none_iff (m : StatutoryMax) (startDay currentDay : Nat)
+theorem art87_allows_none_iff (span : CalendarSpan) (m : StatutoryMax) (startDay currentDay : Nat)
     (sppApproval : Bool) :
-    art87AllowsProsecution m startDay currentDay sppApproval = none ↔
+    art87AllowsProsecution span m startDay currentDay sppApproval = none ↔
       currentDay < startDay ∨
         (∃ months, m = .fixedTerm months ∧ (months < 6 ∨ 180 < months)) := by
   unfold art87AllowsProsecution
@@ -197,36 +201,36 @@ theorem art87_allows_none_iff (m : StatutoryMax) (startDay currentDay : Nat)
           intro hex
           have hn := (art87_limit_none_iff m).2 hex
           simp [hlim] at hn
-        by_cases hdl : currentDay ≤ startDay + years * 365
+        by_cases hdl : currentDay ≤ startDay + span startDay years
         · simp [hcur, hdl, hnot]
         · by_cases hsp : (m = .life ∨ m = .death) ∧ sppApproval = true
           · simp [hcur, hdl, hnot, hsp]
           · simp [hcur, hdl, hnot, hsp]
 
 /-- 在追诉期限截止日及以前，任何档位均可追诉，与最高检核准输入无关。 -/
-theorem art87_within_limit_allows (m : StatutoryMax) (startDay currentDay : Nat)
+theorem art87_within_limit_allows (span : CalendarSpan) (m : StatutoryMax) (startDay currentDay : Nat)
     (sppApproval : Bool) (years : Nat) (hlim : art87LimitYears m = some years)
-    (hstartle : startDay ≤ currentDay) (h : currentDay ≤ startDay + years * 365) :
-    art87AllowsProsecution m startDay currentDay sppApproval = some true := by
+    (hstartle : startDay ≤ currentDay) (h : currentDay ≤ startDay + span startDay years) :
+    art87AllowsProsecution span m startDay currentDay sppApproval = some true := by
   have hstart : ¬ currentDay < startDay := by omega
   simp [art87AllowsProsecution, hstart, hlim, h]
 
 /-- 有期徒刑各档期满后不再追诉，即使输入了核准标志也不改变结论。 -/
-theorem art87_expired_fixed_term_rejected (months startDay currentDay years : Nat)
+theorem art87_expired_fixed_term_rejected (span : CalendarSpan) (months startDay currentDay years : Nat)
     (hlim : art87LimitYears (.fixedTerm months) = some years)
-    (h : startDay + years * 365 < currentDay) (sppApproval : Bool) :
-    art87AllowsProsecution (.fixedTerm months) startDay currentDay sppApproval = some false := by
+    (h : startDay + span startDay years < currentDay) (sppApproval : Bool) :
+    art87AllowsProsecution span (.fixedTerm months) startDay currentDay sppApproval = some false := by
   have hstart : ¬ currentDay < startDay := by omega
-  have hnot : ¬ currentDay ≤ startDay + years * 365 := by omega
+  have hnot : ¬ currentDay ≤ startDay + span startDay years := by omega
   simp [art87AllowsProsecution, hstart, hlim, hnot]
 
 /-- 无期徒刑、死刑档期满后，是否仍可追诉完全取决于最高检核准这一外部输入。 -/
-theorem art87_expired_life_death_depends_spp (m : StatutoryMax) (startDay currentDay : Nat)
+theorem art87_expired_life_death_depends_spp (span : CalendarSpan) (m : StatutoryMax) (startDay currentDay : Nat)
     (hm : m = .life ∨ m = .death) (sppApproval : Bool)
-    (h : startDay + 20 * 365 < currentDay) :
-    art87AllowsProsecution m startDay currentDay sppApproval = some sppApproval := by
+    (h : startDay + span startDay 20 < currentDay) :
+    art87AllowsProsecution span m startDay currentDay sppApproval = some sppApproval := by
   have hstart : ¬ currentDay < startDay := by omega
-  have hnot : ¬ currentDay ≤ startDay + 20 * 365 := by omega
+  have hnot : ¬ currentDay ≤ startDay + span startDay 20 := by omega
   rcases hm with rfl | rfl <;>
     by_cases hs : sppApproval <;>
     simp [art87AllowsProsecution, art87LimitYears, hstart, hnot, hs]
@@ -257,103 +261,117 @@ theorem art89_start_spec (crimeDay : Nat) (continuing : Bool) (endDay : Nat)
       have hnot : ¬ endDay < crimeDay := by omega
       simp [hnot]
 
-/--
-第89条第2款：在追诉期限以内又犯罪的，前罪追诉期限从犯后罪之日起计算。
-以“当前起算锚点 + 完整期限”为窗口；后罪发生在锚点当日到截止日（含本数）时
-把锚点改为后罪日，否则不变。列表无需有序，早于当前锚点或晚于截止日的日期被忽略。
--/
-def art89InterruptionAnchor (startDay limitYears : Nat) (laterCrimes : List Nat) : Nat :=
-  laterCrimes.foldl
-    (fun anchor d => if anchor ≤ d ∧ d ≤ anchor + limitYears * 365 then d else anchor)
-    startDay
+/-- 后罪日在当前期间内时重新起算。span 的日数随起点和年档变化。 -/
+private def resetIfWithin (span : CalendarSpan) (years anchor day : Nat) : Nat :=
+  if anchor ≤ day ∧ day ≤ anchor + span anchor years then day else anchor
 
-/-- 由当前锚点推出的前罪追诉截止日（含当日）。 -/
-def art89Deadline (startDay limitYears : Nat) (laterCrimes : List Nat) : Nat :=
-  art89InterruptionAnchor startDay limitYears laterCrimes + limitYears * 365
+/-- 按发生日排序后再逐次重算。输入顺序不代表行为先后。 -/
+def art89InterruptionAnchor (span : CalendarSpan) (startDay years : Nat) (laterCrimes : List Nat) : Nat :=
+  laterCrimes.mergeSort.foldl (resetIfWithin span years) startDay
 
-/-- 任意后罪日期序列都不会把起算锚点前移到犯罪日之前。 -/
-theorem art89_anchor_ge_start (startDay limitYears : Nat) (laterCrimes : List Nat) :
-    startDay ≤ art89InterruptionAnchor startDay limitYears laterCrimes := by
-  induction laterCrimes generalizing startDay with
-  | nil => simp [art89InterruptionAnchor]
+def art89Deadline (span : CalendarSpan) (startDay years : Nat) (laterCrimes : List Nat) : Nat :=
+  let anchor := art89InterruptionAnchor span startDay years laterCrimes
+  anchor + span anchor years
+
+private theorem fold_anchor_ge_start (span : CalendarSpan) (years startDay : Nat) (dates : List Nat) :
+    startDay ≤ dates.foldl (resetIfWithin span years) startDay := by
+  induction dates generalizing startDay with
+  | nil => simp
   | cons d ds ih =>
-      unfold art89InterruptionAnchor
-      simp only [List.foldl_cons]
-      by_cases h : startDay ≤ d ∧ d ≤ startDay + limitYears * 365
-      · simp [h]
-        exact Nat.le_trans h.1 (ih d)
-      · simp [h]
-        exact ih startDay
+    simp only [List.foldl_cons]
+    apply Nat.le_trans _ (ih _)
+    unfold resetIfWithin
+    split <;> omega
 
-/-- “期限以内”包含截止日当天：恰在截止日又犯罪，前罪期限从该日后罪日起重新计算。 -/
-theorem art89_reset_at_deadline_inclusive (startDay limitYears : Nat) :
-    art89InterruptionAnchor startDay limitYears [startDay + limitYears * 365] =
-      startDay + limitYears * 365 := by
-  simp [art89InterruptionAnchor]
+theorem art89_anchor_ge_start (span : CalendarSpan) (startDay years : Nat) (dates : List Nat) :
+    startDay ≤ art89InterruptionAnchor span startDay years dates :=
+  fold_anchor_ge_start span years startDay _
 
-/-- 晚于截止日一天再犯罪，不再触发前罪期限重新计算。 -/
-theorem art89_no_reset_one_day_later (startDay limitYears : Nat) :
-    art89InterruptionAnchor startDay limitYears [startDay + limitYears * 365 + 1] = startDay := by
-  unfold art89InterruptionAnchor
-  simp only [List.foldl_cons, List.foldl_nil]
-  have hnot : ¬ startDay + limitYears * 365 + 1 ≤ startDay + limitYears * 365 := by omega
-  simp [hnot]
+/-- 日期表重排不改变重新起算的结论。 -/
+theorem art89_anchor_perm (span : CalendarSpan) (s y : Nat) {xs ys : List Nat} (h : xs.Perm ys) :
+    art89InterruptionAnchor span s y xs = art89InterruptionAnchor span s y ys := by
+  have sorted (l : List Nat) : l.mergeSort.Pairwise (fun a b => decide (a ≤ b) = true) := by
+    apply List.pairwise_mergeSort
+    · intro a b c; simp; omega
+    · intro a b; simp; omega
+  have eq : xs.mergeSort = ys.mergeSort :=
+    List.Perm.eq_of_pairwise (by intro a b _ _ h₁ h₂; simp at h₁ h₂; omega)
+      (sorted xs) (sorted ys) ((List.mergeSort_perm xs _).trans (h.trans (List.mergeSort_perm ys _).symm))
+  simp [art89InterruptionAnchor, eq]
 
-/-- 向日期链末端追加一个后罪时，锚点只由追加日与旧锚点决定。 -/
-private theorem art89InterruptionAnchor_snoc (startDay limitYears d : Nat)
-    (laterCrimes : List Nat) :
-    art89InterruptionAnchor startDay limitYears (laterCrimes ++ [d]) =
-      (if art89InterruptionAnchor startDay limitYears laterCrimes ≤ d ∧
-         d ≤ art89InterruptionAnchor startDay limitYears laterCrimes + limitYears * 365
-       then d else art89InterruptionAnchor startDay limitYears laterCrimes) := by
-  unfold art89InterruptionAnchor
-  rw [List.foldl_append]
-  rfl
+theorem art89_reset_at_deadline_inclusive (span : CalendarSpan) (startDay years : Nat) :
+    art89InterruptionAnchor span startDay years [startDay + span startDay years] =
+      startDay + span startDay years := by
+  simp [art89InterruptionAnchor, resetIfWithin]
 
-/-- 以完整期限（年）为间隔生成有限次“又犯罪”日期链：第 n 次发生在起点后第 n 个完整期限日。 -/
-def crimeChain (startDay limitYears : Nat) : Nat → List Nat
+theorem art89_no_reset_one_day_later (span : CalendarSpan) (startDay years : Nat) :
+    art89InterruptionAnchor span startDay years [startDay + span startDay years + 1] = startDay := by
+  simp [art89InterruptionAnchor, resetIfWithin] <;> omega
+
+/-- 反复在新期间的最后一日又犯罪；每次按该起点重新读取日历。 -/
+def crimeChain (span : CalendarSpan) (startDay years : Nat) : Nat → List Nat
   | 0 => []
-  | n + 1 => crimeChain startDay limitYears n ++ [startDay + (n + 1) * (limitYears * 365)]
+  | n + 1 =>
+    let next := startDay + span startDay years
+    next :: crimeChain span next years n
 
-/-- 若每次“又犯罪”都恰落在当前截止日，锚点每次前移一个完整期限。 -/
-theorem art89_anchor_chain (startDay limitYears n : Nat) (hpos : 0 < limitYears) :
-    art89InterruptionAnchor startDay limitYears (crimeChain startDay limitYears n) =
-      startDay + n * (limitYears * 365) := by
-  induction n with
-  | zero => simp [crimeChain, art89InterruptionAnchor]
+/-- 连续 n 次有效重新起算后的日期。 -/
+def chainAnchor (span : CalendarSpan) (startDay years : Nat) : Nat → Nat
+  | 0 => startDay
+  | n + 1 => chainAnchor span (startDay + span startDay years) years n
+
+private theorem chain_dates_ge (span : CalendarSpan) (s y n : Nat) :
+    ∀ d ∈ crimeChain span s y n, s ≤ d := by
+  induction n generalizing s with
+  | zero => simp [crimeChain]
   | succ n ih =>
-      rw [crimeChain, art89InterruptionAnchor_snoc, ih]
-      have hanch : startDay + n * (limitYears * 365) ≤
-          startDay + (n + 1) * (limitYears * 365) := by
-        rw [Nat.succ_mul]
-        omega
-      have hwin : startDay + (n + 1) * (limitYears * 365) ≤
-          startDay + n * (limitYears * 365) + limitYears * 365 := by
-        rw [Nat.succ_mul]
-        omega
-      simp [hanch, hwin]
+    intro d hd
+    simp only [crimeChain, List.mem_cons] at hd
+    rcases hd with rfl | h
+    · omega
+    · exact Nat.le_trans (Nat.le_add_right _ _) (ih _ _ h)
 
-/-- 有限次链条下，前罪追诉截止日为起点加上 (n+1) 个完整期限。 -/
-theorem art89_deadline_chain (startDay limitYears n : Nat) (hpos : 0 < limitYears) :
-    art89Deadline startDay limitYears (crimeChain startDay limitYears n) =
-      startDay + (n + 1) * (limitYears * 365) := by
-  unfold art89Deadline
-  rw [art89_anchor_chain startDay limitYears n hpos]
-  rw [Nat.succ_mul]
-  omega
+private theorem chain_sorted (span : CalendarSpan) (s y n : Nat) :
+    (crimeChain span s y n).Pairwise (fun a b => decide (a ≤ b) = true) := by
+  induction n generalizing s with
+  | zero => simp [crimeChain]
+  | succ n ih =>
+    simp only [crimeChain, List.pairwise_cons, decide_eq_true_eq]
+    exact ⟨chain_dates_ge span _ y n, by simpa using ih (s + span s y)⟩
 
-/--
-**制度性阶梯（不计入缺陷表）**：只要每次“又犯罪”落在当前截止日当天，
-有限多起后罪即可把前罪截止日推过任意给定日期；这是第89条第2款“从后罪日起重新计算”
-自带的结构，不是期限计算错误。是否调整属于立法政策，模型不替立法机关判断。
--/
-theorem art89_deadline_unbounded (startDay limitYears bound : Nat) (hpos : 0 < limitYears) :
-    ∃ n, bound < art89Deadline startDay limitYears (crimeChain startDay limitYears n) := by
+private theorem fold_chain (span : CalendarSpan) (s y n : Nat) :
+    (crimeChain span s y n).foldl (resetIfWithin span y) s = chainAnchor span s y n := by
+  induction n generalizing s with
+  | zero => simp [crimeChain, chainAnchor]
+  | succ n ih =>
+    simpa [crimeChain, chainAnchor, resetIfWithin] using ih (s + span s y)
+
+theorem art89_anchor_chain (span : CalendarSpan) (s y n : Nat) :
+    art89InterruptionAnchor span s y (crimeChain span s y n) = chainAnchor span s y n := by
+  unfold art89InterruptionAnchor
+  rw [List.mergeSort_of_pairwise (chain_sorted span s y n)]
+  exact fold_chain span s y n
+
+theorem art89_deadline_chain (span : CalendarSpan) (s y n : Nat) :
+    art89Deadline span s y (crimeChain span s y n) =
+      chainAnchor span s y n + span (chainAnchor span s y n) y := by
+  simp [art89Deadline, art89_anchor_chain]
+
+/-- 期限跨度处处为正时，存在有限后罪链使前罪的最后可追诉日越过任意选定日。 -/
+theorem art89_deadline_unbounded (span : CalendarSpan) (s y bound : Nat)
+    (hpos : ∀ a, 0 < span a y) :
+    ∃ n, bound < art89Deadline span s y (crimeChain span s y n) := by
+  have h (n a : Nat) : a + n ≤ chainAnchor span a y n := by
+    induction n generalizing a with
+    | zero => simp [chainAnchor]
+    | succ n ih =>
+      simp only [chainAnchor]
+      have := ih (a + span a y)
+      have := hpos a
+      omega
   refine ⟨bound + 1, ?_⟩
-  rw [art89_deadline_chain startDay limitYears (bound + 1) hpos]
-  have h365 : 1 ≤ limitYears * 365 := by omega
-  have hmul := Nat.mul_le_mul_left (bound + 1) h365
-  have hmono := Nat.mul_le_mul_right (limitYears * 365) (show bound + 1 ≤ bound + 1 + 1 by omega)
+  rw [art89_deadline_chain]
+  have := h (bound + 1) s
   omega
 
 end CnLaw.Semantics.CriminalLaw
