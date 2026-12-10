@@ -40,7 +40,7 @@
 
 ## IV. Proposed Refinements to the *Enterprise Bankruptcy Law of the People's Republic of China* (Stage II, v0.2 Increment)
 
-> **Version and Timing Note**: The proposals below address the 2006 text currently in force. A revision draft is under deliberation by the NPC Standing Committee; this table does not assess the draft, and whether it already resolves these issues must be judged against the officially promulgated text. Where a provision involves value judgments about the allocation of interests between secured and unsecured creditors or about transactional certainty, alternative options are listed side by side; Lean 4 verifies only the arithmetic and logical properties of each option.
+> The proposals below use the 2006 Enterprise Bankruptcy Law as their baseline and verify the arithmetic and logical consequences of each option. The balance between secured and unsecured creditors and the weight given to transactional certainty are legislative choices. The final section compares all four issues with the second-reading draft released on August 28, 2026. [See the four findings compared](https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/en/amendment-proposals.md#enterprise-bankruptcy-law-second-reading-draft-four-registered-findings)
 
 | Current Statutory Text | Defect Exposed by Formalization & Practical Impact | Proposed Draft Amendment / Supplement (Draft and Alternatives) | Lean 4 Patch Proof & Modeling Boundary |
 |---|---|---|---|
