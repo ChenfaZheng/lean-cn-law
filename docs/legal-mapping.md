@@ -85,9 +85,12 @@
 | 《企业破产法》第41条、第42条、第43条第1款 vs 第2款（及补丁） | “随时清偿”与“先行清偿破产费用”的到期先后依赖 | `ExpenseEvent`, `payAsYouGo`, `expensesByPriority` | `art43_pay_as_you_go_path_dependence`, `art43_patched_order_independent`, `art43_patched_fees_first` |
 | 《企业破产法》第59条第3款、第61条第1款、第64条第1款（及补丁） | 一般决议双重门槛与债权额分子口径分裂 | `Voter`, `Art64AmountReading`, `art64Passes`, `art64PatchedPasses` | `art64_secured_voter_amount_divergence`, `art64_unsecured_only_ratio_le_one`, `art64_patched_ratio_le_one`, `art64_patched_agrees_when_no_secured`, `amountWhere_mono`, `amountWhere_congr` |
 | 《企业破产法》第84条第2款 | 重整计划草案分组表决（出席人数过半 + 该组债权总额三分之二）与隐含出席门槛 | `art84GroupPasses` | `art84_fails_when_attendance_below_two_thirds`, `art84_unanimous_attendees_still_fail` |
+| 《企业破产法》第82条第1款第2、3项、第84条第2款、第87条第2款第2项 | 职工债权与税款分别表决。未通过的组逐笔核验足额现金给付 | `PlanClaimClass`、`PlanClaim`、`PlanCreditor.toVoter`、`art87EmployeeTaxCondition` | `art87_employee_tax_none_iff`、`art87_employee_tax_pass_iff`、`art87_employee_tax_fail_iff`、`art87_employee_tax_no_claims`、`art87_employee_tax_one_fen`、`art87_employee_tax_no_offset`、`art87_employee_tax_one_vote_per_creditor` |
 | 《企业破产法》第87条第2款第3项 | 普通债权清偿比例的清算底线，或普通债权组已通过 | `art84GroupPasses`, `liquidate`, `art87OrdinaryCondition` | `art87_none_iff`, `art87_dissenting_group_iff`, `art87_one_fen_boundary`, `art87_zero_liquidation_floor`, `art87_assenting_group` |
 | 《企业破产法》第113条第3款（及补丁） | 董事、监事和高级管理人员工资“按照平均工资计算”的字面替换与封顶补丁 | `execWageLiteralFen`, `execWagePriorityFen`, `execWageOrdinaryFen` | `art113_exec_wage_literal_exceeds_actual_debt`, `art113_exec_wage_concrete_supervisor`, `exec_wage_patched_le_actual`, `exec_wage_patched_split_conserved`, `exec_wage_patched_eq_literal_when_high`, `exec_wage_patched_monotone` |
 | 《企业破产法》第31条、第32条（及政策备选） | 撤销权临界期以受理日为锚 | `withinAvoidanceWindow`, `withinAvoidanceWindowPatched` | `avoidance_window_antitone_in_acceptance`, `avoidance_lost_by_acceptance_delay`, `art31_window_concrete_acceptance_delay`, `avoidance_patched_independent_of_acceptance`, `avoidance_patched_covers_review_period` |
+
+第87条第2款第2项的输入是两组完整名册及逐笔核定的债权类别、债权额和草案现金给付额（分）。同组同一债权人只占一个人数席位，各笔债权额合并计入该人的表决权重。空名册表示已核实该类无债权。重复的组内债权人编号、无债权记录的成员、错组或零额债权返回 `none`。第83条规定的其他社会保险费用不参与表决，模型拒绝将它们计入这两组。
 
 未建模事项：第132条历史过渡规则、第82条第2款小额债权组与阶梯/延期/非现金清偿估值、第87条强制批准的其余条件、第18条待履行合同的解除期限，以及一切需要人民法院个案裁量的事项。
 
@@ -302,6 +305,17 @@
 | **锚定理**：`420 ≤ p + q`、`p - s + q < 420`、`0 < s < 60` 时本模型第 71 条总上限严格低于第 70 条 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `art69CapMonths` | `art71_total_upper_strictly_below_art70_inversion` |
 | **锚定理（`decide` 零公理）**：15 年已服 10 年加 15 年（剩余最高 20 年、累计最高 30 年）、20 年已服 1 年加 15 年（上界倒挂 48 月）、5 年持平与 `none` 边界 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge` | `art70_vs_art71_concrete_exceeds_cap`, `art70_vs_art71_concrete_35y_inversion`, `art70_vs_art71_concrete_boundary_and_none` |
 | **规格刻画**：单时点输入超界 `none`、未开始执行（`servedMonths = none`）一致、区间非空与分档上限 | `art70OmittedCrimeMerge`, `art71NewCrimeMerge`, `effectiveServedMonths` | `art70_none_when_served_ge_prior`, `art71_none_when_served_ge_prior`, `art70_art71_agree_when_unserved`, `art70_outcome_well_formed`, `art71_outcome_well_formed` |
+
+### 主法条与配套解释复核记录
+
+本表记录已复核的具体情形，供后续发现引用。其余条目从[劳动与人事争议解释清单](labor-judicial-interpretations.md)及[民法典配套解释清单](civil-judicial-interpretations.md)对照发现登记逐项补充。[跟踪 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+
+| 发现与主法条 | 配套解释回应了什么 | 核验进度与剩余问题 |
+|---|---|---|
+| `54190c21107c` 劳动合同法第14条第2款第（三）项 | [劳动争议解释（二）第10条](../corpus/labor_dispute_interp2.md)规定四种认定“连续订立二次”的情形。 | 次数条件已与续订条件联验。劳动者意愿及法定排除情形仍须分别核定。[模型与证明 #33](https://github.com/YinkaiYu/lean-cn-law/pull/33) |
+| `7656e5a94321` 公司法第15条第3款 | [担保制度解释第10条](../corpus/civil_code_security_interp.md)明确一人有限责任公司为股东担保时，公司以违反决议程序为由否认担保责任的抗辩不能成立。 | [现有模型](../CnLaw/Semantics/CompanyLaw.lean)区分该对外责任规则与内部回避表决；一人股份公司的适用仍需核对。 |
+| `5a5903d5a125` 企业破产法第113条第3款 | [破产法规定（二）第24条第3款](https://www.court.gov.cn/fabu/xiangqing/5681.html)处理返还第1款第（二）项非正常收入形成的债权，其中高于职工平均工资的部分可作为普通破产债权清偿。 | 该情形应从“超额部分去向未规定”的表述中剔除。解释的版本化收录、发现记录勘误与联合模型待完成。[复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) |
+| `58844d14a402` 企业破产法第31、32条 | [破产法规定（二）第10条](https://www.court.gov.cn/fabu/xiangqing/5681.html)对行政清理、强制清算转入破产程序另定撤销期间起算点。 | 联合建模时须单列上述程序及普通破产申请，分别核验。 |
 
 ## 《民法典》第414条第1款两笔抵押权清偿顺位
 

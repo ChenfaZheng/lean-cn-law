@@ -27,6 +27,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
 
 1. **Statutory Fidelity**
    - Verify verbatim quotations, effective dates, and partial repeals (`Status.repealed`) directly against `corpus/*.md`.
+   - For new findings, review the cited interpretations and implementing rules against their effective versions, scope and exceptions. Record a resolved scenario as verification of the rule, and narrow a partially resolved finding to its outstanding scenario. Refer changes to the public classification of an existing finding to the human maintainer under Section 3.
    - Check legal preconditions such as voting-class separation (e.g., excluding `v.secured = true` secured creditors from ordinary creditor voting groups), prior-paragraph conditions, and exception evaluation order.
    - Distinguish honestly among `legislativeDefect`, `interpretiveGap`, and `constructiveLeave`—never misclassify intentional legislative discretion as a defect.
 2. **Formalization & Engineering**
