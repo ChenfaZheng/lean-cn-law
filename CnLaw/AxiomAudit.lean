@@ -170,6 +170,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDeposit.relief_comparison_excludes_principal
 
 -- Civil Code ordinary payment allocation: separate Articles 560 and 561 models
+#print axioms CnLaw.Semantics.ContractDebtAllocation.allocationFor_supported_iff
 #print axioms CnLaw.Semantics.ContractDebtAllocation.agreement_requires_review
 #print axioms CnLaw.Semantics.ContractDebtAllocation.unconfirmed_case_requires_review
 #print axioms CnLaw.Semantics.ContractDebtAllocation.unconfirmed_statutory_order_requires_review
@@ -194,6 +195,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDebtAllocation.fractional_fen_preserved
 #print axioms CnLaw.Semantics.ContractDebtAllocation.priority_dimension_examples
 #print axioms CnLaw.Semantics.ContractDebtAllocation.designation_and_review_examples
+#print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_iff
+#print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_none_iff
 #print axioms CnLaw.Semantics.ContractPayment.allocation_total
 #print axioms CnLaw.Semantics.ContractPayment.allocation_bounds
 #print axioms CnLaw.Semantics.ContractPayment.component_conservation

@@ -18,7 +18,8 @@ import Init.Omega
 
 输入金额是整数分，输出金额是 `firstNum / denominator`、`secondNum / denominator` 分。
 共同分母始终正，保留分以下精确比例，不擅自规定实际支付尾差的归属。
-超过两债总额的付款保留为未抵充余额，不从这里推出其返还依据。
+第560条的法定抵充以给付不足为前提。算术层也可核对足额与超额付款；
+多出的金额只作为未抵充余额，不从这里推出其返还依据。
 本模块与第561条的单债本息费用模型分别验证，不声明两者在所有场景的唯一组合算法；
 不覆盖强制执行或自动决定合同编通则解释第56条下法院是否参照适用于抵销。
 这是现行规则的实现核验，不登记法律缺陷或修法主张。
@@ -98,9 +99,22 @@ def allocationFor (ordinaryCaseConfirmed : Bool) (instruction : Instruction)
     | .designatedFirst => decide (paymentFen ≤ debt1Fen)
     | .designatedSecond => decide (paymentFen ≤ debt2Fen)
     | _ => true
-  if !designationFits then none
+  if debt1Fen + debt2Fen ≤ paymentFen ∨ !designationFits then none
   else (route ordinaryCaseConfirmed instruction dueAndRanksConfirmed a b).map
     (fun order => allocate order paymentFen debt1Fen debt2Fen)
+
+/-- 两债入口恰在部分给付、适用事实已确认，并具有效指定或可判定的法定顺位时返回分配。 -/
+theorem allocationFor_supported_iff (ordinary : Bool) (i : Instruction) (ranks : Bool)
+    (a b : PriorityKey) (p d₁ d₂ : Nat) :
+    (allocationFor ordinary i ranks a b p d₁ d₂).isSome = true ↔
+      p < d₁ + d₂ ∧ ordinary = true ∧
+        (match i with
+         | .designatedFirst => p ≤ d₁
+         | .designatedSecond => p ≤ d₂
+         | .unspecified => ranks = true
+         | .otherAgreement | .unverified => False) := by
+  cases ordinary <;> cases i <;> cases ranks <;>
+    simp [allocationFor, route, apply_ite, Nat.not_le, and_comm]
 
 theorem agreement_requires_review (confirmed dueConfirmed : Bool) (a b : PriorityKey) :
     route confirmed .otherAgreement dueConfirmed a b = none := by

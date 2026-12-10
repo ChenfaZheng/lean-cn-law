@@ -10,6 +10,7 @@ import Init.Omega
 第560条的多笔债务选择与本模块分别建模，不宣称两条组合的唯一通用算法。
 不自动扩展至抵销，也不包括强制执行中的加倍迟延履行利息。
 多付的款项仅记为本笔债务的未抵充余额，不在此决定其返还或其他抵充依据。
+第561条的法定顺序仅对给付不足的情形适用；足额及超额算例是记账核对。
 这些证明核验现行规则的计算实现，不主张存在立法缺陷。
 -/
 
@@ -33,6 +34,23 @@ def allocate (paymentFen : Nat) (debt : DebtAmounts) : DebtAmounts :=
   { feesFen := min paymentFen debt.feesFen
     interestFen := min (paymentFen - debt.feesFen) debt.interestFen
     principalFen := min (paymentFen - debt.feesFen - debt.interestFen) debt.principalFen }
+
+/-- 仅在普通给付、没有另行约定且各项合法余额已经确认时，适用第561条的不足额抵充顺序。 -/
+def statutoryAllocation (ordinaryTermsConfirmed : Bool) (paymentFen : Nat) (debt : DebtAmounts) :
+    Option DebtAmounts :=
+  if ordinaryTermsConfirmed && decide (paymentFen < debt.totalFen) then
+    some (allocate paymentFen debt)
+  else none
+
+theorem statutoryAllocation_iff (confirmed : Bool) (payment : Nat) (debt paid : DebtAmounts) :
+    statutoryAllocation confirmed payment debt = some paid ↔
+      confirmed = true ∧ payment < debt.totalFen ∧ allocate payment debt = paid := by
+  by_cases h : payment < debt.totalFen <;> cases confirmed <;> simp [statutoryAllocation, h]
+
+theorem statutoryAllocation_none_iff (confirmed : Bool) (payment : Nat) (debt : DebtAmounts) :
+    statutoryAllocation confirmed payment debt = none ↔
+      confirmed = false ∨ debt.totalFen ≤ payment := by
+  by_cases h : payment < debt.totalFen <;> cases confirmed <;> simp_all [statutoryAllocation]
 
 /-- 抵充后本笔债务的余额；不包含两次付款之间可能新增的合法利息或费用。 -/
 def remaining (paymentFen : Nat) (debt : DebtAmounts) : DebtAmounts :=

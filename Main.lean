@@ -143,7 +143,8 @@ def main : IO Unit := do
   IO.println ""
   IO.println "[7] 专题六：《民法典》普通还款抵充核验（适用条件与合法余额已确认）"
   let debt : CnLaw.Semantics.ContractPayment.DebtAmounts := ⟨10_000, 20_000, 1_000_000⟩
-  let paid := CnLaw.Semantics.ContractPayment.allocate 100_000 debt
+  let some paid := CnLaw.Semantics.ContractPayment.statutoryAllocation true 100_000 debt
+    | throw (IO.userError "第561条不足额给付算例应当适用")
   let left := CnLaw.Semantics.ContractPayment.remaining 100_000 debt
   IO.println "    - 第561条：费用100元、利息200元、本金1万元，还款1000元:"
   IO.println s!"      * 抵充费用 {formatFen paid.feesFen} / 利息 {formatFen paid.interestFen} / 本金 {formatFen paid.principalFen}"

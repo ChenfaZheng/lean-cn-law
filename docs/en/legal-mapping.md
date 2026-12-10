@@ -118,7 +118,7 @@ This topic reuses [`corpus/civil_code_contracts.md`](../../corpus/civil_code_con
 
 ### 1. Costs, Interest and Principal Within One Debt (`CnLaw/Semantics/ContractPayment.lean`)
 
-All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining` and `unappliedFen` use integer fen. The default order assumes no different agreement and legally payable balances. Restitution or another application of unapplied payment requires a separate basis.
+All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining` and `unappliedFen` use integer fen. The statutory entry point `statutoryAllocation` requires an insufficient payment and verified ordinary terms, including no different agreement and legally payable balances. `statutoryAllocation_iff` and `statutoryAllocation_none_iff` characterize all accepted and rejected cases. Restitution or another application of unapplied payment requires a separate basis.
 
 | Provision | Rule and boundary | Lean 4 symbols | Theorems |
 |---|---|---|---|
@@ -133,7 +133,7 @@ All fields of `DebtAmounts` and the inputs and outputs of `allocate`, `remaining
 
 `PriorityKey` records independently confirmed relative priorities: a smaller `securityOrder` means less security, a smaller `burdenOrder` means a heavier burden, and a smaller `dueOrder` means earlier maturity. Arbitrary identifiers cannot replace equal priority. The statutory branch requires both debts to be due; a valid designation also requires payment not to exceed the designated balance. The caller-facing entry point is `allocationFor`, which returns `none` for assessment when premises are missing, including the whole request when a designated balance is exceeded. The underlying `allocate` only verifies arithmetic after an order has been selected.
 
-Outputs are `firstNum / denominator` and `secondNum / denominator` fen. `unappliedFen` separately records payment exceeding the two debts' combined balance after statutory allocation. The denominator is proved positive, including a denominator of one for zero balances. No floating-point calculation or sub-fen rounding is used.
+`allocationFor_supported_iff` characterizes the public entry point, including the insufficient-payment condition. Outputs are `firstNum / denominator` and `secondNum / denominator` fen. `unappliedFen` separately records payment exceeding the two debts' combined balance in the arithmetic layer. Full and excess payments do not trigger the statutory priority of Article 560. The denominator is proved positive, including a denominator of one for zero balances. No floating-point calculation or sub-fen rounding is used.
 
 | Provision | Rule and boundary | Lean 4 symbols | Theorems |
 |---|---|---|---|
@@ -144,4 +144,4 @@ Outputs are `firstNum / denominator` and `secondNum / denominator` fen. `unappli
 | Art. 560(2), equal priority | Preserve the debt ratio; exchanging debts only exchanges outputs | `allocate` | `proportional_swap`, `proportional_ratio` |
 | Art. 560, boundary examples | RMB 3,000 against 6,000/4,000; one fen at 1:2; ranking dimensions, designation and assessment gates | `statutoryOrder`, `allocate`, `allocationFor` | `proportional_ordinary_example`, `fractional_fen_preserved`, `priority_dimension_examples`, `designation_and_review_examples` |
 
-The two modules add 42 public theorems, all registered in `CnLaw/AxiomAudit.lean`. Split-payment properties concern only Article 561's static single-debt balances; they do not assert invariance when Article 560 priorities change. [Article 56 of the Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) is cited only to delimit scope. Set-off, comprehensive ordering of unmatured debts and compulsory enforcement are not automatically modeled. No `SEMANTIC_FAULTS` are added.
+The two modules add 45 public theorems, all registered in `CnLaw/AxiomAudit.lean`. Split-payment properties concern only Article 561's static single-debt balances; they do not assert invariance when Article 560 priorities change. [Article 56 of the Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) is cited only to delimit scope. Set-off, comprehensive ordering of unmatured debts and compulsory enforcement are not automatically modeled. No `SEMANTIC_FAULTS` are added.
