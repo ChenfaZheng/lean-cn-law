@@ -142,6 +142,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
 -- Individual Income Tax Law semantics & patch theorems
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_valid_cap
+#print axioms CnLaw.Semantics.IncomeTax.only_child_elderly_valid_fixed
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_partial_year_example
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_boundary_example
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_quick_eq_bracket_sum
 #print axioms CnLaw.Semantics.IncomeTax.comprehensiveTaxQuickFen_le
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_net_monotone

@@ -171,3 +171,12 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 | *Criminal Law* Art. 69(1) (read with Arts. 45, 99) | Closed execution-term interval for multiple ordinary fixed-term imprisonment sentences in a single judgment (35-year tier threshold & pairwise-cap software counterexample) | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 
 Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), adjudication and execution timelines for omitted or newly committed offenses (Arts. 70 and 71), pre-judgment detention credit (Art. 47), and case-by-case judicial sentencing within the lawful interval.
+
+## Annual special additional deduction boundary correction
+
+| Provision | Lean 4 symbols | Core theorems |
+|---|---|---|
+| [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7); [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 8 | `ChildDeduction`, `ChildDeduction.annualFen` | `child_deduction_exact`, `child_deduction_annual_bound`, `child_deduction_partial_year_example` |
+| STA Announcement 2023 No. 14 items 2, 8 | `elderlyMonthlyCapFen`, `SpecialAdditionalDeductions.valid` | `shared_elderly_valid_cap`, `only_child_elderly_valid_fixed`, `shared_elderly_boundary_example` |
+
+The model computes individual annual claims at rates effective from 2023. Actual eligible months, legal status and household allocations (including no duplicate entries for the same child, parental allocation, and the aggregate allowance across joint supporters), and multi-year limits on other items remain caller responsibilities. This correction changes neither the official corpus skeleton nor the legislative-defect catalog.

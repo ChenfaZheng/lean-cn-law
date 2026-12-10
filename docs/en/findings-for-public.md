@@ -309,6 +309,10 @@ Article 57(1) of the Supreme People's Court's Interpretation on the Security Sys
 
 A business buys a machine after a floating mortgage has been created and registered. The seller takes a mortgage over the machine for the unpaid balance. A lender finances the rest of the purchase price and takes a mortgage over the same machine. Both have security agreements and claim priority. Suppose day 10 is the legal deadline in this case. Both register before the cutoff that day, and the register records the lender first. The lender ranks ahead of the seller for this machine. If the lender registers one day late, its claim to priority over the earlier floating mortgage under Article 57(1) fails the timing condition. A general working-capital loan would fail the purchase-financing condition even with an earlier registration.
 
+### Special additional deduction model correction (not a legislative defect)
+
+Under [STA Announcement 2022 No. 7](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) Art. 3(1), (7) and [STA Announcement 2023 No. 14](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) items 1, 2 and 8, the rates effective from 2023 apply to each child's actual eligible months and the parent's 100% or 50% share. A taxpayer under the shared elderly-support regime may claim at most RMB 1,500 per month. The old model assumed twelve months for every child and a RMB 3,000 ceiling for every taxpayer. The corrected model yields RMB 2,000 for an infant born in December with a full share, and RMB 6,000 for another child eligible for six months with a half share. It rejects a shared elderly-support claim of RMB 1,500.01 per month. This is a software-model correction, not a cataloged legislative defect.
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

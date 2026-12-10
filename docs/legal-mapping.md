@@ -171,3 +171,12 @@
 | 《刑法》第69条第1款（结合第45条、第99条） | 同次判决数项普通有期徒刑的执行刑期闭区间（35 年分档上限与软件实现回归反例） | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 
 未建模事项：死刑与无期徒刑吸收、同种拘役/管制并罚上限及异种主刑并罚（第 69 条第 1–2 款）、死缓/无期徒刑减刑（第 50、78、80 条）、附加刑（第 69 条第 3 款）、漏罪与新罪裁判执行时间线（第 70、71 条）、判决执行前先行羁押折抵（第 47 条），以及法院在合法区间内的个案酌定量刑。
+
+## 专项附加扣除年度申报边界校正
+
+| 法定条款 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|
+| [国家税务总局公告2022年第7号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5196775/content.html) 第三条第（一）、（七）项；[2023年第14号公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5213592/content.html) 第一、八条 | `ChildDeduction`, `ChildDeduction.annualFen` | `child_deduction_exact`, `child_deduction_annual_bound`, `child_deduction_partial_year_example` |
+| 2023年第14号公告第二、八条 | `elderlyMonthlyCapFen`, `SpecialAdditionalDeductions.valid` | `shared_elderly_valid_cap`, `only_child_elderly_valid_fixed`, `shared_elderly_boundary_example` |
+
+模型仅计算2023年起的个人年度申报金额，调用方仍须核定实际符合条件的月份、身份与家庭分摊（包括同一子女不重复申报、父母分配比例、共同赡养人合计额度），以及其他项目的跨年累计期限。本次修正不改变官方语料骨架，不新增立法缺陷。
