@@ -313,7 +313,7 @@ Based on the archived [Criminal Law (General Part)](../../corpus/criminal_law_ge
 
 ### Review of findings against accompanying judicial interpretations
 
-This table records the scenarios reviewed so far. Continue matching the findings register to the [labor and personnel interpretations](labor-judicial-interpretations.md) and [Civil Code interpretations](civil-judicial-interpretations.md). [Tracking issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+The [source-by-source cross-check](interpretation-crosscheck.md) covers the six labor and 26 civil texts against all 22 findings. The four entries below show the links to the semantic models.
 
 | Finding and primary provision | Scope of the interpretation | Verification and remaining work |
 |---|---|---|
