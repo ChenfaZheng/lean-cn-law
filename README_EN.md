@@ -100,11 +100,11 @@ We never ask a machine to decide what violates "public order and good morals." I
 
 We also recognize that even familiar everyday words can become ambiguous in unforeseen edge cases (like the famous dispute over whether a tomato counts as a vegetable for tariff purposes), so no keyword list can cover everything in advance. Our list of flexible phrases is only a basic indicator—in the actual models, real-world classification stays an external human input, and the machine checks the reasoning and math that follow ([Discussion #20](https://github.com/YinkaiYu/lean-cn-law/issues/20)).
 
-**Q2: Statutes are concise and read alongside judicial interpretations and legislative intent—how do you avoid flagging normal wording as a "bug"?**
+**Q2: How do you make sure the Lean code faithfully reflects natural-language statutes—and avoid false positives when a model misses an implicit premise?**
 
-That is a real challenge we actively work on. Statutes often leave obvious branches unstated, and coding them too literally can produce pedantic warnings—for example, legal readers pointed out that our first version of *Civil Code* Article 1121's simultaneous-death rule was too rigid, and the review is documented in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19) and the proposed model revision in [#25](https://github.com/YinkaiYu/lean-cn-law/pull/25).
+This is the hardest challenge in the project. For a mathematical conjecture like the Riemann Hypothesis, the statement is short enough for humans to check against the formal code; for thousands of statutory articles, manually verifying every line of Lean is impractical (though we run AI cross-checks first). On top of that, statutes written in natural language often carry ambiguities or unspoken premises that must be read alongside judicial interpretations, so literal coding can easily trigger false positives—for example, legal readers pointed out that our first encoding of *Civil Code* Article 1121's simultaneous-death rule was too rigid (review in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19), revised model in [#25](https://github.com/YinkaiYu/lean-cn-law/pull/25)).
 
-So this project is not an automated judge replacing legal scholars. Think of it as a **systematic scanner for statutory edge cases**: it surfaces wording ambiguities, arithmetic cliffs, and broken citations with reproducible proofs, while legal scholars and practitioners help decide which findings truly merit amendment and which reflect settled practice.
+Our practical approach is **funnel-style review**: let the prover run at scale and surface concrete counterexamples, arithmetic cliffs, and conflicting citations first, then have legal scholars and the open-source community focus their review on those outputs—deciding whether each one is a genuine statutory flaw or simply a missing premise in translation.
 
 **Q3: Can this project automatically decide cases or grade past court judgments?**
 
