@@ -309,6 +309,33 @@ Article 57(1) of the Supreme People's Court's Interpretation on the Security Sys
 
 A business buys a machine after a floating mortgage has been created and registered. The seller takes a mortgage over the machine for the unpaid balance. A lender finances the rest of the purchase price and takes a mortgage over the same machine. Both have security agreements and claim priority. Suppose day 10 is the legal deadline in this case. Both register before the cutoff that day, and the register records the lender first. The lender ranks ahead of the seller for this machine. If the lender registers one day late, its claim to priority over the earlier floating mortgage under Article 57(1) fails the timing condition. A general working-capital loan would fail the purchase-financing condition even with an earlier registration.
 
+### Topic 9 (v0.2 Erratum): Narrowing the Article 1121(2) "Mutual Predecease" Claim and a Three-Person Distribution Divergence
+
+> **Erratum**: Phase 1 Finding 7 described the case where neither decedent has other heirs as a "logical deadlock of mutual predecease." Community doctrinal review pointed out that the original encoding `diesBeforeLiteral a _b = !a.hasOtherHeirs` ignored the counterparty, so a one-parameter predicate was not the statute's full meaning. In the v0.2 refinement, the first sentence applies only where one decedent has no other heirs and the other does; the second sentence covers only the case where both have other heirs. The case where **neither** has other heirs is an **enumeration gap in the text / a matter awaiting interpretation**, not a self-contradictory death order. The original amendment proposal remains useful, but its rationale narrows from "removing a logical deadlock" to "completing the enumerated branches." The Phase 1 report and amendment table remain unchanged as archives; this erratum appears only in their `<!-- phase:v0.2 -->` increment area.
+
+**Statutory text** (*Civil Code*, Article 1121, Paragraph 2):
+> "Where multiple persons having mutual rights of succession die in the same incident and the time of death is difficult to determine, the person who has no other heirs is presumed to have died first. Where they all have other heirs and are of different generations, the elder generation is presumed to have died first; where they are of the same generation, they are presumed to have died simultaneously and no succession occurs between them."
+
+Faithful enumeration of the four combinations:
+
+| Other heirs (A / B) | First sentence applies | Second sentence covers | Textual ruling |
+|---|---|---|---|
+| A none / B yes | Yes | No | A presumed to die first |
+| A yes / B none | Yes | No | B presumed to die first |
+| A yes / B yes | No | Yes | Elder dies first; same generation → simultaneous, no succession |
+| A none / B none | No | No | **Omitted by the text**, returns `none`, not mutual predecease |
+
+**Three-person distribution divergence**: Husband `H` (estate RMB 10,000), wife `W` (RMB 20,000), and mother-in-law `M` (RMB 20,000) die in the same incident, all of the same generation. `H`–`W` and `W`–`M` are mutual heir pairs; `H`–`M` is not; only `M` has an heir outside the incident (her daughter).
+
+| Scope of "other heirs" | H–W ruling | W–M ruling | Final estates (H / W / M) |
+|---|---|---|---|
+| Exclude all co-decedents | Neither has → simultaneous (completion) | Only W has none → W dies first | 10,000 / 0 / **40,000** RMB |
+| Exclude only the counterpart | H none, W yes → H dies first | Both have, same generation → simultaneous | 0 / 30,000 / **20,000** RMB |
+
+With the same family structure and estate amounts, the mother-in-law's final estate differs by RMB 20,000 solely because of the exclusion scope. This is a conditional result under the stated readings, pointing to a computation standard that judicial interpretation could clarify; it does not substitute for case-specific determination.
+
+**Lean 4 proofs**: [`diesBeforeLiteral_ignores_counterparty`](../../CnLaw/Semantics/Succession.lean) (direct evidence that the old model ignored the counterparty), [`art1121_literal_none_iff`](../../CnLaw/Semantics/Succession.lean), [`art1121_literal_covered_is_some`](../../CnLaw/Semantics/Succession.lean), [`art1121_literal_never_mutual_predecease`](../../CnLaw/Semantics/Succession.lean), [`art1121_literal_eq_patched_when_text_covers`](../../CnLaw/Semantics/Succession.lean), and [`art1121_three_person_heir_scope_divergence`](../../CnLaw/Semantics/Succession.lean) ([statutory text](../../corpus/civil_code_succession.md)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

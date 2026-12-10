@@ -171,3 +171,16 @@
 | 《刑法》第69条第1款（结合第45条、第99条） | 同次判决数项普通有期徒刑的执行刑期闭区间（35 年分档上限与软件实现回归反例） | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 
 未建模事项：死刑与无期徒刑吸收、同种拘役/管制并罚上限及异种主刑并罚（第 69 条第 1–2 款）、死缓/无期徒刑减刑（第 50、78、80 条）、附加刑（第 69 条第 3 款）、漏罪与新罪裁判执行时间线（第 70、71 条）、判决执行前先行羁押折抵（第 47 条），以及法院在合法区间内的个案酌定量刑。
+
+---
+
+## 十一、《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/Succession.lean`，第二阶段 v0.2 增量）
+
+> 本节仅补充 v0.2 精校内容；上方第一期中关于第 1121 条的映射与“死锁”表述作为归档保持不变。
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《民法典》第1121条第2款（v0.2 勘误） | 忠实枚举两句适用条件；“均无其他继承人”定位为文本枚举不完备而非互推死锁 | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
+| 《民法典》第1121条第2款（三人算例） | “其他继承人”排除范围不同导致 H—W—M 链式遗产分配分歧 | `AccidentPerson`, `OtherHeirScope`, `hasOtherHeirsUnder`, `pairDeathOrder`, `applyPairEstate`, `allocateChain` | `art1121_three_person_heir_scope_divergence` |
+
+未建模事项：事故死亡时间的证据认定、继承关系的事实认定、债权人/受遗赠人利益与无人继承遗产归属的具体清算，以及法院对“其他继承人”范围的个案裁量。

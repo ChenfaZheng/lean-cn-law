@@ -171,3 +171,16 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 | *Criminal Law* Art. 69(1) (read with Arts. 45, 99) | Closed execution-term interval for multiple ordinary fixed-term imprisonment sentences in a single judgment (35-year tier threshold & pairwise-cap software counterexample) | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 
 Not modeled: death-penalty/life-imprisonment absorption, homogeneous criminal detention / public surveillance caps, and mixed principal punishments (Art. 69(1)–(2)), commutations from death reprieve or life imprisonment (Arts. 50, 78, 80), supplementary punishments (Art. 69(3)), adjudication and execution timelines for omitted or newly committed offenses (Arts. 70 and 71), pre-judgment detention credit (Art. 47), and case-by-case judicial sentencing within the lawful interval.
+
+---
+
+## XI. Article 1121(2) of the *Civil Code*: v0.2 Refinement Mapping (`CnLaw/Semantics/Succession.lean`, Stage II v0.2 Increment)
+
+> This section adds only the v0.2 refinement. The Phase 1 mapping and "deadlock" wording for Article 1121 above remain unchanged as an archive.
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Civil Code* Art. 1121(2) (v0.2 erratum) | Faithful enumeration of both sentences' applicability; "neither has other heirs" located as an enumeration gap rather than mutual predecease | `resolveDeathOrderLiteral`, `resolveDeathOrderPatched` | `diesBeforeLiteral_ignores_counterparty`, `art1121_literal_none_iff`, `art1121_literal_covered_is_some`, `art1121_literal_never_mutual_predecease`, `art1121_literal_eq_patched_when_text_covers` |
+| *Civil Code* Art. 1121(2) (three-person example) | Divergent H—W—M estate allocation under different scopes of "other heirs" | `AccidentPerson`, `OtherHeirScope`, `hasOtherHeirsUnder`, `pairDeathOrder`, `applyPairEstate`, `allocateChain` | `art1121_three_person_heir_scope_divergence` |
+
+Not modeled: evidentiary determination of time of death, factual determination of succession relations, concrete liquidation of creditors' and legatees' interests and ownerless-estate attribution, and case-by-case judicial discretion over the scope of "other heirs."

@@ -757,6 +757,197 @@ theorem art1121_patched_asymmetric (a b : DisasterPerson) :
     · simp [g1, g2] at h1 h2
     · simp [g1, g2] at h1 h2
 
+/-! #### v0.2 勘误：第1121条第2款文本枚举的忠实建模与三人分配口径分歧
+
+第一期模型把“没有其他继承人”写成单参谓词 `diesBeforeLiteral a _b = !a.hasOtherHeirs`，
+忽略对方是否“有其他继承人”，从而对双方均无其他继承人的情形推出互推先死。
+本小节保留该历史定理作为归档记录，另建忠实于法条文本的成对枚举模型：
+
+- 前句只在“一方没有其他继承人、另一方有其他继承人”时给出先死推定；
+- 后句只在“都有其他继承人”时按辈份或同时死亡处理；
+- “均没有其他继承人”在文本中未被枚举，返回 `none`，定位为**条文枚举不完备 / 有待解释明确**，
+  而不是相互矛盾的死亡顺序。
+
+三人算例进一步显示：“其他继承人”的排除范围（排除事故中全部同亡者，或仅排除当前配对的对方）
+会改变死亡推定，进而改变具体遗产分配。所有金额以“分”计；模型不代替法院认定事实。
+-/
+
+/-- 第一期机械模型忽略配对对方：同一人的判定与对方无关。 -/
+theorem diesBeforeLiteral_ignores_counterparty (a : DisasterPerson) (b c : DisasterPerson) :
+    diesBeforeLiteral a b = diesBeforeLiteral a c := by
+  rfl
+
+/--
+严格按第1121条第2款两句各自适用条件枚举的成对裁决：
+前句仅覆盖“一方无、另一方有”；后句仅覆盖“都有”；“均无”未被文本枚举，返回 `none`。
+-/
+def resolveDeathOrderLiteral (a b : DisasterPerson) : Option DeathOrder :=
+  if !a.hasOtherHeirs && b.hasOtherHeirs then some .firstDiesEarlier
+  else if a.hasOtherHeirs && !b.hasOtherHeirs then some .secondDiesEarlier
+  else if a.hasOtherHeirs && b.hasOtherHeirs then
+    if a.generation < b.generation then some .firstDiesEarlier
+    else if b.generation < a.generation then some .secondDiesEarlier
+    else some .simultaneous
+  else none
+
+/-- 文本未枚举的分支恰为“双方均没有其他继承人”，而非任何互推先死。 -/
+theorem art1121_literal_none_iff (a b : DisasterPerson) :
+    resolveDeathOrderLiteral a b = none ↔
+      a.hasOtherHeirs = false ∧ b.hasOtherHeirs = false := by
+  cases ha : a.hasOtherHeirs <;> cases hb : b.hasOtherHeirs
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · by_cases h1 : a.generation < b.generation <;>
+      by_cases h2 : b.generation < a.generation <;>
+      simp [resolveDeathOrderLiteral, ha, hb, h1, h2]
+
+/-- 除“均无其他继承人”外，文本对任意成对情形均给出确定裁决。 -/
+theorem art1121_literal_covered_is_some (a b : DisasterPerson)
+    (h : a.hasOtherHeirs = true ∨ b.hasOtherHeirs = true) :
+    (resolveDeathOrderLiteral a b).isSome = true := by
+  cases ha : a.hasOtherHeirs <;> cases hb : b.hasOtherHeirs
+  · simp [ha, hb] at h
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · by_cases h1 : a.generation < b.generation <;>
+      by_cases h2 : b.generation < a.generation <;>
+      simp [resolveDeathOrderLiteral, ha, hb, h1, h2]
+
+/-- 忠实文本模型下，任何二人均不会被互推为“自己先于对方且对方先于自己”。 -/
+theorem art1121_literal_never_mutual_predecease (a b : DisasterPerson) :
+    ¬ (resolveDeathOrderLiteral a b = some .firstDiesEarlier ∧
+       resolveDeathOrderLiteral b a = some .firstDiesEarlier) := by
+  cases ha : a.hasOtherHeirs <;> cases hb : b.hasOtherHeirs
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · simp [resolveDeathOrderLiteral, ha, hb]
+  · by_cases h1 : a.generation < b.generation <;>
+      by_cases h2 : b.generation < a.generation
+    · omega
+    · simp [resolveDeathOrderLiteral, ha, hb, h1, h2]
+    · simp [resolveDeathOrderLiteral, ha, hb, h1, h2]
+    · simp [resolveDeathOrderLiteral, ha, hb, h1, h2]
+
+/-- 在有文本覆盖的分支上，补丁裁决与忠实文本裁决完全一致；补丁只填补遗漏分支。 -/
+theorem art1121_literal_eq_patched_when_text_covers (a b : DisasterPerson)
+    (h : resolveDeathOrderLiteral a b ≠ none) :
+    resolveDeathOrderLiteral a b = some (resolveDeathOrderPatched a b) := by
+  cases ha : a.hasOtherHeirs <;> cases hb : b.hasOtherHeirs
+  · simp [resolveDeathOrderLiteral, ha, hb] at h
+  · simp [resolveDeathOrderLiteral, resolveDeathOrderPatched, ha, hb]
+  · simp [resolveDeathOrderLiteral, resolveDeathOrderPatched, ha, hb]
+  · by_cases h1 : a.generation < b.generation <;>
+      by_cases h2 : b.generation < a.generation <;>
+      simp [resolveDeathOrderLiteral, resolveDeathOrderPatched, ha, hb, h1, h2]
+
+/-- 同一事故中遇难人的身份、辈份、遗产与事故之外的继承人标志。 -/
+structure AccidentPerson where
+  id : String
+  generation : Nat
+  estateFen : Nat
+  externalHeirs : Bool
+  deriving DecidableEq, Repr
+
+/-- 模型内的相互法定继承关系：H—W、W—M；H—M 无直接相互继承。 -/
+def accidentMutualHeir (p q : String) : Bool :=
+  (p == "H" && q == "W") || (p == "W" && q == "H") ||
+  (p == "W" && q == "M") || (p == "M" && q == "W")
+
+/-- “其他继承人”的两种排除范围。 -/
+inductive OtherHeirScope where
+  | excludeAllCoDecedents     -- 排除事故中全部同亡者
+  | excludeCounterpartOnly    -- 仅排除当前配对的对方
+  deriving DecidableEq, Repr
+
+private def externalHeirsOf (ps : List AccidentPerson) (id : String) : Bool :=
+  match ps.find? (fun p => p.id == id) with
+  | some p => p.externalHeirs
+  | none => false
+
+private def generationOf (ps : List AccidentPerson) (id : String) : Nat :=
+  match ps.find? (fun p => p.id == id) with
+  | some p => p.generation
+  | none => 0
+
+private def estateOf (ps : List AccidentPerson) (id : String) : Nat :=
+  match ps.find? (fun p => p.id == id) with
+  | some p => p.estateFen
+  | none => 0
+
+/-- 给定排除口径下，`self` 相对于 `counterpart` 是否“有其他继承人”。 -/
+def hasOtherHeirsUnder (scope : OtherHeirScope) (ps : List AccidentPerson)
+    (self counterpart : String) : Bool :=
+  let ext := externalHeirsOf ps self
+  match scope with
+  | .excludeAllCoDecedents => ext
+  | .excludeCounterpartOnly =>
+      ext || ps.any (fun p => p.id != self && p.id != counterpart && accidentMutualHeir self p.id)
+
+/--
+在某排除口径下求两人的死亡先后。对文本未枚举的“均无其他继承人”分支，
+这里采用补丁中的目的解释性补全以保证有确定结果；模型不宣称法院必须采纳该补全。
+-/
+def pairDeathOrder (scope : OtherHeirScope) (ps : List AccidentPerson)
+    (a b : String) : DeathOrder :=
+  let pa : DisasterPerson :=
+    { id := a, hasOtherHeirs := hasOtherHeirsUnder scope ps a b
+      generation := generationOf ps a }
+  let pb : DisasterPerson :=
+    { id := b, hasOtherHeirs := hasOtherHeirsUnder scope ps b a
+      generation := generationOf ps b }
+  resolveDeathOrderPatched pa pb
+
+private def setEstate (ps : List AccidentPerson) (id : String) (f : Nat → Nat) :
+    List AccidentPerson :=
+  ps.map (fun p => if p.id == id then { p with estateFen := f p.estateFen } else p)
+
+/-- 依一对死亡推定转移遗产：仅相互继承者之间转移，同时死亡不转移。 -/
+def applyPairEstate (scope : OtherHeirScope) (ps : List AccidentPerson)
+    (a b : String) : List AccidentPerson :=
+  if !accidentMutualHeir a b then ps else
+    match pairDeathOrder scope ps a b with
+    | .firstDiesEarlier =>
+        let amount := estateOf ps a
+        setEstate (setEstate ps a (fun _ => 0)) b (fun x => x + amount)
+    | .secondDiesEarlier =>
+        let amount := estateOf ps b
+        setEstate (setEstate ps b (fun _ => 0)) a (fun x => x + amount)
+    | .simultaneous => ps
+
+/-- 三人链式算例的处理顺序：先 H—W，再 W—M。 -/
+def allocateChain (scope : OtherHeirScope) (ps : List AccidentPerson) : List AccidentPerson :=
+  applyPairEstate scope (applyPairEstate scope ps "H" "W") "W" "M"
+
+/--
+**三人分配口径分歧算例**：丈夫 `H`（遗产 1,000 元）、妻子 `W`（2,000 元）、岳母 `M`（2,000 元）
+同事故遇难，三人辈份相同；`H` 与 `W`、`W` 与 `M` 互有继承关系，`H` 与 `M` 无；
+仅 `M` 在事故之外另有继承人（其女）。
+
+- 排除全部同亡者：`H`、`W` 均“无其他继承人”，按补丁补全为同时死亡，`H` 的 1,000 元不流转；
+  相对 `M` 只有 `W` 无其他继承人，`W` 先死，2,000 元转给 `M`。结果 `M` 得 4,000 元、`W` 得 0。
+- 仅排除配对对方：相对 `W`，`H` 无其他继承人而 `W` 有（因其母 `M`），`H` 先死，1,000 元转给 `W`；
+  相对 `M`，`W` 也有其他继承人（其夫 `H`），双方辈份相同，推定同时死亡，不再流转。
+  结果 `M` 仅得自有 2,000 元，`W` 得 3,000 元。
+
+同一亲属结构与遗产数额，仅因“其他继承人”排除范围不同，岳母最终遗产相差 2,000 元。
+这是模型在给定口径下的条件结论，指向有待司法解释明确的计算口径，不代替个案认定。
+-/
+theorem art1121_three_person_heir_scope_divergence :
+    let ps : List AccidentPerson :=
+      [ { id := "H", generation := 1, estateFen := 100_000, externalHeirs := false }
+      , { id := "W", generation := 1, estateFen := 200_000, externalHeirs := false }
+      , { id := "M", generation := 1, estateFen := 200_000, externalHeirs := true } ]
+    let all := allocateChain .excludeAllCoDecedents ps
+    let counterpart := allocateChain .excludeCounterpartOnly ps
+    pairDeathOrder .excludeAllCoDecedents ps "H" "W" = .simultaneous ∧
+    pairDeathOrder .excludeCounterpartOnly ps "H" "W" = .firstDiesEarlier ∧
+    pairDeathOrder .excludeCounterpartOnly ps "W" "M" = .simultaneous ∧
+    estateOf all "H" = 100_000 ∧ estateOf all "W" = 0 ∧ estateOf all "M" = 400_000 ∧
+    estateOf counterpart "H" = 0 ∧ estateOf counterpart "W" = 300_000 ∧
+      estateOf counterpart "M" = 200_000 := by
+  decide
+
 /--
 **隐患二（《民法典》第1142条第3款“同日多份抵触遗嘱”无唯一最大值）**：
 第1134—1137条仅要求遗嘱注明 `年、月、日`，未强制要求时、分、秒；

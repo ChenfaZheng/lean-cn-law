@@ -192,6 +192,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.Succession.art1121_both_no_other_heirs_contradiction
 #print axioms CnLaw.Semantics.Succession.art1121_kinship_not_transitive
 #print axioms CnLaw.Semantics.Succession.art1121_patched_asymmetric
+#print axioms CnLaw.Semantics.Succession.diesBeforeLiteral_ignores_counterparty
+#print axioms CnLaw.Semantics.Succession.art1121_literal_none_iff
+#print axioms CnLaw.Semantics.Succession.art1121_literal_covered_is_some
+#print axioms CnLaw.Semantics.Succession.art1121_literal_never_mutual_predecease
+#print axioms CnLaw.Semantics.Succession.art1121_literal_eq_patched_when_text_covers
+#print axioms CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence
 #print axioms CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest
 #print axioms CnLaw.Semantics.Succession.art1142_patched_strict_later_wins
 #print axioms CnLaw.Semantics.Succession.art1142_patched_same_day_conflict_symmetric
