@@ -339,9 +339,9 @@ SPECS.append(
         document_number="中华人民共和国主席令第三号（2023年修改决定）",
         official_source=OfficialSource(
             url="https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html",
-            body_selector="class:TRS_Editor", start_marker="第一条 为了规范立法活动",
+            body_selector="class:TRS_Editor", start_marker="第一章 总则", start_occurrence=2,
             end_marker="第一百二十条 本法自2000年7月1日起施行。",
-            expected_text_sha256="1f44b6492374faebad0c18152222584db16cc691b821ba8f3d723124c0e6fec3",
+            expected_text_sha256="4bac3b9310b0058145fce89fec08a8a67ea645d344afc167e0554054fc04dace",
         ),
     )
 )
