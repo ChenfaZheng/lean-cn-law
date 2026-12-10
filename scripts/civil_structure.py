@@ -49,11 +49,20 @@ def structural_references(root: Path, books: dict[str, list[Article]]) -> list[d
                     spans[division] = [article.article_no, article.article_no]
 
     refs = []
+    current_file = None
     for key in [*ids, *sorted(books.keys() - set(ids))]:
-        for article in books[key]:
-            for para in article.paragraphs:
-                citations = CITATION.finditer("\n".join([para.text, *para.items]))
-                for occurrence, cite in enumerate(citations, start=1):
+        articles = books[key]
+        for index, article in enumerate(articles):
+            path = root / article.source_file
+            if path != current_file:
+                current_file = path
+                printed = path.read_text(encoding="utf-8").splitlines()
+            end = len(printed) + 1
+            if index + 1 < len(articles) and articles[index + 1].source_file == article.source_file:
+                end = articles[index + 1].line_no
+            for para, after in zip(article.paragraphs, [p.line_no for p in article.paragraphs[1:]] + [end]):
+                citations = ((n, m) for n in range(para.line_no, after) for m in CITATION.finditer(printed[n - 1]))
+                for occurrence, (line_number, cite) in enumerate(citations, start=1):
                     scope, wording = cite.groups()
                     if scope.startswith("民法典"):
                         base = ()
@@ -67,7 +76,7 @@ def structural_references(root: Path, books: dict[str, list[Article]]) -> list[d
                             raise ValueError(f"Missing division at {key} Article {article.article_no}: {cite[0]}")
                         refs.append({
                             "source_corpus": key, "source_article": article.article_no,
-                            "source_paragraph": para.para_no, "source_line": para.line_no,
+                            "source_paragraph": para.para_no, "source_line": line_number,
                             "occurrence_in_paragraph": occurrence, "citation": cite[0],
                             "target_corpus": ids[target[0] - 1], "division": list(target),
                             "article_range": spans[target],

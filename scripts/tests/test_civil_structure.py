@@ -20,6 +20,9 @@ class CivilStructureTests(unittest.TestCase):
 
     def test_all_printed_numbered_divisions(self):
         refs = structural_references(ROOT, self.books)
+        for r in refs:
+            printed = (ROOT / f"corpus/{r['source_corpus']}.md").read_text(encoding="utf-8").splitlines()
+            self.assertIn(r["citation"], printed[r["source_line"] - 1])
         actual = [(r["source_article"], r["source_paragraph"], *r["article_range"]) for r in refs]
         self.assertEqual(actual, [
             (53, 1, 1119, 1163), (108, 1, 57, 75), (285, 1, 463, 988),
