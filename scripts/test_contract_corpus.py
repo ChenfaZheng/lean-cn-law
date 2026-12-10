@@ -100,6 +100,19 @@ class CivilCodeReferenceTests(unittest.TestCase):
         self.assertFalse(ref.is_external)
 
 
+class GeneralCorpusTests(unittest.TestCase):
+    def test_succession_interpretation_locates_general_article_48(self):
+        corpus = {}
+        for law_id in ("civil_code_general", "civil_code_succession_interp1"):
+            rel = f"corpus/{law_id}.md"
+            corpus[law_id] = {a.article_no: a for a in parse_single_markdown(law_id, ROOT / rel, rel)}
+        self.assertEqual(list(corpus["civil_code_general"]), list(range(1, 205)))
+        refs = [r for r in extract_refs_for_corpus(corpus)
+                if r.source_law_id == "civil_code_succession_interp1" and r.source_article == 1]
+        self.assertEqual([(r.target_law_id, r.target_article, r.resolved, r.is_external) for r in refs],
+                         [("civil_code_general", 48, True, False)])
+
+
 class ContractCorpusTests(unittest.TestCase):
     def test_complete_contract_book_range(self):
         articles = parse_single_markdown(

@@ -212,7 +212,7 @@ On expiry of ordinary limitation, the obligor may invoke a defence and the court
 
 ### 1. Corpus Skeleton
 
-[`corpus/civil_code_contracts.md`](../../corpus/civil_code_contracts.md) maps to `法律/民法典` in `lexifina/china-law` and to `CnLaw.Generated.CivilCodeContracts`. It contains Articles 463–988: 526 articles, 727 paragraphs and 101 items. `civil_code_contracts_numbering_ok` proves continuous article numbering. Ingested targets in the Contracts and Succession Books are routed by article number; targets in the uncollected General Provisions Book remain external rather than being presented as verified. All 526 article identifiers and 727 paragraphs are included in the kernel skeleton.
+[`corpus/civil_code_contracts.md`](../../corpus/civil_code_contracts.md) maps to `法律/民法典` in `lexifina/china-law` and to `CnLaw.Generated.CivilCodeContracts`. It contains Articles 463–988: 526 articles, 727 paragraphs and 101 items. `civil_code_contracts_numbering_ok` proves continuous article numbering. Cross-Book citations resolve by article number to their respective Books. The General Provisions corpus now allows citations to Book I to be checked in the repository. All 526 article identifiers and 727 paragraphs are included in the kernel skeleton.
 
 ### 2. Semantics and Proofs (`CnLaw/Semantics/ContractDeposit.lean`)
 
@@ -470,3 +470,21 @@ See the [article concordance for NPC and Standing Committee proceedings](legisla
 [Articles 55–97 by paragraph](legislation-local.md) cover implementing deadlines, State Council and local legislation, the Art. 81 approval gate and the Art. 93 two-year rule.
 
 [Verification by article, Arts. 98–120: application, filing, review and supplementary provisions](legislation-review.md)
+
+## Civil Code Book I and the date succession opens
+
+Book I was adopted on 28 May 2020 and took effect on 1 January 2021. Structural checks cover Articles 1–204, with 299 paragraphs and 78 items. [General Provisions corpus](../../corpus/civil_code_general.md) · [Full text published by the Supreme People's Court](https://www.court.gov.cn/zixun/xiangqing/233181.html)
+
+| Authority | Verified rule |
+|---|---|
+| Article 46 | An interested person may apply for a declaration of death after four years of disappearance, or two years for disappearance resulting from an accident. The two-year restriction falls away if the competent authority certifies that survival is impossible. `ordinary_application_iff`, `accident_application_iff` and `application_boundaries` check standing, certification and the time thresholds. |
+| Article 47 | If interested persons apply for declarations of disappearance and death for the same person and the conditions for a declaration of death are met, the court must declare death. `competing_applications_iff` checks this obligation. |
+| Articles 48 and 1121(1), SPC Succession Interpretation I, Article 1 | Actual death opens succession. Under a declaration of death it opens on the date of judgment in ordinary cases or on the date of the accident in an accident-disappearance case. `succession_dates` and `accident_date_independent_of_judgment` connect the two Books. A pending application alone supplies no date. |
+
+Standing, cause of disappearance, completed statutory years, official certification and the court's declaration are factual inputs. [Model and theorems](../../CnLaw/Semantics/DeclarationOfDeath.lean) · [Succession Book](../../corpus/civil_code_succession.md) · [Succession Interpretation I](../../corpus/civil_code_succession_interp1.md)
+
+## Civil Code Book IV and portrait licensing
+
+[Book IV](../../corpus/civil_code_personality.md) covers Articles 989–1039, comprising 51 articles, 73 paragraphs and 30 items. Under Article 1022(1), either party may terminate at any time if the term is unspecified or unclear, with reasonable advance notice. Under paragraph 2 a portrait holder with proper grounds may terminate a fixed-term licence and must give reasonable advance notice. If termination causes the other party loss, the holder owes compensation unless the reasons are not attributable to the holder.
+
+`fixed_term_iff`, `indefinite_either_party` and `exercise_requires_both` distinguish entitlement and notice. Given a fixed-term termination on proper grounds, `compensation_iff` checks paragraph 2's loss and attribution exception. Proper grounds, reasonable notice, causal loss and attribution are factual inputs. Article 1023 refers name licensing to the portrait-licensing rules and natural-person voice protection to portrait-right protection. `distinct_analogies` distinguishes the two scopes. [Model and theorems](../../CnLaw/Semantics/PortraitLicence.lean)

@@ -795,3 +795,21 @@ import CnLaw
 
 #print axioms CnLaw.Search.vote_denominator_witness
 #print axioms CnLaw.Search.adjacent_bonus_inversions
+
+#print axioms CnLaw.Generated.civil_code_general_numbering_ok
+#print axioms CnLaw.Generated.civil_code_general_increasing_ok
+#print axioms CnLaw.Semantics.DeclarationOfDeath.ordinary_application_iff
+#print axioms CnLaw.Semantics.DeclarationOfDeath.accident_application_iff
+#print axioms CnLaw.Semantics.DeclarationOfDeath.competing_applications_iff
+#print axioms CnLaw.Semantics.DeclarationOfDeath.succession_dates
+#print axioms CnLaw.Semantics.DeclarationOfDeath.accident_date_independent_of_judgment
+#print axioms CnLaw.Semantics.DeclarationOfDeath.application_boundaries
+
+#print axioms CnLaw.Generated.civil_code_personality_numbering_ok
+#print axioms CnLaw.Generated.civil_code_personality_increasing_ok
+#print axioms CnLaw.Semantics.PortraitLicence.fixed_term_iff
+#print axioms CnLaw.Semantics.PortraitLicence.indefinite_either_party
+#print axioms CnLaw.Semantics.PortraitLicence.exercise_requires_both
+#print axioms CnLaw.Semantics.PortraitLicence.compensation_iff
+#print axioms CnLaw.Semantics.PortraitLicence.distinct_analogies
+#print axioms CnLaw.Semantics.PortraitLicence.notice_and_loss_examples
