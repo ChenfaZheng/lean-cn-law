@@ -112,5 +112,65 @@ class ContractCorpusTests(unittest.TestCase):
         self.assertEqual(len(by_number[588].paragraphs), 2)
 
 
+class PropertyCorpusTests(unittest.TestCase):
+    def property_articles(self):
+        return parse_single_markdown(
+            "civil_code_property", ROOT / "corpus/civil_code_property.md", "corpus/civil_code_property.md"
+        )
+
+    def test_complete_property_book_and_voting_structure(self):
+        articles = self.property_articles()
+        self.assertEqual([a.article_no for a in articles], list(range(205, 463)))
+        voting = next(a for a in articles if a.article_no == 278)
+        self.assertEqual(len(voting.paragraphs), 2)
+        self.assertEqual(len(voting.paragraphs[0].items), 9)
+        self.assertIn("使用", voting.paragraphs[0].items[4])
+        self.assertIn("筹集", voting.paragraphs[0].items[5])
+        self.assertIn("过半数", voting.paragraphs[1].text)
+
+    def test_property_whole_code_chain_resolves_within_book(self):
+        corpus = {"civil_code_property": {a.article_no: a for a in self.property_articles()}}
+        refs = extract_refs_for_corpus(corpus)
+        # Article 327 cites both expropriation and requisition compensation.
+        chain = [r for r in refs if r.source_law_id == "civil_code_property"
+                 and r.source_article == 327 and r.target_article in (243, 245)]
+        self.assertEqual({r.target_article for r in chain}, {243, 245})
+        self.assertTrue(all(r.resolved and not r.is_external for r in chain))
+
+    def test_loaded_property_target_is_internal(self):
+        corpus = {
+            "civil_code_property": {278: article("civil_code_property", 278)},
+            "civil_code_contracts": {586: article("civil_code_contracts", 586, "本法第二百七十八条。")},
+        }
+        ref = extract_refs_for_corpus(corpus)[0]
+        self.assertEqual(ref.target_law_id, "civil_code_property")
+        self.assertTrue(ref.resolved)
+        self.assertFalse(ref.is_external)
+
+    def test_condominium_interpretation_points_to_loaded_voting_paragraph(self):
+        law_id = "condominium_ownership_interp"
+        rel = f"corpus/{law_id}.md"
+        interpretation = parse_single_markdown(law_id, ROOT / rel, rel)
+        corpus = {
+            law_id: {a.article_no: a for a in interpretation},
+            "civil_code_property": {a.article_no: a for a in self.property_articles()},
+        }
+        refs = extract_refs_for_corpus(corpus)
+        targets = [(r.source_article, r.target_para) for r in refs
+                   if r.source_law_id == law_id and r.source_article in (7, 8, 9)
+                   and r.target_law_id == "civil_code_property" and r.target_article == 278
+                   and r.resolved and not r.is_external]
+        self.assertEqual(sorted(targets), [(7, 1), (8, 2), (9, 2)])
+
+    def test_property_rejects_wrong_self_reference_keyword(self):
+        corpus = {"civil_code_property": {
+            278: article("civil_code_property", 278),
+            280: article("civil_code_property", 280, "本条例第二百七十八条。"),
+        }}
+        ref = extract_refs_for_corpus(corpus)[0]
+        self.assertFalse(ref.resolved)
+        self.assertFalse(ref.is_external)
+
+
 if __name__ == "__main__":
     unittest.main()

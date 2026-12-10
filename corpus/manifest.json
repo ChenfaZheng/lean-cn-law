@@ -76,6 +76,24 @@
       "lines": 179
     },
     {
+      "id": "civil_code_property",
+      "local_file": "corpus/civil_code_property.md",
+      "lawrefbook_path": "民法典/物权编.md",
+      "china_law_path": "法律/民法典",
+      "source_url": "https://raw.githubusercontent.com/LawRefBook/Laws/master/%E6%B0%91%E6%B3%95%E5%85%B8/%E7%89%A9%E6%9D%83%E7%BC%96.md",
+      "title_zh": "中华人民共和国民法典（第二编 物权）",
+      "title_en": "Civil Code of the PRC (Book II: Real Rights)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2020-05-28",
+      "amended_date": "2020-05-28",
+      "effective_date": "2021-01-01",
+      "expected_start_article": 205,
+      "parent_law_id": null,
+      "sha256": "3f1403412d6146d78d0fc00e805679cbb1ff05a8b59d10491c56c075961d4c0d",
+      "bytes": 61791,
+      "lines": 933
+    },
+    {
       "id": "civil_code_contracts",
       "local_file": "corpus/civil_code_contracts.md",
       "lawrefbook_path": "民法典/合同编.md",

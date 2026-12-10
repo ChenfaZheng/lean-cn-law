@@ -127,7 +127,7 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), and Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Book III (Contracts) of the *Civil Code* (Articles 463–988) (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Books II (Real Rights, Articles 205–462) and III (Contracts, Articles 463–988) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
@@ -137,11 +137,12 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *Company Law of the People's Republic of China* (2023 Revision) | National Law | 266 | 490 | 170 | 103 (38.7%) | 0 |
 | *Criminal Law of the People's Republic of China*, Part I (2023 Amended Text) | National Law | 103 | 169 | 52 | 33 (32.0%) | 0 |
 | *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
-| **v0.2 Increment Subtotal (36 texts)** | — | **1,880 (+1 reply)** | **2,953** | **831** | **695 (+1 node)** | **0** |
-| **Repository Cumulative Total (42 texts)** | — | **2,164 (+1 reply)** | **3,363** | **1,030** | **780 (+1 node)** | **0** |
+| *Civil Code*, Book II (Real Rights) | National Law | 258 | 333 | 97 | 81 (31.4%) | 0 |
+| **v0.2 Increment Subtotal (37 texts)** | — | **2,138 (+1 reply)** | **3,286** | **928** | **776 (+1 node)** | **0** |
+| **Repository Cumulative Total (43 texts)** | — | **2,422 (+1 reply)** | **3,696** | **1,127** | **861 (+1 node)** | **0** |
 
-- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 534 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Another 241 references point to provisions outside the corpus.
-- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **695** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 594 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. Another 200 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **776** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 
@@ -149,7 +150,7 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 
 > **Version Note**: Topic 4 covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline. Topic 5 follows up on the Phase-1 note to formalize the probationary wage floor divergence between Article 20 of the *Labor Contract Law* and Article 15 of its *Implementing Regulation*. Topic 6 examines the 2023 revised *Company Law of the PRC* (effective 1 July 2024, 266 articles) alongside the enacted 2020 SPC *Security System Interpretation*, without formalizing or assessing the SPC's September 2025 draft Company Law judicial interpretation. Topic 7 examines Part I (General Provisions) of the *Criminal Law of the PRC* as amended by Amendment XII (adopted 29 December 2023, effective 1 March 2024; 103 official article numbers including inserted Articles 17-1 and 37-1), focusing on positive verification of single-judgment ordinary fixed-term combined sentencing intervals under Article 69(1).
 
-Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus five uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation, and two Contracts Book topics on earnest-money and ordinary payment allocation).
+Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus six uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation, the Contracts Book checks on earnest money and ordinary payment allocation, and the Real Rights Book owner-voting thresholds).
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
 
@@ -367,6 +368,36 @@ Inputs are in fen; proportional outputs retain an exact value through integer nu
 Both provisions presuppose a positive payment below the total owed. Article 560 also requires two positive outstanding balances. The statutory entry points return `none` for zero, full or excess payment; the arithmetic layer still accounts for the amount discharged and any unapplied payment. Allocation between two debts and allocation within a single debt are modeled separately. This does not establish a unique combined algorithm for every multi-debt principal-and-interest case under Articles 560 and 561. The existence and balances of debts, effect of agreements and designations, comparison of security and burdens, and legally recoverable costs and interest are external inputs, not facts inferred from amounts.
 
 [Article 56 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) permits courts to refer to these provisions in the corresponding disputes about set-off order. It is cited here to delimit scope, without automatically extending ordinary payment calculations to all set-off cases. Additional interest for delayed performance in compulsory enforcement is also outside this topic.
+
+### Real Rights: Owners’ Collective Voting Thresholds under Civil Code Article 278
+
+This increment ingests all of Book II (Real Rights) of the *Civil Code of the PRC* (Articles 205–462, 258 articles), with semantic modeling limited to Article 278's numerical conditions. It helps check whether voting software uses the wrong denominator, omits the area requirement or confuses thresholds for different matters. **It identifies no legislative defect and adds neither a defect finding nor an amendment proposal.** See the [verbatim corpus](../../corpus/civil_code_property.md) and [`OwnersVoting.lean`](../../CnLaw/Semantics/OwnersVoting.lean).
+
+#### 1. Check Participation Before Approval, Using Both Area and Headcount
+
+Article 278(2) sets two stages of numerical requirements. Both stages check the area of exclusively owned parts and the number of owners:
+
+| Numerical condition | Area requirement | Headcount requirement |
+|---|---|---|
+| Participation | Participants represent at least 2/3 of the total area | Participants are at least 2/3 of the total owner count |
+| Approval for Paragraph 1, Items 6–8: raising maintenance funds; reconstructing or rebuilding buildings and ancillary facilities; changing the use of common parts or using them for business | Approvers represent at least 3/4 of participating area | Approvers are at least 3/4 of participating owners |
+| Approval for other matters, including using maintenance funds and selecting or dismissing property service providers or other managers | Approvers represent more than 1/2 of participating area | Approvers are more than 1/2 of participating owners |
+
+The area total is the sum of all owners' exclusive-part areas, without adding common-part area; participating and approving areas sum the corresponding owners' exclusive parts. Thus participation uses **total quantities** as denominators, while approval uses **participating quantities**. Exactly 2/3 or 3/4 satisfies the corresponding inclusive threshold; exactly one half does not satisfy a strict majority. Counting approving owners alone, or relying only on approving area, cannot replace the dual requirements.
+
+#### 2. With 80 Participants and 45 Approvers, Using and Raising Maintenance Funds Differ
+
+Suppose the legally established owner count is 120, each owner corresponds to the same area of exclusively owned property, 80 validly participate and 45 approve. Participation reaches exactly 2/3 on both measures. For the ordinary matter of using maintenance funds, 45 exceeds half of 80 (40), and the area proportion also exceeds one half: **the numerical conditions are met**. Raising maintenance funds requires at least 3/4 of participants (60 owners) and the corresponding area; 45 is insufficient: **the numerical conditions are not met**. This difference is an existing institutional design, not a legislative defect.
+
+The model also checks examples where a wrong denominator or an omitted area condition changes the result. With participation fixed, increasing approving headcount and area cannot undo satisfaction of a threshold, provided the data remain valid. This does not mean that greater participation always helps approval: if approvers remain unchanged while participation grows, the approval proportion may fall. Participation and approval must be recorded separately.
+
+#### 3. Exact Numerical Checks Do Not Determine Facts or Overall Resolution Validity
+
+Headcounts must be legally established and deduplicated. All area inputs use one common integer unit that represents them exactly; ratios are compared by integer multiplication, without floating point or preliminary truncation. Total owner count and total area must be positive, approval must not exceed participation, and participation must not exceed the total.
+
+Owner eligibility, counting unsold or undelivered developer units and multiple units held by the same buyer, area sources, valid participation, proxies and ballot validity, classification of the matter and meeting procedure are external legal and factual determinations. The area and headcount boundaries refer to [Articles 8–9 of the Supreme People's Court interpretation on building condominium ownership disputes](../../corpus/condominium_ownership_interp.md). This topic cites that interpretation as a scope source without ingesting it again, and does not automatically treat delivery of a notice as valid participation.
+
+The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
 ---
 

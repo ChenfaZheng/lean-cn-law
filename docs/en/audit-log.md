@@ -132,3 +132,11 @@ The statutory review clarified the coexistence of the two remedies and the reque
 The statutory entry points require insufficient payment. Article 560 also requires two outstanding balances; either zero balance returns the case for review. The arithmetic layer independently accounts for full and excess payments. Twenty-five theorems cover selecting and allocating between two debts; twenty cover costs, interest and principal within one debt. All 45 declarations are registered in the kernel audit.
 
 Engineering review identified that an actual payment must be positive. Both statutory entry points and their general specifications now exclude zero payments, with dedicated zero-payment regression proofs. The arithmetic functions still represent zero and overpayment. Legal review also identified that both Article 560 balances must be outstanding; zero in either position now returns the case for assessment.
+
+## Stage II · Real Rights Book and Article 278
+
+Compared Articles 205–462 against the official Civil Code, including punctuation. All 258 articles match after whitespace normalization. The 21 public voting theorems cover both area and headcount, including the positive, negative and invalid outcomes. The cross-reference checks cover Articles 7–9 of the SPC Condominium Ownership Interpretation.
+
+The integration keeps the positive-payment requirement for Articles 560–561 and the two-positive-balances requirement for Article 560. It also retains the conditions on Article 588 claims. The complete audit with both Civil Code Books covers 418 public theorems.
+
+Three independent reviews checked the integrated Article 278 model. The statutory review compared all nine matters and the distinct denominators for participation and consent. Engineering regression tests verified that Article 7 of the condominium interpretation refers to Article 278(1), and Articles 8 and 9 to Article 278(2). The bilingual review checked the worked examples using 120, 80, 45 and 60, distinguished using maintenance funds from raising them, and verified that the Phase 1 archives matched the default branch.

@@ -9,6 +9,7 @@ import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.CivilCodeContracts
 import CnLaw.Generated.CivilCodeSuccession
+import CnLaw.Generated.CivilCodeProperty
 import CnLaw.Generated.CivilCodeSuccessionInterp1
 import CnLaw.Generated.EnterpriseBankruptcyLaw
 import CnLaw.Generated.CompanyLaw
@@ -28,3 +29,5 @@ import CnLaw.Semantics.ContractDeposit
 
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractPayment
+
+import CnLaw.Semantics.OwnersVoting

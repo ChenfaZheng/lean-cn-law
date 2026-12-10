@@ -71,6 +71,25 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "civil_code_property",
+      "title_zh": "中华人民共和国民法典（第二编 物权）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 258,
+      "paragraphs": 333,
+      "items": 97,
+      "open_texture_articles": 81,
+      "open_texture_breakdown": {
+        "discretionaryMay": 60,
+        "reasonableScope": 21,
+        "publicOrderGoodMorals": 2,
+        "fairnessOrGoodFaith": 1,
+        "indeterminateStandard": 3,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "civil_code_contracts",
       "title_zh": "中华人民共和国民法典（第三编 合同）",
       "norm_level": "nationalLaw",
@@ -681,17 +700,17 @@
     }
   ],
   "totals": {
-    "corpora_count": 42,
-    "articles": 2164,
+    "corpora_count": 43,
+    "articles": 2422,
     "unnumbered_sections": 1,
-    "paragraphs": 3363,
-    "items": 1030,
-    "open_texture_articles": 780,
+    "paragraphs": 3696,
+    "items": 1127,
+    "open_texture_articles": 861,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 534,
-    "in_scope_resolved_refs": 534,
+    "resolved_refs": 594,
+    "in_scope_resolved_refs": 594,
     "located_historical_refs": 1,
-    "external_refs": 241,
+    "external_refs": 200,
     "unresolved_refs": 0,
     "parenthesis_issues": 0,
     "numbering_issues": 0
@@ -753,16 +772,6 @@
       "source": "civil_code_time_effect#art6p1",
       "target": "civil_code_general#art185",
       "words": "民法典第一百八十五条"
-    },
-    {
-      "source": "civil_code_time_effect#art7p1",
-      "target": "civil_code_property#art401",
-      "words": "民法典第四百零一条和第四百二十八条"
-    },
-    {
-      "source": "civil_code_time_effect#art7p1",
-      "target": "civil_code_property#art428",
-      "words": "民法典第四百零一条和第四百二十八条"
     },
     {
       "source": "civil_code_time_effect#art16p1",
@@ -985,129 +994,9 @@
       "words": "民法典第一百九十五条"
     },
     {
-      "source": "civil_code_property_interp1#art3p1",
-      "target": "civil_code_property#art220",
-      "words": "民法典第二百二十条第二款"
-    },
-    {
-      "source": "civil_code_property_interp1#art4p1",
-      "target": "civil_code_property#art221",
-      "words": "民法典第二百二十一条第一款"
-    },
-    {
-      "source": "civil_code_property_interp1#art5p1",
-      "target": "civil_code_property#art221",
-      "words": "民法典第二百二十一条第二款"
-    },
-    {
-      "source": "civil_code_property_interp1#art6p1",
-      "target": "civil_code_property#art225",
-      "words": "民法典第二百二十五条"
-    },
-    {
-      "source": "civil_code_property_interp1#art7p1",
-      "target": "civil_code_property#art229",
-      "words": "民法典第二百二十九条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art229",
-      "words": "民法典第二百二十九条至第二百三十一条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art230",
-      "words": "民法典第二百二十九条至第二百三十一条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art231",
-      "words": "民法典第二百二十九条至第二百三十一条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art235",
-      "words": "民法典第二百三十五条至第二百三十八条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art236",
-      "words": "民法典第二百三十五条至第二百三十八条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art237",
-      "words": "民法典第二百三十五条至第二百三十八条"
-    },
-    {
-      "source": "civil_code_property_interp1#art8p1",
-      "target": "civil_code_property#art238",
-      "words": "民法典第二百三十五条至第二百三十八条"
-    },
-    {
-      "source": "civil_code_property_interp1#art10p1",
-      "target": "civil_code_property#art305",
-      "words": "民法典第三百零五条"
-    },
-    {
-      "source": "civil_code_property_interp1#art13p1",
-      "target": "civil_code_property#art305",
-      "words": "民法典第三百零五条"
-    },
-    {
-      "source": "civil_code_property_interp1#art17p1",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条第一款"
-    },
-    {
-      "source": "civil_code_property_interp1#art17p2",
-      "target": "civil_code_property#art226",
-      "words": "民法典第二百二十六条"
-    },
-    {
-      "source": "civil_code_property_interp1#art17p2",
-      "target": "civil_code_property#art227",
-      "words": "民法典第二百二十七条"
-    },
-    {
-      "source": "civil_code_property_interp1#art18p1",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条第一款"
-    },
-    {
-      "source": "civil_code_property_interp1#art19p1",
-      "target": "civil_code_property#art225",
-      "words": "民法典第二百二十五条"
-    },
-    {
-      "source": "civil_code_property_interp1#art19p1",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条第一款"
-    },
-    {
-      "source": "civil_code_property_interp1#art20p1",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条"
-    },
-    {
       "source": "civil_code_security_interp#art7p1",
       "target": "civil_code_general#art61",
       "words": "民法典第六十一条和第五百零四条"
-    },
-    {
-      "source": "civil_code_security_interp#art30p3",
-      "target": "civil_code_property#art423",
-      "words": "民法典第四百二十三条"
-    },
-    {
-      "source": "civil_code_security_interp#art37p1",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条"
-    },
-    {
-      "source": "civil_code_security_interp#art38p1",
-      "target": "civil_code_property#art450",
-      "words": "民法典第四百五十条"
     },
     {
       "source": "civil_code_security_interp#art68p3",
@@ -1148,11 +1037,6 @@
       "source": "civil_code_contract_general_interp#art17p1",
       "target": "civil_code_general#art153",
       "words": "民法典第一百五十三条第二款"
-    },
-    {
-      "source": "civil_code_contract_general_interp#art19p2",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条"
     },
     {
       "source": "civil_code_contract_general_interp#art20p1",
@@ -1750,11 +1634,6 @@
       "words": "民法典第一百九十五条"
     },
     {
-      "source": "sale_contract_interp#art26p2",
-      "target": "civil_code_property#art311",
-      "words": "民法典第三百一十一条"
-    },
-    {
       "source": "private_lending_interp#art10p1",
       "target": "civil_code_general#art146",
       "words": "民法典第一百四十六条、第一百五十三条、第一百五十四条"
@@ -1808,71 +1687,6 @@
       "source": "private_lending_interp#art12p1",
       "target": "civil_code_general#art154",
       "words": "民法典第一百四十四条、第一百四十六条、第一百五十三条、第一百五十四条"
-    },
-    {
-      "source": "condominium_ownership_interp#art1p1",
-      "target": "civil_code_property#art229",
-      "words": "民法典第二百二十九条至第二百三十一条"
-    },
-    {
-      "source": "condominium_ownership_interp#art1p1",
-      "target": "civil_code_property#art230",
-      "words": "民法典第二百二十九条至第二百三十一条"
-    },
-    {
-      "source": "condominium_ownership_interp#art1p1",
-      "target": "civil_code_property#art231",
-      "words": "民法典第二百二十九条至第二百三十一条"
-    },
-    {
-      "source": "condominium_ownership_interp#art5p1",
-      "target": "civil_code_property#art276",
-      "words": "民法典第二百七十六条"
-    },
-    {
-      "source": "condominium_ownership_interp#art6p1",
-      "target": "civil_code_property#art275",
-      "words": "民法典第二百七十五条第二款"
-    },
-    {
-      "source": "condominium_ownership_interp#art7p1",
-      "target": "civil_code_property#art278",
-      "words": "民法典第二百七十八条第一款"
-    },
-    {
-      "source": "condominium_ownership_interp#art8p1",
-      "target": "civil_code_property#art278",
-      "words": "民法典第二百七十八条第二款和第二百八十三条"
-    },
-    {
-      "source": "condominium_ownership_interp#art8p1",
-      "target": "civil_code_property#art283",
-      "words": "民法典第二百七十八条第二款和第二百八十三条"
-    },
-    {
-      "source": "condominium_ownership_interp#art9p1",
-      "target": "civil_code_property#art278",
-      "words": "民法典第二百七十八条第二款"
-    },
-    {
-      "source": "condominium_ownership_interp#art10p1",
-      "target": "civil_code_property#art279",
-      "words": "民法典第二百七十九条"
-    },
-    {
-      "source": "condominium_ownership_interp#art11p1",
-      "target": "civil_code_property#art279",
-      "words": "民法典第二百七十九条"
-    },
-    {
-      "source": "condominium_ownership_interp#art12p1",
-      "target": "civil_code_property#art280",
-      "words": "民法典第二百八十条第二款"
-    },
-    {
-      "source": "condominium_ownership_interp#art15p1",
-      "target": "civil_code_property#art286",
-      "words": "民法典第二百八十六条第二款"
     },
     {
       "source": "traffic_accident_interp1#art1p1",
