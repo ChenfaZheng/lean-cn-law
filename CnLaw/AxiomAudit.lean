@@ -344,3 +344,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalLaw.art69_range_perm
 #print axioms CnLaw.Semantics.CriminalLaw.art69_35_year_boundary
 #print axioms CnLaw.Semantics.CriminalLaw.art69_pairwise_cap_loses_total
+
+-- Dated reference windows & partial-repeal liveness (Issue #14 first slice)
+#print axioms CnLaw.DatedReference.unique_sound
+#print axioms CnLaw.DatedReference.exactEndExcluded
+#print axioms CnLaw.Semantics.DatedLaborReference.partial_repeal_authority_recorded
+#print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
+#print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees
