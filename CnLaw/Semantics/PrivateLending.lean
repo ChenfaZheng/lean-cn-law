@@ -2,7 +2,7 @@
 # 民间借贷司法解释：利率保护上限、砍头息还原与复利双约束核验
 
 本模块依据《最高人民法院关于审理民间借贷案件适用法律若干问题的规定》
-（2020年12月29日第二次修正，法释〔2020〕17号，2021年1月1日施行，逐字语料见
+（第二次修正决定于2020年12月23日通过、12月29日公布，法释〔2020〕17号，2021年1月1日施行，逐字语料见
 `corpus/private_lending_interp.md`）第 25、26、27、29 条构建精确整数模型。
 
 ## 建模单位与显式假设
@@ -15,7 +15,7 @@
 ## 定理分层声明（反空洞锚定理 vs 规格刻画定理）
 - **反空洞锚定理（模型定义若出错则必然编译失败，共 4 条，含 2 条 `decide` 具体数字锚）**：
   1. `art26_pre_deduction_exceeds_four_lpr_cap`（全称精确交叉相乘锚：卡线 4 倍 LPR 且预扣正利息时，按名义本金计息分子严格大于以实付本金计算的 4 倍 LPR 法定上限分子）；
-  2. `art27_compound_strictly_exceeds_simple_cap`（全称数学归纳锚：任意正本金、正利率、等长 `periods ≥ 2` 期下，第 27 条第 1 款复利分子严格大于第 27 条第 2 款全程单利封顶分子）；
+  2. `art27_compound_strictly_exceeds_simple_cap`（全称数学归纳锚：任意正本金、正利率、等长 `periods ≥ 2` 期下，复利分子严格大于同利率全程单利分子；每期利率恰达 4 倍 LPR 时触发第 2 款法定封顶）；
   3. `art27_two_period_concrete_100k`（`decide` 具体数字锚 #1：10 万元、3.45% LPR、2 期复利，双向对照 13.80% 满额触发截断 vs 6.00% 低息不触发截断）；
   4. `art26_art29_concrete_anchor`（`decide` 具体数字锚 #2：10 万元预扣 1 万元砍头息的实付本金与利息差额 + `none` 越界分支 + 第 29 条 10%/5%/3% 拆单截断与 `none` 缺省项对照）。
 - **接口与边界规格刻画定理（用于锁定函数接口、单调性与 `Option.none` 分支，不作为独立“发现”包装）**：
@@ -25,8 +25,8 @@
   - `art29_none_components`、`art29_total_capped_at_four_lpr`、`art29_monotone`
 
 ## 未建模事项
-- 2020年8月20日前受理案件的新旧司法解释分段衔接（第31条）；
-- 第28条未约定借期内利率或未约定逾期利率的区分处理；
+- 2020年8月20日之后新受理的一审案件中，合同成立于该日之前时的分段计息（第31条第2款）；
+- 借期内利息未约定或约定不明（第24条），以及逾期利率未约定或约定不明（第28条第2款）；
 - 第30条借款人提前偿还借款的例外约定；
 - 多期不规则部分清偿的本息冲抵顺序，以及借款合同无效、职业放贷人认定等个案事实裁量。
 -/
@@ -46,7 +46,7 @@ def lprCapBps (lprBps : Nat) : Nat := 4 * lprBps
 /--
 受人民法院保护的借期内年化利率（基点）。
 - 逐字依据《民间借贷司法解释》第二十五条第一款：“出借人请求借款人按照合同约定利率支付利息的，人民法院应予支持，但是双方约定的利率超过合同成立时一年期贷款市场报价利率四倍的除外。”
-- 仅刻画双方已明确约定借期内利率 `agreedBps` 的情形（未约定利率见第28条，不在本函数范围内）。
+- 仅刻画双方已明确约定借期内利率 `agreedBps` 的情形（借期内利息未约定或约定不明见第24条，不在本函数范围内）。
 -/
 def art25ProtectedRateBps (agreedBps lprBps : Nat) : Nat :=
   min agreedBps (lprCapBps lprBps)
@@ -265,7 +265,7 @@ def art29ProtectedTotalBps
   let totalClaimed := overdueBps.getD 0 + penaltyBps.getD 0 + otherFeeBps.getD 0
   min totalClaimed (lprCapBps lprBps)
 
-/-- [规格刻画 / Option.none 分支覆盖] 未约定违约金与其他费用时退化为单逾期利率封顶；三项均未约定时为 0。 -/
+/-- [规格刻画 / Option.none 分支覆盖] 未约定违约金与其他费用时退化为单逾期利率封顶；三项均未主张时，约定项目的合计为 0，第28条第2款的逾期责任另行判断。 -/
 theorem art29_none_components (overdueBps lprBps : Nat) :
     art29ProtectedTotalBps (some overdueBps) none none lprBps = min overdueBps (lprCapBps lprBps) ∧
     art29ProtectedTotalBps none none none lprBps = 0 := by
