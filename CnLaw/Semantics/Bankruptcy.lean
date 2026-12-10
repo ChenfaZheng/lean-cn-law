@@ -1062,7 +1062,7 @@ structure ReturnedIncomeRanking where
 
 /-- returned 为因返还形成的债权额。第1款第2项的工资性收入在已核实工资基准范围内
 按主法第113条第3款与第24条第3款分列。低于平均工资基准的情形留待单独解释。
-eligibleAsOrdinaryFen 表示可以申报普通债权的部分，不计算实际分配额。 -/
+eligibleAsOrdinaryFen 表示可以作为普通破产债权清偿的部分，不计算实际分配额。 -/
 def returnedExecutiveRanking (basis : ExecutiveClaimBasis) (returned months avgWage : Nat) :
     Option ReturnedIncomeRanking :=
   match basis with
