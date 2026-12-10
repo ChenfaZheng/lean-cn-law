@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from civil_sources import civil_self_scopes, verify_civil_corpus
 from court_sources import OfficialSource, extract_official_text
+from fetch_corpus import SPECS
 
 
 HTML = """<div>第一条 域外广告</div><div class="txt_txt">
@@ -40,6 +41,27 @@ BODY = (
 class CourtSourcesTest(unittest.TestCase):
     def test_slice_preserves_text_and_transition_paragraph(self):
         self.assertEqual(extract_official_text(SOURCE, HTML), BODY)
+
+    def test_official_article_heading_preserves_suffix(self):
+        html = HTML.replace(
+            "第一条第一个<span>完整</span>条文。",
+            "第十七条之一已有正文。</p><p>第三十七条之一　还有正文。",
+        )
+        self.assertIn("第十七条之一 已有正文。\n\n第三十七条之一 还有正文。",
+                      extract_official_text(SOURCE, html))
+
+    def test_criminal_general_body_matches_pinned_official_edition(self):
+        root = Path(__file__).resolve().parents[2]
+        spec = next(s for s in SPECS if s.id == "criminal_law_general")
+        entries = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))["corpora"]
+        entry = next(e for e in entries if e["id"] == spec.id)
+        self.assertEqual(entry["source_url"], spec.official_source.url)
+        self.assertEqual(entry["amended_date"], spec.amended_date)
+        self.assertEqual(entry["effective_date"], spec.effective_date)
+        raw = (root / entry["local_file"]).read_text(encoding="utf-8")
+        _header, body = raw.split("<!-- INFO END -->\n\n", 1)
+        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                         spec.official_source.expected_text_sha256)
 
     def test_pin_rejects_same_structure_with_changed_wording(self):
         pinned = replace(SOURCE, expected_text_sha256=hashlib.sha256(BODY.encode()).hexdigest())
@@ -81,7 +103,7 @@ class CourtSourcesTest(unittest.TestCase):
             verify_civil_corpus(root, entries + [{**entries[-1], "id": "civil_code_succession_interp2"}])
 
         mutated = [dict(e) for e in entries]
-        mutated[-1]["effective_date"] = "1999-01-01"
+        next(e for e in mutated if e["id"] == "sale_contract_interp")["effective_date"] = "1999-01-01"
         with self.assertRaisesRegex(ValueError, "does not match pinned effective_date"):
             verify_civil_corpus(root, mutated)
 

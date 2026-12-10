@@ -300,6 +300,29 @@ SPECS: List[CorpusSpec] = [
 
 
 SPECS.extend(civil_specs(CorpusSpec))
+SPECS.append(
+    CorpusSpec(
+        id="criminal_law_general",
+        local_file="criminal_law_general.md",
+        lawrefbook_path="",
+        china_law_path="法律/刑法",
+        title_zh="中华人民共和国刑法（第一编 总则）",
+        title_en="Criminal Law of the PRC (Part I: General Provisions)",
+        norm_level="nationalLaw",
+        enacted_date="1979-07-01",
+        amended_date="2023-12-29",
+        effective_date="2024-03-01",  # 本版本中《刑法修正案（十二）》的施行日期。
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html",
+            body_selector="class:arc_cont",
+            start_marker="第一编 总则",
+            start_occurrence=2,  # 第一次出现的位置在目录中。
+            end_marker="第一百零一条 本法总则适用于",
+            expected_text_sha256="cb5b2720039462e62294ed5846d63811eb29097f3746fdd80401ff7432941233",
+        ),
+    )
+)
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")

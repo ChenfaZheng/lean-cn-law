@@ -764,6 +764,24 @@
       "bytes": 10716,
       "lines": 117,
       "document_number": "法释〔2020〕17号（修改决定）"
+    },
+    {
+      "id": "criminal_law_general",
+      "local_file": "corpus/criminal_law_general.md",
+      "lawrefbook_path": "",
+      "china_law_path": "法律/刑法",
+      "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html",
+      "title_zh": "中华人民共和国刑法（第一编 总则）",
+      "title_en": "Criminal Law of the PRC (Part I: General Provisions)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "1979-07-01",
+      "amended_date": "2023-12-29",
+      "effective_date": "2024-03-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527",
+      "bytes": 30718,
+      "lines": 501
     }
   ]
 }
