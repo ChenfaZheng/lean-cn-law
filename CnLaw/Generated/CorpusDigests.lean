@@ -46,6 +46,7 @@ def corpusDigest? : String → Option String
   | "traffic_accident_interp1" => some "65ebc39af05c5b398920a0754dc7ff79f1cc0fc38044cf544e7d51f4f9ca33ef"
   | "criminal_law_general" => some "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527"
   | "beneficial_ownership_measures" => some "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425"
+  | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
 
 end CnLaw.Generated

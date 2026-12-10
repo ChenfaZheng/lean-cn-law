@@ -132,6 +132,8 @@ structure Sec where
   sourceFile : String := ""
   lineNo : Nat := 0
   articleSuffix : Nat := 0
+  /-- Printed paths below a paragraph, relative to this article. -/
+  childPaths : List (List Nat) := []
   deriving DecidableEq, Repr, Inhabited
 
 namespace Sec

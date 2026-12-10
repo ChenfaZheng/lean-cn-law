@@ -1,0 +1,17 @@
+[
+  {
+    "event_id": "labor_contract_law_2012_amendment",
+    "kind": "amendment",
+    "decided": "2012-12-28",
+    "effective": "2013-07-01",
+    "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html",
+    "old_editions": ["labor_contract_law_2007"],
+    "new_editions": ["labor_contract_law"],
+    "changes": [
+      {"from": [["labor_contract_law_2007", 57, 0, []]], "to": [["labor_contract_law", 57, 0, []]]},
+      {"from": [["labor_contract_law_2007", 63, 0, []]], "to": [["labor_contract_law", 63, 0, []]]},
+      {"from": [["labor_contract_law_2007", 66, 0, []]], "to": [["labor_contract_law", 66, 0, []]]},
+      {"from": [["labor_contract_law_2007", 92, 0, []]], "to": [["labor_contract_law", 92, 0, []]]}
+    ]
+  }
+]

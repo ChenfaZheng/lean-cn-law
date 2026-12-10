@@ -187,6 +187,7 @@ def sec_18 : Sec :=
     articleNo := 18
     status := Status.inForce
     subs := [("1", Status.inForce)]
+    childPaths := [[1, 1], [1, 2], [1, 3], [1, 4]]
     openTexture := [OpenTextureTag.discretionaryMay, OpenTextureTag.reasonableScope]
     sourceFile := "corpus/construction_contract_interp2.md"
     lineNo := 63 }

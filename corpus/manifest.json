@@ -839,5 +839,27 @@
       "lines": 93,
       "document_number": "中国人民银行 国家市场监督管理总局令〔2024〕第3号"
     }
+  ],
+  "historical_editions": [
+    {
+      "id": "labor_contract_law_2007",
+      "local_file": "corpus/labor_contract_law_2007.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://hrss.jl.gov.cn/flfg/gjflfg/201608/t20160824_2401751.html",
+      "title_zh": "中华人民共和国劳动合同法",
+      "title_en": "Labor Contract Law of the People's Republic of China (2007 edition)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2007-06-29",
+      "amended_date": "2007-06-29",
+      "effective_date": "2008-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0",
+      "bytes": 33292,
+      "lines": 473,
+      "document_number": "中华人民共和国主席令第六十五号",
+      "historical_edition_of": "labor_contract_law"
+    }
   ]
 }

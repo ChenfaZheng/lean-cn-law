@@ -1,0 +1,105 @@
+"""Build edition windows and provision-to-provision changes from the checked corpus."""
+
+from datetime import date
+import json
+
+from parsers import article_parts, child_paths
+
+
+def lean_string(value):
+    return json.dumps(value, ensure_ascii=False)
+
+
+def lean_list(values):
+    return "[" + ", ".join(values) + "]"
+
+
+def day(value):
+    return int(date.fromisoformat(value).strftime("%Y%m%d"))
+
+
+def render_history(editions, archived, articles, events, modules):
+    meta = {entry["id"]: entry for entry in editions}
+    if len(meta) != len(editions):
+        raise ValueError("Corpus and historical edition IDs must be unique")
+    inventory = {
+        (corpus, *article_parts(a.article_no)): a
+        for corpus, rows in articles.items() for a in rows
+    }
+
+    def render_position(position, allowed):
+        ident, base, suffix, path = position
+        article = inventory.get((ident, base, suffix))
+        if ident not in allowed or not article:
+            raise ValueError(f"Unknown edition or article: {position}")
+        paths = [[], *([p.para_no] for p in article.paragraphs), *child_paths(article)]
+        if path not in paths:
+            raise ValueError(f"Unknown path in {ident}: {position}")
+        return (f"⟨{lean_string(ident)}, {lean_string(meta[ident]['sha256'])}, "
+                f"⟨{base}, {suffix}⟩, {path}⟩")
+
+    old_ends = {}
+    histories = set()
+    seen_events = set()
+    event_rows = []
+    for event in events:
+        ident = event["event_id"]
+        kind = event["kind"]
+        decided, effective = day(event["decided"]), day(event["effective"])
+        old, new = event["old_editions"], event["new_editions"]
+        if (ident in seen_events or kind not in {"enactment", "amendment", "repeal", "expiry"}
+                or decided > effective or not (old or new) or set(old) & set(new)):
+            raise ValueError(f"Invalid legislative event {ident}")
+        seen_events.add(ident)
+        if ((kind == "enactment" and old) or (kind in {"expiry", "repeal"} and new)
+                or len(set(old)) != len(old) or len(set(new)) != len(new)):
+            raise ValueError(f"Invalid old and new edition sets for {ident}")
+        if any(key not in meta for key in old + new):
+            raise ValueError(f"Missing edition metadata for {ident}")
+        if any(day(meta[key]["effective_date"]) != effective for key in new):
+            raise ValueError(f"New edition effective date disagrees with {ident}")
+        if any(key in old_ends or day(meta[key]["effective_date"]) >= effective for key in old):
+            raise ValueError(f"Invalid or duplicate end date for {ident}")
+        histories.update(old + new)
+        end_reason = {"amendment": "superseded", "repeal": "repealed", "expiry": "expired"}
+        for key in old:
+            if kind not in end_reason:
+                raise ValueError("Enactment cannot terminate a previous edition")
+            old_ends[key] = f"some ({effective}, .{end_reason[kind]})"
+        changes = []
+        for change in event["changes"]:
+            if not (change["from"] or change["to"]):
+                raise ValueError(f"Empty provision change in {ident}")
+            before = lean_list(render_position(p, old) for p in change["from"])
+            after = lean_list(render_position(p, new) for p in change["to"])
+            changes.append(f"⟨{before}, {after}⟩")
+        authority = "none"
+        if event.get("authority_position"):
+            authority = "some " + render_position(event["authority_position"], meta)
+        event_rows.append(
+            f"  {{ id := {lean_string(ident)}, kind := .{kind}, decided := {decided}, "
+            f"effective := {effective},\n    source := {lean_string(event['source_url'])}, "
+            f"authority := {authority},\n    oldEditions := {lean_list(map(lean_string, old))}, "
+            f"newEditions := {lean_list(map(lean_string, new))},\n    changes := {lean_list(changes)} }}"
+        )
+
+    version_rows = []
+    for key in sorted(histories):
+        entry = meta[key]
+        law = entry.get("historical_edition_of", key)
+        if law not in meta:
+            raise ValueError(f"Unknown instrument for edition {key}: {law}")
+        version_rows.append(
+            f"  ⟨{lean_string(law)}, {lean_string(key)}, {lean_string(entry['sha256'])}, "
+            f"{day(entry['effective_date'])}, {old_ends.get(key, 'none')}⟩"
+        )
+    imports = [f"import CnLaw.Generated.{modules[c['id']]}" for c in archived]
+    return "\n".join([
+        "-- Generated from corpus/manifest.json and corpus/edition_events.json.",
+        "import CnLaw.Kernel.Edition", *imports, "", "namespace CnLaw.Generated.EditionHistory",
+        "open CnLaw.Edition", "", "def versions : List Version := [",
+        ",\n".join(version_rows) + "]", "", "def events : List Event := [",
+        ",\n".join(event_rows) + "]", "", "def archivedStatutes : List Statute :=",
+        "  " + lean_list(f"CnLaw.Generated.{modules[c['id']]}.statute" for c in archived),
+        "", "end CnLaw.Generated.EditionHistory", "",
+    ])
