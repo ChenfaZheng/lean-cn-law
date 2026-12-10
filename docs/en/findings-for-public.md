@@ -399,6 +399,36 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+### Real Rights Topic 2: Priority Between Two Mortgages under Civil Code Article 414(1)
+
+Based on the ingested [Real Rights corpus](../../corpus/civil_code_property.md), this topic adds [`MortgagePriority.lean`](../../CnLaw/Semantics/MortgagePriority.lean). It covers only two legally valid mortgages over the same property and distribution of auction or sale proceeds under Article 414(1). **It adds neither a legal-defect finding nor an amendment proposal.** The paragraph provides:
+
+> Article 414. Where one property is mortgaged to two or more creditors, proceeds from auction or sale of the mortgaged property shall be distributed according to the following rules:
+>
+> (1) registered mortgages rank by the chronological order of registration;
+>
+> (2) a registered mortgage is paid before an unregistered mortgage; and
+>
+> (3) unregistered mortgages are paid in proportion to their claims.
+
+#### 1. Registration Time, Not Input Position, Determines Priority
+
+Where both mortgages are registered at different times, the earlier registration is paid first. A registered mortgage precedes an unregistered one regardless of input order. Proportional distribution applies when both are unregistered. The model proves each routing rule and that a junior claim receives nothing while the relevant senior claim remains underpaid.
+
+For example, the first claim is RMB 6,000 with registration sequence number 20, and the second is RMB 4,000 with sequence number 10. From RMB 5,000 of proceeds, the second claim is paid RMB 4,000 in full because it registered earlier; the first receives the remaining RMB 1,000. If both claims are unregistered and RMB 3,000 is available against claims of RMB 6,000 and RMB 4,000, their respective recoveries are RMB 1,800 and RMB 1,200.
+
+#### 2. Preserve Sub-fen Proportions and Account for Excess Proceeds Separately
+
+Inputs use integer fen, while proportional outputs retain integer numerators over a shared positive denominator. With unregistered claims of one fen and two fen and proceeds of one fen, the exact result is **one third and two thirds of a fen**, rather than rounding both amounts down to zero. The model does not invent a settlement rule for fractional-fen remainders.
+
+The proofs cover conservation, per-claim caps, monotonicity as proceeds increase, symmetry under exchanging unregistered claims, and zero, full and excess proceeds. Proceeds above the two claims' combined amount are recorded separately as `surplusFen`, not paid to those claims. Their subsequent disposition requires separate analysis under Article 413 and other applicable rules.
+
+#### 3. Equal Sequence Numbers and Unconfirmed Premises Require Review
+
+Registration times must use sequence numbers that preserve actual chronological order, not dates accurate only to a day. Equal sequence numbers for two registered mortgages mean that the input has not distinguished their order. The public entry returns `none` rather than breaking the tie by input position or an arbitrary identifier. This conservative behavior **does not establish that the actual registrations were simultaneous and is not presented as an interpretive gap or legislative defect**. Unconfirmed applicability or a zero claim likewise returns `none`; a universal theorem characterizes every rejection branch.
+
+Legal and factual review must establish the mortgages and claims, identity of the property, nature of the proceeds, registration status and actual order. This is not a general ordering engine for an arbitrary number of security interests. It does not automatically extend to other registrable security interests under Article 414(2), or cover mortgage-pledge competition under Article 415, purchase-money priority under Article 416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments or enforcement distribution procedures.
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

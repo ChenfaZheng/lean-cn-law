@@ -450,3 +450,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
+#print axioms CnLaw.Semantics.MortgagePriority.earlier_registration_first
+#print axioms CnLaw.Semantics.MortgagePriority.later_registration_second
+#print axioms CnLaw.Semantics.MortgagePriority.registered_before_unregistered
+#print axioms CnLaw.Semantics.MortgagePriority.unregistered_pair_proportional
+#print axioms CnLaw.Semantics.MortgagePriority.same_registration_time_requires_review
+#print axioms CnLaw.Semantics.MortgagePriority.registrationOrder_isSome_iff
+#print axioms CnLaw.Semantics.MortgagePriority.distribute_eq_some_of_supported
+#print axioms CnLaw.Semantics.MortgagePriority.distribute_none_iff
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_denominator_positive
+#print axioms CnLaw.Semantics.MortgagePriority.zero_proceeds_allocate
+#print axioms CnLaw.Semantics.MortgagePriority.full_claims_when_proceeds_cover_total
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_conserved
+#print axioms CnLaw.Semantics.MortgagePriority.proceeds_accounted_for
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_no_overpayment
+#print axioms CnLaw.Semantics.MortgagePriority.first_priority_not_bypassed
+#print axioms CnLaw.Semantics.MortgagePriority.second_priority_not_bypassed
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_monotone_proceeds
+#print axioms CnLaw.Semantics.MortgagePriority.proportional_swap
+#print axioms CnLaw.Semantics.MortgagePriority.proportional_ratio
+#print axioms CnLaw.Semantics.MortgagePriority.earlier_registered_distribution_example
+#print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
+#print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
