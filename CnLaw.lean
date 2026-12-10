@@ -23,11 +23,15 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CompanyTransactions
 import CnLaw.Semantics.CriminalLaw
+import CnLaw.Semantics.CriminalApplicability
+import CnLaw.Semantics.CriminalPenaltyCombination
 import CnLaw.Semantics.DatedLaborReference
 import CnLaw.Semantics.Legislation.Foundations
 import CnLaw.Semantics.Legislation.Conflict
