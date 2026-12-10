@@ -688,3 +688,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.attending_majority_can_fall_short
 
 #print axioms CnLaw.Semantics.Legislation.invalid_vote_iff
+
+#print axioms CnLaw.Semantics.Legislation.art2_rule_route_iff
+#print axioms CnLaw.Semantics.Legislation.art2_repeal_same_scope
+#print axioms CnLaw.Semantics.Legislation.reserved_route_iff
+#print axioms CnLaw.Semantics.Legislation.art13_report_iff
+#print axioms CnLaw.Semantics.Legislation.art13_continuation_iff
+#print axioms CnLaw.Semantics.Legislation.enacted_subject_ends_for_every_actor
