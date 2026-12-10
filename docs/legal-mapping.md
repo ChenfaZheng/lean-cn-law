@@ -410,3 +410,15 @@
 | `Option.none` 缺失已服刑期分支及管制/拘役非适用刑种返回 `none` | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
 
 **建模边界：**悔改表现、立功/重大立功、再犯罪危险、社区影响等实质裁量要件由外部司法认定；未建模非限制减刑普通死缓衔接及假释考验期/撤销规则（第 83–86 条）。
+
+---
+
+## 违约金调整与定金救济（民法典第585–588条）
+
+| 条文 | 前提与核验结果 | Lean 定理 |
+|---|---|---|
+| 第585条第2款、合同编通则解释第64条第3款 | 减额或增额须有请求，裁决金额由外部给出，并核对调整方向。单凭禁止调整的约定不能阻却调整。 | `art585_decrease_award_iff`、`art585_increase_award_iff`、`art585_no_request_preserves_agreed`、`art64_exclusion_alone_does_not_change_award` |
+| 解释第65条 | 用整数交叉乘法精确检验约定额是否严格超过损失的130%。法院结合个案情形裁量，恶意违约请求减少的一般不予支持。裁决金额另行输入。 | `art65_high_reference_iff`、`art65_reference_floor`、`art588_art65_optimal_remedy_flip_concrete` |
+| 第586–588条 | 定金有效、实交且罚则适用时，净救济扣除返还本金。超额可赔损失获得支持时，净额等于有效定金与该损失的较大值，精确至五分之一分。 | `art587_no_applicable_penalty`、`art588_deposit_topup_eq_max`、`art586_art588_deposit_cap_and_topup_concrete` |
+
+[模型与证明](../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [民法典合同编](../corpus/civil_code_contracts.md) · [最高法合同编通则解释](../corpus/civil_code_contract_general_interp.md)

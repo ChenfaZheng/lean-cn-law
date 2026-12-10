@@ -540,6 +540,14 @@ Article 79 supplies the procedural background. The Article 81 model checks time 
 
 ---
 
+### How an award changes the choice between liquidated damages and deposit relief
+
+Suppose a RMB 1 million contract stipulates RMB 250,000 in liquidated damages. The RMB 200,000 deposit has been delivered, the deposit penalty applies, and the recoverable loss is RMB 100,000. If the court reduces the award to RMB 130,000, the deposit yields RMB 70,000 more in net relief. If the court upholds RMB 250,000, liquidated damages yield RMB 50,000 more. The amounts compare two possible awards on the same facts.
+
+Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss, RMB 130,000 lies on the line and RMB 130,000.01 crosses it. The award still depends on the evidence and the court’s assessment. On the deposit path, if loss beyond the effective deposit is claimed and awarded, the model adds just that excess. [Model and proofs](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [Articles 64–65](../../corpus/civil_code_contract_general_interp.md)
+
+---
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

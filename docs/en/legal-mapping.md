@@ -410,3 +410,15 @@ Corpus source: `corpus/criminal_law_general.md` (Arts. 78, 79, 81). Positive rul
 | `Option.none` missing served-time branch and non-applicable surveillance/detention kinds | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
 
 **Scope boundaries:** Substantive judicial assessments (repentance, meritorious service, recidivism risk, community impact), ordinary non-restricted death reprieve transitions, and parole probation/revocation (Arts. 83–86) remain external determinations.
+
+---
+
+## Liquidated damages and deposit relief · Civil Code Arts. 585–588
+
+| Provision | Input and verified result | Lean theorem |
+|---|---|---|
+| Art. 585(2), Interpretation Art. 64(3) | A reduction or increase requires a request and a supplied adjudicated amount in the corresponding direction. The exclusion clause alone cannot determine the outcome. | `art585_decrease_award_iff`, `art585_increase_award_iff`, `art585_no_request_preserves_agreed`, `art64_exclusion_alone_does_not_change_award` |
+| Interpretation Art. 65 | The strict 130% reference is checked by integer multiplication. The court weighs the circumstances and ordinarily denies reduction for malicious breach. The award is a separate input. | `art65_high_reference_iff`, `art65_reference_floor`, `art588_art65_optimal_remedy_flip_concrete` |
+| Arts. 586–588 | Given an effective deposit, delivery and an applicable penalty, the net amount excludes returned principal. When compensation for excess recoverable loss is awarded, net relief is the larger of the effective deposit and that loss, in fifths of a fen. | `art587_no_applicable_penalty`, `art588_deposit_topup_eq_max`, `art586_art588_deposit_cap_and_topup_concrete` |
+
+[Model and proofs](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [Civil Code](../../corpus/civil_code_contracts.md) · [Supreme People's Court interpretation](../../corpus/civil_code_contract_general_interp.md)
