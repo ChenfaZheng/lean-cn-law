@@ -1,6 +1,6 @@
 # Contributing to LEAN-CHINA-LAW
 
-We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practitioners, Lean 4 / software engineers, and readers interested in public computational law to help build LEAN-CHINA-LAW. This project is **co-built equally by the open-source community**—anyone who authors a commit, pull request, or non-bot issue is automatically recognized in alphabetical `@handle` order on the [`README`](README_EN.md) and website footer contributor wall.
+We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practitioners, Lean 4 / software engineers, and readers interested in public computational law to help build LEAN-CHINA-LAW. This project is **co-built equally by the open-source community**. People who contribute commits, open pull requests or issues, take part in issue or PR conversations, or leave inline code review comments appear alphabetically by handle on the [`README`](README_EN.md) and website footer contributor wall.
 
 ---
 

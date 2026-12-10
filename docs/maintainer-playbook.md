@@ -82,7 +82,8 @@
 ## 五、贡献者墙自动化治理与规模化基建
 
 1. **单一数据源与平等动态展示**：
-   - 贡献者名单统一由 [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) 自动汇总仓库 Commit 作者、PR 作者与非 Bot 的 Issue 作者，按 `@handle` 不区分大小写字母表平等排序，不撰写个人具体贡献文案。
+   - [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) 汇总提交、Issue、PR 的作者，以及 Issue 或 PR 讨论区和 PR 逐行审查评论的作者。脚本从评论的作者字段读取账号，统一过滤机器人，再按 `@handle` 不区分大小写排序。
+   - 新建讨论评论会触发同步。来自 Fork 的 PR 逐行审查评论在下次推送到 `main` 或每日同步时收录。
    - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，统一展示贡献者名单。
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
