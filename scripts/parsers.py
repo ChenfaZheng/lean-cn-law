@@ -485,6 +485,8 @@ CIVIL_CODE_BOOK_RANGES = {
 SELF_SCOPE_MAP.update({book: {"本编", "本法"} for book in CIVIL_CODE_BOOK_RANGES})
 # Articles 1259-1260 are supplementary provisions, outside the seven books.
 CIVIL_CODE_SUPPLEMENTARY = "civil_code_supplementary"
+SELF_SCOPE_MAP[CIVIL_CODE_SUPPLEMENTARY] = "本法"
+CIVIL_CODE_PARTS = {*CIVIL_CODE_BOOK_RANGES, CIVIL_CODE_SUPPLEMENTARY}
 
 
 def civil_code_target(article_no: int) -> str:
@@ -553,7 +555,7 @@ def extract_refs_for_corpus(
 
     # A whole-code range may cross books, including inserted articles in any loaded book.
     civil_suffixes = {
-        base: suffix for book in CIVIL_CODE_BOOK_RANGES
+        base: suffix for book in CIVIL_CODE_PARTS
         for base, suffix in last_suffix.get(book, {}).items()
     }
 
@@ -600,7 +602,7 @@ def extract_refs_for_corpus(
                         target_law = CROSS_STATUTE_PREFIXES[statute_kw]
 
                     whole_code = statute_kw == "民法典" or (
-                        statute_kw == "本法" and law_id in CIVIL_CODE_BOOK_RANGES
+                        statute_kw == "本法" and law_id in CIVIL_CODE_PARTS
                     )
                     suffixes = civil_suffixes if whole_code else last_suffix.get(target_law, {})
                     last_art: Optional[ArticleNumber] = None

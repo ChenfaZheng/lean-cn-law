@@ -826,13 +826,25 @@
         "severityThreshold": 2
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "civil_code_supplementary",
+      "title_zh": "中华人民共和国民法典（附则）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/民法典",
+      "articles": 2,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 51,
-    "articles": 3052,
+    "corpora_count": 52,
+    "articles": 3054,
     "unnumbered_sections": 1,
-    "paragraphs": 4654,
+    "paragraphs": 4656,
     "items": 1365,
     "open_texture_articles": 1089,
     "open_texture_unnumbered_sections": 1,

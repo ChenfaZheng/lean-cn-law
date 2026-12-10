@@ -817,3 +817,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
+
+#print axioms CnLaw.Generated.civil_code_supplementary_numbering_ok
+#print axioms CnLaw.Generated.civil_code_supplementary_increasing_ok
+#print axioms CnLaw.Semantics.CivilCodeSupplement.exact_endpoint
+#print axioms CnLaw.Semantics.CivilCodeSupplement.endpoint_wording
+#print axioms CnLaw.Semantics.CivilCodeSupplement.within_iff
+#print axioms CnLaw.Semantics.CivilCodeSupplement.exceeds_iff
+#print axioms CnLaw.Semantics.CivilCodeSupplement.repeal_iff
+#print axioms CnLaw.Semantics.CivilCodeSupplement.nine_distinct_repeals
+#print axioms CnLaw.Semantics.CivilCodeSupplement.commencement_boundaries
+#print axioms CnLaw.CivilCode.complete_numbering

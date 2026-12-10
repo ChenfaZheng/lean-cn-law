@@ -517,6 +517,21 @@ SPECS.append(CorpusSpec(
 ))
 
 
+SPECS.append(CorpusSpec(
+    id="civil_code_supplementary", local_file="civil_code_supplementary.md",
+    lawrefbook_path="", china_law_path="法律/民法典",
+    title_zh="中华人民共和国民法典（附则）", title_en="Civil Code of the PRC (Supplementary Provisions)",
+    norm_level="nationalLaw", enacted_date="2020-05-28", amended_date="2020-05-28",
+    effective_date="2021-01-01", expected_start_article=1259,
+    document_number="中华人民共和国主席令第四十五号",
+    official_source=OfficialSource(
+        url="https://www.court.gov.cn/zixun/xiangqing/233181.html", body_selector="class:txt_txt",
+        start_marker="附则", start_occurrence=2,
+        end_marker="第一千二百六十条 本法自2021年1月1日起施行。《中华人民共和国婚姻法》、《中", expected_text_sha256="eb7ee65d8879bf76fb7688414f0f7b77f110825df89bab3f45c89982d98c890a",
+    ),
+))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
