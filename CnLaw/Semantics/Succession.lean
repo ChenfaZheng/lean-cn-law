@@ -14,7 +14,7 @@
    - **代位继承守恒定理**（`subrogation_per_stirpes_conserved`）：先死亡子女的所有直系代位继承人实得份额之和，恒等于被代位人原本应得的一份；
 3. **条文模型、历史复核与候选规则**：
    - **第1121条第2款成对死亡推定**：`art1121_literal_none_iff` 刻画双方均无其他继承人的分支；`art1121_three_person_heir_scope_divergence` 比较两种“其他继承人”范围。
-   - **第1142条第3款“同日多份抵触遗嘱”无唯一最大值死锁**（`art1142_same_day_wills_no_unique_latest`）及补丁定理（`art1142_patched_strict_later_wins`、`art1142_patched_same_day_conflict_symmetric`）；
+   - **第1142条第3款：只比较落款日期时，同日抵触遗嘱的先后未定**（`art1142_same_day_wills_no_unique_latest`）及补丁定理（`art1142_patched_strict_later_wins`、`art1142_patched_same_day_conflict_symmetric`）；
    - **第1124条沉默推定不对称**（`art1124_silence_asymmetry`）；
    - **第1128条代位继承递归深度不对称**（`art1128_subrogation_depth_asymmetry`）。
 -/
@@ -864,9 +864,9 @@ theorem art1121_three_person_heir_scope_divergence :
     art1121SpousesExample .excludeCounterpartOnly = some .simultaneous := by decide
 
 /--
-**隐患二（《民法典》第1142条第3款“同日多份抵触遗嘱”无唯一最大值）**：
-第1134—1137条仅要求遗嘱注明 `年、月、日`，未强制要求时、分、秒；
-当被继承人在同一天立下两份有效且内容抵触的遗嘱时，“以最后的遗嘱为准”缺乏唯一时间最大值。
+《民法典》第1142条第3款规定，数份遗嘱内容抵触时以最后的遗嘱为准。
+本模型只比较落款的年、月、日。两份有效遗嘱同日处分同一财产，受益人不同时，
+仅凭日期无法区分哪份在后。见证、录音录像等证据能够确定先后的，依查明的顺序处理。
 -/
 structure YMDDate where
   year : Nat
@@ -894,7 +894,8 @@ theorem art1142_same_day_wills_no_unique_latest :
     w₁.beneficiary ≠ w₂.beneficiary := by
   decide
 
-/-- 补丁：日期偏序裁决与同日内容冲突转按《民法典》第1154条法定继承兜底的对称裁决函数（不赋予公证遗嘱优先权）。 -/
+/-- 一期候选方案：穷尽证据仍无法查明先后时，尝试将抵触部分转按法定继承处理。
+同日分支验证这一建议的性质。个案须先完成举证和事实认定。 -/
 inductive WillResolution where
   | singleWinner (w : FormalWill)
   | conflictFallbackStatutory
