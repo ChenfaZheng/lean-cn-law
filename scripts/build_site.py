@@ -1044,7 +1044,7 @@ def compute_repo_metrics() -> dict[str, int]:
 
 def render_phase2_research_zh() -> str:
     m = compute_repo_metrics()
-    criminal_proofs = f"；已审计 {m['criminal_semantic']} 条刑法语义定理" if m['criminal_semantic'] else ""
+    criminal_proofs = f"：{m['criminal_semantic']} 条刑法语义定理 + 2 条骨架定理" if m['criminal_semantic'] else ""
     findings_src = ROOT / "docs" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "legal-mapping.md"
@@ -1107,7 +1107,7 @@ def render_phase2_research_zh() -> str:
     """
 
     lead_html = (
-        f'<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已先后完成《中华人民共和国企业破产法》（136 条、49 处体内互引、{m["bankruptcy_total"]} 条定理与 4 项重点发现）、6 份劳动及人事争议司法解释（96 条编号条文 + 1 份无条号批复、32 处新增体内互引 + 1 处历史废止定位、34 条定理）、26 件民法典配套及相关民事司法解释（753 条编号条文、103 处新增体内互引、77 条定理）、《劳动合同法》第20条试用期工资底线增补（{m["labor_contract_v02"]} 条定理与 1 项发现）、《中华人民共和国公司法》（2023 修订，266 条、84 处法内互引 + 1 处跨法互引、{m["company_total"]} 条定理与 6 项重点发现）以及《中华人民共和国刑法》第一编总则与第 69 条数罪并罚区间（{m["criminal_articles"]} 个条号、16 处体内互引、{m["criminal_total"]} 条定理{criminal_proofs}，另含 {m["kernel_v02"]} 条内核基础设施引理）；《民法典》分编深层语义与《刑法》总则其余条款正在持续推进中。</p>'
+        f'<p class="article-lead">本报告持续归档 LEAN-CHINA-LAW 第二阶段（v0.2）已合入并经独立复核的研究成果。当前已先后完成《中华人民共和国企业破产法》（136 条、49 处体内互引、{m["bankruptcy_total"]} 条定理与 4 项重点发现）、6 份劳动及人事争议司法解释（96 条编号条文 + 1 份无条号批复、32 处新增体内互引 + 1 处历史废止定位、34 条定理）、26 件民法典配套及相关民事司法解释（753 条编号条文、103 处新增体内互引、77 条定理）、《劳动合同法》第20条试用期工资底线增补（{m["labor_contract_v02"]} 条定理与 1 项发现）、《中华人民共和国公司法》（2023 修订，266 条、84 处法内互引 + 1 处跨法互引、{m["company_total"]} 条定理与 6 项重点发现）以及《中华人民共和国刑法》第一编总则与第 69 条数罪并罚区间（{m["criminal_articles"]} 个条号、16 处体内互引、{m["criminal_total"]} 条定理{criminal_proofs}），另含 {m["kernel_v02"]} 条共用内核基础设施引理；《民法典》分编深层语义与《刑法》总则其余条款正在持续推进中。</p>'
         '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
     )
 
@@ -1135,7 +1135,7 @@ def render_phase2_research_zh() -> str:
 def render_phase2_research_en() -> str:
     m = compute_repo_metrics()
     criminal_proofs_en = (
-        f"; {m['criminal_semantic']} audited Criminal Law semantic theorems"
+        f": {m['criminal_semantic']} semantic + 2 skeleton"
         if m["criminal_semantic"]
         else ""
     )
@@ -1201,7 +1201,7 @@ def render_phase2_research_en() -> str:
     """
 
     lead_html = (
-        f'<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Completed increments now include the 2006 <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, {m["bankruptcy_total"]} theorems, and 4 formally proved findings), six labor and public-institution judicial interpretations (96 numbered articles plus 1 unnumbered reply, 32 additional live in-corpus cross-references plus 1 historical repealed-paragraph location, and 34 theorems), 26 <em>Civil Code</em> and related civil judicial interpretations (753 numbered articles, 103 live in-corpus cross-references, and 77 theorems), the <em>Labor Contract Law</em> Art. 20 probationary wage-floor supplement ({m["labor_contract_v02"]} theorems and 1 proved finding), the 2023 revised <em>Company Law</em> (266 articles, 84 intra-statute + 1 cross-statute live in-corpus cross-references, {m["company_total"]} theorems, and 6 cataloged findings), and Part I (General Provisions) of the <em>Criminal Law</em> with Article 69 combined-punishment sentencing ranges ({m["criminal_articles"]} official article numbers, 16 in-corpus cross-references, {m["criminal_total"]} theorems{criminal_proofs_en}, alongside {m["kernel_v02"]} kernel infrastructure lemmas); deeper semantic work on the remaining Books of the <em>Civil Code</em> and additional General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
+        f'<p class="article-lead">This report tracks verified research increments merged in Stage II (v0.2) of LEAN-CHINA-LAW. Completed increments now include the 2006 <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, {m["bankruptcy_total"]} theorems, and 4 formally proved findings), six labor and public-institution judicial interpretations (96 numbered articles plus 1 unnumbered reply, 32 additional live in-corpus cross-references plus 1 historical repealed-paragraph location, and 34 theorems), 26 <em>Civil Code</em> and related civil judicial interpretations (753 numbered articles, 103 live in-corpus cross-references, and 77 theorems), the <em>Labor Contract Law</em> Art. 20 probationary wage-floor supplement ({m["labor_contract_v02"]} theorems and 1 proved finding), the 2023 revised <em>Company Law</em> (266 articles, 84 intra-statute + 1 cross-statute live in-corpus cross-references, {m["company_total"]} theorems, and 6 cataloged findings), and Part I (General Provisions) of the <em>Criminal Law</em> with Article 69 combined-punishment sentencing ranges ({m["criminal_articles"]} official article numbers, 16 in-corpus cross-references, {m["criminal_total"]} theorems{criminal_proofs_en}), alongside {m["kernel_v02"]} shared kernel infrastructure lemmas; deeper semantic work on the remaining Books of the <em>Civil Code</em> and additional General Provisions of the <em>Criminal Law</em> is ongoing.</p>'
         '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
     )
 

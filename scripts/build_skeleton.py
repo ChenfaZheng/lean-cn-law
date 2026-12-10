@@ -829,6 +829,32 @@ def check_criminal_general_inventory(articles: List[Article]) -> None:
         raise ValueError("刑法总则条号与官方文本的 103 个条号不一致")
 
 
+def check_article_numbering(
+    law_id: str,
+    arts: List[Article],
+    expected_start_article: int,
+) -> List[Dict[str, str]]:
+    """逐条校验条号连续性（与 Lean `articlesContiguousFrom` 语义一致：首条不得为前一条增设条号）。"""
+    issues: List[Dict[str, str]] = []
+    previous_id: Optional[Tuple[int, int]] = None
+    for art in arts:
+        base, suffix = article_parts(art.article_no)
+        if previous_id is None:
+            expected_id = (expected_start_article, 0)
+        elif suffix and base == previous_id[0]:
+            expected_id = (previous_id[0], previous_id[1] + 1)
+        else:
+            expected_id = (previous_id[0] + 1, 0)
+        if (base, suffix) != expected_id:
+            expected_base, expected_suffix = expected_id
+            expected_key = f"{expected_base}_{expected_suffix}" if expected_suffix else str(expected_base)
+            issues.append(
+                {"law_id": law_id, "expected": expected_key, "actual": str(art.article_no)}
+            )
+        previous_id = (base, suffix)
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
     parser.add_argument("--check", action="store_true", help="Verify generated files match corpus without modifying disk.")
@@ -871,20 +897,9 @@ def main() -> int:
         p_issues = check_parentheses_balance(arts)
         paren_issues_all.extend(p_issues)
 
-        previous_base, previous_suffix = c["expected_start_article"] - 1, 0
-        for art in arts:
-            base, suffix = article_parts(art.article_no)
-            if suffix and base == previous_base:
-                expected_id = (previous_base, previous_suffix + 1)
-            else:
-                expected_id = (previous_base + 1, 0)
-            if (base, suffix) != expected_id:
-                expected_base, expected_suffix = expected_id
-                expected_key = f"{expected_base}_{expected_suffix}" if expected_suffix else str(expected_base)
-                numbering_issues_all.append(
-                    {"law_id": c["id"], "expected": expected_key, "actual": str(art.article_no)}
-                )
-            previous_base, previous_suffix = base, suffix
+        numbering_issues_all.extend(
+            check_article_numbering(c["id"], arts, c["expected_start_article"])
+        )
 
         ot_counts: Dict[str, int] = {}
         for art in arts:
