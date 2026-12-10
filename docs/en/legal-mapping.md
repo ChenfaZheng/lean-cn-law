@@ -305,8 +305,14 @@ Based on the archived [Criminal Law (General Part)](../../corpus/criminal_law_ge
 
 ---
 
-## Beneficial ownership information (structural checks)
+## Beneficial ownership information
 
 PBOC and SAMR Order No. 3 of 2024, dated 29 April 2024 and effective 1 November 2024, is a departmental rule. The [corpus](../../corpus/beneficial_ownership_measures.md) follows the [State Council Gazette](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html). Its text was cross-checked against the [Ministry of Justice copy](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html). Whitespace is normalized before hashing. No third-party corpus path is asserted.
 
-The numbering and ordering proofs cover Articles 1–17. The shared reference check resolves four distinct links. Article 6(2) points to 6(1), Article 8(1) to 6, Article 10 to 3, and Article 11(2) to 6(1). Repeated mentions of the same target within one paragraph count once. These checks establish structure only. Identification criteria and filing outcomes remain outside scope.
+The numbering and ordering proofs cover Articles 1–17. The shared reference check resolves four distinct links. Article 6(2) points to 6(1), Article 8(1) to 6, Article 10 to 3, and Article 11(2) to 6(1). Repeated mentions of the same target within one paragraph count once. The next section verifies the substantive conditions in Article 3.
+
+### Article 3 · Filing exemption upon declaration
+
+Under [Article 3](../../corpus/beneficial_ownership_measures.md), registered capital or contributions must not exceed RMB 10 million (or its foreign-currency equivalent), and every shareholder or partner must be a natural person. No natural person outside that group may exercise actual control or receive benefits, and no one may exercise control or receive benefits through means other than equity or partnership interests. The exemption applies once the entity makes the declaration and all conditions hold.
+
+The [Lean model](../../CnLaw/Semantics/BeneficialOwnership.lean) takes verified facts and the RMB equivalent in fen. `exemption_iff` proves each condition necessary and the set sufficient. `capital_threshold` and `one_fen_boundary` verify that, with all other conditions met, exactly RMB 10 million qualifies and one fen above fails the test. `exemption_none_iff` gives no result if eligibility to use Article 3 has not been established. Entity classification under Article 2, the foreign branch rule in Article 8, and the reporting deadline under Article 10 require separate assessment.

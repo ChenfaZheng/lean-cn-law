@@ -495,3 +495,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_exceeds_cap
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
+
+-- Beneficial Ownership Measures, Article 3
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
+#print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
