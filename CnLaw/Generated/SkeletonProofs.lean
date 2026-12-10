@@ -398,6 +398,7 @@ def resolvedRefs_chunk_5 : List Ref := [
   { site := { sec := CnLaw.Generated.EcologicalTortInterp.sec_11, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.EcologicalTortInterp.sec_10, path := "", idx := none }, words := "本解释第十条" },
   { site := { sec := CnLaw.Generated.EcologicalTortInterp.sec_11, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.EcologicalTortInterp.sec_11, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.EcologicalTortInterp.sec_12, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.EcologicalTortInterp.sec_12, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.EcologicalTortInterp.sec_14, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CompanyLaw.sec_21, path := "", idx := none }, words := "公司法第二十一条" },
   { site := { sec := CnLaw.Generated.EcologicalTortInterp.sec_24, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.EcologicalTortInterp.sec_24, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.EcologicalPunitiveInterp.sec_8, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.EcologicalPunitiveInterp.sec_8, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_12, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConstructionContractInterp2.sec_12, path := "1", idx := some 0 }, words := "前款" },
@@ -494,7 +495,9 @@ theorem company_law_numbering_ok :
   unfold CnLaw.Generated.CompanyLaw.sections at hcont
   have hne_full : !CnLaw.Generated.CompanyLaw.sections.isEmpty = true := by
     unfold CnLaw.Generated.CompanyLaw.sections
-    simp [CnLaw.Generated.CompanyLaw.sections_chunk_0]
+    cases h0 : CnLaw.Generated.CompanyLaw.sections_chunk_0 with
+    | nil => simp [h0] at hne
+    | cons _ _ => rfl
   simp only [Bool.and_eq_true]
   exact ⟨hne_full, hcont⟩
 

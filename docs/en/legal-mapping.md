@@ -123,7 +123,7 @@ Not modeled: collective-agreement wage scales, factual determination of position
 |---|---|---|---:|---:|---|
 | [`corpus/company_law.md`](../../corpus/company_law.md) | `法律/公司法` | `CnLaw.Generated.CompanyLaw` | 266 | 490 | `company_law_numbering_ok` |
 
-- `all_resolved_refs_sound` (adds **84** verified live in-corpus cross-references from the *Company Law* to the prior 274, bringing the repository cumulative total to **358** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 329 external cross-Book *Civil Code* references).
+- `all_resolved_refs_sound` (adds **84** intra-statute cross-references in the *Company Law* plus **1** cross-statute reference from *Ecological Tort Interpretation* Art. 14 to *Company Law* Art. 21 to the prior 274, bringing the repository cumulative total to **359** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 329 external cross-Book *Civil Code* references).
 
 ### 2. Semantic Modeling & Proof Mapping (49 Semantic + 2 Skeleton Public Theorems)
 

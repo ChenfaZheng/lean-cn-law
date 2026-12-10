@@ -315,11 +315,11 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "basis": "proved",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《公司法》第二百六十五条第（二）项",
-        "provision_id": "/cn/law/company_law/art265/p1",
+        "provision_id": "/cn/law/company_law/art265",
         "words": "（二）控股股东，是指其出资额占有限责任公司资本总额超过百分之五十或者其持有的股份占股份有限公司股本总额超过百分之五十的股东；出资额或者持有股份的比例虽然低于百分之五十，但依其出资额或者持有的股份所享有的表决权已足以对股东会的决议产生重大影响的股东。",
         "target_citation": "",
-        "explanation_zh": "2023年修法将控股股东绝对持股门槛由“50%以上”改为“超过50%”，后段仍保留“低于50%”。按严格字面文义，持股恰好50%且对股东会决议具重大影响的股东在两段之间落空（算例：49%构成、50%不构成、51%恢复）。",
-        "explanation_en": "Art. 265(2) tightened the absolute controlling-shareholder prong from '>=50%' (2018) to '>50%' while keeping '<50%' in the second prong. Literally read, an exact 50% stake with material voting influence fits neither prong (49% qualifies, 50% drops out, 51% qualifies again).",
+        "explanation_zh": "2023年修法将控股股东绝对持股门槛由2018年第216条第（二）项“50%以上”收紧为“超过50%”，后段则将“不足50%”改写为“低于50%”（仍为严格小于50%）。按严格字面文义，持股恰好50%且对股东会决议具重大影响的股东在两段之间落空（算例：49%构成、50%不构成、51%恢复）。",
+        "explanation_en": "The 2023 revision tightened Art. 265(2)'s first prong from '>=50%' (2018 Art. 216(2)) to '>50%' while rewriting 'less than 50%' as 'below 50%' (still strictly '<50%'). Literally read, an exact 50% stake with material voting influence fits neither prong (49% qualifies, 50% drops out, 51% qualifies again).",
         "lean_decl": "CnLaw.Semantics.CompanyLaw.art265_non_monotone_at_half",
         "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
         "featured": True,
@@ -331,11 +331,11 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "basis": "proved",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《公司法》第二百五十二条",
-        "provision_id": "/cn/law/company_law/art252/p1",
+        "provision_id": "/cn/law/company_law/art252",
         "words": "公司的发起人、股东虚假出资，未交付或者未按期交付作为出资的货币或者非货币财产的，由公司登记机关责令改正，可以处以五万元以上二十万元以下的罚款；情节严重的，处以虚假出资或者未出资金额百分之五以上百分之十五以下的罚款；对直接负责的主管人员和其他直接责任人员处以一万元以上十万元以下的罚款。",
         "target_citation": "",
-        "explanation_zh": "一般情形罚款为5万至20万元（用“可以”），情节严重改按未出资额5%至15%处罚而未设保底额，形成法定区间顺位倒挂：未出资低于33.33万元时，情节严重上限低于一般下限（算例：10万元对应5,000–1.5万元 < 5万元）；低于133.33万元时，上限仍低于一般上限。",
-        "explanation_en": "Art. 252 sets a 50,000–200,000 RMB range (with 'may') for ordinary defaults but switches to an unfloored 5%–15% range for 'serious' cases, creating a statutory range inversion below 1.33M RMB (and below 333k RMB the serious ceiling lies strictly below the ordinary 50k floor).",
+        "explanation_zh": "一般情形罚款为5万至20万元（用“可以”），情节严重改按未出资额5%至15%处罚而未设保底额，形成法定区间顺位倒挂：未出资低于333,333.34元时，情节严重上限低于一般下限（算例：10万元对应5,000–1.5万元 < 5万元）；低于1,333,333.34元时，上限仍低于一般上限。",
+        "explanation_en": "Art. 252 sets a 50,000–200,000 RMB range (with 'may') for ordinary defaults but switches to an unfloored 5%–15% range for 'serious' cases, creating a statutory range inversion below 1,333,333.34 RMB (and below 333,333.34 RMB the serious ceiling lies strictly below the ordinary 50k floor).",
         "lean_decl": "CnLaw.Semantics.CompanyLaw.art252_disjoint_penalty_inversion",
         "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
         "featured": True,
@@ -395,7 +395,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "basis": "proved",
         "taxonomy": "constructiveLeave",
         "citation_zh": "《公司法》第一百一十六条第二款、第三款（对照第一百零三条、第六十六条）",
-        "provision_id": "/cn/law/company_law/art116/p2",
+        "provision_id": "/cn/law/company_law/art116",
         "words": "股东会作出决议，应当经出席会议的股东所持表决权过半数通过。\n股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经出席会议的股东所持表决权的三分之二以上通过。",
         "target_citation": "《公司法》第一百零三条第一款、第六十六条",
         "explanation_zh": "在依法通知、章程未设门槛且无特别表决规则时，股份公司股东会仅依出席表决权计票、未设最低出席门槛（对比第103条成立大会过半出席、第66条有限公司总表决权分母），极端情形下1亿股中1股出席即可通过2/3特别决议；属非对称制度设计，可由章程自治增设出席门槛。",
@@ -552,6 +552,7 @@ def loc_expr(art_map: Dict[str, Dict[int, Article]], law_id: str, art_no: int, p
 def render_skeleton_proofs(
     corpora: List[Dict[str, Any]],
     statutes: Dict[str, Dict[int, Article]],
+    section_counts: Dict[str, int],
     resolved_refs: List[ExtractedRef],
     historical_refs: List[ExtractedRef],
 ) -> str:
@@ -618,7 +619,7 @@ def render_skeleton_proofs(
 
     for c in corpora:
         mod = MODULE_NAMES[c["id"]]
-        n_secs = len(statutes[c["id"]])
+        n_secs = section_counts[c["id"]]
         if n_secs <= 150:
             lines.extend(
                 [
@@ -656,7 +657,9 @@ def render_skeleton_proofs(
             lines.append(f"  unfold CnLaw.Generated.{mod}.sections at hcont")
             lines.append(f"  have hne_full : !CnLaw.Generated.{mod}.sections.isEmpty = true := by")
             lines.append(f"    unfold CnLaw.Generated.{mod}.sections")
-            lines.append(f"    simp [CnLaw.Generated.{mod}.sections_chunk_0]")
+            lines.append(f"    cases h0 : CnLaw.Generated.{mod}.sections_chunk_0 with")
+            lines.append("    | nil => simp [h0] at hne")
+            lines.append("    | cons _ _ => rfl")
             lines.append("  simp only [Bool.and_eq_true]")
             lines.append("  exact ⟨hne_full, hcont⟩")
             lines.append("")
@@ -770,7 +773,7 @@ def render_results_schema() -> str:
 |---|---|---|
 | `id` | `string` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
 | `family` | `string` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
-| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
+| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`boundary-gap`、`penalty-inversion`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
 | `basis` | `string` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
 | `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白 / 制度性阶梯与不对称设计） |
 | `citation_zh` | `string` | 中文法定条文/政策引用（如《劳动合同法》第四十七条第二款） |
@@ -958,8 +961,9 @@ def main() -> int:
         mod = MODULE_NAMES[c["id"]]
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 
+    section_counts = {cid: len(arts) for cid, arts in parsed_articles.items()}
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
-        corpora, statutes, in_scope_resolved, historical_refs
+        corpora, statutes, section_counts, in_scope_resolved, historical_refs
     )
 
     audit_report = {

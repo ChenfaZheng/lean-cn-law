@@ -702,10 +702,16 @@ def backfillExactFen (others : List Nat) (forfeited : Nat) : List Nat :=
   let baseSum := (items.map Prod.fst).sum
   (applyBumps (forfeited - baseSum) items).map Prod.fst
 
-/-- 边界情形证明：若无其他出资股东（如一人公司或全体股东失权，`others = []`），无论如何分配都无法补足 `forfeited > 0`。 -/
+/-- 边界情形证明：若无其他出资股东（如一人公司或全体股东失权，`others = []`），无论是向下取整分配还是最大余数法精确分配，都无法补足 `forfeited > 0`。 -/
 theorem art52_backfill_empty_others_impossible (forfeited : Nat) (hf : forfeited > 0) :
-    (backfillFloorFen [] forfeited).sum = 0 ∧ (backfillFloorFen [] forfeited).sum < forfeited := by
-  simp [backfillFloorFen, hf]
+    (backfillFloorFen [] forfeited).sum = 0 ∧
+    (backfillFloorFen [] forfeited).sum < forfeited ∧
+    (backfillExactFen [] forfeited).sum = 0 ∧
+    (backfillExactFen [] forfeited).sum < forfeited := by
+  cases forfeited with
+  | zero => omega
+  | succ n =>
+    simp [backfillFloorFen, backfillExactFen, applyBumps, maxRem]
 
 /--
 漏洞证明（二，按原始总资本比例补缴必然不足额）：
@@ -868,7 +874,7 @@ def art15GuaranteePasses (eligibleTotal eligibleAttend eligibleYes : Nat) : Bool
   decide (eligibleYes ≤ eligibleAttend) &&
   decide (2 * eligibleYes > eligibleAttend)
 
-/-- 漏洞证明（一，内部决议空集悖论）：当全部股东均属本次担保事项的回避对象时（如为其唯一股东担保，或为其实际控制人担保且全部股东均受该实际控制人支配），`eligibleTotal = 0` 使“出席会议的其他股东过半数”恒为 `false`。 -/
+/-- 漏洞证明（一，内部决议空集悖论）：当全部股东均属本次担保事项的回避对象时（如为其唯一股东担保，或为其实际控制人担保且全部股东均受该实际控制人支配），`eligibleTotal = 0` 使“出席会议的其他股东所持表决权的过半数”恒为 `false`。 -/
 theorem art15_empty_eligible_impossible (attend yes : Nat) :
     art15GuaranteePasses 0 attend yes = false := by
   simp only [art15GuaranteePasses, Bool.and_eq_false_iff, decide_eq_false_iff_not]
@@ -1019,7 +1025,7 @@ theorem art116_zero_quorum_single_share_passes (totalShares : Nat) (ht : totalSh
     jscResolutionPasses true totalShares 1 1 = true := by
   simp [jscResolutionPasses, ht]
 
-/-- 性质证明（二，对比第103条）：成立大会因双重过半门槛，在算术上必然保证赞成票严格超过全部表决权的四分之一（`> 25%`）。 -/
+/-- 性质证明（二，对比第103条第1款与第104条第2款）：成立大会因双重过半门槛，在算术上必然保证赞成票严格超过全部表决权的四分之一（`> 25%`）。 -/
 theorem art103_founding_meeting_exceeds_quarter (total attend yes : Nat)
     (h : foundingMeetingPasses total attend yes = true) :
     4 * yes > total := by
