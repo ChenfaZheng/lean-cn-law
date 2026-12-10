@@ -633,3 +633,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art694_art18_concrete
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete
+
+-- Draft of 2026-08-28, separate from enacted law
+#print axioms CnLaw.Research.BankruptcyDraft20260828.art81_amount_within_electorate
+#print axioms CnLaw.Research.BankruptcyDraft20260828.art81_ineligible_excluded
+#print axioms CnLaw.Research.BankruptcyDraft20260828.art81_absent_eligible_amount_boundary
