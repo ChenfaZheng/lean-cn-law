@@ -143,9 +143,9 @@ Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorp
 | *SPC Provisions on Pending Bankruptcy Cases* (2007) | Judicial interpretation | 16 | 20 | 4 | 2 (12.5%) | 0 |
 | *Legislation Law* (2023 amendment) | National Law | 120 | 210 | 39 | 54 (45.0%) | 0 |
 | **v0.2 Increment Subtotal (41 texts)** | — | **2,339 (+1 reply)** | **3,625** | **1,011** | **849 (+1 node)** | **0** |
-| **Repository Cumulative Total (47 texts)** | — | **2,623 (+1 reply)** | **4,035** | **1,210** | **934 (+1 node)** | **0** |
+| **Repository Cumulative Total (48 texts)** | — | **2,827 (+1 reply)** | **4,334** | **1,288** | **1,001 (+1 node)** | **0** |
 
-- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 679 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. The Legislation Law contributes 16 in-corpus references. Another 200 references point to provisions outside the corpus.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 767 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Loading the Real Rights Book resolved 41 previously external references and added 19 from that Book. The beneficial ownership measures add four distinct internal reference links. The Legislation Law contributes 16 in-corpus references. Another 117 references point to provisions outside the corpus.
 - **Honest Marking of "Open Texture"**: Across the v0.2 increments, **849** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---

@@ -682,3 +682,6 @@ import CnLaw
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_amount_within_electorate
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_ineligible_excluded
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_absent_eligible_amount_boundary
+
+#print axioms CnLaw.Generated.civil_code_general_numbering_ok
+#print axioms CnLaw.Generated.civil_code_general_increasing_ok

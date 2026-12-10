@@ -457,6 +457,21 @@ SPECS.append(CorpusSpec(
 ))
 
 
+SPECS.append(CorpusSpec(
+    id="civil_code_general", local_file="civil_code_general.md",
+    lawrefbook_path="", china_law_path="法律/民法典",
+    title_zh="中华人民共和国民法典（第一编 总则）", title_en="Civil Code of the PRC (Book I: General Provisions)",
+    norm_level="nationalLaw", enacted_date="2020-05-28", amended_date="2020-05-28",
+    effective_date="2021-01-01", expected_start_article=1,
+    document_number="中华人民共和国主席令第四十五号",
+    official_source=OfficialSource(
+        url="https://www.court.gov.cn/zixun/xiangqing/233181.html", body_selector="class:txt_txt",
+        start_marker="第一编 总则", start_occurrence=2,
+        end_marker="第二百零四条 期间的计算方法依照本法的规定，但是法律另有规定或者当事人另有约定的", expected_text_sha256="36f2d5d4c6e4a09a2561e8a66e6798bf2d256fbf208dcd02e13e3514a52b0af5",
+    ),
+))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
