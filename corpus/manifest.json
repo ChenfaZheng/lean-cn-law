@@ -952,6 +952,25 @@
       "bytes": 21045,
       "lines": 355,
       "document_number": "中华人民共和国主席令第四十五号"
+    },
+    {
+      "id": "civil_code_tort",
+      "local_file": "corpus/civil_code_tort.md",
+      "lawrefbook_path": "",
+      "china_law_path": "法律/民法典",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/233181.html",
+      "title_zh": "中华人民共和国民法典（第七编 侵权责任）",
+      "title_en": "Civil Code of the PRC (Book VII: Tort Liability)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2020-05-28",
+      "amended_date": "2020-05-28",
+      "effective_date": "2021-01-01",
+      "expected_start_article": 1164,
+      "parent_law_id": null,
+      "sha256": "ce526dd7aadba1d8cf201b994a473a8ea5591d93ff3d842b0aa66a34ce0ad77c",
+      "bytes": 27021,
+      "lines": 291,
+      "document_number": "中华人民共和国主席令第四十五号"
     }
   ],
   "historical_editions": [
