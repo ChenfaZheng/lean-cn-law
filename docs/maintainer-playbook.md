@@ -1,0 +1,77 @@
+# 维护者手册与三路对抗审查规范
+
+> **适用对象**：`lean-cn-law` 仓库维护者（Human Maintainers）与跨会话 AI 协作代理（AI Coding / Review Agents）。  
+> **文档边界**：仓库最高宪法与长期准则见 [`AGENTS.md`](../AGENTS.md)；目录架构、工具链与新增法律开发指南见 [`docs/developer-guide.md`](developer-guide.md)；本手册聚焦维护者的 PR 分流、独立审查与发布实操。
+
+随着社区贡献者规模扩大与法规体量增长，任何新会话的维护者或辅助 Agent 都应按本手册的标准流程接手 PR、组织独立对抗审查、核准外部 CI 并完成合规发版，避免凭记忆操作或误伤归档页面。
+
+---
+
+## 一、PR 接收与分流规范
+
+1. **Draft PR 边界原则**
+   - 严禁擅自合入、关闭或强行接管仍处于 `Draft` 状态的 PR。
+   - 若发现规范偏差，应在 PR 评论区一次性给出具体、可执行的修订建议（例如拆分公众报告、消除全局 `maxRecDepth` 等），等待作者将其转为 `Ready for review` 后再启动审查与协同修订。
+2. **开发 PR 与公众报告严格分离**
+   - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/findings-for-public.md`、`docs/legal-mapping.md`、`docs/amendment-proposals.md` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。
+   - 公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
+3. **第一期归档纯度红线**
+   - 涉及第二阶段（v0.2）及后续增量更新时，在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中的所有新增内容**必须置于 `<!-- phase:v0.2 -->` 标记下方**。
+   - 合入前须检查 `site/research/phase-1.html` 与 `site/en/research/phase-1.html` 对 `main` 保持零预期外差异。
+4. **堆叠 PR（Stacked PR）安全合并策略**
+   - 若开放中的后续 PR（如 PR #B）以先发 PR 的分支（如 PR #A）为 `base`，**先合入 PR #A 时严禁传递 `--delete-branch`**。
+   - 合入 PR #A 之前，先将 PR #B 的 base 重新指向 `main`（`gh pr edit <B> --base main`），合入后在 PR #B 上合并最新 `main` 并清理无关历史提交，再推进 PR #B。
+5. **外部 Fork PR 的 GitHub Actions 核准**
+   - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
+   - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/YinkaiYu/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
+
+---
+
+## 二、三路独立对抗审查与收敛标准
+
+除极小纯排版修正外，所有进入 `main` 的实质性 PR 在合入前均须开启**三路相互独立、仅具只读权限的审查视角**（可在新会话中指派三位独立审查子智能体并行执行）开展对抗性审查，并在每次整改后执行新一轮确认审查，**直至三路同时给出 `VERDICT: CONVERGED`（0 严重 / 0 重要 / 0 实质性次要遗留）** 方可合入：
+
+1. **第一路：法定原文忠实度审查（Statutory Fidelity）**
+   - 对照 `corpus/*.md` 逐字原文与生效日期，核查法条引用、时间边界、局部废止条款（如 `Status.repealed`）、表决组类别隔离（例如 `v.secured` 担保债权人与普通债权组隔离）与条文适用前提（如请求前提、例外条件顺序）。
+   - 严格区分 `legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（规范解释空白）与 `constructiveLeave`（有意留白/制度阶梯），禁止把故意留白夸大为漏洞。
+2. **第二路：形式化与工程严谨性审查（Formalization & Engineering）**
+   - **数学与逻辑边界**：检查分支是否真无遗漏、不存在空真（vacuous truth）、`Option` 防御性 `none` 分支与零值/边界值是否均有**全称量化定理**覆盖。
+   - **内核纯净度**：全库扫描零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零全局 `maxRecDepth` 膨胀（骨架交叉引用采用分块 `allRefsOk_append` + 显式右结合括号合并）；公开定理与 `CnLaw/AxiomAudit.lean` 一一对应。
+   - **文件与测试卫生**：新增脚本具备 fail-closed 错误校验与单元测试；全仓库保持 **LF (`\n`) 换行**，`lean-toolchain` 为 UTF-8 无 BOM 编码。
+3. **第三路：立法技术与双语站点审查（Legislative & Bilingual Site）**
+   - 检查中英文文档（`docs/*.md` 与 `docs/en/*.md`）双向一致，工作算例数字在 Lean 代码、`Main.lean`、Markdown 文档与网页正文间完全吻合。
+   - 检查标题层级嵌套（如专题下级小节使用 `####`）、内链与锚点无断裂，并在 `docs/audit-log.md`（及英文版）增补本次 PR 的多轮审查收敛记录；确认 `python scripts/build_site.py --check` 零误差通过。
+
+---
+
+## 三、本地核验、提交与发布检查清单
+
+1. **禁止并发运行 `lake build`**：在 Windows/WSL 环境下切勿同时启动两个 Lake 构建进程，防止触发 Lake 文件锁冲突；统一顺序运行 `python scripts/verify.py`。
+2. **保护本地未追踪工作目录**：每次执行 Git 暂存前先运行 `git status -sb`，**严禁使用 `git add -A` 或 `git add .`**；务必使用显式路径列表 `git add -- <paths...>`，避免误把本地未追踪目录（如 `xhs_promo/`）带入暂存区。
+3. **换行符与 GFM 渲染**：
+   - Windows 上落盘后运行 LF 规范化并确认已暂存文件 `CRLF 计数 = 0`。
+   - GitHub Flavored Markdown（GFM）中原始 HTML 块（如 `<table>...</table>` 及其末尾注释标记 `<!-- contributors:end -->`）后**必须保留至少一行空行**，否则后续的 Markdown 列表（`- **开源协议**：...`）会被吞入 HTML 块而无法正常渲染。
+4. **PowerShell 内联 Python 注意事项**：在 PowerShell 中避免使用双引号包裹多行 `python -c "..."`（引号易被吞并）；请统一使用单引号 Here-String 管道 `@' ... '@ | python -`。
+5. **标准核验命令顺序**：
+   ```sh
+   python scripts/build_skeleton.py --check
+   python scripts/build_site.py --check
+   python scripts/sync_contributors.py --check
+   python scripts/verify.py
+   ```
+6. **合入后线上巡检**：合入或推送至 `main` 后，必须跟踪确认三条线上工作流全部 `success`：
+   - `Verify Lean 4 Formalization & Corpus Sync`（`.github/workflows/ci.yml`）
+   - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）
+   - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
+
+---
+
+## 四、贡献者墙自动化治理与规模化基建
+
+1. **单一数据源与平等动态展示**：
+   - 贡献者名单统一由 [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) 自动汇总仓库 Commit 作者、PR 作者与非 Bot 的 Issue 作者，按 `@handle` 不区分大小写字母表平等排序，不撰写个人具体贡献文案。
+   - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，免除人工维护 24 个 HTML 文件。
+   - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
+2. **跨会话无缝交接**：
+   - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
+   - 站点第二期研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。

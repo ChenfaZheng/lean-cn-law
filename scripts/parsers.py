@@ -6,7 +6,7 @@ Supports:
 2. per_article_dir: lexifina/china-law per-article directories (第001条.md, ...)
 
 Follows PRC 《立法技术规范（试行）》 conventions:
-- Articles are numbered 第一条 .. 第一千二百六十条.
+- 增设条文保留完整条号，例如“第十七条之一”紧接“第十七条”。
 - Paragraphs (款) are top-level prose blocks within an article.
 - Numbered items (项: （一）, （二）, ...) belong to the immediately preceding paragraph (款).
 """
@@ -16,7 +16,9 @@ from __future__ import annotations
 import pathlib
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterator, List, Optional, Tuple, Union
+
+from civil_sources import civil_self_scopes
 
 
 CN_DIGITS = {
@@ -80,7 +82,55 @@ def parse_cn_numeral(s: str) -> Optional[int]:
     return total + section + number
 
 
-ARTICLE_RE = re.compile(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条(?:\s+(.*))?$")
+@dataclass(frozen=True)
+class ArticleId:
+    """用基本条号和后缀共同标识增设条文，例如以 (17, 1) 表示第十七条之一。"""
+    base: int
+    suffix: int
+
+    def __post_init__(self) -> None:
+        if self.base <= 0 or self.suffix <= 0:
+            raise ValueError("增设条文的基本条号与后缀均须为正整数")
+
+    def __str__(self) -> str:
+        return f"{self.base}_{self.suffix}"
+
+
+ArticleNumber = Union[int, ArticleId]
+
+
+def article_parts(number: ArticleNumber) -> tuple[int, int]:
+    if isinstance(number, ArticleId):
+        return number.base, number.suffix
+    return number, 0
+
+
+def article_label(number: ArticleNumber) -> str:
+    base, suffix = article_parts(number)
+    return f"第{base}条之{suffix}" if suffix else f"第{base}条"
+
+
+NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
+ARTICLE_LABEL = rf"第{NUMERAL}条(?:之{NUMERAL})?"
+ARTICLE_LABEL_RE = re.compile(rf"第({NUMERAL})条(?:之({NUMERAL}))?")
+ARTICLE_RE = re.compile(rf"^(?P<label>{ARTICLE_LABEL})(?:\s+(?P<body>.*))?$")
+
+
+def parse_article_label(label: str) -> ArticleNumber:
+    match = ARTICLE_LABEL_RE.fullmatch(label)
+    if not match:
+        raise ValueError(f"条号格式无效：{label}")
+    base = parse_cn_numeral(match.group(1))
+    if not base:
+        raise ValueError(f"条号中的基本条号无效：{label}")
+    if match.group(2) is None:
+        return base
+    suffix = parse_cn_numeral(match.group(2))
+    if not suffix:
+        raise ValueError(f"条号中的增设后缀无效：{label}")
+    return ArticleId(base, suffix)
+
+
 ITEM_RE = re.compile(r"^（[一二三四五六七八九十百零]+）")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
@@ -109,7 +159,7 @@ class Paragraph:
 @dataclass
 class Article:
     law_id: str
-    article_no: int
+    article_no: ArticleNumber
     header_raw: str
     paragraphs: List[Paragraph]
     open_texture: List[str]
@@ -128,10 +178,10 @@ class Article:
 @dataclass
 class ExtractedRef:
     source_law_id: str
-    source_article: int
+    source_article: ArticleNumber
     source_para: int
     target_law_id: str
-    target_article: int
+    target_article: ArticleNumber
     target_para: Optional[int]  # None means whole article
     words: str
     is_external: bool = False
@@ -184,14 +234,12 @@ def parse_single_markdown(
         heading_stripped = stripped.lstrip("#").strip() if HEADING_RE.match(stripped) else stripped
         m = ARTICLE_RE.match(heading_stripped)
         if m:
-            art_no = parse_cn_numeral(m.group(1))
-            if art_no is None:
-                continue
+            art_no = parse_article_label(m["label"])
             if cur_art is not None:
                 cur_art.open_texture = detect_open_texture(cur_art.full_text)
                 articles.append(cur_art)
 
-            first_body = (m.group(2) or "").strip()
+            first_body = (m["body"] or "").strip()
             paras: List[Paragraph] = []
             cur_para = None
             if first_body:
@@ -200,7 +248,7 @@ def parse_single_markdown(
             cur_art = Article(
                 law_id=law_id,
                 article_no=art_no,
-                header_raw=f"第{m.group(1)}条",
+                header_raw=m["label"],
                 paragraphs=paras,
                 open_texture=[],
                 source_file=rel_source,
@@ -240,21 +288,45 @@ def parse_single_markdown(
     return articles
 
 
+def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Keep explicit 一、二、 blocks without fabricating an official article number."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    paras: List[Paragraph] = []
+    for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
+        if not line.strip():
+            continue
+        m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
+        if not m:
+            if paras:
+                raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
+            continue  # The named addressee and preamble remain in the corpus.
+        number = parse_cn_numeral(m.group(1))
+        if number != len(paras) + 1:
+            raise ValueError(f"Nonconsecutive reply section in {path}:{i}")
+        paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
+    if not paras:
+        raise ValueError(f"No reply sections in {path}")
+    article = Article(law_id, 0, "批复正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
 def parse_china_law_dir(
     law_id: str,
     dir_path: pathlib.Path,
     rel_root: Optional[pathlib.Path] = None,
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
-    candidates: List[Tuple[int, str, pathlib.Path]] = []
-    for art_file in dir_path.glob("第*条.md"):
-        stem_m = re.match(r"^第([零〇一二三四五六七八九十百千万两0-9]+)条$", art_file.stem)
-        stem_no = parse_cn_numeral(stem_m.group(1)) if stem_m else None
-        candidates.append((stem_no if stem_no is not None else 10**9, art_file.name, art_file))
-    candidates.sort(key=lambda item: (item[0], item[1]))
+    candidates = sorted(
+        p for p in dir_path.glob("第*条*.md")
+        if p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem)
+    )
 
     articles: List[Article] = []
-    for _, _, art_file in candidates:
+    for art_file in candidates:
         raw = art_file.read_text(encoding="utf-8")
         lines = raw.splitlines()
         start_idx = 0
@@ -263,7 +335,7 @@ def parse_china_law_dir(
                 start_idx = idx + 1
                 break
 
-        art_no: Optional[int] = None
+        art_no: Optional[ArticleNumber] = None
         header_raw = ""
         header_line_no = 1
         paras: List[Paragraph] = []
@@ -281,12 +353,10 @@ def parse_china_law_dir(
                 m = ARTICLE_RE.match(title)
                 if not m:
                     continue
-                art_no = parse_cn_numeral(m.group(1))
-                if art_no is None:
-                    continue
-                header_raw = f"第{m.group(1)}条"
+                header_raw = m["label"]
+                art_no = parse_article_label(header_raw)
                 header_line_no = line_no
-                first_body = (m.group(2) or "").strip()
+                first_body = (m["body"] or "").strip()
                 if first_body:
                     cur_para = Paragraph(para_no=1, text=first_body, line_no=line_no)
                     paras.append(cur_para)
@@ -314,7 +384,9 @@ def parse_china_law_dir(
                 paras.append(cur_para)
 
         if art_no is None:
-            continue
+            raise ValueError(f"文件 {art_file} 中缺少条号")
+        if ARTICLE_LABEL_RE.fullmatch(art_file.stem) and parse_article_label(art_file.stem) != art_no:
+            raise ValueError(f"正文条号 {header_raw} 与文件名 {art_file.name} 不一致")
         rel_path = (
             art_file.relative_to(rel_root).as_posix()
             if rel_root is not None and art_file.is_relative_to(rel_root)
@@ -331,7 +403,7 @@ def parse_china_law_dir(
         )
         art.open_texture = detect_open_texture(art.full_text)
         articles.append(art)
-    return articles
+    return sorted(articles, key=lambda art: article_parts(art.article_no))
 
 
 # Regexes for Chinese statutory cross-references
@@ -340,16 +412,30 @@ SELF_SCOPE_MAP = {
     "labor_contract_law_impl": "本条例",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
-    "civil_code_contracts": "本编",
-    "civil_code_succession": "本编",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
+    "company_law": "本法",
+    "criminal_law_general": {"本法", "本编"},
+    "labor_dispute_interp1": "本解释",
+    "labor_dispute_interp2": "本解释",
+    "trade_union_law_interp": "本解释",
+    "work_injury_admin_interp": "本规定",
+    "public_institution_personnel_interp": "本规定",
 }
 
+SELF_SCOPE_MAP.update(civil_self_scopes())
+SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定"}
+
 CROSS_STATUTE_PREFIXES = {
+    "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
+    "公司法": "company_law",
     "民法典": "civil_code",
+    "刑法": "criminal_law_general",
+    "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）": "labor_dispute_interp1",
+    "最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释": "civil_code_security_interp",
+    "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释": "personal_injury_interp",
 }
 
 # Civil Code numbering is global across books. A whole-code citation may reach
@@ -364,6 +450,7 @@ CIVIL_CODE_BOOK_RANGES = {
     "civil_code_succession": (1119, 1163),
     "civil_code_tort": (1164, 1258),
 }
+SELF_SCOPE_MAP.update({book: {"本编", "本法"} for book in CIVIL_CODE_BOOK_RANGES})
 # Articles 1259-1260 are supplementary provisions, outside the seven books.
 CIVIL_CODE_SUPPLEMENTARY = "civil_code_supplementary"
 
@@ -377,14 +464,19 @@ def civil_code_target(article_no: int) -> str:
     return "civil_code"
 
 
+STATUTE_NAMES = "|".join(
+    re.escape(name)
+    for name in sorted(SELF_SCOPE_WORDS | CROSS_STATUTE_PREFIXES.keys(), key=len, reverse=True)
+)
+PARAGRAPH_LABEL = rf"第{NUMERAL}款"
+ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?"
 CLAUSE_GROUP_RE = re.compile(
-    r"(?P<prefix>中华人民共和国)?《?(?P<statute>本法|本条例|本编|本解释|劳动合同法|个人所得税法|民法典)》?"
-    r"(?P<body1>第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?)"
-    r"(?P<tail>(?:(?:、|和|或者|以及)(?:第[零〇一二三四五六七八九十百千万两]+条(?:至第[零〇一二三四五六七八九十百千万两]+条)?(?:第[零〇一二三四五六七八九十]+款)?|第[零〇一二三四五六七八九十]+款))*)"
+    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
+    rf"(?P<chain>{ARTICLE_CLAUSE}(?:(?:、|和|或者|以及)(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}))*)"
 )
 CHAIN_TOKEN_RE = re.compile(
-    r"第([零〇一二三四五六七八九十百千万两]+)条(?:至第([零〇一二三四五六七八九十百千万两]+)条)?(?:第([零〇一二三四五六七八九十]+)款)?"
-    r"|第([零〇一二三四五六七八九十]+)款"
+    rf"(?P<start>{ARTICLE_LABEL})(?:至(?P<end>{ARTICLE_LABEL}))?(?:第(?P<para>{NUMERAL})款)?"
+    rf"|第(?P<para_only>{NUMERAL})款"
 )
 THIS_ART_PARA_RE = re.compile(
     r"本条(第[零〇一二三四五六七八九十]+款(?:(?:、|和|或者|以及)第[零〇一二三四五六七八九十]+款)*)"
@@ -394,12 +486,49 @@ PREV_PARA_RE = re.compile(r"前款")
 PREV_ART_RE = re.compile(r"前条(?:第([零〇一二三四五六七八九十]+)款)?")
 
 
+def article_range(
+    start: ArticleNumber, end: ArticleNumber, last_suffix: Dict[int, int],
+) -> Iterator[ArticleNumber]:
+    """按法定顺序列出起止条号和中间的全部条号，包括语料中缺失的条号。"""
+    first_base, first_suffix = article_parts(start)
+    end_base, end_suffix = article_parts(end)
+    if (first_base, first_suffix) > (end_base, end_suffix):
+        raise ValueError(f"引用区间的起始条号大于结束条号：{article_label(start)}至{article_label(end)}")
+    for base in range(first_base, end_base + 1):
+        first = first_suffix if base == first_base else 0
+        last = end_suffix if base == end_base else max(first, last_suffix.get(base, 0))
+        for suffix in range(first, last + 1):
+            yield ArticleId(base, suffix) if suffix else base
+
+
+def previous_article(number: ArticleNumber, last_suffix: Dict[int, int]) -> ArticleNumber:
+    base, suffix = article_parts(number)
+    if suffix:
+        return ArticleId(base, suffix - 1) if suffix > 1 else base
+    previous_base = base - 1
+    suffix = last_suffix.get(previous_base, 0)
+    return ArticleId(previous_base, suffix) if suffix else previous_base
+
+
 def extract_refs_for_corpus(
-    statute_articles: Dict[str, Dict[int, Article]],
+    statute_articles: Dict[str, Dict[ArticleNumber, Article]],
 ) -> List[ExtractedRef]:
     """Extract and resolve internal and cross-statute citations across all loaded corpora."""
     refs: List[ExtractedRef] = []
-    seen_edges: set[tuple[str, int, int, str, int, Optional[int], bool]] = set()
+    seen_edges: set[tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool]] = set()
+    last_suffix: Dict[str, Dict[int, int]] = {}
+    for law_id, art_map in statute_articles.items():
+        suffixes = {}
+        for number in art_map:
+            if isinstance(number, ArticleId):
+                suffixes[number.base] = max(suffixes.get(number.base, 0), number.suffix)
+        last_suffix[law_id] = suffixes
+
+    # A whole-code range may cross books, including inserted articles in any loaded book.
+    civil_suffixes = {
+        base: suffix for book in CIVIL_CODE_BOOK_RANGES
+        for base, suffix in last_suffix.get(book, {}).items()
+    }
 
     def append_ref(ref: ExtractedRef) -> None:
         key = (
@@ -418,7 +547,8 @@ def extract_refs_for_corpus(
 
     for law_id, art_map in statute_articles.items():
         expected_self_kw = SELF_SCOPE_MAP.get(law_id)
-        for art_no, art in sorted(art_map.items()):
+        for art_no in sorted(art_map, key=article_parts):
+            art = art_map[art_no]
             for para in art.paragraphs:
                 para_text = "\n".join([para.text] + para.items)
 
@@ -426,46 +556,43 @@ def extract_refs_for_corpus(
                 for m in CLAUSE_GROUP_RE.finditer(para_text):
                     statute_kw = m.group("statute")
                     scope_mismatch = False
-                    whole_code = statute_kw == "民法典" or (
-                        statute_kw == "本法" and law_id in CIVIL_CODE_BOOK_RANGES
-                    )
-                    if statute_kw in ("本法", "本条例", "本编", "本解释"):
+                    if statute_kw in SELF_SCOPE_WORDS:
                         target_law = law_id
-                        if expected_self_kw is not None and statute_kw != expected_self_kw and not whole_code:
+                        permitted = [expected_self_kw] if isinstance(expected_self_kw, str) else expected_self_kw
+                        if permitted is not None and statute_kw not in permitted:
                             scope_mismatch = True
                     else:
                         target_law = CROSS_STATUTE_PREFIXES[statute_kw]
 
-                    chain_text = m.group("body1") + m.group("tail")
-                    last_art: Optional[int] = None
-                    targets: List[Tuple[int, Optional[int]]] = []
-                    for sm in CHAIN_TOKEN_RE.finditer(chain_text):
-                        if sm.group(1) is not None:
-                            start_art = parse_cn_numeral(sm.group(1))
-                            end_art = parse_cn_numeral(sm.group(2)) if sm.group(2) else None
-                            t_para = parse_cn_numeral(sm.group(3)) if sm.group(3) else None
-                            if start_art is None:
-                                continue
-                            if end_art is not None and end_art >= start_art:
-                                for a in range(start_art, end_art + 1):
-                                    targets.append((a, None))
-                                last_art = end_art
-                            else:
-                                targets.append((start_art, t_para))
-                                last_art = start_art
-                        elif sm.group(4) is not None and last_art is not None:
-                            t_para = parse_cn_numeral(sm.group(4))
-                            if t_para is not None:
+                    whole_code = statute_kw == "民法典" or (
+                        statute_kw == "本法" and law_id in CIVIL_CODE_BOOK_RANGES
+                    )
+                    suffixes = civil_suffixes if whole_code else last_suffix.get(target_law, {})
+                    last_art: Optional[ArticleNumber] = None
+                    targets: List[Tuple[ArticleNumber, Optional[int]]] = []
+                    for sm in CHAIN_TOKEN_RE.finditer(m["chain"]):
+                        if sm["start"] is not None:
+                            last_art = parse_article_label(sm["start"])
+                            t_para = parse_cn_numeral(sm["para"]) if sm["para"] else None
+                            if sm["end"] is None:
                                 targets.append((last_art, t_para))
+                            else:
+                                end = parse_article_label(sm["end"])
+                                for number in article_range(last_art, end, suffixes):
+                                    targets.append((number, t_para if number == end else None))
+                                last_art = end
+                        elif last_art is not None:
+                            targets.append((last_art, parse_cn_numeral(sm["para_only"])))
 
                     for t_art, t_para in targets:
+                        base, _ = article_parts(t_art)
                         if whole_code:
-                            target_law = civil_code_target(t_art)
+                            target_law = civil_code_target(base)
                         target_map = statute_articles.get(target_law, {})
-                        is_ext = (
-                            whole_code
-                            and 1 <= t_art <= 1260
-                            and target_law not in statute_articles
+                        is_ext = not scope_mismatch and t_art not in target_map and (
+                            (whole_code and 1 <= base <= 1260 and target_law not in statute_articles)
+                            or (target_law == "criminal_law_general" and 102 <= base <= 452
+                                and statute_kw != "本编")
                         )
                         resolved = not scope_mismatch
                         note = (
@@ -475,7 +602,7 @@ def extract_refs_for_corpus(
                         )
                         if statute_kw == "本编" and law_id in CIVIL_CODE_BOOK_RANGES:
                             first, last = CIVIL_CODE_BOOK_RANGES[law_id]
-                            if not first <= t_art <= last:
+                            if not first <= base <= last:
                                 resolved = False
                                 note = f"本编 target {t_art} outside {law_id} ({first}..{last})"
                         if resolved and not is_ext:
@@ -546,7 +673,7 @@ def extract_refs_for_corpus(
 
                 # 4. "前条" (optionally "前条第X款")
                 for m in PREV_ART_RE.finditer(para_text):
-                    t_art = art_no - 1
+                    t_art = previous_article(art_no, last_suffix[law_id])
                     t_para = parse_cn_numeral(m.group(1)) if m.group(1) else None
                     if t_art not in art_map:
                         resolved = False

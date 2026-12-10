@@ -127,25 +127,29 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 
 ## III. Stage II (v0.2) Incremental Corpus Structural Audit
 
-Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) structurally audits the *Enterprise Bankruptcy Law of the People's Republic of China* and Book III (Contracts) of the *Civil Code* (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
+Building on the 6 Phase-1 pilot texts (284 articles), Stage II (v0.2) now incorporates the *Enterprise Bankruptcy Law of the People's Republic of China*, 6 labor and public-institution judicial interpretations, 26 *Civil Code* and related civil judicial interpretations, the *Company Law of the People's Republic of China* (2023 Second Revision), and Part I (General Provisions) of the *Criminal Law of the People's Republic of China* (2023 amended text, 103 official article numbers including inserted Articles 17-1 and 37-1), and Book III (Contracts) of the *Civil Code* (Articles 463–988) (see [`reports/skeleton_audit.json`](../../reports/skeleton_audit.json) and [`CnLaw/Generated/SkeletonProofs.lean`](../../CnLaw/Generated/SkeletonProofs.lean)):
 
 | Statute / Regulation / Judicial Interpretation | Legal Tier | Articles | Paragraphs | Items | Open-Textured Articles | Bracket / Numbering Errors |
 |---|---|---:|---:|---:|---:|---:|
 | *Enterprise Bankruptcy Law of the People's Republic of China* (2006) | National Law | 136 | 231 | 105 | 51 (37.5%) | 0 |
-| *Civil Code of the PRC*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
-| **v0.2 Increment Subtotal (2 texts)** | — | **662** | **958** | **206** | **283 (42.7%)** | **0** |
-| **Repository Cumulative Total (8 texts)** | — | **946** | **1368** | **405** | **368 (38.9%)** | **0** |
+| Labor & Public-Institution Judicial Interpretations (6 instruments, incl. 1 unnumbered reply) | Judicial Interpretation | 96 (+1 reply) | 142 | 88 | 27 (+1 node) | 0 |
+| *Civil Code* & Related Civil Judicial Interpretations (26 instruments) | Judicial Interpretation | 753 | 1,194 | 315 | 249 (33.1%) | 0 |
+| *Company Law of the People's Republic of China* (2023 Revision) | National Law | 266 | 490 | 170 | 103 (38.7%) | 0 |
+| *Criminal Law of the People's Republic of China*, Part I (2023 Amended Text) | National Law | 103 | 169 | 52 | 33 (32.0%) | 0 |
+| *Civil Code*, Book III (Contracts) | National Law | 526 | 727 | 101 | 232 (44.1%) | 0 |
+| **v0.2 Increment Subtotal (36 texts)** | — | **1,880 (+1 reply)** | **2,953** | **831** | **695 (+1 node)** | **0** |
+| **Repository Cumulative Total (42 texts)** | — | **2,164 (+1 reply)** | **3,363** | **1,030** | **780 (+1 node)** | **0** |
 
-- **Cross-Reference Integrity**: The repository has **204 resolved in-corpus references** verified by `all_resolved_refs_sound` and **6 external references** to the uncollected General Provisions Book. Internal Contracts references and cross-book Civil Code references are routed by target article number. There are no unresolved references, numbering errors or bracket errors.
-- **Honest Marking of Open Texture**: **232 Contracts articles** (44.1%) contain open-textured language. Across the corpus, 368 articles retain such tags; factual and discretionary determinations are not replaced by the amount model.
+- **Cross-reference integrity**: `all_resolved_refs_sound` verifies 534 live in-corpus references. One historical reference is located by `all_historical_refs_sound`. Loading the Contracts Book resolved 94 previously external references, and the Book itself contains 65 live in-corpus references. Another 241 references point to provisions outside the corpus.
+- **Honest Marking of "Open Texture"**: Across the v0.2 increments, **695** numbered articles plus 1 unnumbered reply node contain open-textured terms such as "may," "promptly," or "fair," which remain explicitly tagged and reserved for judicial, registry, and administrative discretion rather than mechanical binarization.
 
 ---
 
-## IV. Stage II (v0.2) New Topic: The *Enterprise Bankruptcy Law* (4 New Findings)
+## IV. Stage II (v0.2) New Topics & Supplemental Findings (11 New Findings)
 
-> **Version Note**: This topic covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline.
+> **Version Note**: Topic 4 covers the text currently in force in the National Laws and Regulations Database: the *Enterprise Bankruptcy Law of the People's Republic of China*, adopted on 27 August 2006 and effective from 1 June 2007. A revision draft is under deliberation by the NPC Standing Committee (second reading and public consultation in August 2026). This topic **does not formalize or assess the draft**; whether the draft already addresses the issues below must be judged against the officially promulgated text. Once a revision is adopted, the corpus can be replaced and every proof re-run through the same pipeline. Topic 5 follows up on the Phase-1 note to formalize the probationary wage floor divergence between Article 20 of the *Labor Contract Law* and Article 15 of its *Implementing Regulation*. Topic 6 examines the 2023 revised *Company Law of the PRC* (effective 1 July 2024, 266 articles) alongside the enacted 2020 SPC *Security System Interpretation*, without formalizing or assessing the SPC's September 2025 draft Company Law judicial interpretation. Topic 7 examines Part I (General Provisions) of the *Criminal Law of the PRC* as amended by Amendment XII (adopted 29 December 2023, effective 1 March 2024; 103 official article numbers including inserted Articles 17-1 and 37-1), focusing on positive verification of single-judgment ordinary fixed-term combined sentencing intervals under Article 69(1).
 
-Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries to [`results/faults.json`](../../results/faults.json) (15 in total): **1 legislative technical defect**, **2 interpretive gaps**, and **1 institutional step design**.
+Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to [`results/faults.json`](../../results/faults.json) (**22** in total): **3 legislative technical defects**, **6 interpretive gaps awaiting clarification**, and **2 institutional step / design asymmetries** (plus five uncataloged items noted below: the *Company Law* Articles 115 and 159 scheduling observation, Topic 7’s verification of *Criminal Law* Article 69(1), and Topic 8’s verification of purchase-money priority under Article 57 of the SPC Security Interpretation, and two Contracts Book topics on earnest-money and ordinary payment allocation).
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
 
@@ -199,65 +203,168 @@ Beyond the 11 Phase-1 findings, this topic adds **4** machine-verified entries t
 > 💡 **Note: The Implicit Attendance Threshold in Article 84(2)**  
 > Article 84(2) provides: "Where more than half of the creditors of the same voting group present at the meeting agree to the draft reorganization plan, and the claims they represent account for two thirds or more of the total claims of that group, the group shall be deemed to have adopted the draft reorganization plan." Headcount is measured against those "present," while the amount is measured against "the total claims of that group." We proved that whenever the claims represented by attending creditors fall below two thirds of the group's total claims, the group cannot adopt the plan even if every attendee votes in favour ([`art84_fails_when_attendance_below_two_thirds`](../../CnLaw/Semantics/Bankruptcy.lean)). This is a structural feature of the text and is not listed as a defect, but conveners and creditors should know that absence counts as opposition on the amount prong.
 
+#### Can Ordinary Creditors Accept One Fen Less Than Liquidation Would Pay? (Article 87(2)(3))
+
+- **Statutory Text** (*Enterprise Bankruptcy Law*, Article 87(2)(3)):
+  > "(3) Under the draft reorganization plan, the repayment ratio obtained by ordinary claims is not lower than the repayment ratio they could obtain under bankruptcy liquidation procedures at the time the draft reorganization plan is submitted for approval, or that voting group has already adopted the draft reorganization plan;"
+
+Article 87(2)(3) of the *Enterprise Bankruptcy Law* uses the liquidation recovery available when the draft plan is submitted for approval. Suppose one ordinary voting group holds RMB 10 million in claims (excluding secured creditors who have not waived priority rights and any zero-claim entries), all payable in cash at a uniform rate. If the group would receive RMB 1.2 million under the Article 113 ranking, its liquidation recovery rate is 12%.
+
+| Ordinary group vote under Article 84 | Total cash offered to the group | Article 87(2)(3) |
+|---|---:|---|
+| Did not adopt | RMB 1,200,000.00 | Satisfied at the liquidation rate |
+| Did not adopt | RMB 1,199,999.99 | Falls short by one fen |
+| Adopted (when another group dissents and Article 87 cramdown applies) | RMB 1,199,999.99 | Satisfied by the group vote |
+
+Both rates use the same total claims as their denominator. Comparing the cash amounts in fen preserves the difference that a rounded percentage would hide; if liquidation yields zero fen to ordinary creditors, any non-negative plan payout (including zero) literally satisfies `0% ≥ 0%`. Where all voting groups adopt the draft plan, Article 86 applies directly without entering Article 87 review; even when Item (3) is satisfied, the court must still examine the remaining conditions under Article 87(2), including equal treatment within the group, distribution priority, and feasibility of the business plan. [Statutory text](../../corpus/enterprise_bankruptcy_law.md) · [Lean proofs](../../CnLaw/Semantics/Bankruptcy.lean)
+
 ---
 
-## V. Stage II (v0.2): Exact Verification of Civil Code Earnest-Money Rules
+### Topic 5: *Labor Contract Law* Supplement — Probationary Wage Floor
+
+#### 16. [Interpretive Gap] Article 20 vs. *Implementing Regulation* Article 15: Modifier-Scope Divergence and "Or" Ambiguity
+- **Statutory Text**:
+  - *Labor Contract Law*, Article 20: "An employee's wage during the probationary period shall not be lower than the lowest wage grade for the same position in the employer or 80 percent of the wage stipulated in the employment contract, and shall not be lower than the minimum wage standard where the employer is located."
+  - *Implementing Regulation*, Article 15: "An employee's wage during the probationary period shall not be lower than 80% of the lowest wage grade for the same position in the employer or not lower than 80% of the wage stipulated in the employment contract, and shall not be lower than the minimum wage standard where the employer is located."
+- **Where the Gap Lies**: Following up on the Phase-1 note on Article 20, two layered ambiguities persist. First, Article 20 admits both a wide-scope literal reading ("80 percent" modifying both clauses) and a narrow-scope literal reading ("80 percent" modifying only the stipulated contract wage); Article 15 of the *Implementing Regulation* resolves the scope ambiguity in favor of the wide-scope dual-80% rule, which strictly lowers the floor relative to Article 20's **narrow-scope literal reading** whenever the same-position benchmark governs. Second, "not lower than A or B" in both provisions still fails to specify whether the floor takes the **lower** (`min`) or the **higher** (`max`) of the two benchmarks.
+- **Worked Example** (contractual post-probation wage **15,000 RMB/month**, lowest same-position wage **10,000 RMB/month**, local minimum wage **2,500 RMB/month**):
+  - **Lower-tier `min` reading** (`implArt15Min`): `min(8,000, 12,000) =` **8,000 RMB/month**;
+  - **Article 20 narrow-scope `min` reading** (`statuteArt20Min`): `min(10,000, 12,000) =` **10,000 RMB/month**;
+  - **Higher-floor `max` reading** (`implArt15Max` / `statuteArt20Max`): `max(8,000, 12,000) = max(10,000, 12,000) =` **12,000 RMB/month**.
+  - **Result**: Under identical contract facts, the statutory probationary wage floor splits across **8,000, 10,000, and 12,000 RMB/month**—a **4,000 RMB/month (50% in this example)** spread.
+- **Lean 4 Proofs**: [`probation_wage_no_same_post`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_impl_le_statute`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade_max`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_impl`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_or_ambiguity_statute`](../../CnLaw/Semantics/LaborContract.lean), and [`probation_wage_or_ambiguity_concrete`](../../CnLaw/Semantics/LaborContract.lean).
+
+---
+
+### Topic 6: *Company Law of the PRC* (2023 Revision) — Capital Rules, Corporate Governance, and Liability
+
+> **Version Note**: This topic examines the 2023 revised *Company Law of the People's Republic of China* (effective 1 July 2024, 266 articles) as published in the National Laws and Regulations Database, cross-checked against the enacted 2020 SPC *Security System Interpretation* in our corpus. It does not formalize or assess the SPC's September 2025 draft Company Law judicial interpretation for public comment, and all Lean 4 proofs establish model properties under stated rule assumptions rather than replacing purposive judicial interpretation or case-by-case discretion.
+
+> ✅ **First, what works (Three Proved Positive Properties)**:
+> 1. **Article 214(3) (25% Reserve Retention Floor Across Any Finite Rounds)**: Both single-round conversions and multi-round splitting across any non-empty finite sequence conserve shareholder equity and cannot bypass the initial 25% retention floor ([`art214_conversion_equity_conserved`](../../CnLaw/Semantics/CompanyLaw.lean), [`art214_arbitrary_rounds_cannot_exceed_single_round`](../../CnLaw/Semantics/CompanyLaw.lean)).
+> 2. **Articles 142(3) and 213 (No-Par Share Capital Split)**: Proceeds credited to registered capital (at least half) and capital reserve sum identically to total issue proceeds, with capital reserve never exceeding half ([`art142_no_par_conserved`](../../CnLaw/Semantics/CompanyLaw.lean)).
+> 3. **Articles 236(2) and 237 (Liquidation Priority & Insolvency Branch)**: Non-bankruptcy liquidation conserves total distributed assets and guarantees full satisfaction of prior expenses, wages, taxes, and debts whenever shareholders receive a single fen, alongside the Article 237 insolvency branch into bankruptcy liquidation ([`art236_liquidation_conserved`](../../CnLaw/Semantics/CompanyLaw.lean), [`art236_shareholders_paid_implies_all_creditors_full`](../../CnLaw/Semantics/CompanyLaw.lean), [`art237_insolvent_leaves_zero_for_shareholders`](../../CnLaw/Semantics/CompanyLaw.lean)).
+
+#### 17. [Legislative Technical Defect] Article 265(2): Exact 50% Falls Between "Exceeds 50%" and "Below 50%"
+- **Statutory Text** (*Company Law*, Article 265, Item 2):
+  > "'Controlling shareholder' means a shareholder whose capital contribution exceeds 50 percent of the total capital of a limited liability company or whose shares held exceed 50 percent of the total share capital of a joint stock limited company; or a shareholder who, although the proportion of its capital contribution or shares held is below 50 percent, has voting rights based on its capital contribution or shares held sufficient to exert a material influence on the resolutions of the shareholders' meeting."
+- **Where the Defect Lies**: The 2018 Law (Article 216, Item 2) paired `"50 percent or more"` with `"less than 50 percent"`, covering 50% in the first prong. The 2023 revision tightened the first prong to `"exceeds 50 percent"` while rewriting the second prong as `"below 50 percent"` (still strictly `< 50%`, without expanding it to `"not exceeding 50 percent"`). Under a strict literal reading, an exact **50%** stake fits neither prong (courts may still bridge this via purposive interpretation, but the literal text drops 50%).
+- **Worked Example** (where charter voting rights or dispersed minority stakes give the shareholder material influence over meeting resolutions):
+  - At **49%** → satisfies `"< 50% + material influence"`, **qualifies**;
+  - Raising the stake to **50%** → satisfies neither `> 50%` nor `< 50%`, **drops out** under the strict literal text;
+  - Raising it further to **51%** → satisfies `> 50%`, **qualifies again**.
+- **Lean 4 Proofs**: [`art265_exact_half_excluded`](../../CnLaw/Semantics/CompanyLaw.lean), [`art265_non_monotone_at_half`](../../CnLaw/Semantics/CompanyLaw.lean), and [`art265_2018_had_no_half_gap`](../../CnLaw/Semantics/CompanyLaw.lean).
+
+#### 18. [Legislative Technical Defect] Article 252: For Small Defaults, the "Serious" Statutory Fine Range Drops Below the Ordinary Tier
+- **Statutory Text** (*Company Law*, Article 252):
+  > "Where a promoter or shareholder of a company makes a false capital contribution or fails to deliver or fails to deliver on schedule the monetary or non-monetary property as capital contribution, the company registration authority shall order rectification and may impose a fine of not less than 50,000 yuan and not more than 200,000 yuan; if the circumstances are serious, a fine of not less than 5 percent and not more than 15 percent of the amount of the false or unpaid capital contribution shall be imposed; and the directly responsible person-in-charge and other directly responsible persons shall be fined not less than 10,000 yuan and not more than 100,000 yuan."
+- **Where the Defect Lies**: Ordinary defaults carry a fixed **50,000–200,000 RMB** range (permissive with "may"), while "serious circumstances" switch to an unfloored **5%–15%** proportional range. Comparing both statutory ranges via exact integer cross-multiplication, the serious-tier ceiling falls below the ordinary floor or ceiling for smaller unpaid amounts (without predicting whether registries classify small defaults as "serious" in practice).
+- **Worked Examples** (including exact fen rounding: 101 fen yields a 6-fen floor):
+  - **100,000 RMB** unpaid: ordinary range is **50,000–200,000 RMB**, whereas the serious-tier range drops to **5,000–15,000 RMB** (ceiling below the ordinary 50,000 RMB floor);
+  - **1,000,000 RMB** unpaid: serious-tier range is **50,000–150,000 RMB**, still capped below the 200,000 RMB ordinary ceiling across all amounts under **1,333,333.34 RMB**.
+- **Lean 4 Proofs**: [`art252_discrete_bounds_iff`](../../CnLaw/Semantics/CompanyLaw.lean), [`art252_disjoint_penalty_inversion`](../../CnLaw/Semantics/CompanyLaw.lean), and [`art252_ceiling_inversion`](../../CnLaw/Semantics/CompanyLaw.lean).
+
+#### 19. [Interpretive Gap Awaiting Judicial Clarification] Articles 52(2) and 66(3): Unspecified Denominator & Fen-Rounding Rules After Forfeiture
+- **Statutory Text** (*Company Law*, Article 52, Paragraph 2; Article 66, Paragraph 3):
+  > "Equity forfeited pursuant to the preceding paragraph shall be transferred in accordance with the law, or the registered capital shall be correspondingly reduced and such equity cancelled; if it is not transferred or cancelled within six months, the other shareholders of the company shall pay the corresponding capital contribution in full in proportion to their capital contributions."
+  > "A resolution of the shareholders' meeting to amend the articles of association, increase or decrease registered capital, or merge, divide, dissolve, or change the corporate form of the company shall be adopted by shareholders representing two thirds or more of the voting rights."
+- **Two Open Gaps**:
+  1. **Capital-Reduction Voting Denominator**: Conditionally, *if* forfeited equity (> 1/3, e.g., **40%**) stays in the Article 66(3) voting denominator, even 100% consent by the remaining 60% compliant shareholders falls short of 2/3 (resolvable by excluding forfeited shares from voting rights);
+  2. **Backfill Proportions & Fen-Rounding Remainder**: Raw total-capital percentages (30% + 30% of 400k = 240k) underpay, and zero remaining contributors (`others.sum = 0`) cannot backfill at all. Given a positive denominator (`others.sum > 0`), renormalized relative proportions conserve `forfeited` in exact rationals; in discrete integer fen floored per shareholder, allocating the remainder via the **Largest-Remainder (Hamilton) method** (tie-breaking by fixed list order) guarantees **zero-weight holders pay zero** (`[0, 1, 1]` splitting `1` → `[0, 1, 0]`), **every charge lies within its own closed `[floor, ceil]` interval (endpoints included)** (`[2, 1, 1]` splitting `2` → `[1, 1, 0]`, `[1, 2]` splitting `1` → `[0, 1]`), and **total payments conserve `forfeited`** (`[1, 1, 1]` splitting `100` → `[34, 33, 33]`).
+- **Lean 4 Proofs**: [`art52_art66_reduction_deadlock_if_unadjusted`](../../CnLaw/Semantics/CompanyLaw.lean), [`art52_backfill_empty_others_impossible`](../../CnLaw/Semantics/CompanyLaw.lean), [`art52_raw_ratio_shortfall`](../../CnLaw/Semantics/CompanyLaw.lean), [`art52_renormalized_rational_conserved`](../../CnLaw/Semantics/CompanyLaw.lean), [`art52_exact_fen_conserved`](../../CnLaw/Semantics/CompanyLaw.lean), [`art52_exact_fen_pointwise_bracket`](../../CnLaw/Semantics/CompanyLaw.lean), [`art52_exact_fen_zero_weight_pays_zero`](../../CnLaw/Semantics/CompanyLaw.lean), and [`art52_backfill_concrete`](../../CnLaw/Semantics/CompanyLaw.lean).
+
+#### 20. [Interpretive Gap Awaiting Judicial Clarification] Article 15(3): Empty "Other Shareholders" Set in Full-Recusal Guarantees & One-Person JSCs
+- **Statutory Text** (*Company Law*, Article 15, Paragraph 3):
+  > "The shareholder specified in the preceding paragraph or any shareholder controlled by the actual controller specified in the preceding paragraph shall not participate in voting on the matter specified in the preceding paragraph. Such resolution shall be adopted by more than half of the voting rights held by the other shareholders present at the meeting."
+- **Where the Gap Lies**: When a company guarantees its sole shareholder (including a **one-person JSC** under Article 92), or **guarantees its actual controller while every shareholder is controlled by that guaranteed controller**, all shareholders must recuse on the resolution, leaving zero eligible voters so the internal voting rule literally never passes (common control without guaranteeing that controller does not trigger full recusal, and external validity remains governed separately by good-faith rules in Article 7 of the 2020 SPC *Security System Interpretation*). Meanwhile, Article 10 of that Interpretation bars procedural defenses only for a **one-person LLC**, leaving one-person JSCs and the full-recusal controller-guarantee case unaddressed.
+- **Lean 4 Proofs**: [`art15_empty_eligible_impossible`](../../CnLaw/Semantics/CompanyLaw.lean) and [`art15_security_interp_gap_for_one_person_jsc`](../../CnLaw/Semantics/CompanyLaw.lean).
+
+#### 21. [Interpretive Gap Awaiting Judicial Clarification] Article 152(1): Static Cumulative vs. Rolling Baseline for Authorized Capital (50% in 3 Years)
+- **Statutory Text** (*Company Law*, Article 152, Paragraph 1):
+  > "The articles of association or the shareholders' meeting may authorize the board of directors to decide within three years to issue shares not exceeding 50 percent of the issued shares, provided that where non-monetary property is used as capital contribution, a resolution of the shareholders' meeting shall be obtained."
+- **Where the Gap Lies**: The text does not state whether the 50% ceiling anchors statically on shares issued when authorization is granted or resets before each tranche. Modeled strictly as **ordinary share-count proportion** (excluding Article 144–146 differential-voting class shares and without equating share counts to unified control), a static cap keeps original shares at `>= 2/3` of total shares, whereas a hypothetical rolling cap allows two tranches from **100 shares** (`+50`, then `+75` → **225 shares**) to bring original shares below **50%** (`100 / 225`). We also universally characterize share conservation, prefix composition / failure propagation, and exact `none` rejection boundaries for arbitrary tranche sequences.
+- **Lean 4 Proofs**: [`art152_dynamic_two_tranches_dilutes_below_half`](../../CnLaw/Semantics/CompanyLaw.lean), [`art152_dynamic_tranches_some_eq`](../../CnLaw/Semantics/CompanyLaw.lean), [`art152_dynamic_tranches_append`](../../CnLaw/Semantics/CompanyLaw.lean), [`art152_dynamic_tranches_none_iff`](../../CnLaw/Semantics/CompanyLaw.lean), and [`art152_static_preserves_two_thirds_share_ratio`](../../CnLaw/Semantics/CompanyLaw.lean).
+
+#### 22. [Institutional Design Asymmetry] Article 116(2)–(3): No Statutory Attendance Quorum for JSC General Meetings (vs. Arts. 103 and 66)
+- **Statutory Text** (*Company Law*, Article 116, Paragraphs 2 and 3):
+  > "A resolution of the shareholders' meeting shall be adopted by more than half of the voting rights held by the shareholders present at the meeting."
+  > "A resolution of the shareholders' meeting to amend the articles of association, increase or decrease registered capital, or merge, divide, dissolve, or change the corporate form of the company shall be adopted by two thirds or more of the voting rights held by the shareholders present at the meeting."
+- **Doctrinal Classification**: Given lawful notice, no charter quorum floor, and no applicable class-share or recusal voting rules, JSC general meetings measure votes against attending shares rather than total voting rights (Art. 66) and impose no statutory attendance quorum (unlike the `> 50%` quorum at founding meetings under Art. 103(1), which enforces `> 25%` overall approval under Art. 104(2)). Even **1 attending share out of 100,000,000** satisfies the 2/3 threshold. Closely held JSCs sensitive to attendance can add an attendance quorum in their articles.
+- **Lean 4 Proofs**: [`art116_zero_quorum_single_share_passes`](../../CnLaw/Semantics/CompanyLaw.lean) and [`art103_founding_meeting_exceeds_quarter`](../../CnLaw/Semantics/CompanyLaw.lean).
+
+> 💡 **Note: Scheduling Window Observation on Article 115(1) vs. Article 159(2) (Not Listed as a Defect)**  
+> Article 115(1) sets a **15-day minimum notice** for EGMs, while Article 159(2) bars share-register updates for **20 days before a meeting** (non-listed JSCs). Giving **>= 20 days' notice** satisfies both rules simultaneously with zero overlap (e.g., notice on day 10 for day 30; [`art159_egm_20day_notice_avoids_overlap`](../../CnLaw/Semantics/CompanyLaw.lean)); using the 15-day minimum overlaps the 5 days immediately preceding notice ([`art159_egm_15day_overlaps_freeze_window`](../../CnLaw/Semantics/CompanyLaw.lean)). Since notice and register-freeze rules serve distinct functions, the overlap alone does not prove a legislative error and is not listed as a `legislativeDefect`.
+
+---
+
+### Topic 7: *Criminal Law of the PRC* (General Provisions) — The 35-Year Threshold Under Article 69 Combined Punishment (Positive Verification, Not Listed as a Defect)
+
+- **Statutory Text** (*Criminal Law*, Article 69, Paragraph 1, read with Articles 45 and 99):
+  > "Where a person commits several crimes before judgment is pronounced, except where the death penalty or life imprisonment is imposed, the term of punishment to be executed shall be decided as appropriate below the total of the terms and above the highest of the several terms [both inclusive under Article 99]; however, public surveillance shall not exceed three years, criminal detention shall not exceed one year, and fixed-term imprisonment shall not exceed twenty years if the total of the terms is less than thirty-five years, or shall not exceed twenty-five years if the total of the terms is thirty-five years or more."
+- **Verified Properties & Worked Example**: For multiple ordinary fixed-term imprisonment sentences pronounced in a single judgment (each within the 6-to-180-month ordinary range of Article 45), we proved that the lawful execution interval is always non-empty, invariant under any permutation of offenses, and exact with respect to the statutory lower and upper bounds. When three sentences in one judgment are 15 years, 10 years, and 9 years 11 months (total 419 months), Article 69 yields an execution range of **15 to 20 years**; raising the third term to 10 years brings the exact total to 35 years (420 months) and shifts the range to **15 to 25 years**. The additional five years expand the court's discretionary ceiling, while the actual sentence remains for the court to determine. We also prove a software-implementation counterexample: folding pairs with intermediate caps loses the original total and makes the result grouping-dependent for `[180, 120, 120]` (in months: 15, 10, and 10 years), yielding either 240 months (20 years) or 300 months (25 years) depending on pairing order—violating permutation invariance and erroneously dropping the statutory 25-year ceiling.
+- **Lean 4 Proofs**: [`art69_supported_iff`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_range_spec`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_range_nonempty`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_range_perm`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_35_year_boundary`](../../CnLaw/Semantics/CriminalLaw.lean), and [`art69_pairwise_cap_loses_total`](../../CnLaw/Semantics/CriminalLaw.lean) ([Statutory text](../../corpus/criminal_law_general.md)).
+
+### Topic 8: Purchase-money priority under Article 57 — two registrations on the same day: who has priority over the machine?
+
+Article 57(1) of the Supreme People's Court's Interpretation on the Security System of the Civil Code (Fa Shi [2020] No. 28) identifies who may claim priority over a prior floating mortgage. Article 57(3) orders multiple purchase-money priorities on the same movable.
+
+A business buys a machine after a floating mortgage has been created and registered. The seller takes a mortgage over the machine for the unpaid balance. A lender finances the rest of the purchase price and takes a mortgage over the same machine. Both have security agreements and claim priority. Suppose day 10 is the legal deadline in this case. Both register before the cutoff that day, and the register records the lender first. The lender ranks ahead of the seller for this machine. If the lender registers one day late, its claim to priority over the earlier floating mortgage under Article 57(1) fails the timing condition. A general working-capital loan would fail the purchase-financing condition even with an earlier registration.
+
+### Contracts Topic 1: Earnest-Money Cap, Double Return and Choice of Remedy
 
 This increment ingests all of Book III (Contracts) of the *Civil Code of the PRC* (Articles 463–988, 526 articles), with semantic modeling focused on Articles 586–588. It checks implementation boundaries of existing rules; **it introduces no legislative-defect finding and does not increase the defect count**. See the [verbatim corpus](../../corpus/civil_code_contracts.md) and [`ContractDeposit.lean`](../../CnLaw/Semantics/ContractDeposit.lean).
 
-### 1. The 20% Cap Limits Deposit Effect; Actual Delivery Can Change the Agreed Amount
+#### 1. The 20% Cap Limits Deposit Effect; Actual Delivery Can Change the Agreed Amount
 
 Article 586(2) limits the amount having earnest-money effect to 20% of the principal contract amount and treats a larger or smaller actual delivery as changing the agreed amount. For funds already legally identified as earnest money, the model therefore takes the **minimum of actual delivery and 20% of the principal contract amount**, without imposing the original agreed amount as another cap. Any excess above the statutory cap lacks earnest-money effect.
 
-For a principal contract of RMB 100,000, an originally agreed deposit of RMB 10,000 and actual delivery of RMB 15,000 yield an effective deposit of RMB 15,000 under these assumptions. If RMB 30,000 is delivered instead, RMB 20,000 has deposit effect and RMB 10,000 does not. The proofs bound the effective amount by actual delivery and the statutory cap, conserve the split between effective and excess amounts, and show that additional delivery after the cap is reached cannot increase the deposit-penalty base.
+For a principal contract of RMB 10,000, an agreed deposit of RMB 1,000 and actual delivery of RMB 1,500 produce an effective deposit of RMB 1,500. If RMB 3,000 is delivered, RMB 2,000 has deposit effect and the remaining RMB 1,000 does not. The two parts sum to the actual delivery.
 
 **Precision boundary:** Inputs are in fen; internal values use one fifth of a fen to express 20% exactly, without preliminary integer division. For a principal contract of RMB 100.01, the exact cap is RMB 20.002. The model preserves that value; it neither silently truncates it to RMB 20.00 nor prescribes how a court or payment system must settle sub-fen amounts.
 
-### 2. Double Return Includes Principal, Not Two Units of Additional Compensation
+#### 2. Double Return Includes Principal, Not Two Units of Additional Compensation
 
-Once Article 587's recipient-default rule is legally applicable, an effective deposit of RMB 20,000 entails a double return of RMB 40,000: **RMB 20,000 of effective-deposit principal and RMB 20,000 of penalty**. Restitution or price credit for the additional RMB 10,000 in the earlier example requires an independently established legal basis. The model neither infers automatic restitution merely from lack of deposit effect nor doubles the entire RMB 30,000 delivery.
+Where recipient default triggers Article 587, a RMB 2,000 effective deposit entails a double return of RMB 4,000, comprising RMB 2,000 in principal and RMB 2,000 in penalty. Restitution or credit of the RMB 1,000 excess payment requires a separate legal basis.
 
 The model represents effective-deposit principal separately from relief excluding principal, and proves conservation of that split. This prevents returned principal from being mistaken for additional compensation when comparing deposit and liquidated-damages clauses.
 
-### 3. Choose One Remedy; Supplement Only Loss Beyond the Deposit
+#### 3. Choose One Remedy; Supplement Only Loss Beyond the Deposit
 
-Article 588(1)'s choice is modeled through two mutually exclusive alternatives: the amount of liquidated damages already determined to be legally supportable, or deposit relief. There is no third branch stacking both penalties, and no automatic rule adjusting stipulated damages to a fixed percentage of loss.
+Where both clauses were agreed and one party breaches, Article 588(1) permits the other party to choose between the amount of liquidated damages already determined to be legally supportable, or deposit relief. There is no third branch stacking both penalties, and no automatic rule adjusting stipulated damages to a fixed percentage of loss.
 
-Where Article 588(2)'s requirements are satisfied, the loss has been legally determined and supplementation is claimed, relief excluding principal on the deposit path is **effective deposit + loss beyond that deposit = the greater of effective deposit and loss**. For an effective deposit of RMB 20,000 and determined loss of RMB 35,000, the supplement is RMB 15,000 and net relief is RMB 35,000; return of deposit principal is separate. If loss is RMB 15,000 and supportable liquidated damages are RMB 25,000, net relief on the two paths is RMB 20,000 and RMB 25,000 respectively. Comparing a RMB 40,000 double return directly with RMB 25,000 in liquidated damages would mix principal with relief.
+When the injured party claims the loss exceeding the effective deposit under Article 588(2), the supplement equals the amount of that excess. A RMB 2,000 effective deposit and RMB 2,500 in recoverable loss yield RMB 2,500 in net relief. If RMB 3,000 in liquidated damages is supportable, the party may elect that amount instead. Principal is accounted for separately.
 
-### 4. Legal Applicability Must Be Established Before Using the Arithmetic
+#### 4. Legal Applicability Must Be Established Before Using the Arithmetic
 
 The model covers ordinary default earnest money under a valid principal contract where the penalty applies to the whole contract. Legal and factual determinations supply the deposit's nature, frustration of the contractual purpose by breach, and supportable loss and liquidated-damages amounts. It does not classify advances, security deposits or funds lacking an agreed earnest-money nature, or cover contract-formation or withdrawal deposits, ordinary proportionate treatment of partial performance, or exclusions such as purpose-defeating breaches by both parties or force majeure. A merely minor breach does not by itself defeat the claim; applicability must be determined under the relevant law.
 
-These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized. A reader-oriented example is available in the [Phase-2 public-report increment](../../site/en/public/phase-2.html).
+These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized.
 
----
-
-## VI. Stage II (v0.2): Exact Verification of Civil Code Payment Allocation
+### Contracts Topic 2: Ordinary Payment Allocation and Exact Proportions
 
 When a payment cannot discharge every obligation, which balances should decrease? Based on the ingested [Civil Code Contracts Book, Articles 560–561](../../corpus/civil_code_contracts.md), this topic separately models allocation between two debts in [`ContractDebtAllocation.lean`](../../CnLaw/Semantics/ContractDebtAllocation.lean) and allocation within one debt between costs, interest and principal in [`ContractPayment.lean`](../../CnLaw/Semantics/ContractPayment.lean). This is **verification of the calculation implementing existing rules**. It adds no legal-defect record or proposed statutory amendment.
 
-### 1. Paying RMB 1,000 Does Not Necessarily Reduce Principal by RMB 1,000
+#### 1. Paying RMB 1,000 Does Not Necessarily Reduce Principal by RMB 1,000
 
 For an ordinary voluntary payment, with no different agreement and legally established recovery costs and interest, Article 561 applies payment first to the relevant costs of enforcing the claim, then interest, then principal. With costs of RMB 100, interest of RMB 200 and principal of RMB 10,000, a payment of RMB 1,000 reduces those components by RMB 100, RMB 200 and RMB 700 respectively. **Remaining principal is RMB 9,300.** Deducting the whole payment directly from principal would incorrectly record RMB 9,000.
 
 The model records amounts applied, remaining debt and payment unapplied to this debt separately. Its checks address component caps, conservation of payment and the requirement to exhaust an earlier component before paying a later one. Comparing split payments with a single combined payment assumes that no additional interest, costs or other debt changes arise between payments; it does not imply that actual payment timing cannot affect interest.
 
-### 2. Input Order Must Not Decide Which of Two Debts Is Paid First
+#### 2. Input Order Must Not Decide Which of Two Debts Is Paid First
 
 Article 560 first respects the parties' agreement; in the absence of a different agreement, the debtor's legally effective designation at payment takes precedence over the statutory order. This model covers only **two monetary debts of the same kind owed to the same creditor**. Its statutory-order branch further assumes that both debts are already due and that the relative security, burden on the debtor and order of maturity have been independently established. It first compares the absence or lesser degree of security, then the heavier burden where security is equal, then earlier maturity where the burden is equal; equal conditions lead to proportional allocation.
 
 An unmodeled agreement, an unconfirmed designation or ranking fact, or a case outside that maturity scope requires legal assessment rather than an assumed order. Designating one debt does not automatically authorize applying payment beyond its balance to the other debt; this version returns an allocation only when payment does not exceed the designated balance. Otherwise the entire request is returned for assessment, without an automatic partial allocation. Different outcomes under a valid designation and the statutory order reflect the choice of applicable rule, not a legislative defect. This module is not a complete ranking engine for an arbitrary number of debts.
 
-### 3. Preserve Exact Amounts in Proportional Allocation
+#### 3. Preserve Exact Amounts in Proportional Allocation
 
 For two legally equal-ranking debts with balances of RMB 6,000 and RMB 4,000, a payment of RMB 3,000 is allocated as RMB 1,800 and RMB 1,200. Checks address conservation, the cap at each debt's balance, and symmetry: exchanging the debts' positions in the input exchanges their corresponding results.
 
 Inputs are in fen; proportional outputs retain an exact value through integer numerators and a shared positive denominator. For equal-ranking balances of one fen and two fen, payment of one fen yields **one third of a fen and two thirds of a fen**. The program neither rounds both amounts down to zero nor invents a rule awarding the remaining fen to either debt. Actual payment precision and settlement of remainders need an independently established basis; preserving sub-fen mathematical values is not itself a settlement policy.
 
-### 4. Separate Models with External Legal and Factual Premises
+#### 4. Separate Models with External Legal and Factual Premises
 
-Both provisions presuppose an insufficient payment. The statutory entry points return `none` for full or excess payment; the arithmetic layer still accounts for the amount discharged and any unapplied payment. Allocation between two debts and allocation within a single debt are modeled separately. This does not establish a unique combined algorithm for every multi-debt principal-and-interest case under Articles 560 and 561. The existence and balances of debts, effect of agreements and designations, comparison of security and burdens, and legally recoverable costs and interest are external inputs, not facts inferred from amounts.
+Both provisions presuppose an insufficient payment. Article 560 also requires two positive outstanding balances. The statutory entry points return `none` for full or excess payment; the arithmetic layer still accounts for the amount discharged and any unapplied payment. Allocation between two debts and allocation within a single debt are modeled separately. This does not establish a unique combined algorithm for every multi-debt principal-and-interest case under Articles 560 and 561. The existence and balances of debts, effect of agreements and designations, comparison of security and burdens, and legally recoverable costs and interest are external inputs, not facts inferred from amounts.
 
 [Article 56 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) permits courts to refer to these provisions in the corresponding disputes about set-off order. It is cited here to delimit scope, without automatically extending ordinary payment calculations to all set-off cases. Additional interest for delayed performance in compulsory enforcement is also outside this topic.
 

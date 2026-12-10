@@ -6,12 +6,12 @@ from __future__ import annotations
 import pathlib
 import unittest
 
-from parsers import Article, Paragraph, extract_refs_for_corpus, parse_single_markdown
+from parsers import Article, ArticleId, ArticleNumber, Paragraph, extract_refs_for_corpus, parse_single_markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
-def article(law_id: str, number: int, text: str = "正文。") -> Article:
+def article(law_id: str, number: ArticleNumber, text: str = "正文。") -> Article:
     return Article(law_id, number, f"第{number}条", [Paragraph(1, text)], [], "fixture.md", 1)
 
 
@@ -34,6 +34,21 @@ class CivilCodeReferenceTests(unittest.TestCase):
              ("civil_code_succession", 1121, False, True),
              ("civil_code_general", 48, True, True)],
         )
+
+    def test_whole_code_range_keeps_insertions_across_book_boundary(self):
+        inserted = ArticleId(988, 1)
+        corpora = {
+            "civil_code_contracts": {n: article("civil_code_contracts", n)
+                                     for n in (988, inserted)},
+            "civil_code_personality": {989: article("civil_code_personality", 989)},
+            "civil_code_succession": {1121: article("civil_code_succession", 1121,
+                                                    "本法第九百八十八条至第九百八十九条。")},
+        }
+        refs = extract_refs_for_corpus(corpora)
+        self.assertEqual([(r.target_law_id, r.target_article) for r in refs],
+                         [("civil_code_contracts", 988), ("civil_code_contracts", inserted),
+                          ("civil_code_personality", 989)])
+        self.assertTrue(all(r.resolved and not r.is_external for r in refs))
 
     def test_named_code_from_interpretation_reaches_contracts(self):
         refs = self.refs("民法典第五百八十六条第一款。", "civil_code_succession_interp1")

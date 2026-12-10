@@ -5,6 +5,7 @@ import Init.Omega
 
 这是普通自愿还款的两债有限模型，不是任意数量债务的通用求解器。
 同一债权人、债务种类相同、债务及余额有效等适用事实须由外部确认。
+法定入口要求确有两笔待清偿债务，两笔余额均须为正。
 `Instruction` 表示已确认的清偿指示状态；有其他约定或事实未核实时返回待判断，
 不能忽略约定而直接套用法定顺序。`designatedFirst` / `designatedSecond` 表示
 无优先约定且债务人在清偿时已合法指定对应债务。
@@ -99,7 +100,7 @@ def allocationFor (ordinaryCaseConfirmed : Bool) (instruction : Instruction)
     | .designatedFirst => decide (paymentFen ≤ debt1Fen)
     | .designatedSecond => decide (paymentFen ≤ debt2Fen)
     | _ => true
-  if debt1Fen + debt2Fen ≤ paymentFen ∨ !designationFits then none
+  if debt1Fen = 0 ∨ debt2Fen = 0 ∨ debt1Fen + debt2Fen ≤ paymentFen ∨ !designationFits then none
   else (route ordinaryCaseConfirmed instruction dueAndRanksConfirmed a b).map
     (fun order => allocate order paymentFen debt1Fen debt2Fen)
 
@@ -107,14 +108,19 @@ def allocationFor (ordinaryCaseConfirmed : Bool) (instruction : Instruction)
 theorem allocationFor_supported_iff (ordinary : Bool) (i : Instruction) (ranks : Bool)
     (a b : PriorityKey) (p d₁ d₂ : Nat) :
     (allocationFor ordinary i ranks a b p d₁ d₂).isSome = true ↔
-      p < d₁ + d₂ ∧ ordinary = true ∧
+      d₁ ≠ 0 ∧ d₂ ≠ 0 ∧ p < d₁ + d₂ ∧ ordinary = true ∧
         (match i with
          | .designatedFirst => p ≤ d₁
          | .designatedSecond => p ≤ d₂
          | .unspecified => ranks = true
          | .otherAgreement | .unverified => False) := by
   cases ordinary <;> cases i <;> cases ranks <;>
-    simp [allocationFor, route, apply_ite, Nat.not_le, and_comm]
+    simp [allocationFor, route, apply_ite, Nat.not_le, and_comm, and_assoc]
+
+/-- 任一债务已清偿时，不再调用两债法定抵充规则。 -/
+example (i : Instruction) (a b : PriorityKey) (p n : Nat) :
+    allocationFor true i true a b p 0 n = none ∧ allocationFor true i true a b p n 0 = none := by
+  simp [allocationFor]
 
 theorem agreement_requires_review (confirmed dueConfirmed : Bool) (a b : PriorityKey) :
     route confirmed .otherAgreement dueConfirmed a b = none := by

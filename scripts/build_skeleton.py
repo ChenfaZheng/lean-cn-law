@@ -18,13 +18,18 @@ from typing import Any, Dict, List
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
+    ArticleNumber,
     ExtractedRef,
+    article_label,
+    article_parts,
     check_parentheses_balance,
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
+    parse_unnumbered_reply,
 )
 
 
@@ -37,8 +42,17 @@ MODULE_NAMES: Dict[str, str] = {
     "civil_code_succession": "CivilCodeSuccession",
     "civil_code_succession_interp1": "CivilCodeSuccessionInterp1",
     "enterprise_bankruptcy_law": "EnterpriseBankruptcyLaw",
+    "company_law": "CompanyLaw",
+    "criminal_law_general": "CriminalLawGeneral",
+    "labor_dispute_interp1": "LaborDisputeInterp1",
+    "labor_dispute_interp2": "LaborDisputeInterp2",
+    "public_institution_service_reply": "PublicInstitutionServiceReply",
+    "trade_union_law_interp": "TradeUnionLawInterp",
+    "work_injury_admin_interp": "WorkInjuryAdminInterp",
+    "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
 }
 
+MODULE_NAMES.update(civil_modules())
 
 # Curated semantic & legislative faults proved in CnLaw/Semantics/*.lean.
 # Every lean_decl and lean_file here MUST correspond to a compiled Lean declaration.
@@ -72,6 +86,22 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "三年临界点处存在阶梯跳变：35个月合同试用期上限为2个月，36个月合同试用期上限骤增至6个月，实践中常诱发企业刻意签36个月合同以换取超长试用期。",
         "explanation_en": "Step jump at the 36-month boundary: maximum probation leaps from 2 months (35-month contract) to 6 months (36-month contract).",
         "lean_decl": "CnLaw.Semantics.LaborContract.probation_cliff_at_36_months",
+        "lean_file": "CnLaw/Semantics/LaborContract.lean",
+        "featured": False,
+    },
+    {
+        "seed": "labor-20-vs-impl-15-probation-wage",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《劳动合同法》第二十条与《劳动合同法实施条例》第十五条",
+        "provision_id": "/cn/law/labor_contract_law/art20",
+        "words": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。 / 劳动者在试用期的工资不得低于本单位相同岗位最低档工资的80%或者不得低于劳动合同约定工资的80%，并不得低于用人单位所在地的最低工资标准。",
+        "target_citation": "《劳动合同法实施条例》第十五条",
+        "explanation_zh": "上位法第二十条“百分之八十”是否修饰“相同岗位最低档工资”存在宽域/窄域句法歧义，下位《实施条例》第十五条采宽域双80%后相对第二十条窄域字面解读在同岗主导区间严格降低底线；同时两处条文中的“不得低于A或者B”均未明示取就低(min)还是就高(max)，同案算例底线在8,000/10,000/12,000元间分裂。",
+        "explanation_en": "Syntactic scope ambiguity in Art. 20 over whether '80%' modifies the lowest same-position wage—resolved by Impl. Reg. Art. 15 toward the lower dual-80% reading—combined with unresolved 'or' (min vs. max) ambiguity creates a 50% floor split in the worked example (8,000 vs. 10,000 vs. 12,000 RMB).",
+        "lean_decl": "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
         "lean_file": "CnLaw/Semantics/LaborContract.lean",
         "featured": False,
     },
@@ -283,6 +313,102 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
         "featured": False,
     },
+    {
+        "seed": "company-265-controlling-shareholder-half-gap",
+        "family": "logic",
+        "kind": "boundary-gap",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《公司法》第二百六十五条第（二）项",
+        "provision_id": "/cn/law/company_law/art265",
+        "words": "（二）控股股东，是指其出资额占有限责任公司资本总额超过百分之五十或者其持有的股份占股份有限公司股本总额超过百分之五十的股东；出资额或者持有股份的比例虽然低于百分之五十，但依其出资额或者持有的股份所享有的表决权已足以对股东会的决议产生重大影响的股东。",
+        "target_citation": "",
+        "explanation_zh": "2023年修法将控股股东绝对持股门槛由2018年第216条第（二）项“50%以上”收紧为“超过50%”，后段则将“不足50%”改写为“低于50%”（仍为严格小于50%）。按严格字面文义，持股恰好50%且对股东会决议具重大影响的股东在两段之间落空（算例：49%构成、50%不构成、51%恢复）。",
+        "explanation_en": "The 2023 revision tightened Art. 265(2)'s first prong from '>=50%' (2018 Art. 216(2)) to '>50%' while rewriting 'less than 50%' as 'below 50%' (still strictly '<50%'). Literally read, an exact 50% stake with material voting influence fits neither prong (49% qualifies, 50% drops out, 51% qualifies again).",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art265_non_monotone_at_half",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": True,
+    },
+    {
+        "seed": "company-252-capital-default-penalty-inversion",
+        "family": "logic",
+        "kind": "penalty-inversion",
+        "basis": "proved",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": "《公司法》第二百五十二条",
+        "provision_id": "/cn/law/company_law/art252",
+        "words": "公司的发起人、股东虚假出资，未交付或者未按期交付作为出资的货币或者非货币财产的，由公司登记机关责令改正，可以处以五万元以上二十万元以下的罚款；情节严重的，处以虚假出资或者未出资金额百分之五以上百分之十五以下的罚款；对直接负责的主管人员和其他直接责任人员处以一万元以上十万元以下的罚款。",
+        "target_citation": "",
+        "explanation_zh": "一般情形罚款为5万至20万元（用“可以”），情节严重改按未出资额5%至15%处罚而未设保底额，形成法定区间顺位倒挂：未出资低于333,333.34元时，情节严重上限低于一般下限（算例：10万元对应5,000–1.5万元 < 5万元）；低于1,333,333.34元时，上限仍低于一般上限。",
+        "explanation_en": "Art. 252 sets a 50,000–200,000 RMB range (with 'may') for ordinary defaults but switches to an unfloored 5%–15% range for 'serious' cases, creating a statutory range inversion below 1,333,333.34 RMB (and below 333,333.34 RMB the serious ceiling lies strictly below the ordinary 50k floor).",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art252_disjoint_penalty_inversion",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": True,
+    },
+    {
+        "seed": "company-52-66-forfeiture-denominator-and-backfill-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第五十二条第二款（结合第六十六条第三款）",
+        "provision_id": "/cn/law/company_law/art52/p2",
+        "words": "依照前款规定丧失的股权应当依法转让，或者相应减少注册资本并注销该股权；六个月内未转让或者注销的，由公司其他股东按照其出资比例足额缴纳相应出资。",
+        "target_citation": "《公司法》第六十六条第三款",
+        "explanation_zh": "一是条件僵局：若失权股权仍留在第66条第3款表决权分母内，失权超1/3时其余股东全票也达不到2/3；二是“按其出资比例足额缴纳”未明确分母与按分尾差规则——按原总资本分摊必然缺口，无其他出资股东时无法补缴；在存在其他有出资股东的前提下，按相对比例并采用最大余数法分配尾差，可以同时保证零权重分得零、每户位于[向下取整, 向上取整]闭区间内（含端点）且总额精确守恒。",
+        "explanation_en": "First, if forfeited equity remains in the Art. 66(3) denominator, >1/3 forfeiture blocks even 100% consent of compliant holders; second, Art. 52(2) leaves unspecified the backfill denominator and fen-rounding rule (raw total capital falls short; given positive remaining weights, renormalized proportions with largest-remainder allocation ensure zero weight pays zero, each charge lies in its closed [floor, ceil] interval, and total collections conserve the shortfall).",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art52_art66_reduction_deadlock_if_unadjusted",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": True,
+    },
+    {
+        "seed": "company-15-all-recused-empty-set-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第十五条第三款（联动《民法典担保制度解释》第十条）",
+        "provision_id": "/cn/law/company_law/art15/p3",
+        "words": "前款规定的股东或者受前款规定的实际控制人支配的股东，不得参加前款规定事项的表决。该项表决由出席会议的其他股东所持表决权的过半数通过。",
+        "target_citation": "《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》第十条",
+        "explanation_zh": "公司为唯一股东（含第92条一人股份公司）担保，或为实际控制人担保且全部股东均受该实际控制人支配时，全体股东均须回避，“其他股东”为空集，内部表决规则恒无法通过（对外合同效力另受善意规则约束）；2020年《担保制度解释》第10条仅覆盖一人有限责任公司，尚未涵盖一人股份公司与上述全员回避的实际控制人担保情形。",
+        "explanation_en": "When a company guarantees its sole shareholder (including a one-person JSC under Art. 92) or guarantees its actual controller while all shareholders are controlled by that controller, all holders must recuse and 'other shareholders' is empty, so internal voting never passes (external validity remains governed by good-faith rules); Art. 10 of the 2020 Security Interpretation covers only one-person LLCs.",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art15_empty_eligible_impossible",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": False,
+    },
+    {
+        "seed": "company-152-authorized-capital-baseline-gap",
+        "family": "logic",
+        "kind": "ambiguity-or-gap",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第一百五十二条第一款",
+        "provision_id": "/cn/law/company_law/art152/p1",
+        "words": "公司章程或者股东会可以授权董事会在三年内决定发行不超过已发行股份百分之五十的股份。但以非货币财产作价出资的应当经股东会决议。",
+        "target_citation": "",
+        "explanation_zh": "授权发行“不超过已发行股份百分之五十”未明定是以授权时股本为静态累计上限，还是每次发行前滚动计算。在普通股总股本数量比例模型下（不含类别股），静态累计口径保底不低于2/3；若按逐轮滚动计算，两轮发行（100→150→225股）即可使原股份占比跌破50%。",
+        "explanation_en": "Art. 152(1) does not specify whether the 50% ceiling is static at authorization or rolling before each tranche. In an ordinary share-count model (excluding class shares), a static cap preserves at least 2/3, whereas two rolling tranches (100 -> 150 -> 225) reduce the original share-count ratio below 50%.",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art152_dynamic_two_tranches_dilutes_below_half",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": False,
+    },
+    {
+        "seed": "company-116-jsc-zero-quorum-design",
+        "family": "logic",
+        "kind": "asymmetric-default",
+        "basis": "proved",
+        "taxonomy": "constructiveLeave",
+        "citation_zh": "《公司法》第一百一十六条第二款、第三款（对照第一百零三条、第六十六条）",
+        "provision_id": "/cn/law/company_law/art116",
+        "words": "股东会作出决议，应当经出席会议的股东所持表决权过半数通过。\n股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经出席会议的股东所持表决权的三分之二以上通过。",
+        "target_citation": "《公司法》第一百零三条第一款、第六十六条",
+        "explanation_zh": "在依法通知、章程未设门槛且无特别表决规则时，股份公司股东会仅依出席表决权计票、未设最低出席门槛（对比第103条成立大会过半出席、第66条有限公司总表决权分母），极端情形下1亿股中1股出席即可通过2/3特别决议；属非对称制度设计，可由章程自治增设出席门槛。",
+        "explanation_en": "Given lawful notice, no charter quorum floor, and no special voting rules, JSC general meetings count attending voting rights without a statutory attendance quorum (unlike Art. 66 LLCs or >50% founding-meeting quorums under Art. 103), allowing even 1 attending share out of 100M to meet the 2/3 threshold—an institutional asymmetry customizable by charter.",
+        "lean_decl": "CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes",
+        "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
+        "featured": False,
+    },
 ]
 
 
@@ -316,14 +442,20 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 
 def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     mod = MODULE_NAMES[meta["id"]]
+    numbered = sum(a.article_no != 0 for a in articles)
+    scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
+    alignment = (
+        f"（对照 `lexifina/china-law`: `{meta['china_law_path']}`）"
+        if meta["china_law_path"] else ""
+    )
     lines: List[str] = [
         "import CnLaw.Kernel.Basic",
         "",
         "/-!",
         f"# CnLaw.Generated.{mod} — {meta['title_zh']}（自动生成结构骨架）",
         "",
-        f"来源：`{meta['local_file']}`（对照 `lexifina/china-law`: `{meta['china_law_path']}`）",
-        f"共 {len(articles)} 条，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
+        f"来源：`{meta['local_file']}`{alignment}",
+        f"共 {scope}，{sum(len(a.paragraphs) for a in articles)} 款，{sum(sum(len(p.items) for p in a.paragraphs) for a in articles)} 项。",
         "请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。",
         "-/",
         "",
@@ -332,22 +464,30 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         "",
     ]
 
+    repealed = {(row["article"], row["paragraph"]) for row in meta.get("repealed_paragraphs", [])}
     sec_names: List[str] = []
-    seen_art_nos: Dict[int, int] = {}
+    seen_art_nos: Dict[ArticleNumber, int] = {}
     for art in articles:
+        base, suffix = article_parts(art.article_no)
         occ = seen_art_nos.get(art.article_no, 0)
         seen_art_nos[art.article_no] = occ + 1
         sname = f"sec_{art.article_no}" if occ == 0 else f"sec_{art.article_no}_dup{occ}"
         sec_names.append(sname)
-        subs_str = ", ".join(f'("{p.para_no}", Status.inForce)' for p in art.paragraphs)
+        subs_str = ", ".join(
+            f'("{p.para_no}", Status.{"repealed" if (art.article_no, p.para_no) in repealed else "inForce"})'
+            for p in art.paragraphs
+        )
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
+        all_subs_repealed = bool(art.paragraphs) and all((art.article_no, p.para_no) in repealed for p in art.paragraphs)
+        sec_status = "repealed" if all_subs_repealed else "inForce"
         lines.extend(
             [
                 f"def {sname} : Sec :=",
-                f'  {{ id := {lean_str(f"{meta['id']}#art{art.article_no}")}',
+                f'  {{ id := {lean_str(meta["id"] + ("#body" if art.article_no == 0 else f"#art{art.article_no}"))}',
                 f'    lawId := {lean_str(meta["id"])}',
-                f"    articleNo := {art.article_no}",
-                "    status := Status.inForce",
+                f"    articleNo := {base}",
+                *([f"    articleSuffix := {suffix}"] if suffix else []),
+                f"    status := Status.{sec_status}",
                 f"    subs := [{subs_str}]",
                 f"    openTexture := [{ot_str}]",
                 f'    sourceFile := {lean_str(art.source_file)}',
@@ -356,11 +496,39 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
             ]
         )
 
+    if len(sec_names) <= 150:
+        lines.extend(
+            [
+                "def sections : List Sec :=",
+                f"  [{', '.join(sec_names)}]",
+                "",
+            ]
+        )
+    else:
+        chunk_size = 64
+        sec_chunks = [sec_names[i : i + chunk_size] for i in range(0, len(sec_names), chunk_size)]
+        for cidx, chunk in enumerate(sec_chunks):
+            lines.extend(
+                [
+                    f"def sections_chunk_{cidx} : List Sec :=",
+                    f"  [{', '.join(chunk)}]",
+                    "",
+                ]
+            )
+        expr = f"sections_chunk_{len(sec_chunks) - 1}"
+        for cidx in range(len(sec_chunks) - 2, -1, -1):
+            expr = f"(sections_chunk_{cidx} ++ {expr})"
+        if expr.startswith("(") and expr.endswith(")"):
+            expr = expr[1:-1]
+        lines.extend(
+            [
+                f"def sections : List Sec := {expr}",
+                "",
+            ]
+        )
+
     lines.extend(
         [
-            "def sections : List Sec :=",
-            f"  [{', '.join(sec_names)}]",
-            "",
             "def statute : Statute :=",
             f'  {{ id := {lean_str(meta["id"])}',
             f'    titleZh := {lean_str(meta["title_zh"])}',
@@ -378,7 +546,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     return "\n".join(lines)
 
 
-def loc_expr(art_map: Dict[str, Dict[int, Article]], law_id: str, art_no: int, para_no: int | None) -> str:
+def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_no: ArticleNumber, para_no: int | None) -> str:
     mod = MODULE_NAMES[law_id]
     sec_ref = f"CnLaw.Generated.{mod}.sec_{art_no}"
     if para_no is None:
@@ -390,10 +558,17 @@ def loc_expr(art_map: Dict[str, Dict[int, Article]], law_id: str, art_no: int, p
 
 def render_skeleton_proofs(
     corpora: List[Dict[str, Any]],
-    statutes: Dict[str, Dict[int, Article]],
+    statutes: Dict[str, Dict[ArticleNumber, Article]],
+    parsed_articles: Dict[str, List[Article]],
     resolved_refs: List[ExtractedRef],
+    historical_refs: List[ExtractedRef],
 ) -> str:
     imports = "\n".join(f"import CnLaw.Generated.{MODULE_NAMES[c['id']]}" for c in corpora)
+    chunk_size = 64
+    chunks = [
+        resolved_refs[i : i + chunk_size]
+        for i in range(0, len(resolved_refs), chunk_size)
+    ]
     lines: List[str] = [
         "import CnLaw.Kernel.Index",
         "import CnLaw.Kernel.Fault",
@@ -408,17 +583,36 @@ def render_skeleton_proofs(
         "namespace CnLaw.Generated",
         "open CnLaw",
         "",
-        "-- 合同编等长篇法典的列表归约超过默认递归深度；仍使用内核 decide 验证。",
-        "set_option maxRecDepth 4096",
-        "",
-        "def resolvedRefs : List Ref := [",
     ]
 
-    for r in resolved_refs:
+    for cidx, chunk in enumerate(chunks):
+        lines.append(f"def resolvedRefs_chunk_{cidx} : List Ref := [")
+        for r in chunk:
+            site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
+            tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
+            lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
+        lines.extend(["]", ""])
+
+    if not chunks:
+        chunk_expr = "[]"
+    else:
+        chunk_expr = f"resolvedRefs_chunk_{len(chunks) - 1}"
+        for cidx in range(len(chunks) - 2, -1, -1):
+            chunk_expr = f"(resolvedRefs_chunk_{cidx} ++ {chunk_expr})"
+        if chunk_expr.startswith("(") and chunk_expr.endswith(")"):
+            chunk_expr = chunk_expr[1:-1]
+
+    lines.extend(
+        [
+            f"def resolvedRefs : List Ref := {chunk_expr}",
+            "",
+            "def historicalRefs : List Ref := [",
+        ]
+    )
+    for r in historical_refs:
         site_s = loc_expr(statutes, r.source_law_id, r.source_article, r.source_para)
         tgt_s = loc_expr(statutes, r.target_law_id, r.target_article, r.target_para)
         lines.append(f"  {{ site := {site_s}, target := {tgt_s}, words := {lean_str(r.words)} }},")
-
     lines.extend(
         [
             "]",
@@ -432,20 +626,99 @@ def render_skeleton_proofs(
 
     for c in corpora:
         mod = MODULE_NAMES[c["id"]]
-        lines.extend(
-            [
-                f"theorem {c['id']}_numbering_ok :",
-                f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by decide",
-                "",
-                f"theorem {c['id']}_increasing_ok :",
-                f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true := by decide",
-                "",
-            ]
-        )
+        arts_list = parsed_articles[c["id"]]
+        n_secs = len(arts_list)
+        if n_secs <= 150:
+            lines.extend(
+                [
+                    f"theorem {c['id']}_numbering_ok :",
+                    f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by decide",
+                    "",
+                    f"theorem {c['id']}_increasing_ok :",
+                    f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true := by decide",
+                    "",
+                ]
+            )
+        else:
+            chunk_size = 64
+            art_chunks = [arts_list[i : i + chunk_size] for i in range(0, n_secs, chunk_size)]
+            n_chunks = len(art_chunks)
+            lines.append(f"theorem {c['id']}_numbering_ok :")
+            lines.append(f"    statuteNumberingOk CnLaw.Generated.{mod}.statute = true := by")
+            lines.append(
+                f"  unfold statuteNumberingOk CnLaw.Generated.{mod}.statute CnLaw.Generated.{mod}.sections"
+            )
+            lines.append("  dsimp only")
+            lines.append(f"  have hne : !CnLaw.Generated.{mod}.sections_chunk_0.isEmpty = true := by decide")
+            lines.append(
+                f"  have h0 : articlesContiguousFrom {c['expected_start_article']} CnLaw.Generated.{mod}.sections_chunk_0 = true := by decide"
+            )
+            prev_last = article_parts(art_chunks[0][-1].article_no)
+            lines.append(
+                f"  have hlast0 : CnLaw.Generated.{mod}.sections_chunk_0.getLast?.map Sec.articleId = some ⟨{prev_last[0]}, {prev_last[1]}⟩ := by decide"
+            )
+            for cidx in range(1, n_chunks):
+                lines.append(
+                    f"  have h{cidx} : articlesContiguousFrom.go ⟨{prev_last[0]}, {prev_last[1]}⟩ CnLaw.Generated.{mod}.sections_chunk_{cidx} = true := by decide"
+                )
+                if cidx < n_chunks - 1:
+                    cur_last = article_parts(art_chunks[cidx][-1].article_no)
+                    lines.append(
+                        f"  have hlast{cidx} : CnLaw.Generated.{mod}.sections_chunk_{cidx}.getLast?.map Sec.articleId = some ⟨{cur_last[0]}, {cur_last[1]}⟩ := by decide"
+                    )
+                    prev_last = cur_last
+            expr = f"h{n_chunks - 1}"
+            for cidx in range(n_chunks - 2, 0, -1):
+                expr = f"articlesContiguousFrom_go_append hlast{cidx} h{cidx} ({expr})"
+            expr = f"articlesContiguousFrom_append hlast0 h0 ({expr})"
+            lines.append(f"  have hcont : articlesContiguousFrom {c['expected_start_article']} CnLaw.Generated.{mod}.sections = true := by")
+            lines.append(f"    unfold CnLaw.Generated.{mod}.sections")
+            lines.append(f"    exact {expr}")
+            lines.append(f"  unfold CnLaw.Generated.{mod}.sections at hcont")
+            lines.append(f"  have hne_full : !CnLaw.Generated.{mod}.sections.isEmpty = true := by")
+            lines.append(f"    unfold CnLaw.Generated.{mod}.sections")
+            lines.append(f"    cases hc0 : CnLaw.Generated.{mod}.sections_chunk_0 with")
+            lines.append("    | nil => simp [hc0] at hne")
+            lines.append("    | cons _ _ => rfl")
+            lines.append("  simp only [Bool.and_eq_true]")
+            lines.append("  exact ⟨hne_full, hcont⟩")
+            lines.append("")
+            lines.append(f"theorem {c['id']}_increasing_ok :")
+            lines.append(f"    articlesStrictlyIncreasing CnLaw.Generated.{mod}.sections = true :=")
+            lines.append(
+                f"  articlesStrictlyIncreasing_of_numbering_ok CnLaw.Generated.{mod}.statute CnLaw.Generated.{mod}.sections rfl {c['id']}_numbering_ok"
+            )
+            lines.append("")
 
     lines.extend(
         [
-            "theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide",
+            "theorem all_historical_refs_locate :",
+            "    historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide",
+            "",
+            "theorem all_historical_refs_sound :",
+            "    ∀ r ∈ historicalRefs, r.site.sec.has r.site.path = true ∧ r.target.sec.has r.target.path = true ∧ r.ok = false := by",
+            "  intro r hr",
+            "  have hall := List.all_eq_true.mp all_historical_refs_locate r hr",
+            "  simp only [Bool.and_eq_true, Bool.not_eq_true'] at hall",
+            "  exact ⟨Loc.valid_has hall.1.1, Loc.valid_has hall.1.2, hall.2⟩",
+            "",
+        ]
+    )
+
+    if len(chunks) <= 1:
+        lines.append("theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by decide")
+    else:
+        lines.append("theorem all_resolved_refs_ok : allRefsOk resolvedRefs = true := by")
+        lines.append("  unfold resolvedRefs")
+        for cidx in range(len(chunks)):
+            lines.append(f"  have h{cidx} : allRefsOk resolvedRefs_chunk_{cidx} = true := by decide")
+        expr = f"h{len(chunks) - 1}"
+        for cidx in range(len(chunks) - 2, -1, -1):
+            expr = f"allRefsOk_append h{cidx} ({expr})"
+        lines.append(f"  exact {expr}")
+
+    lines.extend(
+        [
             "",
             "theorem all_resolved_refs_sound :",
             "    ∀ r ∈ resolvedRefs, r.site.sec.live r.site.path = true ∧ r.target.sec.live r.target.path = true :=",
@@ -453,6 +726,12 @@ def render_skeleton_proofs(
             "",
             "theorem labor_hierarchy_ok :",
             "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborContractLawImpl.statute = true := by decide",
+            "",
+            "theorem labor_interp1_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp1.statute = true := by decide",
+            "",
+            "theorem labor_interp2_hierarchy_ok :",
+            "    hierarchyConsistent CnLaw.Generated.LaborContractLaw.statute CnLaw.Generated.LaborDisputeInterp2.statute = true := by decide",
             "",
             "theorem tax_hierarchy_ok :",
             "    hierarchyConsistent CnLaw.Generated.IncomeTaxLaw.statute CnLaw.Generated.IncomeTaxImpl.statute = true := by decide",
@@ -514,7 +793,7 @@ def render_results_schema() -> str:
 |---|---|---|
 | `id` | `string` | 缺陷稳定 ID（由 seed 生成的 12 位 SHA-1 十六进制前缀） |
 | `family` | `string` | 五大缺陷家族：`reference` / `numbering` / `wording` / `logic` / `outdated` |
-| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
+| `kind` | `string` | 缺陷细分类型：`non-monotone-cliff`、`step-jump`、`option-trap`、`ambiguity-or-gap`、`boundary-gap`、`penalty-inversion`、`asymmetric-default`、`partial-order-deadlock`、`cross-statute-mismatch`、`judicial-split`、`dangling-ref` 等 |
 | `basis` | `string` | 证据基础：`proved`（Lean 4 内核定理证明）、`mechanical`（结构扫描）、`reading`（法条精读复核） |
 | `taxonomy` | `string` | 法学实用甄别：`legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（司法解释、行政解释或征管细则待填补空白）、`constructiveLeave`（有意留白 / 制度性阶梯与不对称设计） |
 | `citation_zh` | `string` | 中文法定条文/政策引用（如《劳动合同法》第四十七条第二款） |
@@ -534,6 +813,49 @@ def render_results_schema() -> str:
 """
 
 
+def label_for_report_key(key: str) -> str:
+    """将 17_1 等审计标识转换为法条引用，如“第17条之1”。"""
+    base, _, suffix = key.partition("_")
+    return f"第{base}条之{suffix}" if suffix else f"第{base}条"
+
+
+def check_criminal_general_inventory(articles: List[Article]) -> None:
+    # 逐对检查条号会漏掉缺失的增设条或末条，因此还须对照官方条号清单。
+    official_ids = []
+    for base in range(1, 102):
+        official_ids.append((base, 0))
+        if base in (17, 37):
+            official_ids.append((base, 1))
+    if [article_parts(a.article_no) for a in articles] != official_ids:
+        raise ValueError("刑法总则条号与官方文本的 103 个条号不一致")
+
+
+def check_article_numbering(
+    law_id: str,
+    arts: List[Article],
+    expected_start_article: int,
+) -> List[Dict[str, str]]:
+    """逐条校验条号连续性（与 Lean `articlesContiguousFrom` 语义一致：首条不得为前一条增设条号）。"""
+    issues: List[Dict[str, str]] = []
+    previous_id: Optional[Tuple[int, int]] = None
+    for art in arts:
+        base, suffix = article_parts(art.article_no)
+        if previous_id is None:
+            expected_id = (expected_start_article, 0)
+        elif suffix and base == previous_id[0]:
+            expected_id = (previous_id[0], previous_id[1] + 1)
+        else:
+            expected_id = (previous_id[0] + 1, 0)
+        if (base, suffix) != expected_id:
+            expected_base, expected_suffix = expected_id
+            expected_key = f"{expected_base}_{expected_suffix}" if expected_suffix else str(expected_base)
+            issues.append(
+                {"law_id": law_id, "expected": expected_key, "actual": str(art.article_no)}
+            )
+        previous_id = (base, suffix)
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
     parser.add_argument("--check", action="store_true", help="Verify generated files match corpus without modifying disk.")
@@ -542,7 +864,7 @@ def main() -> int:
     manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
     corpora: List[Dict[str, Any]] = manifest["corpora"]
 
-    statutes: Dict[str, Dict[int, Article]] = {}
+    statutes: Dict[str, Dict[ArticleNumber, Article]] = {}
     parsed_articles: Dict[str, List[Article]] = {}
     corpus_stats: List[Dict[str, Any]] = []
     paren_issues_all: List[Dict[str, str]] = []
@@ -558,23 +880,27 @@ def main() -> int:
         "normativeDocument": "norm",
     }
 
+    civil_counts = civil_article_counts()
     for c in corpora:
         if c.get("format", "single_md") == "per_article_dir":
             arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
+        elif c.get("format") == "unnumbered_reply":
+            arts = parse_unnumbered_reply(c["id"], ROOT / c["local_file"], c["local_file"])
         else:
             arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
+            raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
+        if c["id"] == "criminal_law_general":
+            check_criminal_general_inventory(arts)
         parsed_articles[c["id"]] = arts
         statutes[c["id"]] = {a.article_no: a for a in arts}
 
         p_issues = check_parentheses_balance(arts)
         paren_issues_all.extend(p_issues)
 
-        expected = c["expected_start_article"]
-        for idx, art in enumerate(arts):
-            if art.article_no != expected + idx:
-                numbering_issues_all.append(
-                    {"law_id": c["id"], "expected": str(expected + idx), "actual": str(art.article_no)}
-                )
+        numbering_issues_all.extend(
+            check_article_numbering(c["id"], arts, c["expected_start_article"])
+        )
 
         ot_counts: Dict[str, int] = {}
         for art in arts:
@@ -587,17 +913,44 @@ def main() -> int:
                 "title_zh": c["title_zh"],
                 "norm_level": c["norm_level"],
                 "china_law_path": c["china_law_path"],
-                "articles": len(arts),
+                "articles": sum(a.article_no != 0 for a in arts),
+                **({"unnumbered_sections": len(arts)} if c.get("format") == "unnumbered_reply" else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
-                "open_texture_articles": sum(1 for a in arts if a.open_texture),
+                "open_texture_articles": sum(a.article_no != 0 and bool(a.open_texture) for a in arts),
+                **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
+                   if c.get("format") == "unnumbered_reply" else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }
         )
 
+    # Snapshot liveness is not the same thing as locating a historical reference.
+    repeal_rows = []
+    repealed_locations = set()
+    for c in corpora:
+        for row in c.get("repealed_paragraphs", []):
+            article, paragraph = row["article"], row["paragraph"]
+            location = (c["id"], article, paragraph)
+            if location in repealed_locations or not any(
+                p.para_no == paragraph for p in statutes[c["id"]][article].paragraphs
+            ):
+                raise ValueError(f"Bad/duplicate paragraph repeal location: {location}")
+            if row["authority_article"] not in statutes[row["authority_id"]]:
+                raise ValueError(f"Missing authority article for repeal: {row}")
+            repealed_locations.add(location)
+            repeal_rows.append({"law_id": c["id"], **row})
+
+    def has_repealed_endpoint(r: ExtractedRef) -> bool:
+        return (
+            (r.source_law_id, r.source_article, r.source_para) in repealed_locations
+            or (r.target_law_id, r.target_article, r.target_para) in repealed_locations
+        )
+
     all_refs = extract_refs_for_corpus(statutes)
-    in_scope_resolved = [r for r in all_refs if not r.is_external and r.resolved]
+    existing_refs = [r for r in all_refs if not r.is_external and r.resolved]
+    in_scope_resolved = [r for r in existing_refs if not has_repealed_endpoint(r)]
+    historical_refs = [r for r in existing_refs if has_repealed_endpoint(r)]
     external_refs = [r for r in all_refs if r.is_external]
     unresolved_refs = [r for r in all_refs if not r.is_external and not r.resolved]
 
@@ -611,10 +964,10 @@ def main() -> int:
                 "kind": "dangling-ref",
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
-                "citation_zh": f"{ur.source_law_id}第{ur.source_article}条第{ur.source_para}款",
+                "citation_zh": f"{ur.source_law_id}{article_label(ur.source_article)}第{ur.source_para}款",
                 "provision_id": f"/cn/{src_prefix}/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
                 "words": ur.words,
-                "target_citation": f"{ur.target_law_id}第{ur.target_article}条",
+                "target_citation": f"{ur.target_law_id}{article_label(ur.target_article)}",
                 "explanation_zh": ur.resolution_note,
                 "explanation_en": ur.resolution_note,
                 "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
@@ -624,6 +977,8 @@ def main() -> int:
         )
     for ni in numbering_issues_all:
         lid = ni["law_id"]
+        expected_label = label_for_report_key(ni["expected"])
+        actual_label = label_for_report_key(ni["actual"])
         src_prefix = level_path_prefix.get(norm_level_by_id.get(lid, ""), "law")
         mechanical_faults.append(
             {
@@ -632,11 +987,11 @@ def main() -> int:
                 "kind": "skipped-designation",
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
-                "citation_zh": f"{lid}第{ni['actual']}条",
+                "citation_zh": f"{lid}{actual_label}",
                 "provision_id": f"/cn/{src_prefix}/{lid}/art{ni['actual']}",
-                "words": f"预期第{ni['expected']}条，实为第{ni['actual']}条",
+                "words": f"预期{expected_label}，实为{actual_label}",
                 "target_citation": "",
-                "explanation_zh": f"{lid}条文编号不连续（预期第{ni['expected']}条，实际第{ni['actual']}条）。",
+                "explanation_zh": f"{lid}条文编号不连续（预期{expected_label}，实际{actual_label}）。",
                 "explanation_en": f"Article numbering discontinuity in {lid}: expected {ni['expected']}, found {ni['actual']}.",
                 "lean_decl": f"CnLaw.Generated.{lid}_numbering_ok",
                 "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
@@ -645,6 +1000,7 @@ def main() -> int:
         )
     for pi in paren_issues_all:
         lid = pi["law_id"]
+        label = label_for_report_key(pi["article"])
         src_prefix = level_path_prefix.get(norm_level_by_id.get(lid, ""), "law")
         mechanical_faults.append(
             {
@@ -653,11 +1009,11 @@ def main() -> int:
                 "kind": "unbalanced-parens",
                 "basis": "mechanical",
                 "taxonomy": "legislativeDefect",
-                "citation_zh": f"{lid}第{pi['article']}条",
+                "citation_zh": f"{lid}{label}",
                 "provision_id": f"/cn/{src_prefix}/{lid}/art{pi['article']}",
                 "words": f"{pi['pair']} ({pi['counts']})",
                 "target_citation": "",
-                "explanation_zh": f"{lid}第{pi['article']}条存在未闭合括号/书名号 {pi['pair']}（数量比 {pi['counts']}）。",
+                "explanation_zh": f"{lid}{label}存在未闭合括号/书名号 {pi['pair']}（数量比 {pi['counts']}）。",
                 "explanation_en": f"Unbalanced delimiter {pi['pair']} in {lid} article {pi['article']} ({pi['counts']}).",
                 "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
                 "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
@@ -671,7 +1027,13 @@ def main() -> int:
         outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
-        corpora, statutes, in_scope_resolved
+        corpora, statutes, parsed_articles, in_scope_resolved, historical_refs
+    )
+
+    from dated_references import render_dated_references
+
+    outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
+        corpora, statutes, repeal_rows, historical_refs
     )
 
     audit_report = {
@@ -680,15 +1042,29 @@ def main() -> int:
         "totals": {
             "corpora_count": len(corpus_stats),
             "articles": sum(x["articles"] for x in corpus_stats),
+            "unnumbered_sections": sum(x.get("unnumbered_sections", 0) for x in corpus_stats),
             "paragraphs": sum(x["paragraphs"] for x in corpus_stats),
             "items": sum(x["items"] for x in corpus_stats),
             "open_texture_articles": sum(x["open_texture_articles"] for x in corpus_stats),
+            "open_texture_unnumbered_sections": sum(x.get("open_texture_unnumbered_sections", 0) for x in corpus_stats),
+            "resolved_refs": len(in_scope_resolved),
             "in_scope_resolved_refs": len(in_scope_resolved),
+            "located_historical_refs": len(historical_refs),
             "external_refs": len(external_refs),
             "unresolved_refs": len(unresolved_refs),
             "parenthesis_issues": len(paren_issues_all),
             "numbering_issues": len(numbering_issues_all),
         },
+        "repealed_paragraphs": repeal_rows,
+        "historical_ref_details": [
+            {
+                "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
+                "target": f"{r.target_law_id}#art{r.target_article}"
+                          + (f"p{r.target_para}" if r.target_para is not None else ""),
+                "words": r.words,
+            }
+            for r in historical_refs
+        ],
         "external_ref_details": [
             {
                 "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
