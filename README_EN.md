@@ -2,7 +2,7 @@
 
 # Formal Verification and Legislative Analysis of PRC Law
 
-[**Online Portal (EN)**](https://www.yykspace.com/lean-cn-law/en/) | [**About Lean (Primer)**](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html) | [**Phase-1 Public Report**](https://www.yykspace.com/lean-cn-law/en/public/phase-1.html) | [**Phase-1 Research Report**](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) | [**Roadmap**](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) | [**简体中文**](README.md)
+[**Online Portal (EN)**](https://www.yykspace.com/lean-cn-law/en/) | [**About Lean (Primer)**](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html) | [**Phase-1 Public Report**](https://www.yykspace.com/lean-cn-law/en/public/phase-1.html) | [**Phase-1 Research Report**](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) | [**Phase-2 Research Report**](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html) | [**Roadmap**](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) | [**简体中文**](README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/en/)
@@ -13,7 +13,7 @@ LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory 
 
 The Phase-1 pilot (`v0.1`) covers **6 official texts (284 articles)**: the *Labor Contract Law*, the *Individual Income Tax Law*, and *Book VI (Succession) of the Civil Code*, together with their implementing regulations and judicial interpretation. See the [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md)) for the full-system expansion plan.
 
-Stage II (`v0.2`) additionally ingests the *Enterprise Bankruptcy Law* and Civil Code Book III (Contracts) and Book II (Real Rights). The deposit topic verifies the 20% cap, the principal component of double return, and the choice between deposit relief and liquidated damages, helping legal calculation tools avoid double counting. The Article 278 topic verifies both area and headcount thresholds for participation and consent, distinguishing use from raising of maintenance funds; satisfying these quantities does not establish the validity of a resolution. See the [Phase-2 public-report increment](site/en/public/phase-2.html) and [Phase-2 research report](site/en/research/phase-2.html).
+Stage II (`v0.2`, in progress) has merged the *Enterprise Bankruptcy Law* (136 articles), [six judicial interpretations on labor and public-institution disputes](docs/en/labor-judicial-interpretations.md), [twenty-six *Civil Code* and related civil judicial interpretations](docs/en/civil-judicial-interpretations.md), the *Labor Contract Law* Art. 20 probationary wage-floor supplement, the 2023 revised *Company Law* (266 articles), Part I (General Provisions) of the 2023 amended *Criminal Law* (103 official article numbers including inserted Articles 17-1 and 37-1) with Article 69 combined-punishment range proofs, dated reference windows for explicit partial-repeal clauses, and [Book III (Contracts) of the Civil Code](corpus/civil_code_contracts.md) (526 articles), with proofs of the earnest-money rules in Articles 586–588, and [Book II (Real Rights)](corpus/civil_code_property.md) (258 articles), with proofs of the voting thresholds in Article 278. Cumulative repository coverage now stands at **43 official texts, 2,422 numbered articles plus 1 unnumbered reply, 594 live in-corpus cross-references plus 1 historical location, 64 `.lean` files, 373 public theorems, and 22 cataloged findings** (see the [Phase-2 Research Report](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html)).
 
 ---
 
@@ -21,7 +21,7 @@ Stage II (`v0.2`) additionally ingests the *Enterprise Bankruptcy Law* and Civil
 
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.
 - **Legal Formalization with Jurisprudential Restraint**: We translate rigid statutory mechanics (formulas, caps, tax schedules, succession tiers, cross-references) into unambiguous Lean types and functions, while explicitly flagging **open-textured clauses** (such as "serious circumstances" or "reasonable period") as human-discretion preserves—never usurping judicial equity.
-- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to the National Laws and Regulations Database; (2) **Normative Skeleton Proofs** verifying contiguous numbering across the Phase-1 pilot’s 284 articles and all 90 internal cross-references; (3) **Exact Arithmetic Semantics** banning floating-point math in favor of integer fen (`Nat`) and exact rationals (`Frac`), proving defects, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 theorems.
+- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 2,422 articles + 1 reply / 594 live in-corpus refs); (3) **Exact Arithmetic Semantics** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals (`Frac`), proving defects, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 373 cumulative public theorems.
 - **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://www.yykspace.com/lean-cn-law/en/docs/about-lean.html).
 
 ---
@@ -48,6 +48,7 @@ Using pure formal theorem proving (Lean 4.36.0, zero external math dependencies,
   - [Phase-1 Public Report: *When Mathematical Proof Enters Statutory Law*](https://www.yykspace.com/lean-cn-law/en/public/phase-1.html)
 - **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping):
   - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://www.yykspace.com/lean-cn-law/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
+  - [Phase-2 Research Report (v0.2 In Progress): *Enterprise Bankruptcy Law, Company Law, Criminal Law General Provisions & Judicial Interpretations*](https://www.yykspace.com/lean-cn-law/en/research/phase-2.html) (covering the *Enterprise Bankruptcy Law*, 2023 *Company Law*, *Criminal Law* General Provisions, 6 labor JIs, 26 civil JIs, and the *Labor Contract Law* Art. 20 supplement)
 - **Roadmap, Audit Archive & Contributing**:
   - [Evolution Roadmap](https://www.yykspace.com/lean-cn-law/en/docs/roadmap.html) ([Markdown](docs/en/ROADMAP.md))
   - [Multi-Round Independent Audit Log](https://www.yykspace.com/lean-cn-law/en/docs/audit-log.html) ([Markdown](docs/en/audit-log.md))
@@ -71,7 +72,7 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 ## Related Open-Source Projects
 
 - **[`lexifina/china-law`](https://github.com/lexifina/china-law)**: Preserves historical revisions of PRC statutes in Git, with its bug-detection directory still marked unrun.
-- **`lexifina/lean-us-law`**: Formalizes U.S. federal statutory law in Lean 4.
+- **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)**: Formalizes U.S. federal statutory law in Lean 4.
 - **[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling)**: Focuses on abstract mathematical jurisprudence built on Mathlib alongside legal-practice AI tooling.
 - **LEAN-CHINA-LAW (this project)**: Focuses on **lightweight pure Lean 4 (zero Mathlib) verbatim auditing of active PRC statutes, concrete defect and pre-enactment amendment proofs, and dual-track Public & Research Reports**, while remaining data-compatible with `china-law` for expansion across the full Civil Code, Company Law, Bankruptcy Law, and Criminal Law.
 
@@ -79,32 +80,70 @@ Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe 
 
 ## Contributors, License & Disclaimer
 
-This project is co-built equally by the open-source community. We sincerely thank every contributor to formal modeling, doctrinal review, and statutory curation (see [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live list):
+This project is co-built equally by the open-source community. We sincerely thank every contributor to formal modeling, doctrinal review, issue reporting, and statutory curation (automatically synced in alphabetical order by GitHub username; see [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors) for the live graph):
 
+<!-- contributors:start -->
 <table>
   <tr>
-    <td align="center" width="180">
-      <a href="https://github.com/YinkaiYu">
-        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
-        <sub><b>Yin-Kai Yu (YinkaiYu)</b></sub>
-      </a><br />
-      <sub>Phase-1 statutes &amp; maintenance</sub>
+    <td align="center" width="145">
+      <a href="https://github.com/asecond001">
+        <img src="https://avatars.githubusercontent.com/u/45568874?v=4&amp;s=96" width="64" height="64" alt="asecond001" /><br />
+        <sub><b>@asecond001</b></sub>
+      </a>
     </td>
-    <td align="center" width="180">
-      <a href="https://github.com/Zhen1999">
-        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
-        <sub><b>Zhen Fan (Zhen1999)</b></sub>
-      </a><br />
-      <sub>Enterprise Bankruptcy Law (PR #4)</sub>
-    </td>
-    <td align="center" width="180">
+    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
-        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
-        <sub><b>Crazywoola</b></sub>
-      </a><br />
-      <sub>Labor &amp; Civil Code JI checklists (Issues #2–#3)</sub>
+        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
+        <sub><b>@crazywoola</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/LianghongMo">
+        <img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="64" height="64" alt="LianghongMo" /><br />
+        <sub><b>@LianghongMo</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/maix00">
+        <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
+        <sub><b>@maix00</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/messyqokee">
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>@messyqokee</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/weartem13">
+        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
+        <sub><b>@weartem13</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/WenjieChenfromChina">
+        <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
+        <sub><b>@WenjieChenfromChina</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/YinkaiYu">
+        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
+        <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Zhen1999">
+        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
+        <sub><b>@Zhen1999</b></sub>
+      </a>
     </td>
   </tr>
 </table>
+<!-- contributors:end -->
+
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.

@@ -6,12 +6,12 @@ from __future__ import annotations
 import pathlib
 import unittest
 
-from parsers import Article, Paragraph, extract_refs_for_corpus, parse_single_markdown
+from parsers import Article, ArticleId, ArticleNumber, Paragraph, extract_refs_for_corpus, parse_single_markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
-def article(law_id: str, number: int, text: str = "正文。") -> Article:
+def article(law_id: str, number: ArticleNumber, text: str = "正文。") -> Article:
     return Article(law_id, number, f"第{number}条", [Paragraph(1, text)], [], "fixture.md", 1)
 
 
@@ -34,6 +34,21 @@ class CivilCodeReferenceTests(unittest.TestCase):
              ("civil_code_succession", 1121, False, True),
              ("civil_code_general", 48, True, True)],
         )
+
+    def test_whole_code_range_keeps_insertions_across_book_boundary(self):
+        inserted = ArticleId(988, 1)
+        corpora = {
+            "civil_code_contracts": {n: article("civil_code_contracts", n)
+                                     for n in (988, inserted)},
+            "civil_code_personality": {989: article("civil_code_personality", 989)},
+            "civil_code_succession": {1121: article("civil_code_succession", 1121,
+                                                    "本法第九百八十八条至第九百八十九条。")},
+        }
+        refs = extract_refs_for_corpus(corpora)
+        self.assertEqual([(r.target_law_id, r.target_article) for r in refs],
+                         [("civil_code_contracts", 988), ("civil_code_contracts", inserted),
+                          ("civil_code_personality", 989)])
+        self.assertTrue(all(r.resolved and not r.is_external for r in refs))
 
     def test_named_code_from_interpretation_reaches_contracts(self):
         refs = self.refs("民法典第五百八十六条第一款。", "civil_code_succession_interp1")
@@ -131,6 +146,21 @@ class PropertyCorpusTests(unittest.TestCase):
         self.assertEqual(ref.target_law_id, "civil_code_property")
         self.assertTrue(ref.resolved)
         self.assertFalse(ref.is_external)
+
+    def test_condominium_interpretation_points_to_loaded_voting_paragraph(self):
+        law_id = "condominium_ownership_interp"
+        rel = f"corpus/{law_id}.md"
+        interpretation = parse_single_markdown(law_id, ROOT / rel, rel)
+        corpus = {
+            law_id: {a.article_no: a for a in interpretation},
+            "civil_code_property": {a.article_no: a for a in self.property_articles()},
+        }
+        refs = extract_refs_for_corpus(corpus)
+        targets = [(r.source_article, r.target_para) for r in refs
+                   if r.source_law_id == law_id and r.source_article in (7, 8, 9)
+                   and r.target_law_id == "civil_code_property" and r.target_article == 278
+                   and r.resolved and not r.is_external]
+        self.assertEqual(sorted(targets), [(7, 1), (8, 2), (9, 2)])
 
     def test_property_rejects_wrong_self_reference_keyword(self):
         corpus = {"civil_code_property": {

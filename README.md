@@ -2,7 +2,7 @@
 
 # 中国法律体系形式化建模与立法验证
 
-[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**认识 Lean（原理导读）**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html) | [**第一期公众报告**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**第一期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**演进路线图**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**English**](README_EN.md)
+[**在线阅读门户**](https://www.yykspace.com/lean-cn-law/) | [**认识 Lean（原理导读）**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html) | [**第一期公众报告**](https://www.yykspace.com/lean-cn-law/public/phase-1.html) | [**第一期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-1.html) | [**第二期研究报告**](https://www.yykspace.com/lean-cn-law/research/phase-2.html) | [**演进路线图**](https://www.yykspace.com/lean-cn-law/docs/roadmap.html) | [**English**](README_EN.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/YinkaiYu/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/YinkaiYu/lean-cn-law/pages.yml?branch=main&label=Pages)](https://www.yykspace.com/lean-cn-law/)
@@ -13,7 +13,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 目前已完成第一期试点（v0.1），覆盖《劳动合同法》《个人所得税法》《中华人民共和国民法典（继承编）》及配套行政法规、司法解释共 **6 部权威文本、284 条**；长期全法典扩展路线见 [`docs/ROADMAP.md`](docs/ROADMAP.md)。
 
-第二阶段（v0.2）已进一步收录《企业破产法》和《民法典》合同编、物权编正文；定金专题核验20%上限、双倍返还的本金拆分，以及违约金与定金择一适用，防止法律计算工具重复计赔。第278条业主表决专题核验面积与人数的双重参与、同意门槛，区分使用与筹集维修资金；数量条件满足不等于决议整体有效。参见[第二期公众报告增量](site/public/phase-2.html)与[第二期研究报告](site/research/phase-2.html)。
+第二阶段（v0.2 进行中）已陆续合入现行《企业破产法》（136 条）、[劳动与人事争议相关六份司法解释](docs/labor-judicial-interpretations.md)、[26 件民法典配套及相关司法解释](docs/civil-judicial-interpretations.md)、《劳动合同法》第20条试用期工资底线增补、2023 修订《公司法》（266 条）、2023 修正本《刑法》第一编总则（103 个官方条号含增设的第 17 条之一与第 37 条之一）与第 69 条数罪并罚区间核验、部分废止条款按日期引用时间窗核验，以及[《民法典》合同编](corpus/civil_code_contracts.md)（526 条）和第 586—588 条的定金规则核验，以及[物权编](corpus/civil_code_property.md)（258 条）和第278条业主共同决定表决门槛核验；全库现累计覆盖 **43 部官方规范文本、2,422 条编号条文 + 1 份无条号批复、594 处体内有效互引 + 1 处历史废止定位、64 个 `.lean` 文件、373 条公开定理与 22 项登记发现**（详见[第二期研究报告](https://www.yykspace.com/lean-cn-law/research/phase-2.html)）。
 
 ---
 
@@ -21,7 +21,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 - **什么是 Lean 4**：Lean 4 是数学与计算机科学前沿的**交互式定理证明器**（2026 年底，数学家 Levent Alpöge 与 Claude 基于 Lean 4 给出了约 1,700 万行、数日内即获社区机器验真的**黎曼猜想与广义黎曼猜想**完整形式化证明，并进一步推进 **abc 猜想**等数论难题的形式化）。普通软件测试只能检查抽样样例，大语言模型则存在概率幻觉；而 Lean 内核能从底层公理出发，一次性证明一条规则对**无穷多种输入永远成立**，或将藏在极窄临界缝隙（如“月薪多 1 元”）中的反例精准逼出。
 - **什么是法律形式化与边界克制**：将官方成文法中的刚性算式、门槛、顺位与引用关系转译为精确的类型与函数，同时恪守法学“开放纹理（Open Texture）”边界——凡“情节严重”“合理期限”等需要法官衡平裁量的条文，显式标记为保留区，绝不让机器越界替代人工裁量。
-- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（第一期试点中，内核证明 284 条编号连续、90 处体内交叉引用全部有效）→ ③ **精确算术语义层**（禁用浮点数，纯整数“分”与精确分数 `Frac` 建模，同时证明漏洞反例、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，第一期 91 条公开定理全部通过 `#print axioms` 审计）。
+- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库等官方原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（内核证明全库编号连续与体内交叉引用全部有效：第一期基线 284 条 / 90 处互引，全库累计已达 2,422 条 + 1 份批复 / 594 处体内有效互引）→ ③ **精确算术语义层**（禁用浮点数，纯整数“分”/“月”与精确分数 `Frac` 建模，同时证明漏洞反例、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，第一期 91 条基线及全库 373 条公开定理全部通过 `#print axioms` 审计）。
 - **为什么是今天（大模型 × Lean 4 的历史窗口）**：大语言模型打破了过去三百年手工形式化法典的人力瓶颈，Lean 4 内核则以 100% 确定性消灭大模型幻觉。两者结合，首次让“为中国成文法体系建立立法事前风洞与可信法律 AI 确定性底座”成为可落地的开源基础设施。完整原理与三组交互演示详见 [**《认识 Lean：原理、架构与前景》**](https://www.yykspace.com/lean-cn-law/docs/about-lean.html)。
 
 ---
@@ -56,6 +56,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://www.yykspace.com/lean-cn-law/public/phase-1.html)
 - **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
   - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://www.yykspace.com/lean-cn-law/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
+  - [第二期研究报告（v0.2 进行中）：《企业破产法、公司法、刑法总则与司法解释形式化验证》](https://www.yykspace.com/lean-cn-law/research/phase-2.html)（涵盖现行《企业破产法》、2023 修订《公司法》、《刑法》总则、6 份劳动司法解释、26 件民事司法解释与《劳动合同法》第20条增补）
 - **演进规划与复核档案**：
   - [演进路线图](https://www.yykspace.com/lean-cn-law/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
   - [多轮独立复核与收敛记录](https://www.yykspace.com/lean-cn-law/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
@@ -84,7 +85,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 ## 五、与其他开源项目的关系
 
 - **[`lexifina/china-law`](https://github.com/lexifina/china-law)**：高质量保存了中国法律法规的历史修订版本，但其漏洞检测目录至今标注“尚未运行”。
-- **`lexifina/lean-us-law`**：聚焦美国联邦法律体系的 Lean 4 形式化与漏洞分析。
+- **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)**：聚焦美国联邦法律体系的 Lean 4 形式化与漏洞分析。
 - **[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling)**：侧重基于 Mathlib 的抽象法理数学理论与律师办案 AI 工具栈。
 - **本项目（LEAN-CHINA-LAW）**：聚焦**轻量纯 Lean 4（零 Mathlib）的现行中国成文法逐字原文核验、具体漏洞证明、修法草案事前验证与面向公众和立法界的双轨报告**，并在底层数据格式上兼容 `china-law` 生态，便于向《民法典》全编、《公司法》《破产法》《刑法》持续扩展。
 
@@ -92,32 +93,70 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 六、贡献者、版权协议与免责声明
 
-本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核与法规清单核对的贡献者（完整动态名单见 [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors)）：
+本项目由开源社区平等共建，衷心感谢每一位参与形式化建模、法学复核、问题反馈与法规清单核对的贡献者（以下按 GitHub 用户名顺序自动同步，完整动态名单见 [GitHub Contributors](https://github.com/YinkaiYu/lean-cn-law/graphs/contributors)）：
 
+<!-- contributors:start -->
 <table>
   <tr>
-    <td align="center" width="175">
-      <a href="https://github.com/YinkaiYu">
-        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&s=96" width="64" height="64" alt="YinkaiYu" /><br />
-        <sub><b>余荫铠 (YinkaiYu)</b></sub>
-      </a><br />
-      <sub>v0.1 三部民生法建模与维护</sub>
+    <td align="center" width="145">
+      <a href="https://github.com/asecond001">
+        <img src="https://avatars.githubusercontent.com/u/45568874?v=4&amp;s=96" width="64" height="64" alt="asecond001" /><br />
+        <sub><b>@asecond001</b></sub>
+      </a>
     </td>
-    <td align="center" width="175">
-      <a href="https://github.com/Zhen1999">
-        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&s=96" width="64" height="64" alt="Zhen1999" /><br />
-        <sub><b>Zhen Fan (Zhen1999)</b></sub>
-      </a><br />
-      <sub>v0.2《企业破产法》建模（PR #4）</sub>
-    </td>
-    <td align="center" width="175">
+    <td align="center" width="145">
       <a href="https://github.com/crazywoola">
-        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&s=96" width="64" height="64" alt="crazywoola" /><br />
-        <sub><b>Crazywoola</b></sub>
-      </a><br />
-      <sub>劳动法与民法典司法解释清单（Issue #2、#3）</sub>
+        <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
+        <sub><b>@crazywoola</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/LianghongMo">
+        <img src="https://avatars.githubusercontent.com/u/119024240?v=4&amp;s=96" width="64" height="64" alt="LianghongMo" /><br />
+        <sub><b>@LianghongMo</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/maix00">
+        <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
+        <sub><b>@maix00</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/messyqokee">
+        <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
+        <sub><b>@messyqokee</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/weartem13">
+        <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
+        <sub><b>@weartem13</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/WenjieChenfromChina">
+        <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
+        <sub><b>@WenjieChenfromChina</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/YinkaiYu">
+        <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
+        <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/Zhen1999">
+        <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
+        <sub><b>@Zhen1999</b></sub>
+      </a>
     </td>
   </tr>
 </table>
+<!-- contributors:end -->
+
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。
 - **免责声明**：本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，**不构成任何具体案件、劳动争议、遗产分配或税务申报的正式法律意见、律师建议、税务筹划方案或司法裁判依据**。现实个案请结合全部证据材料、最新有效规定与专业律师、税务师意见处理。

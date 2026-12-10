@@ -107,6 +107,18 @@ theorem invalid_input_returns_none (matter : Matter) (b : Ballot) (h : ¬ b.Vali
     numericalResult matter b = none := by
   simp [numericalResult, h]
 
+/-- 结果缺失恰好对应至少一个数字输入条件未满足。 -/
+theorem numerical_result_none_iff (matter : Matter) (b : Ballot) :
+    numericalResult matter b = none ↔ ¬ b.Valid := by
+  by_cases h : b.Valid <;> simp [numericalResult, h]
+
+/-- 有效表决未达到双重参与或同意门槛时，返回明确的否定结果。 -/
+theorem numerical_result_false_iff (matter : Matter) (b : Ballot) :
+    numericalResult matter b = some false ↔
+      b.Valid ∧ ¬ (b.HasQuorum ∧ b.HasConsent matter.consentKind) := by
+  by_cases h : b.Valid <;> by_cases passed : b.HasQuorum ∧ b.HasConsent matter.consentKind <;>
+    simp [numericalResult, h, passed] <;> assumption
+
 /-- 正的总量和三分之二参与门槛共同保证参与量非零。 -/
 theorem quorum_requires_positive_participation (m : Measure)
     (hv : m.Valid) (hq : m.HasQuorum) : 0 < m.participating := by

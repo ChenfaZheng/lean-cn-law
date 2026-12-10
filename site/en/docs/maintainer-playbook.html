@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintainer Playbook &amp; 3-Track Audit Protocol — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Yin-Kai Yu (余荫铠)">
+  <meta name="description" content="Standard operating playbook for repository maintainers and AI agents covering PR triage, 3-track adversarial audits, fork CI approval, and automated contributor governance.">
+  <link rel="canonical" href="https://www.yykspace.com/lean-cn-law/en/docs/maintainer-playbook.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../public/phase-1.html">Public Reports</a>
+        <a href="../research/phase-1.html">Research Reports</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html" aria-current="page">Contribute</a>
+        <a class="lang-switch" href="../../docs/maintainer-playbook.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+          <li><a href="#sec-1">1. PR Intake &amp; Triage Rules</a></li>
+          <li><a href="#sec-2">2. Three-Track Independent Adversarial Audit Protocol</a></li>
+          <li><a href="#sec-3">3. Local Verification, Commit &amp; Release Checklist</a></li>
+          <li><a href="#sec-4">4. Automated Contributor Wall &amp; Scalable Tooling Governance</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Maintainer Playbook &amp; 3-Track Audit Protocol</h1>
+        <p class="article-lead">Standard operating playbook for repository maintainers and AI agents covering PR triage, 3-track adversarial audits, fork CI approval, and automated contributor governance.</p>
+      </header>
+      <blockquote><p><strong>Audience</strong>: Human maintainers of <code>lean-cn-law</code> and cross-session AI coding/review agents.<br><strong>Document Boundaries</strong>: Supreme principles live in <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/AGENTS.md" target="_blank" rel="noopener"><code>AGENTS.md</code></a>; architecture, toolchain setup, and the 5-step statute recipe live in <a href="developer-guide.html"><code>docs/en/developer-guide.md</code></a>; this playbook focuses on maintainer PR triage, adversarial audits, and release operations.</p></blockquote>
+<p>As the repository scales in statutes and community contributors, any maintainer or AI agent starting a fresh session should follow this playbook to triage PRs, orchestrate independent adversarial audits, approve external fork CI runs safely, and ship verified updates without breaking archival boundaries.</p>
+<hr>
+<h2 id="sec-1">1. PR Intake &amp; Triage Rules</h2>
+<ol><li><strong>Draft PR Policy</strong><ul><li>Never merge, close, or silently take over a PR that is still marked <code>Draft</code>.</li><li>Leave concrete, actionable guidance in a single maintainer comment (e.g., splitting out illustrated public reports or eliminating global <code>maxRecDepth</code> overrides) and wait for the contributor to mark the PR <code>Ready for review</code>.</li></ul></li><li><strong>Separate Dev PRs from Illustrated Public Reports</strong><ul><li>Engineering and formalization PRs (<code>corpus/</code>, <code>CnLaw/</code>, <code>scripts/</code>, <code>docs/findings-for-public.md</code>, <code>docs/legal-mapping.md</code>, <code>docs/amendment-proposals.md</code>) must <strong>not</strong> bundle illustrated public reports (<code>site/public/</code>). Keep popular-science reports in dedicated PRs or issues so formal verification never stalls on editorial layout.</li></ul></li><li><strong>Preserve Phase-1 Archive Purity</strong><ul><li>For Stage II (v0.2) and later increments, all new sections in <code>docs/findings-for-public.md</code>, <code>docs/amendment-proposals.md</code>, and <code>docs/legal-mapping.md</code> (both ZH and <code>docs/en/</code>) <strong>must go below <code>&lt;!-- phase:v0.2 --&gt;</code></strong>.</li><li>Confirm before merge that <code>site/research/phase-1.html</code> and <code>site/en/research/phase-1.html</code> remain free of unintended diffs against <code>main</code>.</li></ul></li><li><strong>Stacked PR Merge Safety</strong><ul><li>If another open PR (PR #B) targets the branch of an earlier PR (PR #A), <strong>never pass <code>--delete-branch</code> when merging PR #A</strong>.</li><li>Retarget PR #B to <code>main</code> (<code>gh pr edit &lt;B&gt; --base main</code>) before or immediately after merging PR #A, merge latest <code>main</code> into PR #B, and clean up superseded commits.</li></ul></li><li><strong>External Fork PR CI Approval</strong><ul><li>Pushes to external fork PR branches may pause GitHub Actions in <code>action_required</code>.</li><li><strong>Security rule</strong>: Inspect the entire fork PR diff first (checking for workflow edits, malicious scripts, or unexpected changes) before approving via <code>gh api -X POST repos/YinkaiYu/lean-cn-law/actions/runs/&lt;run_id&gt;/approve</code>.</li></ul></li></ol>
+<hr>
+<h2 id="sec-2">2. Three-Track Independent Adversarial Audit Protocol</h2>
+<p>Except for trivial typo fixes, every substantive PR must undergo <strong>three independent read-only audit tracks</strong> (run by separate reviewer agents or fresh sessions) and iterate fixes until all three tracks return <strong><code>VERDICT: CONVERGED</code></strong> (<code>0 CRITICAL / 0 MAJOR / 0 substantive MINOR</code>):</p>
+<ol><li><strong>Track 1 — Statutory Fidelity</strong><ul><li>Verify verbatim quotations, effective dates, and partial repeals (<code>Status.repealed</code>) directly against <code>corpus/*.md</code>.</li><li>Check legal preconditions such as voting-class separation (e.g., excluding <code>v.secured = true</code> secured creditors from ordinary creditor voting groups), prior-paragraph conditions, and exception evaluation order.</li><li>Distinguish honestly among <code>legislativeDefect</code>, <code>interpretiveGap</code>, and <code>constructiveLeave</code>—never misclassify intentional legislative discretion as a defect.</li></ul></li><li><strong>Track 2 — Formalization &amp; Engineering</strong><ul><li>Verify mathematical soundness, non-vacuity, defensive <code>Option</code> (<code>none</code>) characterizations, and universal boundary theorems (zero values, exact integer <code>fen</code> steps, exact rational <code>Frac</code> arithmetic).</li><li>Enforce pure kernel checks across all <code>.lean</code> files: zero <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, custom <code>axiom</code>, or global <code>maxRecDepth</code> inflation (generated <code>SkeletonProofs.lean</code> scales via chunked <code>allRefsOk_append</code> lemmas); verify 1-to-1 coverage in <code>CnLaw/AxiomAudit.lean</code>.</li><li>Check fail-closed error handling, Python unit tests, UTF-8 no-BOM <code>lean-toolchain</code>, and strict <strong>LF (<code>\n</code>)</strong> line endings.</li></ul></li><li><strong>Track 3 — Legislative Technique &amp; Bilingual Site</strong><ul><li>Verify symmetric ZH/EN parity across <code>docs/</code> and <code>docs/en/</code>, consistent numeric examples across Lean modules, <code>Main.lean</code>, docs, and HTML pages, clean heading hierarchy (<code>####</code> under <code>###</code>), zero broken internal/asset links, and a new convergence summary in <code>docs/audit-log.md</code> (+ EN).</li><li>Confirm <code>python scripts/build_site.py --check</code> passes cleanly.</li></ul></li></ol>
+<hr>
+<h2 id="sec-3">3. Local Verification, Commit &amp; Release Checklist</h2>
+<ol><li><strong>No concurrent <code>lake build</code> in WSL</strong>: Always run <code>python scripts/verify.py</code> sequentially to avoid Lake lock contention.</li><li><strong>Protect untracked local folders</strong>: Run <code>git status -sb</code> before staging and <strong>never use <code>git add -A</code> or <code>git add .</code></strong>; always pass explicit file paths (<code>git add -- &lt;paths...&gt;</code>) so local untracked folders (such as <code>xhs_promo/</code>) are never staged.</li><li><strong>LF line endings &amp; GFM HTML-block blank line</strong>:<ul><li>Normalize edited files to LF (<code>\n</code>) and assert zero CRLF bytes before committing.</li><li>Always keep a blank line immediately after raw HTML blocks (<code>&lt;/table&gt;</code> or <code>&lt;!-- contributors:end --&gt;</code>) in Markdown files so following Markdown lists render properly in GitHub Flavored Markdown.</li></ul></li><li><strong>PowerShell Python tip</strong>: Pipe single-quoted here-strings (<code>@&#x27; ... &#x27;@ | python -</code>) instead of multi-line double-quoted <code>python -c &quot;...&quot;</code> strings to avoid quote stripping.</li><li><strong>Standard local verification sequence</strong>:<br>```sh<br>python scripts/build_skeleton.py --check<br>python scripts/build_site.py --check<br>python scripts/sync_contributors.py --check<br>python scripts/verify.py<br>```</li><li><strong>Post-merge production checks</strong>: After pushing or merging to <code>main</code>, confirm all three workflows complete with <code>success</code>:<ul><li><code>Verify Lean 4 Formalization &amp; Corpus Sync</code> (<code>.github/workflows/ci.yml</code>)</li><li><code>Sync Contributors Wall</code> (<code>.github/workflows/contributors.yml</code>)</li><li><code>Deploy Online Technical Report to GitHub Pages</code> (<code>.github/workflows/pages.yml</code>)</li></ul></li></ol>
+<hr>
+<h2 id="sec-4">4. Automated Contributor Wall &amp; Scalable Tooling Governance</h2>
+<ol><li><strong>Equal &amp; Dynamic Contributor Wall</strong>:<ul><li><a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/scripts/sync_contributors.py" target="_blank" rel="noopener"><code>scripts/sync_contributors.py</code></a> aggregates commit authors, PR authors, and non-bot issue authors, filters bots and non-human agent handles listed in <code>exclude</code> inside <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/site/assets/contributors.json" target="_blank" rel="noopener"><code>site/assets/contributors.json</code></a>, sorts uniformly by <code>@handle</code> (case-insensitive), and refreshes <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/README.md" target="_blank" rel="noopener"><code>README.md</code></a> and <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/README_EN.md" target="_blank" rel="noopener"><code>README_EN.md</code></a> with zero per-person contribution descriptions.</li><li>All 20 content pages in <code>site/</code> load contributors dynamically via <a href="https://github.com/YinkaiYu/lean-cn-law/blob/main/docs/site/assets/app.js" target="_blank" rel="noopener"><code>site/assets/app.js</code></a> from <code>site/assets/contributors.json</code>, eliminating manual edits across HTML files.</li></ul></li><li><strong>Live Metrics &amp; Issue Closure</strong>:<ul><li>Phase-2 research report counts in <code>scripts/build_site.py</code> are computed dynamically via <code>compute_repo_metrics()</code> from <code>reports/skeleton_audit.json</code> and <code>CnLaw/AxiomAudit.lean</code>. When adding new formal modules, update the module narrative, homepage card summary, and <a href="audit-log.html"><code>docs/en/audit-log.md</code></a>.</li><li>Before closing an associated Issue, verify that all promised articles and theorems are landed on <code>main</code>, and post a concise thank-you summary in the Issue thread.</li></ul></li></ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a><a href="../public/phase-1.html">Phase-1 Public Report</a><a href="../research/phase-1.html">Phase-1 Research Report</a><a href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>

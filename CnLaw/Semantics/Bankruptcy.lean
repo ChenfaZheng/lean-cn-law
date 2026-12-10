@@ -17,10 +17,12 @@
 7. **第113条第3款董事、监事和高级管理人员工资“按照……平均工资计算”的字面替换**：
    工资低于平均工资者（如职工监事）字面上反而多于实际欠薪；
 8. **第31条、第32条撤销权临界期以“受理日”为锚**：同一行为、同一申请日，
-   仅因受理裁定作出的迟早不同，可撤销性即发生翻转。
+   仅因受理裁定作出的迟早不同，可撤销性即发生翻转；
+9. **第87条第2款第3项普通债权清偿底线**：比较同一普通债权组在重整与清算中的受偿比例，
+   并核验该组依第84条通过草案时的另一条路径。
 
 建模边界：本模块不建模第132条的历史过渡规则（本法公布之日前所欠职工债权相对担保权的优先性）、
-第87条强制批准的各项实质条件以及任何需要人民法院个案裁量的事项。
+第87条强制批准的其余条件以及任何需要人民法院个案裁量的事项。
 -/
 
 namespace CnLaw.Semantics.Bankruptcy
@@ -473,6 +475,143 @@ theorem art84_unanimous_attendees_still_fail :
     countWhere presentYes vs = countWhere (fun v => v.attends) vs ∧
     art84GroupPasses vs = false := by
   decide
+
+/-! ### 第87条第2款第3项：普通债权组的清算比较 -/
+
+/--
+以草案提请批准时的可分配破产财产（已扣除第109条特定财产优先受偿部分）及债权为基准。
+假设普通债权仅设一组，组内适用同一现金清偿比例；`ordinaryGroup` 是该组完整的投票名册（含未出席者），
+`planFen` 是草案给该组的名义现金总额（不设 100% 上限，不涉及分期折现、以股抵债等非现金估值）。
+两种方案以同一正数债权总额为分母，可直接比较分子，保留一分钱的差额；当清算可得为 0 时，任意非负
+`planFen`（含 0）在字面口径下均满足“不低于”（0% ≥ 0%）。
+当普通债权总额为零、名册混入未放弃优先受偿权的担保债权人（`v.secured = true`，依第82条第1款第1项
+应归入担保债权组）、存在零债权额条目（`v.claimFen = 0`）或名册总额与清算输入不符时，返回 `none`。
+此函数只判断第87条第2款第（三）项。
+-/
+def art87OrdinaryCondition (assetsAtSubmissionFen : Nat) (claims : ClaimClasses)
+    (ordinaryGroup : List Voter) (planFen : Nat) : Option Bool :=
+  if claims.ordinaryFen = 0 ∨
+      ordinaryGroup.any (fun v => v.secured) = true ∨
+      ordinaryGroup.any (fun v => v.claimFen == 0) = true ∨
+      amountWhere (fun _ => true) ordinaryGroup ≠ claims.ordinaryFen then
+    none
+  else
+    some (art84GroupPasses ordinaryGroup ||
+      decide ((liquidate assetsAtSubmissionFen claims).ordinaryFen ≤ planFen))
+
+/--
+输入不满足单一普通债权组前提时返回 `none`：包括普通债权总额为零、名册混入未放弃优先受偿权的
+担保债权人、存在零债权额条目，或名册债权总额与清算普通债权总额不一致。
+-/
+theorem art87_none_iff (assets planFen : Nat) (c : ClaimClasses) (vs : List Voter) :
+    art87OrdinaryCondition assets c vs planFen = none ↔
+      c.ordinaryFen = 0 ∨
+        (∃ v ∈ vs, v.secured = true) ∨
+        (∃ v ∈ vs, v.claimFen = 0) ∨
+        amountWhere (fun _ => true) vs ≠ c.ordinaryFen := by
+  unfold art87OrdinaryCondition
+  split
+  · rename_i h
+    simp only [true_iff]
+    rcases h with h1 | h2 | h3 | h4
+    · exact Or.inl h1
+    · rw [List.any_eq_true] at h2
+      exact Or.inr (Or.inl h2)
+    · rw [List.any_eq_true] at h3
+      rcases h3 with ⟨v, hv, hz⟩
+      exact Or.inr (Or.inr (Or.inl ⟨v, hv, beq_iff_eq.mp hz⟩))
+    · exact Or.inr (Or.inr (Or.inr h4))
+  · rename_i h
+    simp only [reduceCtorEq, false_iff]
+    intro hcond
+    apply h
+    rcases hcond with h1 | h2 | h3 | h4
+    · exact Or.inl h1
+    · exact Or.inr (Or.inl (List.any_eq_true.mpr h2))
+    · rcases h3 with ⟨v, hv, hz⟩
+      exact Or.inr (Or.inr (Or.inl (List.any_eq_true.mpr ⟨v, hv, beq_iff_eq.mpr hz⟩)))
+    · exact Or.inr (Or.inr (Or.inr h4))
+
+/-- 该组未通过时，本项恰好要求方案给普通债权的总额达到提请批准时的清算基准。 -/
+theorem art87_dissenting_group_iff (assets planFen : Nat) (c : ClaimClasses) (vs : List Voter)
+    (hpos : 0 < c.ordinaryFen)
+    (hunsec : ∀ v ∈ vs, v.secured = false)
+    (hclaimPos : ∀ v ∈ vs, 0 < v.claimFen)
+    (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hvote : art84GroupPasses vs = false) :
+    art87OrdinaryCondition assets c vs planFen = some true ↔
+      (liquidate assets c).ordinaryFen ≤ planFen := by
+  have hnoSec : vs.any (fun v => v.secured) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    simp [hunsec v hv]
+  have hnoZero : vs.any (fun v => v.claimFen == 0) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    have hgt := hclaimPos v hv
+    simp [Nat.ne_of_gt hgt]
+  simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, hnoSec, hnoZero, htotal, hvote]
+
+/-- 该组未通过且清算可获正数时，等额达标，少一分即不达标。 -/
+theorem art87_one_fen_boundary (assets : Nat) (c : ClaimClasses) (vs : List Voter)
+    (hunsec : ∀ v ∈ vs, v.secured = false)
+    (hclaimPos : ∀ v ∈ vs, 0 < v.claimFen)
+    (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hvote : art84GroupPasses vs = false) (hfloor : 0 < (liquidate assets c).ordinaryFen) :
+    let floorFen := (liquidate assets c).ordinaryFen
+    art87OrdinaryCondition assets c vs floorFen = some true ∧
+      art87OrdinaryCondition assets c vs (floorFen - 1) = some false := by
+  have hcap := (liquidate_no_overpayment assets c).2.2.2.2
+  have hpos : c.ordinaryFen ≠ 0 := by omega
+  have hshort : ¬ (liquidate assets c).ordinaryFen ≤ (liquidate assets c).ordinaryFen - 1 := by omega
+  have hnoSec : vs.any (fun v => v.secured) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    simp [hunsec v hv]
+  have hnoZero : vs.any (fun v => v.claimFen == 0) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    have hgt := hclaimPos v hv
+    simp [Nat.ne_of_gt hgt]
+  simp [art87OrdinaryCondition, hpos, hnoSec, hnoZero, htotal, hvote, hshort]
+
+/-- 清算下普通债权可得 0 分时，即使该组未通过且方案给付为 0，字面口径仍满足 `0% ≥ 0%`。 -/
+theorem art87_zero_liquidation_floor (assets planFen : Nat) (c : ClaimClasses) (vs : List Voter)
+    (hpos : 0 < c.ordinaryFen)
+    (hunsec : ∀ v ∈ vs, v.secured = false)
+    (hclaimPos : ∀ v ∈ vs, 0 < v.claimFen)
+    (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hzero : (liquidate assets c).ordinaryFen = 0) :
+    art87OrdinaryCondition assets c vs planFen = some true := by
+  have hnoSec : vs.any (fun v => v.secured) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    simp [hunsec v hv]
+  have hnoZero : vs.any (fun v => v.claimFen == 0) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    have hgt := hclaimPos v hv
+    simp [Nat.ne_of_gt hgt]
+  simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, hnoSec, hnoZero, htotal, hzero]
+
+/-- 该组依第84条通过时，即使方案给付低于清算基准，也满足第（三）项。 -/
+theorem art87_assenting_group (assets planFen : Nat) (c : ClaimClasses) (vs : List Voter)
+    (hpos : 0 < c.ordinaryFen)
+    (hunsec : ∀ v ∈ vs, v.secured = false)
+    (hclaimPos : ∀ v ∈ vs, 0 < v.claimFen)
+    (htotal : amountWhere (fun _ => true) vs = c.ordinaryFen)
+    (hvote : art84GroupPasses vs = true) :
+    art87OrdinaryCondition assets c vs planFen = some true := by
+  have hnoSec : vs.any (fun v => v.secured) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    simp [hunsec v hv]
+  have hnoZero : vs.any (fun v => v.claimFen == 0) = false := by
+    rw [List.any_eq_false]
+    intro v hv
+    have hgt := hclaimPos v hv
+    simp [Nat.ne_of_gt hgt]
+  simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, hnoSec, hnoZero, htotal, hvote]
 
 /-! ## 六、第113条第3款：董事、监事和高级管理人员工资 -/
 

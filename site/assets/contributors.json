@@ -1,0 +1,68 @@
+{
+  "repo": "YinkaiYu/lean-cn-law",
+  "exclude": [
+    "claude",
+    "codex",
+    "copilot",
+    "dependabot",
+    "github-actions",
+    "renovate",
+    "web-flow"
+  ],
+  "contributors": [
+    {
+      "login": "asecond001",
+      "avatar_url": "https://avatars.githubusercontent.com/u/45568874?v=4",
+      "html_url": "https://github.com/asecond001",
+      "id": 45568874
+    },
+    {
+      "login": "crazywoola",
+      "avatar_url": "https://avatars.githubusercontent.com/u/100913391?v=4",
+      "html_url": "https://github.com/crazywoola",
+      "id": 100913391
+    },
+    {
+      "login": "LianghongMo",
+      "avatar_url": "https://avatars.githubusercontent.com/u/119024240?v=4",
+      "html_url": "https://github.com/LianghongMo",
+      "id": 119024240
+    },
+    {
+      "login": "maix00",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59402841?v=4",
+      "html_url": "https://github.com/maix00",
+      "id": 59402841
+    },
+    {
+      "login": "messyqokee",
+      "avatar_url": "https://avatars.githubusercontent.com/u/59786486?v=4",
+      "html_url": "https://github.com/messyqokee",
+      "id": 59786486
+    },
+    {
+      "login": "weartem13",
+      "avatar_url": "https://avatars.githubusercontent.com/u/146886523?v=4",
+      "html_url": "https://github.com/weartem13",
+      "id": 146886523
+    },
+    {
+      "login": "WenjieChenfromChina",
+      "avatar_url": "https://avatars.githubusercontent.com/u/159882841?v=4",
+      "html_url": "https://github.com/WenjieChenfromChina",
+      "id": 159882841
+    },
+    {
+      "login": "YinkaiYu",
+      "avatar_url": "https://avatars.githubusercontent.com/u/104674783?v=4",
+      "html_url": "https://github.com/YinkaiYu",
+      "id": 104674783
+    },
+    {
+      "login": "Zhen1999",
+      "avatar_url": "https://avatars.githubusercontent.com/u/64884652?v=4",
+      "html_url": "https://github.com/Zhen1999",
+      "id": 64884652
+    }
+  ]
+}

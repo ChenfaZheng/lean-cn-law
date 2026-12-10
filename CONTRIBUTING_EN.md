@@ -1,33 +1,56 @@
 # Contributing to LEAN-CHINA-LAW
 
-We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practitioners, engineers, and readers interested in public computational law to help build LEAN-CHINA-LAW.
+We warmly welcome legal scholars, lawmakers, judges, lawyers, tax and HR practitioners, Lean 4 / software engineers, and readers interested in public computational law to help build LEAN-CHINA-LAW. This project is **co-built equally by the open-source community**—anyone who authors a commit, pull request, or non-bot issue is automatically recognized in alphabetical `@handle` order on the [`README`](README_EN.md) and website footer contributor wall.
 
 ---
 
-## Option 1: Submit Leads and Doctrinal Reviews via GitHub
+## Option 1: Submit Leads and Doctrinal Reviews via GitHub (No Coding Needed)
 
 1. **Report a Suspected Legal Loophole or Calculation Conflict**
    - Open the [Legal Loophole / Conflict Lead Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-loophole.md) to submit a lead.
-   - Describe in plain language: **relevant statutory text + concrete trigger scenario (specific salary, tenure, or family relationship) + practical impact + your suggested fix**.
+   - Describe in plain language: **relevant statutory text + concrete trigger scenario (specific salary, tenure, priority rank, or family relationship) + practical impact + your suggested fix**.
    - If your example draws from a real case, please thoroughly anonymize all personal and confidential details (names, employers, case numbers, etc.).
 2. **Conduct Adversarial "Statutory Fidelity" Reviews of Existing Findings**
    - Review [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) (or the Chinese originals under [`docs/`](docs/)).
    - Use the [Statutory Check & Doctrinal Review Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=legal-review.md) to point out issues already addressed by newer judicial interpretations, areas of intentional legislative discretion, or refinements needed for alignment with PRC legislative drafting specifications.
 3. **Nominate the Next PRC Statutes for Formal Verification**
-   - Use the [New Statute Proposal Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md) to suggest high-impact statutes or regulations with intricate calculations or priority rules (such as the *Company Law*, *Enterprise Bankruptcy Law*, *Social Insurance Law*, or *Criminal Law* General Provisions).
+   - Use the [New Statute Proposal Template](https://github.com/YinkaiYu/lean-cn-law/issues/new?template=new-statute.md) to suggest high-impact statutes or regulations with intricate calculations or priority rules (such as the *Company Law*, *Social Insurance Law*, or *Criminal Law* General Provisions).
 
 ---
 
 ## Option 2: Contribute with an AI Assistant
 
-Replace the bracketed placeholder below with your idea and send it directly to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek Harness, Claude Code, or Cursor):
+Replace the bracketed placeholder below with your idea and send it directly to your AI assistant (such as Qwen Office, Workbuddy, Doubao, DeepSeek, Claude Code, Codex, or Cursor):
 
 ```text
-Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, loophole lead, or review fix you want to add]. Please clone the repository, read AGENTS.md first, follow its workflow and verification checks, and prepare a pull request (PR).
+Please help me contribute to https://github.com/YinkaiYu/lean-cn-law: [describe the PRC statute, formal rule, or review fix you want to add]. Please clone the repository, read AGENTS.md and docs/en/maintainer-playbook.md first, run all verification checks, and prepare a focused PR (do not mix illustrated public reports into a development PR).
 ```
 
 ---
 
-## Option 3: Repository Conventions & Verification Rules
+## Option 3: Direct Lean 4 / Python Development & PR Guidelines
 
-Repository layout, statutory text proofreading standards, formal verification rules, and automated CI checks are maintained in [`AGENTS.md`](AGENTS.md) and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for maintainers and AI coding assistants.
+As our contributor base and statutory corpus grow, please follow these standards so your PR reviews quickly and cleanly:
+
+1. **Keep PRs Focused & Separate Dev Work from Public Reports**
+   - Keep each PR scoped to one clear goal (a corpus skeleton addition, a focused Lean 4 statutory model, a judicial-interpretation cross-check, or tooling/infrastructure).
+   - **Do not include illustrated public reports (`site/public/`) inside development PRs**; handle public-facing visual articles in dedicated PRs or issues.
+   - All Stage II (v0.2) additions in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (and their `docs/en/` counterparts) **must be placed below `<!-- phase:v0.2 -->`** so the Phase-1 research archive remains untouched.
+2. **Statutory Fidelity & Formalization Quality**
+   - **Verbatim grounding**: Quote only verified statutory text matching `corpus/*.md` and official PRC databases.
+   - **Exact arithmetic**: Represent currency in integer fen (`Nat`) and inheritance shares/ratios with explicit denominators—no floating-point arithmetic.
+   - **Defensive preconditions & universal proofs**: Validate inputs fail-closed (for example, excluding unwaived secured creditors or zero-claim rows from ordinary creditor voting groups) and prove universal theorems for both `none` branches and boundary cases (such as `0` and 1-fen edges).
+   - **Pure kernel proofs**: Zero `sorry`, `admit`, `native_decide`, custom `axiom` declarations, or global `set_option maxRecDepth` overrides; register every public theorem in `CnLaw/AxiomAudit.lean`.
+3. **Required Local Checks Before Marking a PR Ready (Use LF Line Endings)**
+   - Ensure the pinned Lean toolchain (`v4.36.0` in [`lean-toolchain`](lean-toolchain)) and Python 3.10+ are installed.
+   - Run all four checks cleanly before requesting review:
+     ```sh
+     python scripts/build_skeleton.py --check
+     python scripts/build_site.py --check
+     python scripts/sync_contributors.py --check
+     python scripts/verify.py
+     ```
+   - Never hand-edit `CnLaw/Generated/`, `reports/`, or `results/`; regenerate them via `python scripts/build_skeleton.py` and regenerate HTML pages via `python scripts/build_site.py` when editing `docs/`.
+4. **Review Process & Documentation System**
+   - Ready PRs go through three independent read-only audit tracks (**Statutory Fidelity**, **Formalization & Engineering**, and **Legislative & Bilingual Site**) until all three converge; for external fork PRs, maintainers review the diff and approve CI execution.
+   - Read [`AGENTS.md`](AGENTS.md) for the repository's supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture and the 5-step statute recipe, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.
