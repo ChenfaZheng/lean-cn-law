@@ -324,3 +324,24 @@
 中国人民银行、国家市场监督管理总局令〔2024〕第3号，落款2024年4月29日，自2024年11月1日起施行，层级为部门规章。[入库正文](../corpus/beneficial_ownership_measures.md)取自[国务院公报](https://www.gov.cn/gongbao/2024/issue_11386/202406/content_6955755.html)，与[司法部所载文本](https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202412/t20241224_511771.html)交叉核对。统一排版空白后固定正文指纹。未核实的第三方语料路径留空。
 
 编号与顺序证明覆盖第1至17条。全库引用核验覆盖本办法的4组引用，即第6条第2款指向同条第1款、第8条第1款指向第6条、第10条指向第3条、第11条第2款指向第6条第1款。同一款内多次引用同一目标只计一次。本次仅核验结构，受益所有人认定标准和具体备案结论留待另行研究。
+
+## 《民法典》第414条第1款两笔抵押权清偿顺位
+
+### 1. 适用范围与22条语义定理（`CnLaw/Semantics/MortgagePriority.lean`）
+
+`MortgageRegistration` 区分已登记时间序号与未登记；`MortgageClaim` 保存整数分债权额及登记状态。公开入口 `distribute` 要求 `article414Applicable = true`、两笔债权均为正且登记信息能确定本条顺序。已登记时间序号必须保留实际先后；相同序号表示输入未区分先后，而非自动认定真实同刻或断定法律存在缺陷。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第414条第1款第（一）项：已登记按时间先后 | `registrationOrder` | `earlier_registration_first`, `later_registration_second` |
+| 第（二）项：已登记先于未登记；第（三）项：均未登记按比例 | `registrationOrder` | `registered_before_unregistered`, `unregistered_pair_proportional` |
+| 同刻不任意排序；登记组合是否可确定 | `HasDeterminateOrder`, `registrationOrder`, `distribute` | `same_registration_time_requires_review`, `registrationOrder_isSome_iff` |
+| 适用前提、正债权、顺位路由与全部 `none` 分支 | `ValidClaims`, `distribute` | `distribute_eq_some_of_supported`, `distribute_none_iff` |
+| 正分母、零价款、足额与超额价款、分配与总额守恒、不超额 | `ExactDistribution`, `allocate` | `allocation_denominator_positive`, `zero_proceeds_allocate`, `full_claims_when_proceeds_cover_total`, `allocation_conserved`, `proceeds_accounted_for`, `allocation_no_overpayment` |
+| 固定顺位的优先性与价款单调性 | `allocate` | `first_priority_not_bypassed`, `second_priority_not_bypassed`, `allocation_monotone_proceeds` |
+| 未登记比例的对称性与交叉相乘 | `allocate` | `proportional_swap`, `proportional_ratio` |
+| 登记先后、未登记比例及分以下边界算例 | `distribute` | `earlier_registered_distribution_example`, `unregistered_distribution_example`, `fractional_fen_preserved` |
+
+输出 `firstNum / denominator`、`secondNum / denominator` 以分计，共同分母恒正；`surplusFen` 记录超过两债总额的价款，不计入两债受偿。底层算术允许零债权防御性输入，但公开法条入口拒绝零债权。22条公开定理均登记于 `CnLaw/AxiomAudit.lean`。
+
+**法律边界：**模型仅覆盖第414条第1款的两笔抵押权，外部须确认权利与债权效力、同一财产、拍卖或变卖价款、登记状态及实际时间先后。第414条第2款参照适用、任意数量担保权利、第415—416条、留置权、建设工程价款优先权、最高额抵押、债权转让、执行分配及超额价款后续归属均不自动纳入。本专题不新增 `SEMANTIC_FAULTS` 或修法草案。
