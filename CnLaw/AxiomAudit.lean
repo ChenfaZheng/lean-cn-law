@@ -593,3 +593,50 @@ import CnLaw
 #print axioms CnLaw.Semantics.SecurityPriority.prior_floating_preference_iff
 #print axioms CnLaw.Semantics.SecurityPriority.unresolved_registration_priority
 #print axioms CnLaw.Semantics.SecurityPriority.pledge_pair_requires_separate_basis
+-- 《刑法》第 78、79、81 条减刑与假释最低实际执行刑期及禁止假释边界
+#print axioms CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths_exact_iff
+#print axioms CnLaw.Semantics.CriminalCommutationParole.multi_round_commutation_never_breaches_half_floor
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_hard_bar_overrides_spc_approval
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art78_heavy_sentence_floor_ladder
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art78_odd_month_and_multi_round_concrete
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_violent_10y_cliff_concrete
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_when_served_missing
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_for_surveillance_and_detention
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_spc_waives_time_when_not_barred
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_recidivist_always_barred
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_outside_active_term
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_input_boundary_examples
+-- 《民法典》第 585–588 条及《合同编通则解释》第 64、65 条违约金酌减与定金损失补足联动
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art64_exclusion_alone_does_not_change_award
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_high_reference_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_reference_floor
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_decrease_award_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_increase_award_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_no_request_preserves_agreed
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_deposit_topup_eq_max
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art587_no_applicable_penalty
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
+
+-- Mixed joint guarantees and guarantee periods
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_conserved_and_debtor_collateral_first
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_share_within_base
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_distinct_bases
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_loss_evidence
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art14_claim_assignment_cannot_bypass_art13
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_early_or_equal_resets_to_six_months
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_later_agreement_preserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_general_only_uses_debtor_proceedings
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_joint_only_uses_demand
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_first_action_boundary
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_absence_and_unknown
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_two_shares_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_general_trigger
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_joint_first_timely_request
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_requires_timely_action
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_balance_and_security
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_payment_forms_and_guard
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_art18_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete

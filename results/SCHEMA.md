@@ -2,6 +2,8 @@
 
 本目录的 CSV / JSONL / JSON 表格由 `scripts/build_skeleton.py` 自动生成并经 `--check` 校验同步。
 
+[跨库定位与发现表交换 / Cross-repository lookup and exchange](../docs/external-identifiers.md)
+
 ## 1. `faults.csv` / `faults.json` / `faults.jsonl` 与 `by-family/*.csv`
 
 | 列名 | 类型（JSON） | 含义 |

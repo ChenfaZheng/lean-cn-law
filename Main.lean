@@ -37,6 +37,7 @@ private def formatExactFen (num den : Nat) : String :=
     let g := Nat.gcd num den
     s!"{num / g}/{den / g} 分"
 
+open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
   IO.println "======================================================================"
@@ -297,4 +298,36 @@ def main : IO Unit := do
   IO.println s!"      * 第110日(恰满10日)登记: {repr ord10}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord10)}"
   IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
   IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
+  IO.println ""
+  IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
+  IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
+  IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
+  IO.println ""
+  IO.println "《民法典》第585–588条：同一合同下，裁决金额怎样影响救济选择"
+  let ld : CnLaw.Semantics.LiquidatedDamagesAdjustment.LdAdjustmentInput :=
+    ⟨some 25_000_000, 10_000_000, .decrease, true, false, some 13_000_000⟩
+  let compareRemedy := fun choice input =>
+    ((CnLaw.Semantics.LiquidatedDamagesAdjustment.chosenRemedyNetReliefFifthFen
+      choice 100_000_000 20_000_000 ⟨true, true⟩ input).map formatFifthFen).getD "待裁决"
+  IO.println "    - 标的100万元，实交定金20万元，罚则适用，实际损失10万元，约定违约金25万元。"
+  IO.println s!"    - 如裁决支持13万元违约金，选择违约金得 {compareRemedy .liquidatedDamages ld}，选择定金得 {compareRemedy .depositClause ld}。"
+  IO.println s!"    - 如裁决维持原约定，选择违约金得 {compareRemedy .liquidatedDamages {ld with awardFen := some 25_000_000}}。"
+  IO.println "混合共同担保与保证期间（民法典第392、692–694条；担保制度解释第13、14、18条）"
+  let split := art392Enforce 100_000_000 (some 60_000_000) 100_000_000
+  IO.println s!"    - 100万元债务、60万元债务人物保：第三人承担 {formatFen split.fromThirdPartyFen}"
+  let equalShare : Share := ⟨1, 2, by decide, by decide⟩
+  let describe := fun (claim : ContributionDecision) => match claim with
+    | .awarded amt => formatExactFen amt.numerator amt.denominator
+    | .rejected => "不予支持"
+    | .undetermined => "待核定"
+  let byAgreement := art13Contribution split.fromThirdPartyFen (.agreedPaymentShare equalShare) (some 10_000_000)
+  let byLaw := art14AssignedClaim .shareAsGuarantor split.fromThirdPartyFen (.proportionalLoss equalShare) (some 10_000_000)
+  let assigned := art14AssignedClaim .enforceAsCreditor split.fromThirdPartyFen (.proportionalLoss equalShare) (some 10_000_000)
+  IO.println s!"    - 代偿40万元、已查明不能追偿10万元：约定按实付额平分 {describe byAgreement}，法定按比例平分 {describe byLaw}，受让人以债权人身份请求担责 {describe assigned}"
+  let deadline := effectiveGuaranteeEndDay 152 (some 180) none
+  let firstActions : EnforcementHistory := ⟨.first 180, .first 181⟩
+  IO.println s!"    - 约定第180日届满，当日起诉债务人、次日首次向保证人请求：一般保证 {repr (art693Timely .general 152 deadline firstActions)}，连带责任保证 {repr (art693Timely .jointAndSeveral 152 deadline firstActions)}"
+  let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
+  IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
+  IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
   IO.println "======================================================================"

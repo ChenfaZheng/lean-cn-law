@@ -313,7 +313,7 @@ Based on the archived [Criminal Law (General Part)](../../corpus/criminal_law_ge
 
 ### Review of findings against accompanying judicial interpretations
 
-This table records the scenarios reviewed so far. Continue matching the findings register to the [labor and personnel interpretations](labor-judicial-interpretations.md) and [Civil Code interpretations](civil-judicial-interpretations.md). [Tracking issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)
+The [source-by-source cross-check](interpretation-crosscheck.md) covers the six labor and 26 civil texts against all 22 findings. The four entries below show the links to the semantic models.
 
 | Finding and primary provision | Scope of the interpretation | Verification and remaining work |
 |---|---|---|
@@ -390,3 +390,54 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `
 | *Civil Code* Art. 1121(2), three-person incident | Pairwise presumption for the spouses under two scopes of “other heirs” | `OtherHeirScope`, `art1121SpousesExample` | `art1121_three_person_heir_scope_divergence` |
 
 Not modeled: evidentiary determination of time of death, factual determination of succession relations, concrete liquidation of creditors' and legatees' interests and ownerless-estate attribution, and case-by-case judicial discretion over the scope of "other heirs."
+
+---
+
+## Criminal Law Commutation & Parole Floors and Hard Bars (`CnLaw/Semantics/CriminalCommutationParole.lean`)
+
+Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.
+
+
+Corpus source: `corpus/criminal_law_general.md` (Arts. 78, 79, 81). Positive rule verification (12 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 78(2)(1): exact integer-month half-term ceiling `actual ≥ (orig + 1)/2 ↔ 2 * actual ≥ orig` | `ceilHalfMonths` | `ceilHalfMonths_exact_iff` |
+| Art. 78(2): multi-round commutation invariance by list induction | `applyOneCommutation`, `applyCommutationRounds` | `multi_round_commutation_never_breaches_half_floor` |
+| Art. 78(2)(2)–(3): life (156m) < restricted death reprieve to 25y (240m) < to life (300m) | `commutationFloorMonths` | `art78_heavy_sentence_floor_ladder` |
+| Art. 81(1)–(2): hard parole bar on recidivists & ≥10y/life enumerated violent crimes overrides SPC time-waiver | `isParoleAbsolutelyBarred`, `paroleStatutoryEligible` | `art81_hard_bar_overrides_spc_approval`, `art81_recidivist_always_barred`, `art81_spc_waives_time_when_not_barred` |
+| Concrete odd-month commutation (15→8m) and 119m vs. 120m violent-crime parole cliff (`decide`) | `applyCommutationRounds`, `paroleStatutoryEligible` | `art78_odd_month_and_multi_round_concrete`, `art81_violent_10y_cliff_concrete` |
+| `Option.none` missing served-time branch and non-applicable surveillance/detention kinds | `paroleStatutoryEligible` | `parole_none_when_served_missing`, `parole_none_for_surveillance_and_detention` |
+
+**Scope boundaries:** Substantive judicial assessments (repentance, meritorious service, recidivism risk, community impact), ordinary non-restricted death reprieve transitions, and parole probation/revocation (Arts. 83–86) remain external determinations.
+
+---
+
+## Liquidated damages and deposit relief · Civil Code Arts. 585–588
+
+| Provision | Input and verified result | Lean theorem |
+|---|---|---|
+| Art. 585(2), Interpretation Art. 64(3) | A reduction or increase requires a request and a supplied adjudicated amount in the corresponding direction. The exclusion clause alone cannot determine the outcome. | `art585_decrease_award_iff`, `art585_increase_award_iff`, `art585_no_request_preserves_agreed`, `art64_exclusion_alone_does_not_change_award` |
+| Interpretation Art. 65 | The strict 130% reference is checked by integer multiplication. The court weighs the circumstances and ordinarily denies reduction for malicious breach. The award is a separate input. | `art65_high_reference_iff`, `art65_reference_floor`, `art588_art65_optimal_remedy_flip_concrete` |
+| Arts. 586–588 | Given an effective deposit, delivery and an applicable penalty, the net amount excludes returned principal. When compensation for excess recoverable loss is awarded, net relief is the larger of the effective deposit and that loss, in fifths of a fen. | `art587_no_applicable_penalty`, `art588_deposit_topup_eq_max`, `art586_art588_deposit_cap_and_topup_concrete` |
+
+[Model and proofs](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [Civil Code](../../corpus/civil_code_contracts.md) · [Supreme People's Court interpretation](../../corpus/civil_code_contract_general_interp.md)
+
+---
+
+## Mixed security and guarantee periods
+
+[Civil Code Article 392](../../corpus/civil_code_property.md), [Articles 692–694](../../corpus/civil_code_contracts.md) and [SPC Security Interpretation Articles 13, 14 and 18](../../corpus/civil_code_security_interp.md) are covered by 21 public theorems in the [Lean module](../../CnLaw/Semantics/MixedJointGuarantee.lean).
+
+| Rule | Model and proof |
+|---|---|
+| Enforcement conditions met, with no clear agreement on order. Debtor collateral comes first and third-party liability is capped. | `art392Enforce`, `art392_conserved_and_debtor_collateral_first`, `art392_none_debtor_collateral_conserved` |
+| Where two third parties agree on mutual contribution and shares of the payment, use those shares. Joint co-guarantees, mutual recourse without agreed shares, and qualifying signatures or seals on a single instrument under Article 13(2) use an established proportion of the amount uncollectible from the debtor. The residual category gives no contribution right. | `art13Contribution`, `art13_distinct_bases`, `art13_share_within_base`, `art13_loss_evidence`. Payment and established loss are separate inputs. A missing loss or loss over payment leaves proportional contribution undetermined. Shares remain exact, including 3/2 fen for half of 3 fen. |
+| Assignment to a guarantor is treated as performance of the guarantee. Enforcing as creditor and claiming contribution as guarantor have distinct outcomes. | `art14AssignedClaim`, `art14_claim_assignment_cannot_bypass_art13`, `art392_art13_art14_concrete` |
+| An agreed period ending on or before the principal due date is treated as unagreed. No or unclear agreement uses the legally established six-month deadline. A later agreed deadline is preserved. | `effectiveGuaranteeEndDay`, `art692_early_or_equal_resets_to_six_months`, `art692_later_agreement_preserved`. Inputs are days. Article 692(3) grace periods, calendar month ends and statutory holidays are settled before evaluation. |
+| A general guarantee uses the first effective suit or arbitration against the debtor. A joint-and-several guarantee uses the first effective demand on the guarantor. Unknown evidence is unresolved. Established absence of the relevant action through the deadline means the period requirement was missed. | `art693Timely`, `art693_general_only_uses_debtor_proceedings`, `art693_joint_only_uses_demand`, `art693_first_action_boundary`, `art693_absence_and_unknown`, `art692_art693_period_concrete` |
+| Conservation of contribution. Two complementary shares with the same denominator add up exactly to their common base. | `art13_two_shares_conserved` |
+| After timely action under Article 693, Article 694 uses the legally established trigger for a general guarantee (loss of the right to refuse or the applicable Interpretation Article 28 trigger). A joint-and-several guarantee uses the first effective demand date. | `art694StartDay`, `art694_general_trigger`, `art694_joint_first_timely_request`, `art694_requires_timely_action` |
+| Interpretation Article 18 concerns recourse against the debtor. After a third party has actually borne guarantee or compensation liability, its remaining recourse equals the payment less amounts already recovered. The same outstanding balance applies when enforcing any surviving security provided by the debtor for that debt. | `art18DebtorRecourse`, `art18_balance_and_security`, `art18_payment_forms_and_guard`, `art694_art18_concrete` |
+
+Article 392 assumes valid security. The Article 13 examples assume no double recovery. Other contractual bases, proportions for three or more guarantors and facts affecting an action's efficacy such as withdrawal of a suit require separate determination. Compensation liability under Article 18 must have been legally borne. Articles 693–694 cover the ordinary litigation, arbitration and demand routes. Direct enforcement of a notarized debt instrument under Interpretation Article 27 is outside this model. For Article 28, service of execution rulings, the one-year period and remaining assets, or actual or imputed knowledge must be established externally. The modeled trigger is later than the principal due date.
