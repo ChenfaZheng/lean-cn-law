@@ -22,7 +22,7 @@ lean-cn-law/
 │   ├── parsers.py          # Multi-format statutory parser (single-file, per-article dirs, unnumbered replies)
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
 │   ├── build_site.py       # Builds bilingual research reports (live repo metrics) and docs pages (--check)
-│   ├── sync_contributors.py # Aggregates commit/PR/non-bot issue authors into contributors.json & READMEs
+│   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
 │   └── verify.py           # Unified end-to-end verification pipeline

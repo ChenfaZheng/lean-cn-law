@@ -82,7 +82,8 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
 ## 5. Automated Contributor Wall & Scalable Tooling Governance
 
 1. **Equal & Dynamic Contributor Wall**:
-   - [`scripts/sync_contributors.py`](../../scripts/sync_contributors.py) aggregates commit authors, PR authors, and non-bot issue authors, filters bots and non-human agent handles listed in `exclude` inside [`site/assets/contributors.json`](../../site/assets/contributors.json), sorts uniformly by `@handle` (case-insensitive), and refreshes [`README.md`](../../README.md) and [`README_EN.md`](../../README_EN.md) with zero per-person contribution descriptions.
+   - [`scripts/sync_contributors.py`](../../scripts/sync_contributors.py) collects the authors of commits, issues, and PRs, along with commenters in issue and PR conversations and inline code reviews. It reads each comment’s author field, filters bots and accounts listed in `exclude` in [`site/assets/contributors.json`](../../site/assets/contributors.json), sorts by `@handle` (case-insensitive), and updates [`README.md`](../../README.md) and [`README_EN.md`](../../README_EN.md).
+   - New conversation comments trigger a refresh. Inline review comments on PRs from forks are picked up on the next push to `main` or the daily refresh.
    - Content pages in `site/` load contributors dynamically via [`site/assets/app.js`](../../site/assets/app.js) from `site/assets/contributors.json`, eliminating manual edits across HTML files.
 2. **Live Metrics & Issue Closure**:
    - Phase-2 research report counts in `scripts/build_site.py` are computed dynamically via `compute_repo_metrics()` from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).

@@ -1,6 +1,6 @@
 # 参与贡献指南（Contributing to LEAN-CHINA-LAW）
 
-欢迎法学研究者、立法工作者、法官、律师、财税与人力从业者、Lean 4 / 软件工程师，以及关注公共法学的读者共同参与 LEAN-CHINA-LAW 的建设。本项目由开源社区**平等共建**，凡向本仓库提交 Commit、Pull Request 或有效 Issue（非 Bot 账号）的参与者，均会由自动化工作流自动收录进中英 [`README`](README.md) 与在线门户页脚的贡献者墙。
+欢迎法学研究者、立法工作者、法官、律师、财税与人力从业者、Lean 4 / 软件工程师，以及关注公共法学的读者共同参与 LEAN-CHINA-LAW 的建设。本项目由开源社区**平等共建**。提交 Commit、发起 Pull Request 或 Issue、在 Issue 或 PR 下参与讨论、在代码行上留下审查意见的贡献者，都会按账号字母顺序列入中英 [`README`](README.md) 与在线门户页脚的贡献者墙。
 
 ---
 

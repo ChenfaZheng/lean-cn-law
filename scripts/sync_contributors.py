@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Synchronize the equal contributor wall across contributors.json and bilingual READMEs.
 
-Collects all human GitHub users who have authored commits, pull requests, or issues
-on the repository, excludes bots and configured automated agent accounts, sorts them
+Collects commit, pull request and issue authors, plus authors of issue/PR
+conversation comments and inline PR review comments. Excludes bots and
+configured automated agent accounts, sorts the contributors
 alphabetically by handle (case-insensitive), and updates:
   - site/assets/contributors.json
   - README.md (between <!-- contributors:start --> and <!-- contributors:end -->)
@@ -199,19 +200,19 @@ def fetch_all_github_users(repo: str, token: str | None) -> list[dict[str, Any]]
     for item in fetch_paginated_api(f"{api_base}/contributors?per_page=100", token):
         collected.append(item)
 
-    # 2. Pull request authors (all states: open, closed, merged, draft)
-    for pr in fetch_paginated_api(f"{api_base}/pulls?state=all&per_page=100", token):
-        user = pr.get("user")
-        if isinstance(user, dict):
-            collected.append(user)
-
-    # 3. Issue authors (all states)
-    for issue in fetch_paginated_api(
-        f"{api_base}/issues?state=all&per_page=100", token
-    ):
-        user = issue.get("user")
-        if isinstance(user, dict):
-            collected.append(user)
+    # The repository-wide issue comment feed includes PR conversation comments.
+    # Inline code review comments have their own repository-wide feed.
+    endpoints = (
+        "pulls?state=all&per_page=100",
+        "issues?state=all&per_page=100",
+        "issues/comments?per_page=100",
+        "pulls/comments?per_page=100",
+    )
+    for endpoint in endpoints:
+        for record in fetch_paginated_api(f"{api_base}/{endpoint}", token):
+            user = record.get("user")
+            if isinstance(user, dict):
+                collected.append(user)
 
     return collected
 
