@@ -19,7 +19,8 @@
 8. **第31条、第32条撤销权临界期以“受理日”为锚**：同一行为、同一申请日，
    仅因受理裁定作出的迟早不同，可撤销性即发生翻转；
 9. **第87条第2款第3项普通债权清偿底线**：比较同一普通债权组在重整与清算中的受偿比例，
-   并核验该组依第84条通过草案时的另一条路径。
+   并核验该组依第84条通过草案时的另一条路径；
+10. **第87条第2款第2项职工和税款债权**：分别核验各组投票或组内逐笔足额清偿。
 
 建模边界：本模块不建模第132条的历史过渡规则（本法公布之日前所欠职工债权相对担保权的优先性）、
 第87条强制批准的其余条件以及任何需要人民法院个案裁量的事项。
@@ -475,6 +476,117 @@ theorem art84_unanimous_attendees_still_fail :
     countWhere presentYes vs = countWhere (fun v => v.attends) vs ∧
     art84GroupPasses vs = false := by
   decide
+
+/-! ### 第87条第2款第2项：职工债权与税款债权 -/
+
+/-- 已核定的债权归类。other 包括第83条所指的其他社会保险费用。 -/
+inductive PlanClaimClass where
+  | employee | tax | other
+  deriving DecidableEq, Repr
+
+/-- 同一笔已确认债权及草案为其安排的现金给付（单位：分）。 -/
+structure PlanClaim where
+  kind : PlanClaimClass
+  owedFen : Nat
+  offeredFen : Nat
+  deriving DecidableEq, Repr
+
+/-- 同一组内每位债权人一行。ballot 为 none 表示未出席，some true 表示出席且同意，
+some false 表示出席且未投同意票。该债权人可以持有多笔债权。 -/
+structure PlanCreditor where
+  creditorId : Nat
+  ballot : Option Bool
+  claims : List PlanClaim
+  deriving DecidableEq, Repr
+
+/-- 第84条按人计票，并按该人在本组的债权额加权。 -/
+def PlanCreditor.toVoter (c : PlanCreditor) : Voter :=
+  { claimFen := (c.claims.map PlanClaim.owedFen).sum, secured := false,
+    attends := c.ballot.isSome, votesYes := c.ballot == some true }
+
+private def validPlanGroup (kind : PlanClaimClass) (group : List PlanCreditor) : Bool :=
+  decide (group.map PlanCreditor.creditorId).Nodup &&
+    group.all (fun c => !c.claims.isEmpty && c.claims.all (fun q => q.kind == kind && 0 < q.owedFen))
+
+private def voteOrFullPayment (group : List PlanCreditor) : Bool :=
+  art84GroupPasses (group.map PlanCreditor.toVoter) ||
+    group.all (fun c => c.claims.all (fun q => q.owedFen ≤ q.offeredFen))
+
+/-- 输入为按第82条第1款第2、3项已分别归类的完整名册，含未出席者。空名册表示
+经核实无此类债权。第83条所指其他社会保险费用不参加表决。仅判断第87条第2款
+第2项的名义现金方案。组内重复债权人、无债权的成员、错组或零额债权使输入无效。 -/
+def art87EmployeeTaxCondition (employees taxes : List PlanCreditor) : Option Bool :=
+  if validPlanGroup .employee employees && validPlanGroup .tax taxes then
+    some (voteOrFullPayment employees && voteOrFullPayment taxes)
+  else none
+
+private theorem validPlanGroup_iff (kind : PlanClaimClass) (g : List PlanCreditor) :
+    validPlanGroup kind g = true ↔ (g.map PlanCreditor.creditorId).Nodup ∧
+      ∀ c ∈ g, c.claims ≠ [] ∧ ∀ q ∈ c.claims, q.kind = kind ∧ 0 < q.owedFen := by
+  simp [validPlanGroup]
+
+/-- 即使某组已通过草案，成员无债权、零额或错组条目、同组重复计人仍返回 none。 -/
+theorem art87_employee_tax_none_iff (employees taxes : List PlanCreditor) :
+    art87EmployeeTaxCondition employees taxes = none ↔
+      ∃ entry ∈ ([(.employee, employees), (.tax, taxes)] : List (PlanClaimClass × List PlanCreditor)),
+        ¬ (entry.2.map PlanCreditor.creditorId).Nodup ∨
+          ∃ c ∈ entry.2, c.claims = [] ∨ ∃ q ∈ c.claims, q.kind ≠ entry.1 ∨ q.owedFen = 0 := by
+  simp [art87EmployeeTaxCondition, validPlanGroup_iff, Classical.not_and_iff_not_or_not, -not_and]
+
+/-- 对每一组，该组依第84条通过草案或组内逐笔足额清偿，均可满足该组条件。 -/
+theorem art87_employee_tax_pass_iff (employees taxes : List PlanCreditor) :
+    art87EmployeeTaxCondition employees taxes = some true ↔
+      ∀ entry ∈ ([(.employee, employees), (.tax, taxes)] : List (PlanClaimClass × List PlanCreditor)),
+        ((entry.2.map PlanCreditor.creditorId).Nodup ∧
+          ∀ c ∈ entry.2, c.claims ≠ [] ∧ ∀ q ∈ c.claims, q.kind = entry.1 ∧ 0 < q.owedFen) ∧
+        (art84GroupPasses (entry.2.map PlanCreditor.toVoter) = true ∨
+          ∀ c ∈ entry.2, ∀ q ∈ c.claims, q.owedFen ≤ q.offeredFen) := by
+  unfold art87EmployeeTaxCondition
+  split <;> simp_all [voteOrFullPayment, validPlanGroup_iff] <;> grind
+
+/-- 合法名册中，某组未通过且有一笔少付，就是本项不满足的充要条件。 -/
+theorem art87_employee_tax_fail_iff (employees taxes : List PlanCreditor)
+    (hv : art87EmployeeTaxCondition employees taxes ≠ none) :
+    art87EmployeeTaxCondition employees taxes = some false ↔
+      ∃ g ∈ [employees, taxes], art84GroupPasses (g.map PlanCreditor.toVoter) = false ∧
+        ∃ c ∈ g, ∃ q ∈ c.claims, q.offeredFen < q.owedFen := by
+  unfold art87EmployeeTaxCondition at hv ⊢
+  split <;> simp_all [voteOrFullPayment, List.all_eq_false] <;> grind
+
+/-- 两组都经核实无此类债权时，本项无待满足的债权。 -/
+theorem art87_employee_tax_no_claims : art87EmployeeTaxCondition [] [] = some true := by
+  decide
+
+/-- 任意正数债权（n+1 分）：另一组已投票通过，本组未通过时，恰好付清与少一分
+得到相反结论。交换职工和税款两组，结果相同。 -/
+theorem art87_employee_tax_one_fen (n : Nat) :
+    let assent := fun kind => [PlanCreditor.mk 1 (some true) [⟨kind, 1, 0⟩]]
+    let dissent := fun kind paid => [PlanCreditor.mk 2 (some false) [⟨kind, n + 1, paid⟩]]
+    art87EmployeeTaxCondition (assent .employee) (dissent .tax (n + 1)) = some true ∧
+    art87EmployeeTaxCondition (assent .employee) (dissent .tax n) = some false ∧
+    art87EmployeeTaxCondition (dissent .employee (n + 1)) (assent .tax) = some true ∧
+    art87EmployeeTaxCondition (dissent .employee n) (assent .tax) = some false := by
+  simp [art87EmployeeTaxCondition, validPlanGroup, voteOrFullPayment, PlanCreditor.toVoter,
+    art84GroupPasses, presentYes, countWhere, amountWhere]
+
+/-- 同一反对组的两人各有一元债权，方案总额两元。一人多一分仍不能填补另一人少一分。 -/
+theorem art87_employee_tax_no_offset :
+    let employees : List PlanCreditor :=
+      [⟨1, some false, [⟨.employee, 100, 101⟩]⟩, ⟨2, some false, [⟨.employee, 100, 99⟩]⟩]
+    let claims := employees.flatMap PlanCreditor.claims
+    (claims.map PlanClaim.owedFen).sum = (claims.map PlanClaim.offeredFen).sum ∧
+    art87EmployeeTaxCondition employees [] = some false := by decide
+
+/-- 两人均出席，赞成者持两笔债权，刚好占全组金额的三分之二。
+人数仍为一人赞成、一人反对，不能以两笔债权充作两张赞成票。 -/
+theorem art87_employee_tax_one_vote_per_creditor :
+    let taxes : List PlanCreditor :=
+      [⟨1, some true, [⟨.tax, 60, 0⟩, ⟨.tax, 60, 0⟩]⟩,
+       ⟨2, some false, [⟨.tax, 60, 0⟩]⟩]
+    let voters := taxes.map PlanCreditor.toVoter
+    3 * amountWhere presentYes voters = 2 * amountWhere (fun _ => true) voters ∧
+    countWhere presentYes voters = 1 ∧ countWhere (fun v => v.attends) voters = 2 ∧
+    art87EmployeeTaxCondition [] taxes = some false := by decide
 
 /-! ### 第87条第2款第3项：普通债权组的清算比较 -/
 

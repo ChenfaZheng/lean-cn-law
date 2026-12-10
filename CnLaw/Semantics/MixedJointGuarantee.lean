@@ -1,17 +1,12 @@
+import Init.Omega
+
 /-!
-# 《中华人民共和国民法典》混合共同担保实现顺序、内部追偿分担与保证期间核验
+# 混合共同担保清偿、担保人分担与保证期间
 
-本模块基于现行《中华人民共和国民法典》第三百九十二条、第六百九十二条、第六百九十三条、
-第六百九十四条及《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》
-第十三条、第十四条、第十八条，形式化：
-1. 混合共同担保中“债务人自己提供物的担保必须先执行”的清偿顺序与守恒性（第 392 条）；
-2. 共同担保人内部追偿前提及“受让债权不能绕开第 13 条追偿限制”的反套利不变性（解释第 13、14 条）；
-3. 保证期间“早于或与主债务履行期同时届满视为没有约定（自动适用 6 个月）”及过期免责边界（第 692、693 条）。
-
-- 语料来源：`corpus/civil_code_property.md`、`corpus/civil_code_contracts.md`、`corpus/civil_code_security_interp.md`。
-- 定位：现行规则正面实现核验，不新增 `SEMANTIC_FAULTS`，不修改第一期报告。
-- 未建模范围：当事人对实现顺序另有明确约定时的个案解释、三方以上不等额抵押物评估折价比例、
-  一般保证先诉抗辩权诉讼/仲裁后执行不能的事实认定，以及诉讼时效中断/中止的具体事由。
+法源为《民法典》第392、692、693条及《担保制度解释》第13、14条。
+实现顺序无约定或约定不明确，已具备实现担保的条件。第13条的金额和分摊比例、
+第692条的法定六个月届满日及第693条的首次有效行权记录均须依据事实核定。
+第694条诉讼时效起算及解释第18条对债务人的追偿留待后续核验。
 -/
 
 namespace CnLaw.Semantics.MixedJointGuarantee
@@ -24,11 +19,6 @@ structure EnforcementSplit where
   deriving Repr, DecidableEq
 
 /-- 《民法典》第 392 条无约定/约定不明时的混合共同担保实现顺序计算。
-
-法条原文（`corpus/civil_code_property.md` 第三百九十二条）：
-“被担保的债权既有物的担保又有人的担保的，债务人不履行到期债务或者发生当事人约定的实现担保物权的情形，
-债权人应当按照约定实现债权；没有约定或者约定不明确，债务人自己提供物的担保的，债权人应当先就该物的担保
-实现债权；第三人提供物的担保的，债权人可以就物的担保实现债权，也可以请求保证人承担保证责任。”
 
 建模前提与边界：
 - `debtorCollateralFen : Option Nat`：`some v` 表示债务人自己提供物的担保且可变现价值为 `v` 分，
@@ -48,84 +38,7 @@ def art392Enforce (debtFen : Nat) (debtorCollateralFen : Option Nat) (thirdParty
       let tp := min rem thirdPartyCapFen
       ⟨dc, tp, rem - tp⟩
 
-/-- 《担保制度解释》第 13 条共同担保人之间内部追偿的法定依据类型。 -/
-inductive JointGuarantorBasis where
-  | agreedEqualShare : JointGuarantorBasis
-  | jointOrSameContract : JointGuarantorBasis
-  | independentNoAgreement : JointGuarantorBasis
-  deriving Repr, DecidableEq
-
-/-- 承担担保责任的担保人向其他共同担保人主张权利的路径（《担保制度解释》第 14 条）。
-- `directContribution`：直接依据第 13 条请求分担；
-- `assignedClaimAttempt`：通过受让债权人债权，试图以债权人名义向其他担保人主张全部担保责任。
--/
-inductive ClaimChannel where
-  | directContribution : ClaimChannel
-  | assignedClaimAttempt : ClaimChannel
-  deriving Repr, DecidableEq
-
-/-- 《担保制度解释》第 13、14 条：两名等额第三人共同担保时，已代偿担保人可向另一担保人
-追偿的法定最高分担额（单位：分，向下取整至分以防超额追偿）。
-
-法条原文：
-- 《担保制度解释》第十三条：“同一债务有两个以上第三人提供担保，担保人之间约定相互追偿及分担份额……
-  担保人之间约定承担连带共同担保，或者约定相互追偿但是未约定分担份额的，各担保人按照比例分担向债务人
-  不能追偿的部分。同一债务有两个以上第三人提供担保，担保人之间未对相互追偿作出约定且未约定承担连带
-  共同担保，但是各担保人在同一份合同书上签字、盖章或者按指印，承担了担保责任的担保人请求其他担保人
-  按照比例分担向债务人不能追偿部分的，人民法院应予支持。除前两款规定的情形外，承担了担保责任的担保人
-  请求其他担保人分担向债务人不能追偿部分的，人民法院不予支持。”
-- 《担保制度解释》第十四条：“同一债务有两个以上第三人提供担保，担保人受让债权的，人民法院应当认定
-  该行为系承担担保责任。受让债权的担保人作为债权人请求其他担保人承担担保责任的，人民法院不予支持；
-  该担保人请求其他担保人分担相应份额的，依照本解释第十三条的规定处理。”
-
-建模前提与边界：
-- 仅就“向债务人不能追偿的部分”（`unrecovered = paidFen - recoveredFromDebtorFen`）计算内部追偿；
-- 无论经由直接追偿还是受让债权路径，均严格适用第 13 条分担规则（`independentNoAgreement` 恒为 0）。
--/
-def coGuarantorContributionFen
-    (paidFen recoveredFromDebtorFen : Nat)
-    (basis : JointGuarantorBasis)
-    (_channel : ClaimChannel) : Nat :=
-  let unrecovered := paidFen - recoveredFromDebtorFen
-  match basis with
-  | .agreedEqualShare => unrecovered / 2
-  | .jointOrSameContract => unrecovered / 2
-  | .independentNoAgreement => 0
-
-/-- 《民法典》第 692 条第 2 款：计算法定有效保证期间届满月序号。
-
-法条原文（`corpus/civil_code_contracts.md` 第六百九十二条第二款）：
-“债权人与保证人可以约定保证期间，但是约定的保证期间早于主债务履行期限或者与主债务履行期限同时届满的，
-视为没有约定；没有约定或者约定不明确的，保证期间为主债务履行期限届满之日起六个月。”
-
-建模前提与边界：
-- `dueMonth` 为主债务履行期限届满月序号；
-- `agreedEndMonth : Option Nat`：`none` 表示没有约定或约定不明，`some e` 表示约定届满月；
-- 当 `e ≤ dueMonth` 时依法视为没有约定，重置为 `dueMonth + 6`。
--/
-def effectiveGuaranteeEndMonth (dueMonth : Nat) (agreedEndMonth : Option Nat) : Nat :=
-  match agreedEndMonth with
-  | none => dueMonth + 6
-  | some e => if e ≤ dueMonth then dueMonth + 6 else e
-
-/-- 《民法典》第 693 条：债权人于 `claimMonth` 依法主张权利时，保证人是否仍承担保证责任。
-
-法条原文（`corpus/civil_code_contracts.md` 第六百九十三条）：
-“一般保证的债权人未在保证期间对债务人提起诉讼或者申请仲裁的，保证人不再承担保证责任。
-连带责任保证的债权人未在保证期间请求保证人承担保证责任的，保证人不再承担保证责任。”
--/
-def guarantorRemainsLiable (dueMonth : Nat) (agreedEndMonth : Option Nat)
-    (claimMonth : Option Nat) : Option Bool :=
-  match claimMonth with
-  | none => none
-  | some c => some (c ≤ effectiveGuaranteeEndMonth dueMonth agreedEndMonth)
-
-/-! ## 一、实质性核心锚定理（模型逻辑写错则证明必然失败） -/
-
-/-- 【锚定理 1】第 392 条混合共同担保实现守恒与债务人自有物保优先受偿：
-1. 债务人物保受偿额 + 第三人担保受偿额 + 未获清偿额恒等于主债权额；
-2. 存在债务人自有物保时，只要第三人承担了任何担保责任（`fromThirdPartyFen > 0`），
-   债务人自有物保必然已经全部变现受偿完毕（`fromDebtorCollateralFen = col`），绝不可跳过债务人物保先找第三人。 -/
+/-- 第392条：有债务人物保时三项之和等于债权额，向第三人受偿须先耗尽债务人物保。 -/
 theorem art392_conserved_and_debtor_collateral_first
     (debt col tpCap : Nat) :
     let res := art392Enforce debt (some col) tpCap
@@ -138,66 +51,7 @@ theorem art392_conserved_and_debtor_collateral_first
   intro htp
   omega
 
-/-- 【锚定理 2】《担保制度解释》第 14 条反套利不变性：
-承担担保责任的担保人通过受让债权试图绕开第 13 条追偿限制时，其可获支持的追偿金额与直接追偿完全一致；
-特别是各担保人独立担保且无相互追偿约定时，即使受让债权，向其他担保人追偿额仍恒为 0。 -/
-theorem art14_claim_assignment_cannot_bypass_art13
-    (paid rec : Nat) (basis : JointGuarantorBasis) :
-    coGuarantorContributionFen paid rec basis .assignedClaimAttempt =
-    coGuarantorContributionFen paid rec basis .directContribution ∧
-    coGuarantorContributionFen paid rec .independentNoAgreement .assignedClaimAttempt = 0 := by
-  exact ⟨rfl, rfl⟩
-
-/-- 【锚定理 3】第 692 条第 2 款早于或同时届满自动重置为 6 个月：
-无论约定保证期间早于还是恰好等于主债务履行期届满日（`e ≤ dueMonth`），
-均依法视为没有约定，保证期间恒严格长于主债务履行期且等于 `dueMonth + 6`。 -/
-theorem art692_early_or_equal_resets_to_six_months
-    (dueMonth e : Nat) (hle : e ≤ dueMonth) :
-    effectiveGuaranteeEndMonth dueMonth (some e) = dueMonth + 6 ∧
-    effectiveGuaranteeEndMonth dueMonth (some e) = effectiveGuaranteeEndMonth dueMonth none := by
-  simp [effectiveGuaranteeEndMonth, hle]
-
-/-- 【锚定理 4】第 693 条逾期主张保证责任绝对消灭：
-凡主张时间严格晚于有效保证期间届满日（`c > effectiveGuaranteeEndMonth ...`），
-保证人依法不再承担保证责任（返回 `some false`）。 -/
-theorem art693_late_claim_discharges_guarantor
-    (dueMonth c : Nat) (agreed : Option Nat)
-    (hLate : c > effectiveGuaranteeEndMonth dueMonth agreed) :
-    guarantorRemainsLiable dueMonth agreed (some c) = some false := by
-  have hnot : ¬ c ≤ effectiveGuaranteeEndMonth dueMonth agreed := by omega
-  simp [guarantorRemainsLiable, hnot]
-
-/-- 【锚定理 5（零公理 `decide` 数字锚）】混合共同担保清偿与第 13/14 条内部追偿反套利具体算例：
-主债权 100 万元，债务人自有抵押物变价 60 万元，第三人担保上限 100 万元：
-- 第 392 条：债务人物保先清偿 60 万元，第三人仅需承担余债 **40 万元**（无债务人物保时第三人须承担 100 万元）；
-- 第 13/14 条：第三人代偿 40 万元且向债务人追偿无果（0 元）时，若两人同签一份合同或约定连带共同担保，
-  直接追偿与受让债权追偿均仅得 **20 万元**；若两份独立合同无相互追偿约定，即使受让债权也只能向另一担保人追偿 **0 元**。 -/
-theorem art392_art13_art14_concrete :
-    art392Enforce 100_000_000 (some 60_000_000) 100_000_000 = ⟨60_000_000, 40_000_000, 0⟩ ∧
-    art392Enforce 100_000_000 none 100_000_000 = ⟨0, 100_000_000, 0⟩ ∧
-    coGuarantorContributionFen 40_000_000 0 .jointOrSameContract .directContribution = 20_000_000 ∧
-    coGuarantorContributionFen 40_000_000 0 .jointOrSameContract .assignedClaimAttempt = 20_000_000 ∧
-    coGuarantorContributionFen 40_000_000 0 .independentNoAgreement .assignedClaimAttempt = 0 := by
-  decide
-
-/-- 【锚定理 6（零公理 `decide` 数字锚）】第 692、693 条保证期间重置与过期免责具体算例：
-主债务于第 12 月届满：
-- 约定保证期间至第 10 月（早于届满）或第 12 月（同时届满）或未约定（`none`），均统一重置为第 **18 月**；
-- 约定至第 24 月（晚于届满）则尊重约定维持第 **24 月**；
-- 重置为第 18 月时，第 18 月主张仍承担责任（`some true`），第 19 月主张保证责任消灭（`some false`）。 -/
-theorem art692_art693_period_concrete :
-    effectiveGuaranteeEndMonth 12 (some 10) = 18 ∧
-    effectiveGuaranteeEndMonth 12 (some 12) = 18 ∧
-    effectiveGuaranteeEndMonth 12 none = 18 ∧
-    effectiveGuaranteeEndMonth 12 (some 24) = 24 ∧
-    guarantorRemainsLiable 12 (some 12) (some 18) = some true ∧
-    guarantorRemainsLiable 12 (some 12) (some 19) = some false := by
-  decide
-
-/-! ## 二、边界与规格刻画定理（覆盖 `Option.none` 与分担上限，不包装为独立缺陷） -/
-
-/-- 无债务人自有物保（`debtorCollateralFen = none`）时，第 392 条不凭空扣除债务人物保额，
-第三人担保额与未清偿额之和恒等于主债权额。 -/
+/-- 无债务人物保时，第三人受偿额与未付额之和等于债权额。 -/
 theorem art392_none_debtor_collateral_conserved (debt tpCap : Nat) :
     let res := art392Enforce debt none tpCap
     res.fromDebtorCollateralFen = 0 ∧
@@ -205,22 +59,190 @@ theorem art392_none_debtor_collateral_conserved (debt tpCap : Nat) :
   dsimp only [art392Enforce]
   exact ⟨rfl, by omega⟩
 
-/-- 未提供债权人主张时间（`claimMonth = none`）时，保证责任存续判定返回 `none`，不按第 0 月误判。 -/
-theorem art693_none_when_claim_month_missing (dueMonth : Nat) (agreed : Option Nat) :
-    guarantorRemainsLiable dueMonth agreed none = none := by
-  rfl
+/-- 已经核定的分摊比例，范围为零到一。 -/
+structure Share where
+  numerator : Nat
+  denominator : Nat
+  positive : 0 < denominator
+  atMostOne : numerator ≤ denominator
+  deriving Repr, DecidableEq
 
-/-- 共同担保人内部追偿额恒不超过向债务人不能追偿部分的一半（且 2 倍追偿额不超过不能追偿部分）。 -/
-theorem art13_contribution_never_exceeds_half_unrecovered
-    (paid rec : Nat) (basis : JointGuarantorBasis) (ch : ClaimChannel) :
-    2 * coGuarantorContributionFen paid rec basis ch ≤ paid - rec := by
-  cases basis <;> simp [coGuarantorContributionFen] <;> omega
+/-- 分子/分母表示精确分数，单位为分。 -/
+structure ExactFen where
+  numerator : Nat
+  denominator : Nat
+  positive : 0 < denominator
+  deriving Repr, DecidableEq
 
-/-- 约定保证期间严格晚于主债务履行期届满日（`e > dueMonth`）时，依法尊重当事人约定。 -/
-theorem art692_valid_longer_agreed_period_preserved
-    (dueMonth e : Nat) (hgt : e > dueMonth) :
-    effectiveGuaranteeEndMonth dueMonth (some e) = e := by
-  have hnot : ¬ e ≤ dueMonth := by omega
-  simp [effectiveGuaranteeEndMonth, hnot]
+def Share.ofAmount (share : Share) (baseFen : Nat) : ExactFen :=
+  ⟨baseFen * share.numerator, share.denominator, share.positive⟩
+
+/-- 两名第三人担保同一债务，以下事实及适用比例已经查明。
+第一项覆盖明定按实付金额分担的约定；第二项覆盖连带共同担保、约定相互追偿但未定份额、
+或符合第13条第2款同一份合同书签章等条件的情形。 -/
+inductive ContributionBasis where
+  | agreedPaymentShare (share : Share)
+  | proportionalLoss (share : Share)
+  | noContributionRight
+  deriving Repr, DecidableEq
+
+inductive ContributionDecision where
+  | awarded (amount : ExactFen)
+  | rejected
+  | undetermined
+  deriving Repr, DecidableEq
+
+/-- 一名担保人已承担责任。双方尚无会造成重复受偿的后续分配。
+`uncollectibleFen` 是已查明向债务人不能追偿的数额，和单纯尚未收回的余额分别核定。 -/
+def art13Contribution (paidFen : Nat) (basis : ContributionBasis)
+    (uncollectibleFen : Option Nat) : ContributionDecision :=
+  match basis with
+  | .agreedPaymentShare share => .awarded (share.ofAmount paidFen)
+  | .noContributionRight => .rejected
+  | .proportionalLoss share =>
+    match uncollectibleFen with
+    | none => .undetermined
+    | some loss =>
+      if loss ≤ paidFen then .awarded (share.ofAmount loss) else .undetermined
+
+/-- 第14条将受让债权视为承担担保责任。受让人以债权人身份主张与其以担保人身份请求
+第13条分担是两个不同的请求。 -/
+inductive AssignmentRequest where
+  | enforceAsCreditor
+  | shareAsGuarantor
+  deriving Repr, DecidableEq
+
+def art14AssignedClaim (request : AssignmentRequest) (paidFen : Nat)
+    (basis : ContributionBasis) (uncollectibleFen : Option Nat) : ContributionDecision :=
+  match request with
+  | .enforceAsCreditor => .rejected
+  | .shareAsGuarantor => art13Contribution paidFen basis uncollectibleFen
+
+theorem art13_share_within_base (share : Share) (base : Nat) :
+    (share.ofAmount base).numerator ≤ base * (share.ofAmount base).denominator :=
+  Nat.mul_le_mul_left base share.atMostOne
+
+theorem art13_distinct_bases (paid loss : Nat) (share : Share) (h : loss ≤ paid) :
+    art13Contribution paid (.agreedPaymentShare share) (some loss) =
+      .awarded (share.ofAmount paid) ∧
+    art13Contribution paid (.proportionalLoss share) (some loss) =
+      .awarded (share.ofAmount loss) := by
+  simp [art13Contribution, h]
+
+theorem art13_loss_evidence (paid : Nat) (share : Share) (loss : Nat) :
+    art13Contribution paid (.proportionalLoss share) none = .undetermined ∧
+    (art13Contribution paid (.proportionalLoss share) (some loss) = .undetermined ↔
+      paid < loss) := by
+  by_cases h : loss ≤ paid <;> simp [art13Contribution, h] <;> omega
+
+theorem art14_claim_assignment_cannot_bypass_art13 (paid : Nat) (basis : ContributionBasis)
+    (loss : Option Nat) :
+    art14AssignedClaim .enforceAsCreditor paid basis loss = .rejected ∧
+    art14AssignedClaim .shareAsGuarantor paid basis loss = art13Contribution paid basis loss ∧
+    art14AssignedClaim .shareAsGuarantor paid .noContributionRight loss = .rejected :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- 第692条第2款。按日比较，`sixMonthEndDay` 仅在需要法定期间时使用，输入应为按
+历月及适用的期间计算规则核实的届满日。主债务期限应明确；如适用第3款，先查明宽限期。
+约定期限为 none 表示已确认无约定或约定不明，日期均为自然日序号。 -/
+def effectiveGuaranteeEndDay (dueDay : Nat) (agreedEndDay sixMonthEndDay : Option Nat) :
+    Option Nat :=
+  let statutory := sixMonthEndDay.filter (fun last => dueDay < last)
+  match agreedEndDay with
+  | some agreed => if dueDay < agreed then some agreed else statutory
+  | none => statutory
+
+theorem art692_early_or_equal_resets_to_six_months (due agreed statutory : Nat)
+    (h : agreed ≤ due) (hs : due < statutory) :
+    effectiveGuaranteeEndDay due (some agreed) (some statutory) = some statutory ∧
+    effectiveGuaranteeEndDay due none (some statutory) = some statutory := by
+  have hn : ¬ due < agreed := by omega
+  simp [effectiveGuaranteeEndDay, hn, hs, Option.filter]
+
+theorem art692_later_agreement_preserved (due agreed : Nat) (statutory : Option Nat)
+    (h : due < agreed) : effectiveGuaranteeEndDay due (some agreed) statutory = some agreed := by
+  simp [effectiveGuaranteeEndDay, h]
+
+inductive GuaranteeKind where | general | jointAndSeveral
+  deriving Repr, DecidableEq
+
+/-- 每项记录须覆盖所有可能合格的行为。`absentThrough` 表示查明至该日结束仍未发生，
+`first` 表示已查明的首次有效行为。证据不全使用 `unknown`。 -/
+inductive ActionEvidence where
+  | unknown
+  | absentThrough (day : Nat)
+  | first (day : Nat)
+  deriving Repr, DecidableEq
+
+structure EnforcementHistory where
+  proceedingsAgainstDebtor : ActionEvidence
+  demandOnGuarantor : ActionEvidence
+  deriving Repr, DecidableEq
+
+/-- 只判断第693条的期间要件。两种行为分别为对债务人起诉或申请仲裁、向保证人请求
+承担保证责任。行为的效力及起算日已另行核定。起算日前或当日的行为留待核实。 -/
+def art693Timely (kind : GuaranteeKind) (dueDay : Nat) (endDay : Option Nat)
+    (history : EnforcementHistory) : Option Bool := do
+  let last ← endDay
+  if last ≤ dueDay then none
+  else
+    let evidence := match kind with
+      | .general => history.proceedingsAgainstDebtor
+      | .jointAndSeveral => history.demandOnGuarantor
+    match evidence with
+    | .unknown => none
+    | .absentThrough day => if last ≤ day then some false else none
+    | .first day => if dueDay < day then some (decide (day ≤ last)) else none
+
+theorem art693_general_only_uses_debtor_proceedings (due : Nat) (last : Option Nat)
+    (firstSuit demand otherDemand : ActionEvidence) :
+    art693Timely .general due last ⟨firstSuit, demand⟩ =
+      art693Timely .general due last ⟨firstSuit, otherDemand⟩ := rfl
+
+theorem art693_joint_only_uses_demand (due : Nat) (last : Option Nat)
+    (suit otherSuit firstDemand : ActionEvidence) :
+    art693Timely .jointAndSeveral due last ⟨suit, firstDemand⟩ =
+      art693Timely .jointAndSeveral due last ⟨otherSuit, firstDemand⟩ := rfl
+
+theorem art693_first_action_boundary (kind : GuaranteeKind) (due last day : Nat)
+    (valid : due < last) (afterDue : due < day) :
+    art693Timely kind due (some last) ⟨.first day, .first day⟩ =
+      some (decide (day ≤ last)) := by
+  have hn : ¬ last ≤ due := by omega
+  cases kind <;> simp [art693Timely, hn, afterDue]
+
+theorem art693_absence_and_unknown (kind : GuaranteeKind) (due last checked : Nat)
+    (valid : due < last) :
+    art693Timely kind due (some last) ⟨.unknown, .unknown⟩ = none ∧
+    art693Timely kind due (some last) ⟨.absentThrough checked, .absentThrough checked⟩ =
+      (if last ≤ checked then some false else none) := by
+  have hn : ¬ last ≤ due := by omega
+  cases kind <;> simp [art693Timely, hn]
+
+private def half : Share := ⟨1, 2, by decide, by decide⟩
+
+/-- 40万元实付、其中10万元已查明不能追偿。两个半额分担分支分别为20万和5万元。
+另验不能追偿数额为奇数分时保留半分。 -/
+theorem art392_art13_art14_concrete :
+    art392Enforce 100_000_000 (some 60_000_000) 100_000_000 = ⟨60_000_000, 40_000_000, 0⟩ ∧
+    art13Contribution 40_000_000 (.agreedPaymentShare half) (some 10_000_000) =
+      .awarded ⟨40_000_000, 2, by decide⟩ ∧
+    art14AssignedClaim .shareAsGuarantor 40_000_000 (.proportionalLoss half) (some 10_000_000) =
+      .awarded ⟨10_000_000, 2, by decide⟩ ∧
+    art13Contribution 5 (.proportionalLoss half) (some 3) = .awarded ⟨3, 2, by decide⟩ := by
+  decide
+
+/-- 平年内第152、180、181日分别为6月1日、6月29日、6月30日。
+同月内约定和主张仍逐日区分；若法定届满日未核实，等待补证。 -/
+theorem art692_art693_period_concrete :
+    effectiveGuaranteeEndDay 152 (some 180) none = some 180 ∧
+    effectiveGuaranteeEndDay 152 (some 152) none = none ∧
+    effectiveGuaranteeEndDay 152 (some 152) (some 335) = some 335 ∧
+    art693Timely .general 152 (some 180) ⟨.first 180, .first 181⟩ = some true ∧
+    art693Timely .jointAndSeveral 152 (some 180) ⟨.first 180, .first 181⟩ = some false ∧
+    art693Timely .general 152 (some 180) ⟨.unknown, .first 170⟩ = none ∧
+    art693Timely .jointAndSeveral 152 (some 180) ⟨.unknown, .absentThrough 179⟩ = none ∧
+    art693Timely .jointAndSeveral 152 (some 180) ⟨.unknown, .absentThrough 180⟩ = some false := by
+  decide
 
 end CnLaw.Semantics.MixedJointGuarantee

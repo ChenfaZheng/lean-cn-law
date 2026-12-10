@@ -697,18 +697,33 @@
         "publicOrderGoodMorals": 2
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "beneficial_ownership_measures",
+      "title_zh": "受益所有人信息管理办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 17,
+      "paragraphs": 28,
+      "items": 15,
+      "open_texture_articles": 4,
+      "open_texture_breakdown": {
+        "reasonableScope": 2,
+        "discretionaryMay": 3
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 43,
-    "articles": 2422,
+    "corpora_count": 44,
+    "articles": 2439,
     "unnumbered_sections": 1,
-    "paragraphs": 3696,
-    "items": 1127,
-    "open_texture_articles": 861,
+    "paragraphs": 3724,
+    "items": 1142,
+    "open_texture_articles": 865,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 594,
-    "in_scope_resolved_refs": 594,
+    "resolved_refs": 598,
+    "in_scope_resolved_refs": 598,
     "located_historical_refs": 1,
     "external_refs": 200,
     "unresolved_refs": 0,

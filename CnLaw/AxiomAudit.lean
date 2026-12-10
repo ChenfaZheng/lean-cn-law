@@ -109,6 +109,8 @@ import CnLaw
 #print axioms CnLaw.Generated.property_service_interp_increasing_ok
 #print axioms CnLaw.Generated.traffic_accident_interp1_numbering_ok
 #print axioms CnLaw.Generated.traffic_accident_interp1_increasing_ok
+#print axioms CnLaw.Generated.beneficial_ownership_measures_numbering_ok
+#print axioms CnLaw.Generated.beneficial_ownership_measures_increasing_ok
 #print axioms CnLaw.Generated.all_historical_refs_locate
 #print axioms CnLaw.Generated.all_historical_refs_sound
 #print axioms CnLaw.Generated.all_resolved_refs_ok
@@ -143,9 +145,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_base_divergence
 #print axioms CnLaw.Semantics.LaborContract.notice_pay_patched_eq_severance_base
 #print axioms CnLaw.Semantics.LaborContract.art14_interpretation_divergence
+#print axioms CnLaw.Semantics.LaborContract.art10_negotiated_extension_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_automatic_extension
+#print axioms CnLaw.Semantics.LaborContract.art10_changed_signatory_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_other_recontracting_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_two_terms_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_two_terms_false_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_joint_renewal_iff
+#print axioms CnLaw.Semantics.LaborContract.art10_fixed_term_request_excluded
+#print axioms CnLaw.Semantics.LaborContract.art10_consent_readings
+#print axioms CnLaw.Semantics.LaborContract.art10_ordinary_count_compatible
+#print axioms CnLaw.Semantics.LaborContract.art10_extension_boundary_examples
+#print axioms CnLaw.Semantics.LaborContract.art10_renewal_example
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
 -- Individual Income Tax Law semantics & patch theorems
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_valid_cap
+#print axioms CnLaw.Semantics.IncomeTax.only_child_elderly_valid_fixed
+#print axioms CnLaw.Semantics.IncomeTax.child_deduction_partial_year_example
+#print axioms CnLaw.Semantics.IncomeTax.shared_elderly_boundary_example
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_quick_eq_bracket_sum
 #print axioms CnLaw.Semantics.IncomeTax.comprehensiveTaxQuickFen_le
 #print axioms CnLaw.Semantics.IncomeTax.comprehensive_net_monotone
@@ -228,6 +248,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art64_patched_agrees_when_no_secured
 #print axioms CnLaw.Semantics.Bankruptcy.art84_fails_when_attendance_below_two_thirds
 #print axioms CnLaw.Semantics.Bankruptcy.art84_unanimous_attendees_still_fail
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_pass_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_fail_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_no_claims
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_one_fen
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_no_offset
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_one_vote_per_creditor
 #print axioms CnLaw.Semantics.Bankruptcy.art87_none_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art87_dissenting_group_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
@@ -346,6 +373,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art152_static_preserves_two_thirds_share_ratio
 #print axioms CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes
 #print axioms CnLaw.Semantics.CompanyLaw.art103_founding_meeting_exceeds_quarter
+#print axioms CnLaw.Semantics.CompanyLaw.art146_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pass_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_fail_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_minimum_yes
+#print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
@@ -358,6 +391,9 @@ import CnLaw
 -- Dated reference windows & partial-repeal liveness (Issue #14 first slice)
 #print axioms CnLaw.DatedReference.unique_sound
 #print axioms CnLaw.DatedReference.exactEndExcluded
+#print axioms CnLaw.TextPosition.other_snapshot_not_resolved
+#print axioms CnLaw.CorpusPosition.criminal_inserted_article_and_paragraph
+#print axioms CnLaw.CorpusPosition.labor_partial_repeal
 #print axioms CnLaw.Semantics.DatedLaborReference.partial_repeal_authority_recorded
 #print axioms CnLaw.Semantics.DatedLaborReference.authority_and_target_never_live_together
 #print axioms CnLaw.Semantics.DatedLaborReference.paragraph_liveness_agrees
@@ -450,15 +486,74 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_none_of_ge
+#print axioms CnLaw.Semantics.PrivateLending.art26_pre_deduction_exceeds_four_lpr_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_single_period_no_gap
+#print axioms CnLaw.Semantics.PrivateLending.art27_compound_strictly_exceeds_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_supported_le_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_two_period_concrete_100k
+#print axioms CnLaw.Semantics.PrivateLending.art29_none_components
+#print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
+#print axioms CnLaw.Semantics.PrivateLending.art29_monotone
+#print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_outcome_well_formed
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_outcome_well_formed
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_lower_ge_art70
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_ge_art70_when_no_threshold_drop
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_strictly_below_art70_inversion
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_exceeds_cap
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
 
--- 《民法典》第 392、692–694 条及《担保制度解释》第 13、14、18 条混合共同担保与保证期间
+-- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
+#print axioms CnLaw.Semantics.MortgagePriority.earlier_registration_first
+#print axioms CnLaw.Semantics.MortgagePriority.later_registration_second
+#print axioms CnLaw.Semantics.MortgagePriority.registered_before_unregistered
+#print axioms CnLaw.Semantics.MortgagePriority.unregistered_pair_proportional
+#print axioms CnLaw.Semantics.MortgagePriority.same_registration_time_requires_review
+#print axioms CnLaw.Semantics.MortgagePriority.registrationOrder_isSome_iff
+#print axioms CnLaw.Semantics.MortgagePriority.distribute_eq_some_of_supported
+#print axioms CnLaw.Semantics.MortgagePriority.distribute_none_iff
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_denominator_positive
+#print axioms CnLaw.Semantics.MortgagePriority.zero_proceeds_allocate
+#print axioms CnLaw.Semantics.MortgagePriority.full_claims_when_proceeds_cover_total
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_conserved
+#print axioms CnLaw.Semantics.MortgagePriority.proceeds_accounted_for
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_no_overpayment
+#print axioms CnLaw.Semantics.MortgagePriority.first_priority_not_bypassed
+#print axioms CnLaw.Semantics.MortgagePriority.second_priority_not_bypassed
+#print axioms CnLaw.Semantics.MortgagePriority.allocation_monotone_proceeds
+#print axioms CnLaw.Semantics.MortgagePriority.proportional_swap
+#print axioms CnLaw.Semantics.MortgagePriority.proportional_ratio
+#print axioms CnLaw.Semantics.MortgagePriority.earlier_registered_distribution_example
+#print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
+#print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
+
+-- Beneficial Ownership Measures, Article 3
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
+#print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
+
+-- Mixed joint guarantees and guarantee periods
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art392_conserved_and_debtor_collateral_first
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_share_within_base
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_distinct_bases
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_loss_evidence
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art14_claim_assignment_cannot_bypass_art13
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art692_early_or_equal_resets_to_six_months
-#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_late_claim_discharges_guarantor
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_later_agreement_preserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_general_only_uses_debtor_proceedings
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_joint_only_uses_demand
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_first_action_boundary
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_absence_and_unknown
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
 #print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete
-#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
-#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_none_when_claim_month_missing
-#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_contribution_never_exceeds_half_unrecovered
-#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_valid_longer_agreed_period_preserved
