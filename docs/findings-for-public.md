@@ -239,10 +239,11 @@
 
 > **版本说明**：本专题以国家法律法规数据库现行逐字文本——2023 年 12 月 29 日修订通过、2024 年 7 月 1 日起施行的《中华人民共和国公司法》（266 条）——为对象，并对照本仓库已收录的 2020 年《民法典担保制度解释》。最高法 2025 年 9 月发布的公司法司法解释（征求意见稿）尚未正式施行，本专题不对征求意见稿作形式化或评价；各项结论均为各节明确前提下的模型性质，司法实践中的目的解释与个案裁量仍以有权机关认定为准。
 
-> ✅ **先说没有问题的部分（三项已证明成立的正面性质）**：
+> ✅ **先说没有问题的部分（四项已证明成立的正面性质）**：
 > 1. **第214条第3款（法定公积金转增 25% 底线，任意有限轮次抗分拆）**：单轮及按新注册资本基数拆分为任意有限多轮转增，股东权益内部总额恒守恒，且累计转增无法绕过初始 25% 留存底线（[`art214_conversion_equity_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art214_arbitrary_rounds_cannot_exceed_single_round`](../CnLaw/Semantics/CompanyLaw.lean)）。
 > 2. **第142条第3款、第213条（无面额股入账守恒）**：至少二分之一股款计入注册资本、其余列为资本公积金，两项合计恒等于总股款，资本公积金占比永不超过二分之一（[`art142_no_par_conserved`](../CnLaw/Semantics/CompanyLaw.lean)）。
 > 3. **第236条第2款、第237条（非破产清算顺位与转破产分流）**：按清算费用、职工债权与社保补偿、税款、公司债务依次分配时总分配额恒守恒，股东受偿一分钱即意涵前序各项已全额清偿，并显式刻画资不抵债时依第 237 条转入破产清算的条件（[`art236_liquidation_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art236_shareholders_paid_implies_all_creditors_full`](../CnLaw/Semantics/CompanyLaw.lean)、[`art237_insolvent_leaves_zero_for_shareholders`](../CnLaw/Semantics/CompanyLaw.lean)）。
+> 4. **第116条第3款、第146条第1款（减资议案的类别股表决）**。假设减资可能影响一个类别的股东权利，股东会出席表决权为 300 票，其中 210 票赞成。该类别股会议有 90 票出席表决权，59 票赞成时，合并计算的 269/390 看似达标，类别股会议本身却差一票。改为 60 票赞成，两场才都达到各自门槛。若缺少该类别股会议记录，则资料不足。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) · [Lean 证明](../CnLaw/Semantics/CompanyLaw.lean)
 
 #### 17. 【立法技术瑕疵】第265条第（二）项：“超过 50%”与“低于 50%”之间，恰好 50% 在字面上落空
 - **法条原文**（《公司法》第二百六十五条第（二）项）：

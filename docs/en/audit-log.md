@@ -118,3 +118,11 @@ On 2026-12-10, all three independent read-only reviews returned `VERDICT: CONVER
 After integration with the Criminal Law General Provisions in PR #11, the axiom audit covers 326 public theorems. Verification includes the six new Article 57 theorems and the Article 69 sentencing interval proofs.
 
 The integration with PR #18 rechecked the statutory scope, registration deadline and registry order under Article 57. The bilingual overview counts were corrected and the registration example is indexed as Topic 8. The integrated axiom audit covers 331 public theorems.
+
+---
+
+## Stage II (v0.2) review of capital reduction votes under Company Law Article 146(1)
+
+- **Statutory fidelity**. The review checked Articles 116 and 144–146 of the 2023 revision. Both tallies concern the same reduction, the rights of exactly one class may be affected, and applicable voting weights have already been established. Each meeting uses its own voting rights present as its denominator. A recorded zero attendance and a missing tally produce distinct outcomes.
+- **Formalization and engineering**. An independent Lean proof established that extracting the shared threshold preserves the original Article 116 function for all inputs. A separate exact rational comparison generated 1,369 pairs of meeting tallies. Both thresholds were met in 361 cases, 600 fell short and 408 had missing or inconsistent data. All six new theorems are registered in the repository-wide audit of 337 public theorems.
+- **Legislative drafting and bilingual site**. The review checked the 210/300 general vote, the 59/90 and 60/90 class votes and the misleading pooled result of 269/390 against the executable example and both language editions. Both Phase-1 research reports match the main branch byte for byte. All three independent reviews returned `VERDICT: CONVERGED`.

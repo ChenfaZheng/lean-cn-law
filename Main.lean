@@ -173,6 +173,15 @@ def main : IO Unit := do
   IO.println s!"    - 第15条第3款特定全员回避（含为实际控制人担保且全部股东受其支配）: 现行内部通过={art15GuaranteePasses 0 0 0}, 补丁一致书面同意={art15GuaranteePatched 0 0 0 true}"
   IO.println s!"    - 第152条授权资本股本占比（初始100股，假设动态两轮[50,75]）: 总股本={repr (applyDynamicTranches 100 [50, 75])}, 静态允许={authCapStaticValid 100 [50, 75]}"
   IO.println s!"    - 第116条股份公司无最低出席门槛（限定前提下1亿股中仅1股出席赞成2/3特别决议）: 通过={jscResolutionPasses true 100_000_000 1 1}"
+  let generalVote : MeetingVotes := ⟨500, 300, 210⟩
+  let classVote : MeetingVotes := ⟨100, 90, 59⟩
+  let voteResult := fun (classRecord : Option MeetingVotes) =>
+    match art146CapitalReductionVote (some generalVote) classRecord with
+    | none => "资料不足或票数矛盾"
+    | some true => "两场均达标"
+    | some false => "未达标"
+  IO.println "    - 第146条第1款，减资议案的股东会赞成表决权为 210/300。"
+  IO.println s!"      * 类别股会议 59/90：{voteResult (some classVote)}；60/90：{voteResult (some { classVote with yes := 60 })}；缺少记录：{voteResult none}。"
   IO.println ""
   IO.println "[9] 专题七：《刑法》第69条：同次判决中数项普通有期徒刑的执行区间"
   for terms in [[180, 120, 119], [180, 120, 120]] do
