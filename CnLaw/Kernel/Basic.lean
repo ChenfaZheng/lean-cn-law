@@ -3,8 +3,8 @@
 
 对标 `lexifina/lean-us-law` 的 `UsLaw/Kernel/Basic.lean` 并针对中国成文法体系扩展：
 1. 依据《立法法》建立规范层级（`NormLevel`）与上位法优于下位法（`outranks`）；
-2. 将 H.L.A. Hart 的“法律开放纹理”（`OpenTextureTag`，如“合理期限”“情节严重”“公序良俗”）显式类型化，
-   避免机器对自由裁量条款强行二值化；
+2. 用 `OpenTextureTag` 记录“合理期限”“情节严重”“公序良俗”等显性用语的词表命中，
+   供建模时查阅；
 3. 定义条文（`Sec`）、带 O(1) 索引位置的规范定位（`Loc`）、交叉引用（`Ref`）与法典/法规载体（`Statute`），
    并提供经 Lean 4 内核验证的可靠性定理（`Sec.live_has`、`Loc.valid_has`、`Loc.inForce_live`、`Ref.ok_sound`）。
 -/
@@ -70,8 +70,8 @@ inductive Status where
   deriving DecidableEq, Repr, Inhabited
 
 /--
-H.L.A. Hart“法律开放纹理”（Open Texture / RequiresHumanDetermination）标记。
-这些术语在条文中存在有意留白或个案裁量，不能仅靠文本机械二值化，必须交由裁判者或外部事实验证层提供。
+条文中显性不确定或裁量用语的词表标签，供人工复核。
+未命中的概念也可能在边界案件中产生歧义；事实归类由语义模型作为外部输入接收。
 -/
 inductive OpenTextureTag where
   | indeterminateStandard  -- 不确定法律概念（如“重大误解”“其他合理理由”）
