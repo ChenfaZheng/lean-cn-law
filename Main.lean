@@ -161,6 +161,12 @@ def main : IO Unit := do
   IO.println "[7] 民事司法解释：过渡与赔偿示例（限定场景）"
   IO.println s!"    - 2026-06-29 已受理的建工一审，建工（二）过渡条款匹配：{constructionIIArt23 20260629}；道交（二）尚未终审的案件匹配：{trafficIIArt12 none}"
   IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
+  let machine : FloatingMortgageCase := ⟨1, .purchase, true⟩
+  let seller : PriceClaim := ⟨1, .sellerMortgage, true, some ⟨10, some 102⟩⟩
+  let financier : PriceClaim := ⟨1, .priceFinancierMortgage, true, some ⟨10, some 101⟩⟩
+  let late := { financier with registration := some ⟨11, some 103⟩ }
+  IO.println s!"    - 担保制度解释第57条：价款融资抵押权人第10日登记={art57FloatingPriority machine financier}，逾期一日={art57FloatingPriority machine late}"
+  IO.println s!"      同一设备上出卖人和价款融资方的抵押均在第10日登记，融资方登记在先：融资方先受偿={art57ClaimOrder machine seller financier == some .claimant2}"
   IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
   IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
   IO.println ""

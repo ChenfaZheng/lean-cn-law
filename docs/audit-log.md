@@ -110,6 +110,16 @@
   1. **增设条号与大部法律零 `maxRecDepth` 分块内核融合**：将 `CnLaw/Kernel/Index.lean` 中的 `articlesContiguousFrom_append` 与 `articlesStrictlyIncreasing_of_numbering_ok` 升级为完整支持 `ArticleId`（新增 `articlesContiguousFrom_go_append` 并由 `ArticleId.followedBy_before` 推导递增性），使超过 150 条的大部法律（如《公司法》266 条及后续《民法典》分编与完整《刑法》）在兼容增设条号的同时保持零 `maxRecDepth` 纯内核证明；按首轮审查建议修复 `scripts/build_skeleton.py` 中 `check_article_numbering` 首条不得为前一条增设条号的边界判断，并在 `scripts/tests/test_article_ids.py` 增补首条增设条号拒绝测试及 64 条分块边界增设条号生成回归测试。
   2. **第 69 条并罚区间法理边界与双语站点完整性**：以整月为单位全称证明 `art69_supported_iff`、`art69_range_spec`、`art69_range_nonempty`、`art69_range_perm` 与 419/420 个月分界及软件逐对截断反例；按首轮审查意见精校 `CnLaw/Semantics/CriminalLaw.lean` 与 `docs/legal-mapping.md`（及英文版）未建模事项的法定表述（明确区分第 69 条第 1–2 款死刑/无期吸收、同种拘役/管制上限与异种主刑并罚、第 50/78/80 条死缓与无期减刑、第 69 条第 3 款附加刑、第 70–71 条漏罪/新罪及第 47 条先行羁押折抵）与 `Sec` / `ArticleId`（`base` + `suffix`）字段对应；补全 `docs/findings-for-public.md`（及英文版）版本说明与专题七正面核验导览、`README.md` / `README_EN.md` 第二阶段累计统计与第二期报告入口、以及 `scripts/build_site.py` 与门户首页的中英双语表述，确保第一期研究报告归档纯度零改动。
 
+---
+
+## 第二阶段（v0.2）担保制度解释第 57 条第 1、3 款增补审查
+
+2026-12-10，三路独立只读审查均给出 `VERDICT: CONVERGED`。法条审查对照法释〔2020〕28号核对三类权利人、同一动产和在先登记的浮动抵押。形式化审查复核 6 条新增全称定理，并用 13 个算例检查两种登记先后、同刻、异物、逾期及资格或登记信息欠缺等情形。双语审查指出公众算例应单独标明司法解释和款次；补齐后复核通过。初次审查覆盖 263 条公开定理。同步公司法专题后，全库审计覆盖 316 条公开定理，两种语言的第一期归档均与主干一致。
+
+同步刑法总则 PR #11 后，全库公理审计覆盖 326 条公开定理。第 57 条的 6 条新增定理和刑法第 69 条的并罚区间证明均通过核验。
+
+与 PR #18 整合时复核了第 57 条的法定适用前提、登记期限和先后顺位；同步修正双语首页的定理数，将登记算例列为专题八。合并候选版本的公理审计覆盖 331 条公开定理。
+
 ## 合同编第 586—588 条定金规则与跨编引用核验
 
 合同编 526 条（463—988）取自仓内冻结的法律文本。与[官方公布的《民法典》全文](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)逐条比对，正文和标点一致（忽略排版空白）。条号与引用沿用 64 项分块的内核证明。跨编引用测试涵盖已收录目标、缺少的款、尚未收录的编和附则。定金模块 17 项公开定理限定于依法确定的普通违约定金，分别验证精确的 20% 上限、本金与罚则拆分、违约金选择及损失补足。

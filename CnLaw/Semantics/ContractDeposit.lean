@@ -78,7 +78,7 @@ theorem receiver_return_principal_split (principalFen deliveredFen : Nat) :
   unfold receiverDefaultReturnFifthFen
   omega
 
-/-- 第588条第2款：有效定金罚则加依法确定的超过定金部分的损失，不含任何本金返还。 -/
+/-- 第588条第2款：对方请求赔偿超过定金的损失且依法可获支持时，计算罚则与差额赔偿之和。本金返还另计。 -/
 def depositNetReliefFifthFen (depositFifthFen lossFen : Nat) : Nat :=
   depositFifthFen + (5 * lossFen - depositFifthFen)
 
@@ -102,14 +102,14 @@ theorem deposit_net_relief_when_loss_exceeds (depositFifthFen lossFen : Nat)
   unfold depositNetReliefFifthFen
   omega
 
-/-- 第588条第1款：当事人选择一种责任条款；不提供同时叠加两种罚则的构造。 -/
+/-- 第588条第1款：双方同时约定违约金与定金，一方违约时，对方可以选择其中一项条款。 -/
 inductive RemedyChoice where
   | deposit
   | liquidatedDamages
   deriving DecidableEq, Repr
 
 /--
-不含本金返还的所选救济。`depositFifthFen` 应取有效定金金额，
+双方同时约定定金与违约金、一方违约时，对方所选的净救济。定金分支中，损失超额赔偿以对方已请求且获得支持为前提。本金返还另计。`depositFifthFen` 应取有效定金金额，
 `damagesFen` 是依第585条已确定可支持的违约金，不是未经审查的约定额。
 -/
 def chosenNetReliefFifthFen (choice : RemedyChoice)
