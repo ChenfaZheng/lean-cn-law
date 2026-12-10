@@ -255,11 +255,11 @@
 
 ## 十一、《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
 
-| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
 |---|---|---|---|
-| 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | `art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
-| 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与名义计息严格超限 | `art26ActualPrincipalFen` | `art26_actual_principal_some_iff`, `art26_pre_deduction_strictly_inflates_effective_rate` |
-| 《民间借贷司法解释》第27条第1款、第2款 | 复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与任意 `periods ≥ 2` 归纳定理） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | `art27_single_period_no_gap`, `art27_compound_strictly_exceeds_simple_cap`, `art27_supported_le_simple_cap`, `art27_two_period_concrete_100k` |
-| 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用并存的 4 倍 LPR 抗拆单总封顶与单调性 | `art29ProtectedTotalBps` | `art29_total_capped_at_four_lpr`, `art29_monotone` |
+| 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | 规格刻画：`art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
+| 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与卡线 4 倍 LPR 精确交叉相乘超限 | `art26ActualPrincipalFen` | **反空洞锚**：`art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`；规格刻画：`art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
+| 《民间借贷司法解释》第27条第1款、第2款 | 等长周期复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与 `periods ≥ 2` 归纳） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **反空洞锚**：`art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`；规格刻画：`art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用（`Option Nat` 可选约定项）并存的 4 倍 LPR 总封顶 | `art29ProtectedTotalBps` | **反空洞锚**：`art26_art29_concrete_anchor`；规格刻画：`art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
 
-未建模事项：2020年8月20日前受理案件的新旧司法解释分段衔接（第31条）、第28条未约定利率的区分处理、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
+显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日前受理案件的新旧司法解释分段衔接（第31条）、第28条未约定利率的区分处理、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。

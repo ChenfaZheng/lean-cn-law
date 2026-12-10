@@ -3,13 +3,32 @@
 
 本模块依据《最高人民法院关于审理民间借贷案件适用法律若干问题的规定》
 （2020年12月29日第二次修正，法释〔2020〕17号，2021年1月1日施行，逐字语料见
-`corpus/private_lending_interp.md`）第 25、26、27、29 条构建精确整数模型：
+`corpus/private_lending_interp.md`）第 25、26、27、29 条构建精确整数模型。
 
-- 金额统一以**分**（`1 元 = 100 分`）计量，年化利率统一以**基点**（万分率 `bps`，`1% = 100 bps`，
+## 建模单位与显式假设
+- 金额统一以**分**（`1 元 = 100 分`）计量，利率统一以**基点**（万分率 `bps`，`1% = 100 bps`，
   `100% = 10,000 bps`）计量；
-- 所有关键边界与不等式均采用精确整数交叉相乘或同分母分子表达，杜绝除法截断误差；
-- 未建模事项：2020年8月20日前受理案件的新旧司法解释分段衔接（第31条）、第28条未约定利率的区分处理、
-  第30条提前还款例外、多期部分还款的本息冲抵顺序，以及职业放贷人/合同效力等事实裁量问题。
+- 所有不等式均采用精确整数交叉相乘或同分母分子表达，杜绝除法截断误差；
+- **第 27 条复利模型显式假设**：假设各复利结算期**长度相等**（例如按整年逐期结算）、每期适用**同一期利率 `rateBps`**，
+  且 `rateBps` 与 `lprCapBps lprBps` 采用同一计息周期口径（按年化基点与整年期数对齐）；不规则变长期间或逐期浮动利率不在本模型范围内。
+
+## 定理分层声明（反空洞锚定理 vs 规格刻画定理）
+- **反空洞锚定理（模型定义若出错则必然编译失败，共 4 条，含 2 条 `decide` 具体数字锚）**：
+  1. `art26_pre_deduction_exceeds_four_lpr_cap`（全称精确交叉相乘锚：卡线 4 倍 LPR 且预扣正利息时，按名义本金计息分子严格大于以实付本金计算的 4 倍 LPR 法定上限分子）；
+  2. `art27_compound_strictly_exceeds_simple_cap`（全称数学归纳锚：任意正本金、正利率、等长 `periods ≥ 2` 期下，第 27 条第 1 款复利分子严格大于第 27 条第 2 款全程单利封顶分子）；
+  3. `art27_two_period_concrete_100k`（`decide` 具体数字锚 #1：10 万元、3.45% LPR、2 期复利，双向对照 13.80% 满额触发截断 vs 6.00% 低息不触发截断）；
+  4. `art26_art29_concrete_anchor`（`decide` 具体数字锚 #2：10 万元预扣 1 万元砍头息的实付本金与利息差额 + `none` 越界分支 + 第 29 条 10%/5%/3% 拆单截断与 `none` 缺省项对照）。
+- **接口与边界规格刻画定理（用于锁定函数接口、单调性与 `Option.none` 分支，不作为独立“发现”包装）**：
+  - `art25_protected_le_bounds`、`art25_protected_eq_agreed_iff`
+  - `art26_actual_principal_some_iff`、`art26_actual_principal_none_of_ge`
+  - `art27_single_period_no_gap`、`art27_supported_le_simple_cap`
+  - `art29_none_components`、`art29_total_capped_at_four_lpr`、`art29_monotone`
+
+## 未建模事项
+- 2020年8月20日前受理案件的新旧司法解释分段衔接（第31条）；
+- 第28条未约定借期内利率或未约定逾期利率的区分处理；
+- 第30条借款人提前偿还借款的例外约定；
+- 多期不规则部分清偿的本息冲抵顺序，以及借款合同无效、职业放贷人认定等个案事实裁量。
 -/
 
 namespace CnLaw.Semantics.PrivateLending
@@ -17,19 +36,29 @@ namespace CnLaw.Semantics.PrivateLending
 /-- 利率分母常量：100% = 10,000 基点（bps）。 -/
 def bpsScale : Nat := 10_000
 
-/-- 法定利率保护上限：合同成立时一年期贷款市场报价利率（LPR）的四倍（第25条第1款）。 -/
+/--
+法定利率保护上限（万分率 bps）。
+- 逐字依据《民间借贷司法解释》第二十五条第一款：“……但是双方约定的利率超过合同成立时一年期贷款市场报价利率四倍的除外。”
+- 假设：`lprBps` 为合同成立时一年期 LPR 的基点值（如 3.45% 记为 `345`）。
+-/
 def lprCapBps (lprBps : Nat) : Nat := 4 * lprBps
 
-/-- 第25条第1款：受人民法院保护的借期内年化利率（基点）。 -/
+/--
+受人民法院保护的借期内年化利率（基点）。
+- 逐字依据《民间借贷司法解释》第二十五条第一款：“出借人请求借款人按照合同约定利率支付利息的，人民法院应予支持，但是双方约定的利率超过合同成立时一年期贷款市场报价利率四倍的除外。”
+- 仅刻画双方已明确约定借期内利率 `agreedBps` 的情形（未约定利率见第28条，不在本函数范围内）。
+-/
 def art25ProtectedRateBps (agreedBps lprBps : Nat) : Nat :=
   min agreedBps (lprCapBps lprBps)
 
+/-- [规格刻画] 第25条受保护利率同时不超过约定利率与 4 倍 LPR。 -/
 theorem art25_protected_le_bounds (agreedBps lprBps : Nat) :
     art25ProtectedRateBps agreedBps lprBps ≤ agreedBps ∧
     art25ProtectedRateBps agreedBps lprBps ≤ lprCapBps lprBps := by
   unfold art25ProtectedRateBps
   omega
 
+/-- [规格刻画] 第25条受保护利率等于约定利率当且仅当约定利率不超过 4 倍 LPR。 -/
 theorem art25_protected_eq_agreed_iff (agreedBps lprBps : Nat) :
     art25ProtectedRateBps agreedBps lprBps = agreedBps ↔
       agreedBps ≤ lprCapBps lprBps := by
@@ -37,8 +66,10 @@ theorem art25_protected_eq_agreed_iff (agreedBps lprBps : Nat) :
   omega
 
 /--
-第26条：预先在本金中扣除利息（“砍头息”）时，应当将实际出借的金额认定为本金。
-若预扣额不小于借据载明金额（无有效正实付本金），返回 `none`。
+预先在本金中扣除利息（“砍头息”）后的法定实际本金（单位：分）。
+- 逐字依据《民间借贷司法解释》第二十六条：“借据、收据、欠条等债权凭证载明的借款金额，一般认定为本金。预先在本金中扣除利息的，人民法院应当将实际出借的金额认定为本金。”
+- 防御性边界：当 `preDeductedFen < facePrincipalFen` 时返回 `some (facePrincipalFen - preDeductedFen)`；
+  当 `facePrincipalFen ≤ preDeductedFen`（无正实付本金）时返回 `none`，避免静默归零。
 -/
 def art26ActualPrincipalFen (facePrincipalFen preDeductedFen : Nat) : Option Nat :=
   if preDeductedFen < facePrincipalFen then
@@ -46,44 +77,58 @@ def art26ActualPrincipalFen (facePrincipalFen preDeductedFen : Nat) : Option Nat
   else
     none
 
+/-- [规格刻画] 第26条返回有效实际本金当且仅当预扣金额严格小于借据载明本金。 -/
 theorem art26_actual_principal_some_iff (facePrincipalFen preDeductedFen : Nat) :
     (art26ActualPrincipalFen facePrincipalFen preDeductedFen).isSome = true ↔
       preDeductedFen < facePrincipalFen := by
   unfold art26ActualPrincipalFen
   split <;> simp_all
 
+/-- [规格刻画 / Option.none 分支覆盖] 预扣金额不小于借据载明本金时，返回 `none`。 -/
+theorem art26_actual_principal_none_of_ge
+    (facePrincipalFen preDeductedFen : Nat)
+    (hge : facePrincipalFen ≤ preDeductedFen) :
+    art26ActualPrincipalFen facePrincipalFen preDeductedFen = none := by
+  unfold art26ActualPrincipalFen
+  have hnot : ¬ (preDeductedFen < facePrincipalFen) := by omega
+  simp [hnot]
+
 /--
-**第26条精确边界定理（砍头息导致名义计息严格超限）**：
-只要存在正预扣额（`0 < preDeductedFen < facePrincipalFen`）与正名义利率（`0 < nominalRateBps`），
-按借据名义本金计算的利息分子（`facePrincipalFen * nominalRateBps`）必然**严格大于**
-按第26条还原后的实际本金以同一利率计算的利息分子；特别地，当名义利率卡线等于 `4 * lprBps > 0` 时，
-砍头息必然导致真实利率严格突破 4 倍 LPR 法定保护上限。
+[反空洞锚定理 #1] **第26条精确交叉相乘边界定理（卡线 4 倍 LPR 下的砍头息超限）**：
+在有效还原实际本金（`art26ActualPrincipalFen facePrincipalFen preDeductedFen = some actualFen`）、
+存在正预扣额（`0 < preDeductedFen`）且 `0 < lprBps` 的前提下，
+按借据名义本金与 4 倍 LPR 计算的利息分子（`facePrincipalFen * lprCapBps lprBps`）
+**严格大于**按第 26 条还原后的实际本金与 4 倍 LPR 计算的法定上限利息分子（`actualFen * lprCapBps lprBps`）。
+即：名义利率卡线等于 4 倍 LPR 且预扣正利息时，名义计息在精确整数交叉相乘意义下严格高于以实际本金计算的 4 倍 LPR 上限。
 -/
-theorem art26_pre_deduction_strictly_inflates_effective_rate
-    {facePrincipalFen preDeductedFen actualFen nominalRateBps : Nat}
+theorem art26_pre_deduction_exceeds_four_lpr_cap
+    {facePrincipalFen preDeductedFen actualFen lprBps : Nat}
     (hactual : art26ActualPrincipalFen facePrincipalFen preDeductedFen = some actualFen)
     (hpre : 0 < preDeductedFen)
-    (hrate : 0 < nominalRateBps) :
-    actualFen * nominalRateBps < facePrincipalFen * nominalRateBps := by
+    (hlpr : 0 < lprBps) :
+    actualFen * lprCapBps lprBps < facePrincipalFen * lprCapBps lprBps := by
   unfold art26ActualPrincipalFen at hactual
   split at hactual
   · cases hactual
     have hlt : facePrincipalFen - preDeductedFen < facePrincipalFen := by omega
-    exact Nat.mul_lt_mul_of_pos_right hlt hrate
+    have hcap : 0 < lprCapBps lprBps := by unfold lprCapBps; omega
+    exact Nat.mul_lt_mul_of_pos_right hlt hcap
   · contradiction
 
 /--
-第27条第1款按每期等额利率复利滚动 `periods` 期后的本息和精确分子
-（统一以 `bpsScale ^ periods` 为分母，零舍入误差）：
-`principal * (10_000 + rateBps) ^ periods`。
+第27条第1款按等长计息周期与固定每期利率复利滚动 `periods` 期后的期末本息和精确分子
+（统一以 `bpsScale ^ periods` 为分母，零舍入误差）：`principal * (10_000 + rateBps) ^ periods`。
+- 逐字依据《民间借贷司法解释》第二十七条第一款：“借贷双方对前期借款本息结算后将利息计入后期借款本金并重新出具债权凭证，如果前期利率没有超过合同成立时一年期贷款市场报价利率四倍，重新出具的债权凭证载明的金额可认定为后期借款本金。超过部分的利息，不应认定为后期借款本金。”
+- 显式假设：各结算期长度相等且每期适用同一合法期利率 `rateBps`。
 -/
 def compoundAmountNum (principal rateBps periods : Nat) : Nat :=
   principal * (bpsScale + rateBps) ^ periods
 
 /--
 第27条第2款全程单利封顶本息和的同分母精确分子（适用于 `periods ≥ 1`，分母同样为 `bpsScale ^ periods`）：
-`principal * (10_000 + periods * capRateBps) * 10_000 ^ (periods - 1)`。
-当 `periods = 0` 时退化为最初本金 `principal`。
+`principal * (10_000 + periods * capRateBps) * 10_000 ^ (periods - 1)`；`periods = 0` 时退化为 `principal`。
+- 逐字依据《民间借贷司法解释》第二十七条第二款：“按前款计算，借款人在借款期间届满后应当支付的本息之和，超过以最初借款本金与以最初借款本金为基数、以合同成立时一年期贷款市场报价利率四倍计算的整个借款期间的利息之和的，人民法院不予支持。”
+- 显式假设：整个借款期间由 `periods` 个等长周期组成，单期上限 `capRateBps` 与 `periods` 口径一致。
 -/
 def simpleCapAmountNum (principal capRateBps periods : Nat) : Nat :=
   if periods = 0 then principal
@@ -93,13 +138,14 @@ def simpleCapAmountNum (principal capRateBps periods : Nat) : Nat :=
 第27条第1款与第2款双重约束下受保护的期末本息和精确分子（分母为 `bpsScale ^ periods`）：
 先依第1款将单期计入本金的利率封顶于 `art25ProtectedRateBps agreedBps lprBps`，
 再依第2款将最终本息和封顶于最初本金按 4 倍 LPR 计算的全程单利本息和。
+- 显式假设：各期等长且每期约定利率均为 `agreedBps`。
 -/
 def art27SupportedAmountNum (principal agreedBps lprBps periods : Nat) : Nat :=
   let periodRate := art25ProtectedRateBps agreedBps lprBps
   min (compoundAmountNum principal periodRate periods)
       (simpleCapAmountNum principal (lprCapBps lprBps) periods)
 
-/-- 单期借款（`periods = 1`）不产生复利滚算，第27条第1款与第2款封顶分子严格相等。 -/
+/-- [规格刻画] 单期借款（`periods = 1`）不产生复利滚算，第27条第1款与第2款同利率分子严格相等。 -/
 theorem art27_single_period_no_gap (principal rateBps : Nat) :
     compoundAmountNum principal rateBps 1 = simpleCapAmountNum principal rateBps 1 := by
   unfold compoundAmountNum simpleCapAmountNum
@@ -158,10 +204,11 @@ private theorem bernoulli_strict (r : Nat) (hr : 0 < r) :
       exact Nat.lt_of_le_of_lt hle hstep
 
 /--
-**第27条核心全称定理（满额合法复利在任意 `periods ≥ 2` 期必然触发第2款单利总封顶）**：
-只要最初本金 `principal > 0`、单期合法利率 `rateBps > 0`（例如恰好等于 4 倍 LPR）且滚动期数 `periods ≥ 2`，
-仅按第27条第1款复利滚算的期末本息和**严格超过**以同一利率按最初本金计算的全程单利上限。
-因此满额卡线 4 倍 LPR 的复利转本在两期及以上必然触发第27条第2款的二次削平。
+[反空洞锚定理 #2] **第27条全称归纳定理（等长多期复利在 `periods ≥ 2` 必然严格超过同利率全程单利分子）**：
+在各期等长与固定正利率前提下，只要最初本金 `principal > 0`、单期正利率 `rateBps > 0` 且期数 `periods ≥ 2`，
+复利分子 `compoundAmountNum principal rateBps periods` 严格大于同利率全程单利分子
+`simpleCapAmountNum principal rateBps periods`。
+特别地，当 `rateBps = lprCapBps lprBps > 0`（每期满额卡线 4 倍 LPR）时，第27条第1款复利结果必然触发第2款的二次截断。
 -/
 theorem art27_compound_strictly_exceeds_simple_cap
     (principal rateBps periods : Nat)
@@ -181,7 +228,7 @@ theorem art27_compound_strictly_exceeds_simple_cap
     Nat.mul_lt_mul_of_pos_left hlt hp
   simpa [Nat.mul_assoc] using hmul
 
-/-- 第27条双重约束守恒定理：受保护期末本息和恒不超过第2款全程 4 倍 LPR 单利上限。 -/
+/-- [规格刻画] 第27条双重约束下，受保护期末本息和分子恒不超过第2款全程 4 倍 LPR 单利封顶分子。 -/
 theorem art27_supported_le_simple_cap
     (principal agreedBps lprBps periods : Nat) :
     art27SupportedAmountNum principal agreedBps lprBps periods ≤
@@ -190,10 +237,11 @@ theorem art27_supported_le_simple_cap
   exact Nat.min_le_right _ _
 
 /--
-**第27条具体公众算例定理（10 万元本金、1 年期 LPR 3.45%、4 倍上限 13.80%、复利 2 期）**：
-- 仅按第27条第1款合法转本滚算：期末本息和为 **129,504.40 元**（分子 `12_950_440_000_000_00` / `10_000^2`）；
-- 按第27条第2款全程单利封顶：最高支持 **127,600.00 元**（分子 `12_760_000_000_000_00` / `10_000^2`）；
-- 复利多出的 **1,904.40 元**依法不予支持，`art27SupportedAmountNum` 精确截断至单利封顶线。
+[反空洞锚定理 #3 / `decide` 具体数字锚 #1] **第27条双向对照数字算例（10 万元、1 年期 LPR 3.45%、等长 2 期）**：
+1. 满额卡线 13.80%（`1380 bps`）复利 2 期：第1款复利分子 = `1_295_044_000_000_000`（129,504.40 元），
+   第2款单利封顶分子 = `1_276_000_000_000_000`（127,600.00 元），依法截断至单利上限（削平 1,904.40 元）；
+2. 低利率 6.00%（`600 bps`）复利 2 期：第1款复利分子 = `1_123_600_000_000_000`（112,360.00 元）低于单利封顶，
+   第27条第1款复利结果完整保留、不触发第2款截断。
 -/
 theorem art27_two_period_concrete_100k :
     let principalFen := 10_000_000  -- 100,000.00 元
@@ -201,30 +249,69 @@ theorem art27_two_period_concrete_100k :
     let capBps := lprCapBps lprBps
     compoundAmountNum principalFen capBps 2 = 1_295_044_000_000_000 ∧
     simpleCapAmountNum principalFen capBps 2 = 1_276_000_000_000_000 ∧
-    art27SupportedAmountNum principalFen capBps lprBps 2 = 1_276_000_000_000_000 := by
+    art27SupportedAmountNum principalFen capBps lprBps 2 = 1_276_000_000_000_000 ∧
+    art27SupportedAmountNum principalFen 600 lprBps 2 = 1_123_600_000_000_000 := by
   decide
 
 /--
-第29条：逾期利率、违约金与其他费用一并主张时，受保护总年化费率以合同成立时 4 倍 LPR 为限（基点）。
+第29条：逾期利率、违约金与其他费用一并主张时的受保护总年化费率（基点）。
+- 逐字依据《民间借贷司法解释》第二十九条：“出借人与借款人既约定了逾期利率，又约定了违约金或者其他费用，出借人可以选择主张逾期利息、违约金或者其他费用，也可以一并主张，但是总计超过合同成立时一年期贷款市场报价利率四倍的部分，人民法院不予支持。”
+- 防御性设计：三项费用均为可选约定项，采用 `Option Nat`（`none` 表示本案未约定或未主张该项，求和时贡献 `0`，
+  仅与 `lprCapBps lprBps` 取 `min`，不存在“缺数据导致总上限被静默清零”的路径）；
+- 显式假设：违约金与其他费用已由外部按同一年度基准折算为年化基点。
 -/
-def art29ProtectedTotalBps (overdueBps penaltyBps otherFeeBps lprBps : Nat) : Nat :=
-  min (overdueBps + penaltyBps + otherFeeBps) (lprCapBps lprBps)
+def art29ProtectedTotalBps
+    (overdueBps penaltyBps otherFeeBps : Option Nat) (lprBps : Nat) : Nat :=
+  let totalClaimed := overdueBps.getD 0 + penaltyBps.getD 0 + otherFeeBps.getD 0
+  min totalClaimed (lprCapBps lprBps)
 
-/-- 第29条抗拆单封顶定理：无论如何拆分为逾期利息、违约金或其他费用，总受保护费率恒不超过 4 倍 LPR。 -/
+/-- [规格刻画 / Option.none 分支覆盖] 未约定违约金与其他费用时退化为单逾期利率封顶；三项均未约定时为 0。 -/
+theorem art29_none_components (overdueBps lprBps : Nat) :
+    art29ProtectedTotalBps (some overdueBps) none none lprBps = min overdueBps (lprCapBps lprBps) ∧
+    art29ProtectedTotalBps none none none lprBps = 0 := by
+  unfold art29ProtectedTotalBps
+  simp
+
+/-- [规格刻画] 第29条受保护总费率恒不超过 4 倍 LPR，且不超过实际主张总和。 -/
 theorem art29_total_capped_at_four_lpr
-    (overdueBps penaltyBps otherFeeBps lprBps : Nat) :
+    (overdueBps penaltyBps otherFeeBps : Option Nat) (lprBps : Nat) :
     art29ProtectedTotalBps overdueBps penaltyBps otherFeeBps lprBps ≤ lprCapBps lprBps ∧
     art29ProtectedTotalBps overdueBps penaltyBps otherFeeBps lprBps ≤
-      overdueBps + penaltyBps + otherFeeBps := by
+      overdueBps.getD 0 + penaltyBps.getD 0 + otherFeeBps.getD 0 := by
   unfold art29ProtectedTotalBps
+  dsimp only
   omega
 
-/-- 第29条单调性定理：总受保护费率关于逾期利率、违约金、其他费用与 LPR 基准均单调不减。 -/
+/-- [规格刻画] 第29条受保护总费率关于各项有效主张与 LPR 基准均单调不减。 -/
 theorem art29_monotone
-    (o₁ o₂ p₁ p₂ f₁ f₂ l₁ l₂ : Nat)
-    (ho : o₁ ≤ o₂) (hp : p₁ ≤ p₂) (hf : f₁ ≤ f₂) (hl : l₁ ≤ l₂) :
+    (o₁ o₂ p₁ p₂ f₁ f₂ : Option Nat) (l₁ l₂ : Nat)
+    (ho : o₁.getD 0 ≤ o₂.getD 0)
+    (hp : p₁.getD 0 ≤ p₂.getD 0)
+    (hf : f₁.getD 0 ≤ f₂.getD 0)
+    (hl : l₁ ≤ l₂) :
     art29ProtectedTotalBps o₁ p₁ f₁ l₁ ≤ art29ProtectedTotalBps o₂ p₂ f₂ l₂ := by
   unfold art29ProtectedTotalBps lprCapBps
+  dsimp only
   omega
+
+/--
+[反空洞锚定理 #4 / `decide` 具体数字锚 #2] **第26条砍头息与第29条拆单封顶组合具体数字算例**：
+1. 第26条：借据 100,000 元预扣 10,000 元，还原实付本金 `some 9_000_000` 分（90,000 元）；
+   预扣 100,000 元（无正实付本金）返回 `none`；在 1 年期 LPR 3.45%（4 倍 = 1380 bps）下，
+   名义年息分子 `10_000_000 * 1380 = 13_800_000_000`（13,800 元）严格高于实付本金上限分子
+   `9_000_000 * 1380 = 12_420_000_000`（12,420 元）；
+2. 第29条：逾期利率 10.00% + 违约金 5.00% + 服务费 3.00%（总计 18.00%）截断至 `1380 bps`（13.80%）；
+   仅主张逾期利率 8.00%（违约金与其他费用为 `none`）保持 `800 bps`。
+-/
+theorem art26_art29_concrete_anchor :
+    let lprBps := 345
+    let capBps := lprCapBps lprBps
+    art26ActualPrincipalFen 10_000_000 1_000_000 = some 9_000_000 ∧
+    art26ActualPrincipalFen 10_000_000 10_000_000 = none ∧
+    9_000_000 * capBps = 12_420_000_000 ∧
+    10_000_000 * capBps = 13_800_000_000 ∧
+    art29ProtectedTotalBps (some 1000) (some 500) (some 300) lprBps = 1380 ∧
+    art29ProtectedTotalBps (some 800) none none lprBps = 800 := by
+  decide
 
 end CnLaw.Semantics.PrivateLending

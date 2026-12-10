@@ -407,10 +407,10 @@
   - 第二十六条：“借据、收据、欠条等债权凭证载明的借款金额，一般认定为本金。预先在本金中扣除利息的，人民法院应当将实际出借的金额认定为本金。”
   - 第二十七条：“借贷双方对前期借款本息结算后将利息计入后期借款本金并重新出具债权凭证，如果前期利率没有超过合同成立时一年期贷款市场报价利率四倍，重新出具的债权凭证载明的金额可认定为后期借款本金。超过部分的利息，不应认定为后期借款本金。按前款计算，借款人在借款期间届满后应当支付的本息之和，超过以最初借款本金与以最初借款本金为基数、以合同成立时一年期贷款市场报价利率四倍计算的整个借款期间的利息之和的，人民法院不予支持。”
   - 第二十九条：“出借人与借款人既约定了逾期利率，又约定了违约金或者其他费用，出借人可以选择主张逾期利息、违约金或者其他费用，也可以一并主张，但是总计超过合同成立时一年期贷款市场报价利率四倍的部分，人民法院不予支持。”
-- **核验结论与算例**：
-  - **砍头息隐性超限（第 26 条）**：采用精确整数交叉相乘证明，只要存在正预扣额且名义利率大于零，按名义本金计息严格高于按实付本金计息；特别地，名义利率卡线等于 4 倍 LPR 时，预扣利息必然使真实年化利率严格突破 4 倍 LPR 上限（[`art26_pre_deduction_strictly_inflates_effective_rate`](../CnLaw/Semantics/PrivateLending.lean)）。
-  - **满额复利两期及以上必触总封顶（第 27 条）**：用数学归纳法对任意正本金、任意正利率与任意 `periods ≥ 2` 期证明，即使每期利率严格合法（例如恰好等于 4 倍 LPR），第 27 条第 1 款合法转本后的复利本息和必然严格大于第 27 条第 2 款以最初本金计算的全程单利上限（[`art27_compound_strictly_exceeds_simple_cap`](../CnLaw/Semantics/PrivateLending.lean)），从而必然触发二次截断。例如本金 **100,000 元**、1 年期 LPR **3.45%**（4 倍上限 **13.80%**）、复利 2 年时，仅按第 1 款滚算得 **129,504.40 元**，第 2 款全程单利封顶为 **127,600.00 元**，多出的 **1,904.40 元**利生利依法不予支持（[`art27_two_period_concrete_100k`](../CnLaw/Semantics/PrivateLending.lean)）。
-  - **逾期利率与违约金/其他费用抗拆单封顶（第 29 条）**：无论如何将高息拆分为逾期利息、违约金或其他费用，受保护总年化费率恒不超过 4 倍 LPR 且全局单调（[`art29_total_capped_at_four_lpr`](../CnLaw/Semantics/PrivateLending.lean)、[`art29_monotone`](../CnLaw/Semantics/PrivateLending.lean)）。
+- **建模假设与反空洞锚结论**（模块共 13 条公开定理，其中 **4 条为反空洞锚定理**，其余 9 条为接口/`Option.none` 规格刻画，不包装为独立发现）：
+  - **砍头息实付本金与卡线 4 倍 LPR 超限（第 26 条）**：在存在正预扣额、有效还原实付本金且 `lprBps > 0` 的前提下，证明按借据名义本金与 4 倍 LPR 计算的利息分子严格大于按实付本金计算的 4 倍 LPR 上限分子（[`art26_pre_deduction_exceeds_four_lpr_cap`](../CnLaw/Semantics/PrivateLending.lean)）；具体数字锚验证 10 万元借据预扣 1 万元还原为 9 万元实付本金（预扣 10 万元返回 `none`），按 13.80% 4 倍 LPR 计息时名义年息 13,800 元高于实付本金上限 12,420 元（[`art26_art29_concrete_anchor`](../CnLaw/Semantics/PrivateLending.lean)）。
+  - **等长多期复利与第 27 条第 2 款总封顶（第 27 条）**：在**各复利结算期等长且每期适用同一正利率**的显式前提下，经数学归纳法证明对任意正本金、正利率与 `periods ≥ 2` 期，第 1 款复利分子严格大于同利率全程单利分子（[`art27_compound_strictly_exceeds_simple_cap`](../CnLaw/Semantics/PrivateLending.lean)），故每期满额卡线 4 倍 LPR 时必然触发第 2 款二次截断。双向具体数字锚（[`art27_two_period_concrete_100k`](../CnLaw/Semantics/PrivateLending.lean)）验证 10 万元本金、3.45% LPR（4 倍 13.80%）、等长 2 期下：满额 13.80% 复利得 **129,504.40 元**，依法截断至单利封顶 **127,600.00 元**（削平 1,904.40 元）；若改按低息 6.00% 复利 2 期得 **112,360.00 元**，未超单利封顶则完整保留。
+  - **逾期利率、违约金与其他费用并存总封顶（第 29 条）**：三项费用均以 `Option Nat` 建模（假设违约金与其他费用已按同年度基准折算为基点），具体数字锚验证 10%+5%+3% 拆单截断为 13.80%、单主张逾期利率 8%（其余 `none`）保持 8%（[`art26_art29_concrete_anchor`](../CnLaw/Semantics/PrivateLending.lean)）。
 - **法条原文**：[`corpus/private_lending_interp.md`](../corpus/private_lending_interp.md) · **Lean 4 模块**：[`CnLaw/Semantics/PrivateLending.lean`](../CnLaw/Semantics/PrivateLending.lean)
 ---
 
