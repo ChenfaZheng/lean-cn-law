@@ -30,6 +30,19 @@ class RepoInfraTests(unittest.TestCase):
         self.assertNotIn("maxRecDepth", skel)
         self.assertIn("resolvedRefs_chunk_0", skel)
         self.assertIn("allRefsOk_append", skel)
+        self.assertIn("sections_chunk_0", skel)
+        self.assertIn("articlesContiguousFrom_append", skel)
+
+    def test_company_law_cross_statute_ref_extracted(self) -> None:
+        skel = (ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean").read_text(encoding="utf-8")
+        self.assertTrue(
+            any(
+                "sec := CnLaw.Generated.EcologicalTortInterp.sec_14," in line
+                and "sec := CnLaw.Generated.CompanyLaw.sec_21," in line
+                for line in skel.splitlines()
+            ),
+            "Missing EcologicalTortInterp.sec_14 -> CompanyLaw.sec_21 edge in SkeletonProofs.lean",
+        )
 
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (
