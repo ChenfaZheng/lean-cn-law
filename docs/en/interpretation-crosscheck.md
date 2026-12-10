@@ -1,0 +1,61 @@
+# Cross-check of existing findings against 32 judicial texts
+
+Review date: 11 December 2026. For [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21), this pass compared all 22 registered findings with the six labor and personnel texts and 26 civil interpretations in the versioned corpus. The first table gives the scenarios that change when an interpretation applies. The second records the scope checked in each text. For effective dates, official editions and source links see the [labor](labor-judicial-interpretations.md) and [civil](civil-judicial-interpretations.md) inventories. A negative result here is limited to these editions. The [registry](../../results/faults.json) gives the current classifications and proof names. [中文](../interpretation-crosscheck.md)
+
+## Findings and conditional results
+
+| Finding IDs | Provision | Result |
+|---|---|---|
+| `abea91320860` | Labor Contract Law Art. 47(2) | Labor I Art. 46 can change credited service and Trade Union Art. 6 provides a special remedy. For a fixed eligible tenure, the dual cap follows Art. 47. |
+| `a2b8cfda4ff2` · `bdf96e4f49b5` | Labor Contract Law Arts. 19–20 and Implementing Regulation Art. 15 | The probation period and probation wage floor are separate. Study-service obligations, injury benefits and non-compete payments in the six labor sources do not change these two thresholds. |
+| `54190c21107c` | Labor Contract Law Art. 14(2)(3) | Labor II Art. 10 resolves counting for four scenarios. Art. 11 covers continued work after expiry and the associated requests. Remove covered cases before comparing renewal readings. |
+| `bd47a752954c` | Labor Contract Law Arts. 40, 47 and Implementing Regulation Art. 20 | Notice pay uses the previous month and severance the twelve-month average. Labor I Art. 47 concerns union notification and does not unify the two bases. |
+| `1f03e093e401` · `cf93f67e90ef` | Individual Income Tax Law Arts. 3, 6 and bonus policy | None of the 32 instruments governs tax computation. The bonus election, annual comprehensive income and policy expiry must be checked against the tax instruments. |
+| `a74b04053355` · `64564114a634` | Civil Code Art. 1121(2) | Family I Arts. 7–8 can affect spousal eligibility. Establish mutual eligibility before comparing other heirs. The scope of exclusions in a three-person incident remains a modeling assumption. |
+| `7947be8b21d0` | Civil Code Art. 1142(3) | Temporal Effect Art. 23 supplies the rule for a pre-Code notarized will followed by a new will. The question concerns conflicting dispositions whose execution order remains unproved after considering other evidence. |
+| `2788ac71450f` | Civil Code Art. 1124 | Family II Art. 11 concerns a spouse challenging renunciation. Succession I Arts. 33–35 specify form and timing. Art. 1124 provides the separate consequences of silence for heirs and legatees. |
+| `726588496024` | Civil Code Art. 1128 | Temporal Effect Art. 14 addresses siblings’ children under transition conditions. Succession I Art. 14 preserves unlimited generations on the direct-descendant branch. Check the two branches separately. |
+| `de380de6d3d7` · `c03c218554e2` | Bankruptcy Law Arts. 64, 43 | Civil–criminal overlap Art. 11 addresses acceptance and asset recovery. Construction-price priority can affect secured amounts. Neither supplies the meeting denominator or the payment order for ongoing expenses. |
+| `5a5903d5a125` · `58844d14a402` | Bankruptcy Law Arts. 113(3), 31, 32 | Bankruptcy Interpretation II Arts. 24(3) and 10 and the related transitional provisions lie outside the 32. Verify the kind of income returned and the proceeding preceding bankruptcy for each finding. |
+| `44da87991ded` · `d96e747381f7` | Company Law Arts. 265(2), 252 | Concealed control in the IP interpretation concerns intent. Ecological punitive damages do not set corporate registration fines. Both findings need corporate-law sources. |
+| `98879a7ec5f6` · `5343f5b2112e` · `c470c48875c6` | Company Law Arts. 52, 66, 152, 116 | For forfeiture and capital reduction, authorized issues, and voting by attendees, Family II Art. 10 divides equity on divorce and Condominium Arts. 7–9 count owners. Neither determines the corporate denominators. |
+| `7656e5a94321` | Company Law Art. 15(3) | Security Arts. 7–10 address external liability. Art. 10 answers the procedural defense by a single-member LLC guaranteeing its shareholder. Internal voting after recusal remains a separate question. |
+
+See also [Succession Interpretation I](../../corpus/civil_code_succession_interp1.md), previously collected. Its provisions are supplementary to the 32 texts.
+
+## Source-by-source review
+
+| Versioned source | Provision or scope reviewed |
+|---|---|
+| [SPC Interpretation (I) on the Application of Law in Labor Disputes](../../corpus/labor_dispute_interp1.md) | Arts. 46–47 affect service credited after qualifying transfers and the union-notice procedure on dismissal. |
+| [SPC Interpretation (II) on the Application of Law in Labor Disputes](../../corpus/labor_dispute_interp2.md) | Art. 10 defines four routes to two consecutive contracts. Art. 11 covers continued work after expiry. Arts. 18–19 concern specific wage and social-insurance claims. |
+| [SPC Reply on Public Institution Staff Breaching Full-time Study Service Period Agreements](../../corpus/public_institution_service_reply.md) | Parts I–II concern full-time study service obligations of public institution staff and the associated damages. |
+| [SPC Interpretation on the Application of the Trade Union Law in Civil Trials (2020 Revision)](../../corpus/trade_union_law_interp.md) | Art. 6 provides a distinct remedy for dismissal linked to union activities and refers to the severance provisions. |
+| [SPC Provisions on Administrative Cases Concerning Work Injury Insurance](../../corpus/work_injury_admin_interp.md) | Art. 3 identifies entities responsible for work-injury benefits and possible recourse. This concerns a different payment from dismissal compensation. |
+| [SPC Provisions on Personnel Disputes Involving Public Institutions](../../corpus/public_institution_personnel_interp.md) | Arts. 1–2 define personnel disputes in public institutions and the procedure following arbitration. |
+| [SPC Temporal Effect of the Civil Code](../../corpus/civil_code_time_effect.md) | Art. 14 sets a transitional rule for representation by siblings’ children. Art. 23 addresses an earlier notarized will and a new will across the commencement date. |
+| [SPC Interpretation on the General Part of the Civil Code](../../corpus/civil_code_general_interp.md) | Art. 1 governs the relation between the general and specific books. Art. 7 concerns guardianship by will and provides no sequence for wills executed on one date. |
+| [SPC Interpretation I on Property Rights](../../corpus/civil_code_property_interp1.md) | Art. 9 addresses a co-owner’s pre-emption right after a share changes hands by inheritance or legacy. |
+| [SPC Interpretation on Civil Code Security Interests and Guarantees](../../corpus/civil_code_security_interp.md) | Arts. 7–10 address the external effect of corporate guarantees, including the single-member LLC in Art. 10. Art. 57 directly governs the purchase-financing model. |
+| [SPC Interpretation on Civil Code General Contract Rules](../../corpus/civil_code_contract_general_interp.md) | Arts. 44–45 govern ordinary creditor avoidance proceedings and scope. Arts. 64–65 and 67–68 concern liquidated damages and deposits. |
+| [SPC Interpretation II on Marriage and Family](../../corpus/civil_code_family_interp2.md) | Art. 10 concerns division of equity on divorce. Art. 11 addresses a spouse’s renunciation of inheritance and statutory support obligations. |
+| [SPC Interpretation I on Marriage and Family](../../corpus/civil_code_family_interp1.md) | Arts. 7–8 address a surviving partner’s claim to spousal status. Art. 81 concerns inherited property awaiting partition. |
+| [SPC Interpretation I on Tort Liability](../../corpus/civil_code_tort_interp1.md) | Arts. 1–2 address expenses and serious emotional injury when a person is unlawfully removed from guardianship. |
+| [SPC Rules on Civil Disputes Involving Crime](../../corpus/civil_criminal_overlap.md) | Art. 11 permits bankruptcy proceedings for a qualifying entity facing criminal proceedings and coordinates asset recovery. It does not reset the bankruptcy avoidance period. |
+| [SPC Interpretation on Liability in Ecological and Environmental Tort Disputes (2026 Revision)](../../corpus/ecological_tort_interp.md) | Art. 14 refers to Company Law Art. 21 on shareholder liability for environmental harm. It adds no ownership threshold to the controlling-shareholder definition. |
+| [SPC Interpretation on Punitive Damages in Ecological and Environmental Torts (2026 Revision)](../../corpus/ecological_punitive_interp.md) | Arts. 1–2 define the scope of punitive damages for ecological harm. The corporate-registration penalty is a separate sanction. |
+| [SPC Interpretation II on Construction Contract Disputes](../../corpus/construction_contract_interp2.md) | Arts. 17 and 21 supply dates for construction-price priority, with transitional scope in Art. 23. |
+| [SPC Interpretation II on Road Traffic Accident Damages](../../corpus/traffic_accident_interp2.md) | Art. 1 limits total recovery in specified cases involving separate owners, managers and users. Art. 12 sets transitional conditions. |
+| [SPC Interpretation on Punitive Damages for Civil Intellectual Property Infringement](../../corpus/ip_punitive_interp.md) | A change of controlling shareholder to conceal control may be evidence of intent in an IP case. The corporate ownership threshold is a separate question. |
+| [SPC Interpretation on Mineral Resources Disputes](../../corpus/mineral_resources_interp.md) | Arts. 1–2 concern the effect and registration of mining-right grants. |
+| [SPC Rules on Bride Price Disputes](../../corpus/bride_price_rules.md) | Arts. 1–2 govern return of bride price and demands for property in connection with marriage. |
+| [SPC Interpretation on Personal Injury Damages (2022 Revision)](../../corpus/personal_injury_interp.md) | Arts. 12 and 15 concern compensation periods and death compensation. Those calculations do not order deaths for succession. |
+| [SPC Rules I on Online Consumer Disputes](../../corpus/online_consumer_interp1.md) | Arts. 1–2 address standard terms and seven-day return commitments in online transactions. |
+| [SPC Rules on Civil Cases Involving Personal Information and Facial Recognition](../../corpus/facial_recognition_rules.md) | Arts. 1–2 govern facial information processing and infringements of personality rights. |
+| [SPC Interpretation I on Construction Contract Disputes](../../corpus/construction_contract_interp1.md) | Arts. 36, 40 and 41 govern construction-price priority over a mortgage, its scope and its period. |
+| [SPC Rules on Limitation Periods in Civil Cases (2020 Revision)](../../corpus/civil_limitation_interp.md) | Art. 11 covers bankruptcy applications and proofs of claim as events interrupting civil limitation. This is distinct from the bankruptcy avoidance look-back period. |
+| [SPC Interpretation on Sale Contract Disputes (2020 Revision)](../../corpus/sale_contract_interp.md) | Art. 5 concerns proof of delivery. Art. 7 concerns competing claims to performance on multiple sales of a special movable. |
+| [SPC Rules on Private Lending Disputes (Second 2020 Revision)](../../corpus/private_lending_interp.md) | Arts. 25–27 and 29 supply rate, principal and fee limits in the private-lending model. They do not determine bankruptcy distributions. |
+| [SPC Interpretation on Condominium Ownership Disputes (2020 Revision)](../../corpus/condominium_ownership_interp.md) | Arts. 7–9 supply subject-matter, area and headcount inputs for owners’ votes. Company shareholder votes use different denominators. |
+| [SPC Interpretation on Property Service Disputes (2020 Revision)](../../corpus/property_service_interp.md) | Arts. 1–2 concern property-service claims and objections to charges. |
+| [SPC Interpretation on Road Traffic Accident Damages (2020 Revision)](../../corpus/traffic_accident_interp1.md) | Arts. 1–2 identify motor-vehicle liability in cases of owner or manager fault and unregistered transfers. |
