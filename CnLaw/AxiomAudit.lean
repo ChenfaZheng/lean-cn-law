@@ -450,3 +450,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+
+-- 《民法典》第 414、415、416、456 条及《担保制度解释》第 57 条担保物权跨类竞合与超级优先权
+#print axioms CnLaw.Semantics.SecurityPriority.lien_beats_all_non_lien_including_pmsi
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_reverses_prior_floating_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_beats_pledge
+#print axioms CnLaw.Semantics.SecurityPriority.pairwise_priority_antisymmetric
+#print axioms CnLaw.Semantics.SecurityPriority.distribute_conserved_and_senior_first
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_day10_vs_day11_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.cross_type_priority_matrix_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_unregistered_loses_super_priority
+#print axioms CnLaw.Semantics.SecurityPriority.unregistered_mortgages_pro_rata
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_after_10_days_loses_to_prior_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.multiple_pmsi_ordered_by_registration

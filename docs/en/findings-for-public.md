@@ -399,6 +399,16 @@ Owner eligibility, counting unsold or undelivered developer units and multiple u
 
 The model's Article 278 arithmetic does not replace the interested owners' unanimous consent required for residential-to-business conversion under Article 279, the emergency-repair route under Article 281, or other applicable rules and protections. The Supreme People's Court's [second batch of typical property-service dispute cases, published on 4 December 2026](https://www.court.gov.cn/zixun/xiangqing/519391.html), also emphasizes that majority decisions must respect minority owners' lawful rights. The output therefore states **only whether Article 278's numerical thresholds are met**, not whether a resolution is legally valid as a whole. This explanation follows the current text and published interpretations and cases checked for this contribution; it does not treat typical cases as a new interpretation changing statutory ratios.
 
+
+---
+
+### Civil Code Property Book Verification: Cross-Type Security Priority & Purchase-Money Super-Priority (Arts. 415, 416, 456 & Security Interp. Art. 57)
+
+Independent of the Art. 414 two-mortgage ordering topic, `CnLaw/Semantics/SecurityPriority.lean` provides a positive Lean 4 verification (11 public theorems, no new defect entries) of cross-type priority on the same movable property among **liens, purchase-money security interests (PMSI), ordinary/floating mortgages, and pledges**, together with strict-priority proceeds conservation.
+
+- **Day-10 vs. Day-11 PMSI Cliff (400,000 RMB Swing)**: Suppose a movable is delivered on day 100, a prior floating mortgage (800,000 RMB claim) was registered on day 50, a PMSI secures a 600,000 RMB purchase price, and liquidation proceeds are 1,000,000 RMB. Registering on day 110 (within the 10-day window under Art. 416 and Security Interp. Art. 57) reverses the prior floating mortgage and pays **(600,000, 400,000) RMB**; registering one day late on day 111 forfeits super-priority, degrades the PMSI to an ordinary mortgage behind day 50, and flips payouts to **(200,000, 800,000) RMB** ([`pmsi_day10_vs_day11_cliff_concrete`](../../CnLaw/Semantics/SecurityPriority.lean)).
+- **Absolute Lien Priority, Antisymmetry & Conservation**: Proves that a lien beats every non-lien right including a qualifying 10-day PMSI ([`lien_beats_all_non_lien_including_pmsi`](../../CnLaw/Semantics/SecurityPriority.lean)), that swapping arguments mirrors priority outcomes across all pairs ([`pairwise_priority_antisymmetric`](../../CnLaw/Semantics/SecurityPriority.lean)), that unregistered (`none`) mortgages lose to perfected pledges and return `proRata` against each other, and that strict-priority distribution conserves proceeds and satisfies the senior creditor first ([`distribute_conserved_and_senior_first`](../../CnLaw/Semantics/SecurityPriority.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
