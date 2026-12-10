@@ -251,3 +251,15 @@ The [official Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_
 | With unchanged approvals, more participants can lower the approval share; an institutional effect | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **Legal boundaries:** Owner eligibility, aggregation, area sources, voting scope, proxies and ballot validity, valid participation (not merely notice delivery), matter classification, procedure, local rules and minority rights require external legal and factual determinations. Without these premises, arithmetic cannot establish resolution validity. Article 279’s unanimity of interested owners and Article 281(2)’s emergency repair route are outside this model; Article 280(2)’s revocation remedy requires separate assessment. [Case 5 of the SPC’s December 4, 2026 property-dispute cases](https://www.court.gov.cn/zixun/xiangqing/519391.html) illustrates that a majority decision can still infringe minority rights; it is not a new interpretation changing the ratios. This review found no published revision changing those ratios, without claiming that future revisions cannot occur. This topic verifies implementation of current rules, adds no `SEMANTIC_FAULTS` or amendment draft, and leaves the defect register unchanged.
+---
+
+## XI. *Private Lending Judicial Interpretation* (2020 2nd Amendment) Arts. 25–27 & 29 Mapping (`CnLaw/Semantics/PrivateLending.lean`, Stage II v0.2 Increment)
+
+| Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
+|---|---|---|---|
+| *Private Lending Interpretation* Art. 25(1) | 4× one-year LPR protection ceiling for agreed loan interest (exact basis-point model) | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | `art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
+| *Private Lending Interpretation* Art. 26 | Restoring actual disbursed principal under pre-deducted interest (`Option Nat` guard) and strict effective-rate inflation | `art26ActualPrincipalFen` | `art26_actual_principal_some_iff`, `art26_pre_deduction_strictly_inflates_effective_rate` |
+| *Private Lending Interpretation* Art. 27(1)–(2) | Dual ceiling on compounded interest: per-period 4× LPR rollover vs. full-term simple-interest cap on initial principal (exact common-denominator numerators & induction for all `periods ≥ 2`) | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | `art27_single_period_no_gap`, `art27_compound_strictly_exceeds_simple_cap`, `art27_supported_le_simple_cap`, `art27_two_period_concrete_100k` |
+| *Private Lending Interpretation* Art. 29 | Combined 4× LPR cap across overdue interest, liquidated damages, and other fees (anti-splitting & monotonicity) | `art29ProtectedTotalBps` | `art29_total_capped_at_four_lpr`, `art29_monotone` |
+
+Not modeled: transitional segmentation for cases accepted before August 20, 2020 (Art. 31), default rules when interest rates are unagreed or unclear (Art. 28), prepayment exceptions (Art. 30), multi-period partial-payment appropriation order, and factual adjudications such as contract invalidity or unlicensed professional lending.

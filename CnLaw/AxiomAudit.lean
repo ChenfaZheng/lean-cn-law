@@ -450,3 +450,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_pre_deduction_strictly_inflates_effective_rate
+#print axioms CnLaw.Semantics.PrivateLending.art27_single_period_no_gap
+#print axioms CnLaw.Semantics.PrivateLending.art27_compound_strictly_exceeds_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_supported_le_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_two_period_concrete_100k
+#print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
+#print axioms CnLaw.Semantics.PrivateLending.art29_monotone

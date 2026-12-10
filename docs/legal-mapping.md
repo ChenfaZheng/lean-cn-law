@@ -251,3 +251,15 @@
 | 同意不变、参与者增加可能降低同意比例；属于制度效果 | `uniformBallot`, `numericalResult` | `increased_participation_can_change_result` |
 
 **法律边界：**业主资格、去重、面积来源、表决范围、代理和票效力、有效参与（不等于通知送达）、事项分类、程序、地方规定与少数业主权利均由外部法律适用和事实认定确认。未确认时，不能调用算术模型推断决议效力。第279条有利害关系业主一致同意、第281条第2款紧急维修程序不在本模型范围内；第280条第2款撤销权仍须独立审查。[最高法2026年12月4日第二批涉物业纠纷典型案例五](https://www.court.gov.cn/zixun/xiangqing/519391.html)说明多数决定仍可能侵害少数业主权益，不是修改比例的新司法解释。本次核对未发现改变上述比例的已公布修订；未主张不存在未来修订。本专题核验现行规则实现，不新增 `SEMANTIC_FAULTS` 或修法草案，既有缺陷表保持不变。
+---
+
+## 十一、《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | `art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
+| 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与名义计息严格超限 | `art26ActualPrincipalFen` | `art26_actual_principal_some_iff`, `art26_pre_deduction_strictly_inflates_effective_rate` |
+| 《民间借贷司法解释》第27条第1款、第2款 | 复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与任意 `periods ≥ 2` 归纳定理） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | `art27_single_period_no_gap`, `art27_compound_strictly_exceeds_simple_cap`, `art27_supported_le_simple_cap`, `art27_two_period_concrete_100k` |
+| 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用并存的 4 倍 LPR 抗拆单总封顶与单调性 | `art29ProtectedTotalBps` | `art29_total_capped_at_four_lpr`, `art29_monotone` |
+
+未建模事项：2020年8月20日前受理案件的新旧司法解释分段衔接（第31条）、第28条未约定利率的区分处理、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
