@@ -216,6 +216,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.Succession.art1121_both_no_other_heirs_contradiction
 #print axioms CnLaw.Semantics.Succession.art1121_kinship_not_transitive
 #print axioms CnLaw.Semantics.Succession.art1121_patched_asymmetric
+#print axioms CnLaw.Semantics.Succession.diesBeforeLiteral_ignores_counterparty
+#print axioms CnLaw.Semantics.Succession.art1121_literal_none_iff
+#print axioms CnLaw.Semantics.Succession.art1121_literal_covered_is_some
+#print axioms CnLaw.Semantics.Succession.art1121_literal_never_mutual_predecease
+#print axioms CnLaw.Semantics.Succession.art1121_literal_eq_patched_when_text_covers
+#print axioms CnLaw.Semantics.Succession.art1121_three_person_heir_scope_divergence
 #print axioms CnLaw.Semantics.Succession.art1142_same_day_wills_no_unique_latest
 #print axioms CnLaw.Semantics.Succession.art1142_patched_strict_later_wins
 #print axioms CnLaw.Semantics.Succession.art1142_patched_same_day_conflict_symmetric
@@ -395,6 +401,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalLaw.art69_range_perm
 #print axioms CnLaw.Semantics.CriminalLaw.art69_35_year_boundary
 #print axioms CnLaw.Semantics.CriminalLaw.art69_pairwise_cap_loses_total
+#print axioms CnLaw.Semantics.CriminalLaw.art87_limit_none_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art87_limit_boundaries
+#print axioms CnLaw.Semantics.CriminalLaw.art87_allows_none_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art87_within_limit_allows
+#print axioms CnLaw.Semantics.CriminalLaw.art87_expired_fixed_term_rejected
+#print axioms CnLaw.Semantics.CriminalLaw.art87_expired_life_death_depends_spp
+#print axioms CnLaw.Semantics.CriminalLaw.art89_start_none_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art89_start_spec
+#print axioms CnLaw.Semantics.CriminalLaw.art89_anchor_ge_start
+#print axioms CnLaw.Semantics.CriminalLaw.art89_anchor_perm
+#print axioms CnLaw.Semantics.CriminalLaw.art89_reset_at_deadline_inclusive
+#print axioms CnLaw.Semantics.CriminalLaw.art89_no_reset_one_day_later
+#print axioms CnLaw.Semantics.CriminalLaw.art89_anchor_chain
+#print axioms CnLaw.Semantics.CriminalLaw.art89_deadline_chain
+#print axioms CnLaw.Semantics.CriminalLaw.art89_deadline_unbounded
 
 -- Dated reference windows & partial-repeal liveness (Issue #14 first slice)
 #print axioms CnLaw.DatedReference.unique_sound
@@ -549,6 +570,69 @@ import CnLaw
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
 #print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
+-- 《民法典》第 414、415、416、456 条及《担保制度解释》第 57 条担保物权跨类竞合与超级优先权
+#print axioms CnLaw.Semantics.SecurityPriority.lien_beats_all_non_lien_including_pmsi
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_reverses_prior_floating_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_within_10_days_beats_pledge
+#print axioms CnLaw.Semantics.SecurityPriority.pairwise_priority_antisymmetric
+#print axioms CnLaw.Semantics.SecurityPriority.distribute_conserved_and_senior_first
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_day10_vs_day11_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.cross_type_priority_matrix_concrete
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_unregistered_loses_super_priority
+#print axioms CnLaw.Semantics.SecurityPriority.unregistered_mortgages_pro_rata
+#print axioms CnLaw.Semantics.SecurityPriority.pmsi_after_10_days_loses_to_prior_mortgage
+#print axioms CnLaw.Semantics.SecurityPriority.multiple_pmsi_ordered_by_registration
+#print axioms CnLaw.Semantics.SecurityPriority.lien_price_floating_three_claims
+#print axioms CnLaw.Semantics.SecurityPriority.prior_floating_preference_iff
+#print axioms CnLaw.Semantics.SecurityPriority.unresolved_registration_priority
+#print axioms CnLaw.Semantics.SecurityPriority.pledge_pair_requires_separate_basis
+-- 《刑法》第 78、79、81 条减刑与假释最低实际执行刑期及禁止假释边界
+#print axioms CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths_exact_iff
+#print axioms CnLaw.Semantics.CriminalCommutationParole.multi_round_commutation_never_breaches_half_floor
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_hard_bar_overrides_spc_approval
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art78_heavy_sentence_floor_ladder
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art78_odd_month_and_multi_round_concrete
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_violent_10y_cliff_concrete
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_when_served_missing
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_none_for_surveillance_and_detention
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_spc_waives_time_when_not_barred
+#print axioms CnLaw.Semantics.CriminalCommutationParole.art81_recidivist_always_barred
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_outside_active_term
+#print axioms CnLaw.Semantics.CriminalCommutationParole.parole_input_boundary_examples
+-- 《民法典》第 585–588 条及《合同编通则解释》第 64、65 条违约金酌减与定金损失补足联动
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art64_exclusion_alone_does_not_change_award
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_high_reference_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art65_reference_floor
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_decrease_award_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_increase_award_iff
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art585_no_request_preserves_agreed
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_deposit_topup_eq_max
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art587_no_applicable_penalty
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
+#print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
+
+-- Mixed joint guarantees and guarantee periods
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_conserved_and_debtor_collateral_first
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_none_debtor_collateral_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_share_within_base
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_distinct_bases
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_loss_evidence
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art14_claim_assignment_cannot_bypass_art13
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_early_or_equal_resets_to_six_months
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_later_agreement_preserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_general_only_uses_debtor_proceedings
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_joint_only_uses_demand
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_first_action_boundary
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art693_absence_and_unknown
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art13_two_shares_conserved
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_general_trigger
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_joint_first_timely_request
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_requires_timely_action
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_balance_and_security
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art18_payment_forms_and_guard
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art694_art18_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art392_art13_art14_concrete
+#print axioms CnLaw.Semantics.MixedJointGuarantee.art692_art693_period_concrete
 
 -- Draft of 2026-08-28, separate from enacted law
 #print axioms CnLaw.Research.BankruptcyDraft20260828.art81_amount_within_electorate

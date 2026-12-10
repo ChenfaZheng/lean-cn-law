@@ -155,10 +155,11 @@ Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to
 
 ### Legal review of registered findings
 
-Of the 22 registered findings, 20 retain their classifications. Phase 1 classified notice pay and same-day wills as legislative technical defects. Both retain their proofs and identifiers and are excluded from the confirmed defect count pending legal review. [Phase 1 archived report](../../site/en/research/phase-1.html#findings) · [Community review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) · [Current classification counts](../../results/summary.json)
+Of the 22 registered findings, 19 retain their classifications. Phase 1 classified notice pay, same-day wills and the simultaneous-death model as legislative technical defects. All three identifiers are retained and their classifications are under review. [Phase 1 archived report](../../site/en/research/phase-1.html#findings) · [Community review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) · [Current classification counts](../../results/summary.json)
 
 - **Notice pay and severance (`bd47a752954c`, classification under review).** Under Article 40 of the Labor Contract Law, an employer may, in the prescribed circumstances, pay an additional month's wages in lieu of thirty days’ written notice. Article 20 of the Implementing Regulation uses the preceding month's wage standard. Article 47(3) uses a twelve-month average for severance. The Lean example shows that the two bases can differ when the last month is below the earlier average. The payments serve different purposes. Assessing whether the difference causes a problem requiring amendment calls for evidence about the grounds for termination, wage components and judicial reasoning. [Labor Contract Law](../../corpus/labor_contract_law.md) · [Implementing Regulation](../../corpus/labor_contract_law_impl.md)
 - **Conflicting same-day wills (`7947be8b21d0`, classification under review).** Civil Code Article 1142(3) gives effect to the last will. The Lean example has two wills with the same calendar date and different beneficiaries. Comparing the year, month and day alone identifies neither as later. Witnesses or recording evidence can still establish execution order. The outstanding question concerns the burden of proof and the disposition when all available evidence still leaves the order unresolved. Intestate succession for the conflicting provisions was one proposed rule tested by the project. [Civil Code Articles 1134–1137 and 1142](../../corpus/civil_code_succession.md)
+- **Simultaneous-death presumption (`a74b04053355`, classification under review).** The earlier model ignored the other person in the pair and could presume both died first. The revised paired model makes no determination when neither has other heirs. The report below gives the assumptions, model correction and remaining legal question. [Issue #19](https://github.com/YinkaiYu/lean-cn-law/issues/19)
 - **Annual one-off bonus (`1f03e093e401`).** The six drops in after-tax bonus apply when a resident elects separate taxation under MOF/STA Announcement No. 30 of 2023, a tax policy instrument effective through 31 December 2027. The theorem checks that policy formula. A taxpayer may instead include the bonus in annual comprehensive income. [MOF/STA announcement](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468460.html)
 
 ### Topic 4: Distribution Priority and Voting Thresholds Under the *Enterprise Bankruptcy Law*
@@ -333,11 +334,41 @@ Once the count is established, the employee's proposal or agreement to renew, an
 - **Verified Properties & Worked Example**: For multiple ordinary fixed-term imprisonment sentences pronounced in a single judgment (each within the 6-to-180-month ordinary range of Article 45), we proved that the lawful execution interval is always non-empty, invariant under any permutation of offenses, and exact with respect to the statutory lower and upper bounds. When three sentences in one judgment are 15 years, 10 years, and 9 years 11 months (total 419 months), Article 69 yields an execution range of **15 to 20 years**; raising the third term to 10 years brings the exact total to 35 years (420 months) and shifts the range to **15 to 25 years**. The additional five years expand the court's discretionary ceiling, while the actual sentence remains for the court to determine. We also prove a software-implementation counterexample: folding pairs with intermediate caps loses the original total and makes the result grouping-dependent for `[180, 120, 120]` (in months: 15, 10, and 10 years), yielding either 240 months (20 years) or 300 months (25 years) depending on pairing order—violating permutation invariance and erroneously dropping the statutory 25-year ceiling.
 - **Lean 4 Proofs**: [`art69_supported_iff`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_range_spec`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_range_nonempty`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_range_perm`](../../CnLaw/Semantics/CriminalLaw.lean), [`art69_35_year_boundary`](../../CnLaw/Semantics/CriminalLaw.lean), and [`art69_pairwise_cap_loses_total`](../../CnLaw/Semantics/CriminalLaw.lean) ([Statutory text](../../corpus/criminal_law_general.md)).
 
+#### Limitation periods under Criminal Law Articles 87 and 89
+
+A maximum fixed term of 59 months sets a five-year period. At 60 months it becomes ten years; at 120 months it becomes fifteen. Life imprisonment and the death penalty carry a twenty-year period. Prosecution beyond twenty years in a case deemed necessary requires Supreme People's Procuratorate approval. The model takes the approval as an external input.
+
+Ordinarily the period runs from the crime date; for a continuous or continuing act it runs from the date the act ends. For every starting date and statutory number of years, the caller supplies the calendar-verified **last included day**, represented by its distance in days from the starting date. A new crime on that last day starts the earlier crime's period afresh. One on the following day cannot do so. Dates are processed chronologically even if the records arrive out of order. Every reset uses the newly applicable calendar interval. With positive intervals, a finite sequence of successive timely events can move the last included day beyond any given day.
+
+The scope is the limitation requirement only. Article 88 exceptions, lower penalty types outside the modeled brackets and the factual classification of later events are handled separately. [Statutory text](../../corpus/criminal_law_general.md) · [Definitions and proofs](../../CnLaw/Semantics/CriminalLaw.lean)
+
 ### Topic 8: Purchase-money priority under Article 57 — two registrations on the same day: who has priority over the machine?
 
 Article 57(1) of the Supreme People's Court's Interpretation on the Security System of the Civil Code (Fa Shi [2020] No. 28) identifies who may claim priority over a prior floating mortgage. Article 57(3) orders multiple purchase-money priorities on the same movable.
 
 A business buys a machine after a floating mortgage has been created and registered. The seller takes a mortgage over the machine for the unpaid balance. A lender finances the rest of the purchase price and takes a mortgage over the same machine. Both have security agreements and claim priority. Suppose day 10 is the legal deadline in this case. Both register before the cutoff that day, and the register records the lender first. The lender ranks ahead of the seller for this machine. If the lender registers one day late, its claim to priority over the earlier floating mortgage under Article 57(1) fails the timing condition. A general working-capital loan would fail the purchase-financing condition even with an earlier registration.
+
+### Topic 9 (v0.2 Erratum): Narrowing the Article 1121(2) "Mutual Predecease" Claim and Pairwise Presumptions in a Three-Person Incident
+
+> **Erratum**: Phase 1 Finding 7 described the case where neither decedent has other heirs as a "logical deadlock of mutual predecease." Community doctrinal review pointed out that the original encoding `diesBeforeLiteral a _b = !a.hasOtherHeirs` ignored the counterparty, so a one-parameter predicate was not the statute's full meaning. In the v0.2 refinement, the first sentence applies only where one decedent has no other heirs and the other does; the second sentence covers only the case where both have other heirs. The case where **neither** has other heirs is an **enumeration gap in the text / a matter awaiting interpretation**, not a self-contradictory death order. The original amendment proposal remains useful, but its rationale narrows from "removing a logical deadlock" to "completing the enumerated branches." The Phase 1 report and amendment table remain unchanged as archives; this erratum appears only in their `<!-- phase:v0.2 -->` increment area.
+
+**Statutory text** (*Civil Code*, Article 1121, Paragraph 2):
+> "Where multiple persons having mutual rights of succession die in the same incident and the time of death is difficult to determine, the person who has no other heirs is presumed to have died first. Where they all have other heirs and are of different generations, the elder generation is presumed to have died first; where they are of the same generation, they are presumed to have died simultaneously and no succession occurs between them."
+
+Faithful enumeration of the four combinations:
+
+| Other heirs (A / B) | First sentence applies | Second sentence covers | Textual ruling |
+|---|---|---|---|
+| A none / B yes | Yes | No | A presumed to die first |
+| A yes / B none | Yes | No | B presumed to die first |
+| A yes / B yes | No | Yes | Elder dies first; same generation → simultaneous, no succession |
+| A none / B none | No | No | **Omitted by the text**, returns `none`, not mutual predecease |
+
+The public classification of finding `a74b04053355` remains under doctrinal review. The revised proof establishes a conditional boundary in this reading of the text. For example, suppose a father and son die in the same incident, the order is unknown, and neither has an heir other than the other. Extending the generation rule would put the father first. Extending simultaneous death would yield a different result. The paired model leaves this branch open for legal review.
+
+**Three-person incident.** A husband, his wife and her mother die in the same incident, with their times of death indeterminate. Consider only the spouses, who have mutual succession rights. Assume that the husband’s heirs are his wife and a surviving child, and the wife’s heirs are her husband and mother. The child has no succession right in the wife’s estate. Excluding all co-decedents leaves only the husband with another heir, so the pairwise model presumes the wife died first. Excluding only the counterpart counts the mother as the wife’s other heir. Both spouses then have other heirs and are of the same generation, so their deaths are presumed simultaneous. This example computes only the result for the spouses. A global death order or estate shares require additional facts and rules.
+
+**Lean 4 proofs**: [`diesBeforeLiteral_ignores_counterparty`](../../CnLaw/Semantics/Succession.lean) (direct evidence that the old model ignored the counterparty), [`art1121_literal_none_iff`](../../CnLaw/Semantics/Succession.lean), [`art1121_literal_covered_is_some`](../../CnLaw/Semantics/Succession.lean), [`art1121_literal_never_mutual_predecease`](../../CnLaw/Semantics/Succession.lean), [`art1121_literal_eq_patched_when_text_covers`](../../CnLaw/Semantics/Succession.lean), and [`art1121_three_person_heir_scope_divergence`](../../CnLaw/Semantics/Succession.lean) ([statutory text](../../corpus/civil_code_succession.md)).
 
 ### Contracts Topic 1: Earnest-Money Cap, Double Return and Choice of Remedy
 
@@ -482,6 +513,49 @@ Legal and factual review must establish the mortgages and claims, identity of th
 ### Beneficial ownership filing at exactly RMB 10 million
 
 For an entity eligible to use Article 3 of the beneficial ownership measures, exactly RMB 10 million meets the capital condition. Even if all shareholders are natural persons, a natural person outside that group receiving benefits from the company rules out the exemption. Remove that benefit, satisfy all other conditions and make the declaration, and the entity qualifies. A one-fen increase in capital then changes the outcome. [Provisions and model](legal-mapping.md)
+
+### Mixed security, contribution after assignment, and guarantee periods
+
+A debtor secures a RMB 1 million debt with its own property and a third party guarantees it. Suppose enforcement is available and the parties have no clear agreement on the order of enforcement. If the property covers RMB 600,000, Civil Code Article 392 puts that recovery first. RMB 400,000 remains for the third party.
+
+- **Why could the other guarantor's share be RMB 200,000 or RMB 50,000?** Two third-party guarantors may agree on mutual recourse and equal shares of the amount paid. On a payment of RMB 400,000 that yields RMB 200,000. Under the proportional route of Article 13 of the SPC Security Interpretation, the base is the amount established as uncollectible from the debtor. If that amount is RMB 100,000, a one-half share yields RMB 50,000. An unpaid balance alone does not establish uncollectibility. Under Article 14 an assignee guarantor's demand for performance as creditor is rejected. A request for contribution as guarantor is determined under Article 13.
+- **One day can change the result within the same month.** A principal debt falls due on June 1 and an agreed guarantee period ends on June 29. This is later than the principal due date. If the creditor effectively sues the debtor on June 29 and makes the first effective demand on the guarantor on June 30, the Article 693 requirement is met for a general guarantee and missed for a joint-and-several guarantee. A later reminder leaves the first effective action date unchanged.
+- **The guarantee period and limitation period have separate roles.** If the creditor sued on time under a general guarantee and the legally established right-to-refuse trigger is day 260, limitation begins on day 260. If a joint-and-several guarantor received the first effective demand on day 180 within the period, limitation starts on day 180. Interpretation Article 18 governs recourse against the debtor. A third party that paid RMB 400,000 and recovered RMB 100,000 has RMB 300,000 left to recover, including through any surviving debtor collateral securing the same debt. [Model and authorities](legal-mapping.md)
+
+
+---
+
+### Civil Code Property Book Verification: Cross-Type Security Priority & Purchase-Money Super-Priority (Arts. 415, 416, 456 & Security Interp. Art. 57)
+
+These comparisons assume valid rights in the same movable and a valid lien arising after the mortgage or pledge. For Art. 57(1), `compareWithPriorFloatingMortgage` uses `art57FloatingPriority` to check the claimant, transaction, secured obligation, asset and verified post-delivery statutory period. The day-10/day-11 example assumes a verified deadline with no extension. Pre-delivery registration, unresolved same-day chronology and competition between two pledges all return an undetermined result.
+
+
+Independent of the Art. 414 two-mortgage ordering topic, `CnLaw/Semantics/SecurityPriority.lean` provides a positive Lean 4 verification (15 public theorems, no new defect entries) of cross-type priority on the same movable property among **liens, purchase-money security interests (PMSI), ordinary/floating mortgages, and pledges**, together with strict-priority proceeds conservation.
+
+In a three-creditor example, a valid subsequent lien ranks first. When the price mortgage is registered on day 110, it ranks ahead of the floating mortgage registered on day 50. If registration takes place on day 111, the floating mortgage ranks second instead. If only the delivery date (day 100) is known as the registration date, the order between the mortgages requires further evidence.
+
+- **Day-10 vs. Day-11 PMSI Cliff (400,000 RMB Swing)**: Suppose a movable is delivered on day 100, a prior floating mortgage (800,000 RMB claim) was registered on day 50, a PMSI secures a 600,000 RMB purchase price, and liquidation proceeds are 1,000,000 RMB. Registering on day 110 (within the 10-day window under Art. 416 and Security Interp. Art. 57) reverses the prior floating mortgage and pays **(600,000, 400,000) RMB**; registering one day late on day 111 forfeits super-priority, degrades the PMSI to an ordinary mortgage behind day 50, and flips payouts to **(200,000, 800,000) RMB** ([`pmsi_day10_vs_day11_cliff_concrete`](../../CnLaw/Semantics/SecurityPriority.lean)).
+- **Absolute Lien Priority, Antisymmetry & Conservation**: Proves that a lien beats every non-lien right including a qualifying 10-day PMSI ([`lien_beats_all_non_lien_including_pmsi`](../../CnLaw/Semantics/SecurityPriority.lean)), that swapping arguments mirrors priority outcomes across all pairs ([`pairwise_priority_antisymmetric`](../../CnLaw/Semantics/SecurityPriority.lean)), that unregistered (`none`) mortgages lose to perfected pledges and return `proRata` against each other, and that strict-priority distribution conserves proceeds and satisfies the senior creditor first ([`distribute_conserved_and_senior_first`](../../CnLaw/Semantics/SecurityPriority.lean)).
+
+### Criminal Law General Provisions Verification: Commutation & Parole Statutory Floors and Hard Bars (Arts. 78, 79, 81)
+
+Article 79 supplies the procedural background. The Article 81 model checks time and statutory bars for a verified fixed or life sentence still in execution. The 6–300 month outer range includes combined terms; the judgment, credits and ongoing execution must be established externally. A served term equal to or beyond the original fixed term is outside this model. The two converted restricted death-reprieve categories enter only the Article 78 floor model; both parole queries return out of scope for them.
+
+
+`CnLaw/Semantics/CriminalCommutationParole.lean` provides a positive Lean 4 verification (12 public theorems, no new defect entries, leaving `CriminalLaw.lean` untouched) of statutory minimum-service floors for commutation (Art. 78) and parole eligibility / hard bars (Art. 81).
+
+- **Odd-Month Exact Half-Term Ceiling & Multi-Round Invariant**: Proves that "not less than one-half of the original sentence" in integer months is exact iff `actual ≥ (orig + 1) / 2` (e.g., a 15-month term has a half-term of 7.5 months, first reached at the 8-month whole-month sample, [`ceilHalfMonths_exact_iff`](../../CnLaw/Semantics/CriminalCommutationParole.lean)), and proves by structural induction that no arbitrary list of commutation rounds can breach this floor ([`multi_round_commutation_never_breaches_half_floor`](../../CnLaw/Semantics/CriminalCommutationParole.lean)).
+- **Heavy-Sentence Ladder & Art. 81(2) Hard Bar Overriding SPC Approval**: Verifies the statutory floor ladder of life imprisonment (13y / 156m) < restricted death reprieve commuted to 25y fixed term (20y / 240m) < restricted death reprieve commuted to life (25y / 300m), and proves that Art. 81(2)'s absolute bar on recidivists and enumerated violent offenders sentenced to ≥10y (120m) or life overrides Art. 81(1)'s SPC special time-waiver ([`art81_hard_bar_overrides_spc_approval`](../../CnLaw/Semantics/CriminalCommutationParole.lean), [`art81_violent_10y_cliff_concrete`](../../CnLaw/Semantics/CriminalCommutationParole.lean)).
+
+---
+
+### How an award changes the choice between liquidated damages and deposit relief
+
+Suppose a RMB 1 million contract stipulates RMB 250,000 in liquidated damages. The RMB 200,000 deposit has been delivered, the deposit penalty applies, and the recoverable loss is RMB 100,000. If the court reduces the award to RMB 130,000, the deposit yields RMB 70,000 more in net relief. If the court upholds RMB 250,000, liquidated damages yield RMB 50,000 more. The amounts compare two possible awards on the same facts.
+
+Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss, RMB 130,000 lies on the line and RMB 130,000.01 crosses it. The award still depends on the evidence and the court’s assessment. On the deposit path, if loss beyond the effective deposit is claimed and awarded, the model adds just that excess. [Model and proofs](../../CnLaw/Semantics/LiquidatedDamagesAdjustment.lean) · [Articles 64–65](../../corpus/civil_code_contract_general_interp.md)
+
+---
 
 ---
 
