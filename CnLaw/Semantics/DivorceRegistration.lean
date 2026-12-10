@@ -38,8 +38,9 @@ def timelyApplication (p : Periods) (withdrawn : Bool) (jointFiling : Option Nat
   | some day => canJointlyApply p day true
   | none => false
 
-def deemedWithdrawn (p : Periods) (today : Nat) (jointFilingToDate : Option Nat) : Bool :=
-  decide (certificateEnd p < today) && !timelyApplication p false jointFilingToDate
+def deemedWithdrawn (p : Periods) (today : Nat) (alreadyWithdrawn : Bool)
+    (jointFilingToDate : Option Nat) : Bool :=
+  !alreadyWithdrawn && decide (certificateEnd p < today) && !timelyApplication p false jointFilingToDate
 
 /-- Article 1078: for a received application, the registrar verifies voluntariness and the agreement. -/
 def issueCertificate (p : Periods) (withdrawn : Bool) (jointFiling : Option Nat)
@@ -54,14 +55,17 @@ theorem distinct_windows (p : Periods) (day : Nat)
 theorem uncertified_if_withdrawn (p : Periods) (filing : Option Nat) (a : Agreement) :
     issueCertificate p true filing a = false := by simp [issueCertificate, timelyApplication]
 
-theorem timely_filing_prevents_lapse (p : Periods) (day today : Nat)
+theorem timely_filing_prevents_lapse (p : Periods) (day today : Nat) (withdrawn : Bool)
     (h : canJointlyApply p day true = true) :
-    deemedWithdrawn p today (some day) = false := by
+    deemedWithdrawn p today withdrawn (some day) = false := by
   simp [deemedWithdrawn, timelyApplication, h]
 
 theorem late_without_joint_filing (p : Periods) (today : Nat) :
-    deemedWithdrawn p today none = true ↔ certificateEnd p < today := by
+    deemedWithdrawn p today false none = true ↔ certificateEnd p < today := by
   simp [deemedWithdrawn, timelyApplication]
+
+theorem actual_withdrawal_precludes_deemed (p : Periods) (today : Nat) (filing : Option Nat) :
+    deemedWithdrawn p today true filing = false := by simp [deemedWithdrawn]
 
 theorem certificate_iff (p : Periods) (w : Bool) (day : Option Nat) (a : Agreement) :
     issueCertificate p w day a = true ↔
@@ -73,7 +77,7 @@ theorem certificate_iff (p : Periods) (w : Bool) (day : Option Nat) (a : Agreeme
 theorem calendar_boundaries :
     canWithdraw ⟨0, 0⟩ 30 true = true ∧ canJointlyApply ⟨0, 0⟩ 30 true = false ∧
     canJointlyApply ⟨0, 0⟩ 31 true = true ∧ canJointlyApply ⟨0, 0⟩ 60 true = true ∧
-    deemedWithdrawn ⟨0, 0⟩ 61 none = true ∧
+    deemedWithdrawn ⟨0, 0⟩ 61 false none = true ∧
     canJointlyApply ⟨2, 1⟩ 32 true = false ∧ canJointlyApply ⟨2, 1⟩ 63 true = true := by decide
 
 end CnLaw.Semantics.DivorceRegistration

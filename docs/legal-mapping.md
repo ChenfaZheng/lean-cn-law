@@ -67,6 +67,8 @@
 
 ## 五、《企业破产法》骨架与语义映射（`CnLaw/Semantics/Bankruptcy.lean`，第二阶段 v0.2 增量）
 
+[公司资本、股份回购和破产重整六项条件](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md)
+
 ### 1. 语料骨架与交叉引用验证
 
 | 官方文本文件 | `lexifina/china-law` 对应路径 | Lean 4 骨架模块 | 条文数 | 款数 | 编号连续性定理 |
@@ -147,6 +149,8 @@
 
 ## 九、《中华人民共和国公司法》（2023 修订）骨架与语义映射（`CnLaw/Semantics/CompanyLaw.lean`，第二阶段 v0.2 增量）
 
+[公司资本、股份回购和破产重整六项条件](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md)
+
 ### 1. 语料骨架与交叉引用验证
 
 | 官方文本文件 | `lexifina/china-law` 对应路径 | Lean 4 骨架模块 | 条文数 | 款数 | 编号连续性定理 |
@@ -195,7 +199,13 @@
 | 《刑法》第69条第1款（结合第45条、第99条） | 同次判决数项普通有期徒刑的执行刑期闭区间（35 年分档上限与软件实现回归反例） | `SentenceRange`, `art69CapMonths`, `art69FixedTermRange` | `art69_supported_iff`, `art69_range_spec`, `art69_range_nonempty`, `art69_range_perm`, `art69_35_year_boundary`, `art69_pairwise_cap_loses_total` |
 | 《刑法》第87条、第89条 | 追诉期限按法定最高刑分档、起算点（犯罪日 / 行为终了日）与“期限以内又犯罪”的重新起算（含最高检核准外部输入与制度性阶梯） | `StatutoryMax`, `art87LimitYears`, `CalendarSpan`, `art87AllowsProsecution`, `art89StartDate`, `art89InterruptionAnchor`, `art89Deadline`, `crimeChain` | `art87_limit_none_iff`, `art87_limit_boundaries`, `art87_allows_none_iff`, `art87_within_limit_allows`, `art87_expired_fixed_term_rejected`, `art87_expired_life_death_depends_spp`, `art89_start_none_iff`, `art89_start_spec`, `art89_anchor_ge_start`, `art89_anchor_perm`, `art89_reset_at_deadline_inclusive`, `art89_no_reset_one_day_later`, `art89_anchor_chain`, `art89_deadline_chain`, `art89_deadline_unbounded` |
 
-未建模事项：死刑与无期徒刑吸收、同种拘役/管制并罚上限及异种主刑并罚（第 69 条第 1–2 款）、死缓/无期徒刑减刑（第 50、78、80 条）、附加刑（第 69 条第 3 款）、判决执行前先行羁押折抵（第 47 条）、第 88 条逃避侦查或应立案而不立案不受期限限制、法定最高刑仅为拘役或管制的追诉期限、按日历（闰年 / 按月）的期间计算，以及法院在合法区间内的个案酌定量刑。
+第 12、17、17 条之一及第 88 条的适用见 [CriminalApplicability.lean](../CnLaw/Semantics/CriminalApplicability.lean)。采用修正案（十二）后的总则文本，刑事责任年龄输入为行为时依法认定的周岁。第 17 条采用自 2021 年 3 月 1 日施行的文本。逐档证明覆盖 12、14、16、18 周岁边界，包括最低年龄档的行为、结果、情节和最高检核准四项条件，未成年人的从宽、监护人管教和依法必要时的专门矫治教育，以及第 17 条之一对已满 75 周岁故意与过失犯罪不同的从宽强度。[刑法全文](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)
+
+`assessLimitation` 以第 89 条核定的起算日和后罪日期为输入，按控告当日与评估当日分别计算期限。第 88 条两款分别检验依法立案侦查或法院受理后经认定的逃避行为、被害人期限内控告且法定机关应立案而不立案。第 1 款机关包括国家安全机关，第 2 款列举法院、检察院、公安机关。受理的合法性、持续逃避的事实和按日历核定的期限跨度由外部确认。跨日事件按日期排序，同日才比较日内先后。第 87 条现有分档接受有期徒刑、无期徒刑或死刑的法定最高刑。
+
+第 12 条的施行日为 1997 年 10 月 1 日。行为发生在中华人民共和国成立以后、该日以前时，`temporalRule` 核验旧法不入罪、新法出罪、追诉时效及新旧法轻重；施行前已依当时法律生效的判决继续有效。比较具体行为适用的法定刑幅度，先比最高刑，相同再比最低刑。对法释〔1997〕5 号第一条指定的过渡案件，`extraordinaryGround` 依 1979 年刑法第 77 条分别记录有权机关的强制措施和在后的逃避行为。只有措施且没有逃避的案件不触发该条。依法成立的及时控告单独就能满足现行第 88 条第 2 款的情形，在旧法下得出不同结果。[法释〔1997〕12 号](https://lawdb.cncourt.org/show.php?fid=29455) · [法释〔1997〕5 号](https://jiwei.yantai.gov.cn/art/2015/11/28/art_5737_151619.html) · [1979 年刑法第 77 条](https://www.spp.gov.cn/spp/zdgz/201507/t20150709_101031.shtml)
+
+第 69 条的异种组合见 [CriminalPenaltyCombination.lean](../CnLaw/Semantics/CriminalPenaltyCombination.lean)。同次判决的单罪宣告刑经校验后，死刑、无期徒刑依次吸收较轻主刑；同种拘役或管制的上限为 12 或 36 个月，有期徒刑沿用 35 年分档。数罪分处有期徒刑和拘役时执行有期徒刑，两者中任一与管制并存均先执行羁束刑再执行管制。同种附加刑归组执行，异种分别执行，每项裁判保留原记录供核对。模型给出执行区间与顺序，法院选择区间内刑期，财产刑的实际金额或标的按具体裁判与执行规则确定。[刑法第 33–35、38、42、45、69 条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) · [吸收原则的裁判实例](https://www.ccdi.gov.cn/toutiaon/201911/t20191127_96370.html)
 
 ## 十一、《民法典》合同编骨架与定金语义映射（第二阶段 v0.2 增量）
 
@@ -444,6 +454,8 @@
 
 ## 立法法（2023 年修正）
 
+[查看全部 120 条的法源、规则前提与逐条核验记录](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legislation-law.md)
+
 国家立法权、法律保留和委托制定行政法规分别见第 10–12 条。第 13–16 条规定授权事项、范围和期限、授权终止、禁止转授权以及暂时调整或停止适用的条件。税收基本制度的例子检验国务院直接行使授权、地域范围、最后一日与另定期限。对第 12 条“等事项”的开放式排除须有法学复核依据。未查明其他除外事项或已查明存在除外事项的，均不能据此确认授权。法律保留事项是否涉及司法制度、期限的历法换算以及改革试点的实际范围由调用者提供。第 61、63、65 条的检验包括施行日期、修改后公布新文本、废止公布的例外和条款项目的编号方式。[2023 年版原文](../corpus/legislation_law.md) · [权限与法律结构](../CnLaw/Semantics/Legislation/Authority.lean)
 
 第 98–104 条分别建模法定位阶、地域内的依法变通、同一机关的新法与特别规定、保护权利利益的溯及例外。第 105–106 条检验无法确定适用时的裁决机关。地方性法规与部门规章冲突须先由国务院提出意见；如认为应适用部门规章，才提请全国人大常委会裁决。查询结果区分事实不足、已知不具备第 105 条条件和已具备法定裁决条件。这些模型核验列明的条款，不推断具体案件中的事实、规范适用范围或冲突是否已成立。[效力与裁决](../CnLaw/Semantics/Legislation/Conflict.lean)
@@ -480,7 +492,7 @@
 
 [婚姻家庭编](../corpus/civil_code_family.md)收录第1040—1118条，共79条、127款、36项。第1076条要求双方自愿，签订载明子女抚养、财产和债务处理等合意的书面协议，共同亲自申请登记。第1077条规定两个相继的三十日期间。收到申请次日起算，第一个期间内任何一方不愿离婚可申请撤回。第一个期间届满次日起，双方可在第二个期间内亲自申请发证，逾期未申请视为撤回。第1078条要求登记机关查明自愿与协议内容后予以登记、发证。
 
-`distinct_windows` 证明两个期间没有交叠，`late_without_joint_filing` 与 `timely_filing_prevents_lapse` 区分逾期未申请与已按时申请、等待审查。模型以受理后经过的日序计时，以经核实的法定休假日顺延天数为输入，记录实际有效撤回和双方亲自申请。民政部《婚姻登记工作规范》第50条明确两段期间的起算与末日顺延。无顺延时，第30日仍可撤回，第31日至第60日可共同申请发证。[模型与定理](../CnLaw/Semantics/DivorceRegistration.lean) · [民政部规范](https://www.wxbh.gov.cn/doc/2025/05/12/4561089.shtml)
+`distinct_windows` 证明两个期间没有交叠，`late_without_joint_filing` 与 `timely_filing_prevents_lapse` 区分逾期未申请与已按时申请、等待审查。`actual_withdrawal_precludes_deemed` 证明已有效撤回的申请在第二个期间届满后仍保持实际撤回这一分类。模型以受理后经过的日序计时，以经核实的法定休假日顺延天数为输入，记录实际有效撤回和双方亲自申请。民政部《婚姻登记工作规范》第50条明确两段期间的起算与末日顺延。无顺延时，第30日仍可撤回，第31日至第60日可共同申请发证。[模型与定理](../CnLaw/Semantics/DivorceRegistration.lean) · [民政部规范](https://www.wxbh.gov.cn/doc/2025/05/12/4561089.shtml)
 
 第1099条、第1103条中带项号的连续引文也纳入检查。回归测试逐一核对两条的八处条款引用，并查验第1093、1094条第3项和第1098条第1项在目标正文中的位置。[引用测试](../scripts/test_contract_corpus.py)
 

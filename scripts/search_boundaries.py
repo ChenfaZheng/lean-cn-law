@@ -1,0 +1,152 @@
+"""Search integer rule models with Z3 and emit Lean witnesses against the library."""
+import argparse
+import hashlib
+from pathlib import Path
+
+import z3
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "CnLaw/Generated/BoundaryWitnesses.lean"
+POLICY_URL = "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html"
+VOTE_EDITION = "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce"
+
+
+def solve(query):
+    """Return a model or exhaustion. Never interpret an inconclusive run as exhaustion."""
+    status = query.check()
+    if status == z3.sat:
+        return query.model()
+    if status == z3.unsat:
+        return None
+    raise RuntimeError(f"Z3 could not finish the query: {query.reason_unknown()}")
+
+
+def vote_witness():
+    members, attending, yes = z3.Ints("members attending yes")
+    query = z3.Optimize()
+    # Search contested votes with at least 2/3 attendance.
+    query.add(members > 0, attending <= members, 3 * attending >= 2 * members,
+              yes >= 0, yes < attending, 2 * yes > attending, 2 * yes <= members)
+    for count in (members, attending, yes):
+        query.minimize(count)
+    model = solve(query)
+    if model is None:
+        raise ValueError("No vote separates the two denominators")
+    return tuple(model[count].as_long() for count in (members, attending, yes))
+
+
+def bonus_net(gross):
+    # 2023 Notice 30, monthly table: upper monthly yuan, percent, monthly quick deduction (yuan).
+    rates = [(3_000, 3, 0), (12_000, 10, 210), (25_000, 20, 1_410),
+             (35_000, 25, 2_660), (55_000, 30, 4_410), (80_000, 35, 7_160)]
+    tax = (gross * 45) / 100 - 1_516_000
+    for monthly, rate, deduction in reversed(rates):
+        tax = z3.If(gross <= monthly * 12 * 100, (gross * rate) / 100 - deduction * 100, tax)
+    return gross - tax
+
+
+def bonus_witnesses():
+    gross = z3.Int("gross_fen")
+    query = z3.Solver()
+    query.add(gross >= 0, bonus_net(gross + 1) < bonus_net(gross))
+    witnesses = []
+    while (model := solve(query)) is not None:
+        value = model[gross].as_long()
+        witnesses.append(value)
+        query.add(gross != value)
+    return sorted(witnesses)
+
+
+def lean_bools(variables, conditions):
+    solver = z3.Solver()
+    solver.add(*conditions)
+    model = solve(solver)
+    if model is None:
+        raise ValueError("Expected a rule-pair witness")
+    return tuple(str(z3.is_true(model.eval(v))).lower() for v in variables)
+
+
+def rule_pair_certificates():
+    editions = {
+        "labor_contract_law": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428",
+        "civil_code_succession": "695f35a7f487e009ac2785a7f40c54d88856bd7bc55ef5f033f1a3a53a7e6f95",
+    }
+    for corpus, expected in editions.items():
+        if hashlib.sha256((ROOT / f"corpus/{corpus}.md").read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Review the rule pair against the changed {corpus} edition")
+    term, pregnant = z3.Bools("term_reached pregnant")
+    ordinary = term
+    extended = z3.And(term, pregnant)
+    active_expiry = z3.And(ordinary, z3.Not(pregnant))
+    reached, protected = lean_bools((term, pregnant), (ordinary, extended, z3.Not(active_expiry)))
+    mutual, same, unknown, a, b = z3.Bools("mutual same_event order_unknown a_other b_other")
+    gate = z3.And(mutual, same, unknown)
+    legacy_ab = z3.And(gate, z3.Not(a))
+    legacy_ba = z3.And(gate, z3.Not(b))
+    m, s, u, first, second = lean_bools((mutual, same, unknown, a, b), (legacy_ab, legacy_ba))
+    return f"""open CnLaw.Semantics.ExceptionCases
+
+/-- Fixed-term contract, 2012 edition, Arts. 42(4), 44(1), 45; same parties and day. -/
+theorem expiry_exception_witness :
+    let f : ExpiryFacts := ⟨{reached}, {protected}⟩
+    expiryRule.active f = false ∧ extensionRule.active f = true ∧
+    expiryCheck f = .onlyRight ∧ unlinkedExpiry f .neither = .conflict ∧
+    unlinkedExpiry f .right = .onlyRight := by decide
+
+/-- Civil Code, Art. 1121(2), effective 2021-01-01. Both orders arise in the archived
+unilateral model. The corrected pair supplies no strict order for these same facts. -/
+theorem archived_and_corrected_witness :
+    let f : DisasterFacts := ⟨⟨"A", {first}, 1⟩, ⟨"B", {second}, 1⟩, {m}, {s}, {u}⟩
+    orderCheck CnLaw.Semantics.Succession.diesBeforeLiteral f = .conflict ∧
+    orderCheck pairedEarlier f = .noEffect := by decide
+"""
+
+
+def certificates():
+    digest = hashlib.sha256((ROOT / "corpus/legislation_law.md").read_bytes()).hexdigest()
+    if digest != VOTE_EDITION:
+        raise ValueError("Review the voting model against the changed Legislation Law edition")
+    members, attending, yes = vote_witness()
+    amounts = bonus_witnesses()
+    if not amounts:
+        raise ValueError("No adjacent bonus inversion found")
+    statements = [f"bonusSeparateNetFen {n + 1} < bonusSeparateNetFen {n}" for n in amounts]
+    conjunction = " ∧\n    ".join(statements)
+    return f"""-- Generated by scripts/search_boundaries.py. Regenerate from the search models.
+import CnLaw.Semantics.Legislation.Procedure
+import CnLaw.Semantics.IncomeTax
+import CnLaw.Semantics.ExceptionCases
+
+namespace CnLaw.Search
+open CnLaw.Semantics.Legislation CnLaw.Semantics.IncomeTax
+
+/-- Legislation Law (2023), Arts. 27, 44 and 52. Corpus SHA-256: {digest}. -/
+theorem vote_denominator_witness :
+    {members} > 0 ∧ {attending} ≤ {members} ∧ 2 * {members} ≤ 3 * {attending} ∧
+    {yes} < {attending} ∧ {attending} < 2 * {yes} ∧ wholeBodyVote {members} {attending} {yes} = some false := by decide
+
+/-- Finance Ministry and State Taxation Administration Notice 30 (2023), part I
+and its monthly schedule, under separate taxation. {POLICY_URL} -/
+theorem adjacent_bonus_inversions :
+    {conjunction} := by decide
+
+{rule_pair_certificates()}
+end CnLaw.Search
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare with the committed Lean witnesses")
+    args = parser.parse_args()
+    result = certificates()
+    if args.check:
+        if not OUTPUT.is_file() or OUTPUT.read_bytes() != result.encode("utf-8"):
+            parser.exit(1, "Search witnesses differ. Run scripts/search_boundaries.py to regenerate.\n")
+        print("Boundary search reproduced the committed Lean witnesses.")
+    else:
+        OUTPUT.write_text(result, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
