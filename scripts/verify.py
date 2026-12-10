@@ -26,11 +26,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-def run_cmd(cmd: list[str], cwd: pathlib.Path = ROOT) -> str:
+def run_cmd(cmd: list[str], cwd: pathlib.Path = ROOT, *, input_text: str | None = None) -> str:
     print(f"+ {' '.join(cmd)}")
     proc = subprocess.run(
         cmd,
         cwd=cwd,
+        input=input_text,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -262,6 +263,8 @@ def verify_axiom_output_allowlist(audit_out: str) -> None:
 
 
 def main() -> int:
+    from tax_schedules import comprehensive_schedule_check
+
     verify_corpus_checksums()
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
@@ -270,6 +273,9 @@ def main() -> int:
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))
+    corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
+    print("Verified both income-tax schedules and the Lean comprehensive-income formula.")
     run_cmd(lean_cmd("lake exe cnlaw-audit"))
     audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"))
     if "sorryAx" in audit_out:
