@@ -6,7 +6,7 @@ from __future__ import annotations
 import pathlib
 import unittest
 
-from parsers import Article, ArticleId, ArticleNumber, Paragraph, extract_refs_for_corpus, parse_single_markdown
+from parsers import Article, ArticleId, ArticleNumber, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -98,6 +98,32 @@ class CivilCodeReferenceTests(unittest.TestCase):
         ref = self.refs("本法第五百八十六条。", "civil_code_succession_interp1")[0]
         self.assertFalse(ref.resolved)
         self.assertFalse(ref.is_external)
+
+
+class FamilyCorpusTests(unittest.TestCase):
+    def test_adoption_exceptions_keep_all_article_targets(self):
+        law = "civil_code_family"
+        rel = f"corpus/{law}.md"
+        book = {a.article_no: a for a in parse_single_markdown(law, ROOT / rel, rel)}
+        refs = extract_refs_for_corpus({law: book})
+        targets = [(r.source_article, r.source_para, r.target_article, r.target_para) for r in refs
+                   if r.source_article in (1099, 1103) and r.resolved and not r.is_external]
+        self.assertEqual(sorted(targets), [
+            (1099, 1, 1093, None), (1099, 1, 1094, None), (1099, 1, 1102, None),
+            (1099, 2, 1098, None), (1103, 1, 1093, None), (1103, 1, 1094, None),
+            (1103, 1, 1098, None), (1103, 1, 1100, 1),
+        ])
+        self.assertIn([1, 3], child_paths(book[1093]))
+        self.assertIn([1, 3], child_paths(book[1094]))
+        self.assertIn([1, 1], child_paths(book[1098]))
+
+    def test_item_chain_preserves_paragraph_and_stops_at_new_sentence(self):
+        law = "civil_code_family"
+        text = "本法第一千零九十四条第一款第（一）项、第二项和第一千零九十八条。第一千一百条另有规定。"
+        corpus = {law: {n: article(law, n) for n in (1094, 1098, 1100)}}
+        corpus[law][1103] = article(law, 1103, text)
+        refs = extract_refs_for_corpus(corpus)
+        self.assertEqual([(r.target_article, r.target_para) for r in refs], [(1094, 1), (1098, None)])
 
 
 class GeneralCorpusTests(unittest.TestCase):
