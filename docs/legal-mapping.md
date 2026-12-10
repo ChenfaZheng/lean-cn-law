@@ -277,3 +277,16 @@
 | 2023年第14号公告第二、八条 | `elderlyMonthlyCapFen`, `SpecialAdditionalDeductions.valid` | `shared_elderly_valid_cap`, `only_child_elderly_valid_fixed`, `shared_elderly_boundary_example` |
 
 模型仅计算2023年起的个人年度申报金额，调用方仍须核定实际符合条件的月份、身份与家庭分摊（包括同一子女不重复申报、父母分配比例、共同赡养人合计额度），以及其他项目的跨年累计期限。本次修正不改变官方语料骨架，不新增立法缺陷。
+
+---
+
+## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
+|---|---|---|---|
+| 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | 规格刻画：`art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
+| 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与卡线 4 倍 LPR 精确交叉相乘超限 | `art26ActualPrincipalFen` | **反空洞锚**：`art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`；规格刻画：`art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
+| 《民间借贷司法解释》第27条第1款、第2款 | 等长周期复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与 `periods ≥ 2` 归纳） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **反空洞锚**：`art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`；规格刻画：`art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用（`Option Nat` 可选约定项）并存的 4 倍 LPR 总封顶 | `art29ProtectedTotalBps` | **反空洞锚**：`art26_art29_concrete_anchor`；规格刻画：`art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
+
+显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、借期内利息未约定或约定不明（第24条）、逾期利率未约定或约定不明（第28条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
