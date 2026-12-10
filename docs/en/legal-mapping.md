@@ -67,6 +67,8 @@ Cross-text structural proofs reside in [`CnLaw/Generated/SkeletonProofs.lean`](.
 
 ## V. *Enterprise Bankruptcy Law* Skeleton & Semantic Mapping (`CnLaw/Semantics/Bankruptcy.lean`, Stage II v0.2 Increment)
 
+[Share capital, repurchases and the six reorganization conditions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/commercial-rules.md)
+
 ### 1. Corpus Skeleton & Cross-Reference Verification
 
 | Official Text File | `lexifina/china-law` Source Path | Lean 4 Skeleton Module | Articles | Paragraphs | Numbering Continuity Theorem |
@@ -146,6 +148,8 @@ Not modeled: collective-agreement wage scales, factual determination of position
 ---
 
 ## IX. *Company Law of the PRC* (2023 Revision) Skeleton & Semantic Mapping (`CnLaw/Semantics/CompanyLaw.lean`, Stage II v0.2 Increment)
+
+[Share capital, repurchases and the six reorganization conditions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/commercial-rules.md)
 
 ### 1. Corpus Skeleton & Cross-Reference Verification
 
