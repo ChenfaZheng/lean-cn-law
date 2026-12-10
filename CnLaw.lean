@@ -54,3 +54,4 @@ import CnLaw.Semantics.Legislation.CommitteeBills
 import CnLaw.Semantics.Legislation.StatutoryInterpretation
 import CnLaw.Semantics.Legislation.LegislativeWork
 import CnLaw.Semantics.Legislation.Rules
+import CnLaw.Generated.BoundaryWitnesses

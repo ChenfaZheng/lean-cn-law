@@ -816,3 +816,5 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_then_control
 #print axioms CnLaw.Semantics.CriminalPenaltyCombination.mixed_example
 #print axioms CnLaw.Semantics.CriminalApplicability.complaint_only_changes_across_editions
+#print axioms CnLaw.Search.vote_denominator_witness
+#print axioms CnLaw.Search.adjacent_bonus_inversions
