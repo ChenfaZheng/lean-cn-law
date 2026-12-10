@@ -32,6 +32,22 @@
     "featured": false
   },
   {
+    "id": "bdf96e4f49b5",
+    "family": "logic",
+    "kind": "ambiguity-or-gap",
+    "basis": "proved",
+    "taxonomy": "interpretiveGap",
+    "citation_zh": "《劳动合同法》第二十条与《劳动合同法实施条例》第十五条",
+    "provision_id": "/cn/law/labor_contract_law/art20",
+    "words": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。",
+    "target_citation": "《劳动合同法实施条例》第十五条",
+    "explanation_zh": "上位法第二十条“百分之八十”是否修饰“相同岗位最低档工资”存在句法歧义，下位《实施条例》第十五条补齐为双80%后在同岗低档主导时严格拉低上位法字面底线；同时“不得低于A或者B”未明示取就低(min)还是就高(max)，同案底线可在8,000/10,000/12,000元间分裂。",
+    "explanation_en": "Syntactic ambiguity in Art. 20 over whether '80%' modifies the lowest same-post wage—and whether 'or' means min or max—creates up to a 50% floor split (8,000 vs. 10,000 vs. 12,000 RMB) across statutory and implementing-regulation readings.",
+    "lean_decl": "CnLaw.Semantics.LaborContract.probation_wage_hierarchy_downgrade",
+    "lean_file": "CnLaw/Semantics/LaborContract.lean",
+    "featured": false
+  },
+  {
     "id": "54190c21107c",
     "family": "logic",
     "kind": "judicial-split",

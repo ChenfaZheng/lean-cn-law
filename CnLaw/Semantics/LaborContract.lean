@@ -59,6 +59,104 @@ def minProbationWageFen (agreedWageFen samePostMinFen localMinWageFen : Nat) : N
   let eightySamePost := (samePostMinFen * 80) / 100
   max (min eightyAgreed eightySamePost) localMinWageFen
 
+/--
+试用期工资底线的四种规范与解释口径（《劳动合同法》第20条 vs 《实施条例》第15条）：
+- 上位法《劳动合同法》第20条：“不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十……”
+  在句法上存在“百分之八十”仅修饰“劳动合同约定工资”的解读（同岗位最低档按 100% 计）；
+- 下位法《实施条例》第15条：“不得低于本单位相同岗位最低档工资的80%或者不得低于劳动合同约定工资的80%……”
+  将“相同岗位最低档工资”同步折算为 80%；
+- 同时，“不得低于 A 或者 B”在逻辑连接词上存在“就低满足其一（`min`）”与“就高同时不低于二者（`max`）”之分歧。
+-/
+inductive ProbationWageRegime where
+  | statuteArt20Min  -- 上位法第20条（100%同岗 vs 80%约定）+ “或者”取就低（min）
+  | statuteArt20Max  -- 上位法第20条（100%同岗 vs 80%约定）+ “或者”取就高（max）
+  | implArt15Min     -- 下位法实施条例第15条（80%同岗 vs 80%约定）+ “或者”取就低（min）
+  | implArt15Max     -- 下位法实施条例第15条（80%同岗 vs 80%约定）+ “或者”取就高（max）
+  deriving DecidableEq, Repr
+
+/-- 按指定规范与解释口径计算试用期法定最低工资（单位：分）。 -/
+def probationWageFloorFen
+    (regime : ProbationWageRegime)
+    (agreedWageFen samePostMinFen localMinWageFen : Nat) : Nat :=
+  let eightyAgreed := (agreedWageFen * 80) / 100
+  let eightySamePost := (samePostMinFen * 80) / 100
+  let statutoryFloor :=
+    match regime with
+    | .statuteArt20Min => min samePostMinFen eightyAgreed
+    | .statuteArt20Max => max samePostMinFen eightyAgreed
+    | .implArt15Min    => min eightySamePost eightyAgreed
+    | .implArt15Max    => max eightySamePost eightyAgreed
+  max statutoryFloor localMinWageFen
+
+/-- 性质证明（一）：无论采就低还是就高口径，下位《实施条例》第15条底线恒不高于上位《劳动合同法》第20条。 -/
+theorem probation_wage_impl_le_statute (a s l : Nat) :
+    probationWageFloorFen .implArt15Min a s l ≤ probationWageFloorFen .statuteArt20Min a s l ∧
+    probationWageFloorFen .implArt15Max a s l ≤ probationWageFloorFen .statuteArt20Max a s l := by
+  unfold probationWageFloorFen
+  dsimp only
+  omega
+
+/--
+**核心边界定理（上下位法降格冲突）**：
+只要同岗位最低档工资不高于约定工资的 80%（`s ≤ (a * 80) / 100`）且高于当地最低工资（`l < s`），
+则在“就低”口径下，下位行政法规《实施条例》第15条产出的底线**严格低于**上位法律《劳动合同法》第20条字面底线。
+-/
+theorem probation_wage_hierarchy_downgrade
+    (a s l : Nat)
+    (hsa : s ≤ (a * 80) / 100)
+    (hl : l < s) :
+    probationWageFloorFen .implArt15Min a s l < probationWageFloorFen .statuteArt20Min a s l := by
+  unfold probationWageFloorFen
+  dsimp only
+  omega
+
+/--
+**具体公众算例定理（第20条 vs 实施条例第15条与“或者”歧义）**：
+同岗位最低档工资 10,000 元、合同约定转正工资 15,000 元、当地最低工资 2,500 元：
+- 下位法就低口径（`implArt15Min`）：8,000 元；
+- 上位法就低口径（`statuteArt20Min`）：10,000 元；
+- 就高口径（`implArt15Max` / `statuteArt20Max`）：12,000 元。
+同一份合同因规范位阶与“或者”歧义产生 8,000 / 10,000 / 12,000 元三档分裂（极差 4,000 元/月）。
+-/
+theorem probation_wage_or_ambiguity_concrete :
+    let agreed := 1_500_000    -- 15,000.00 元
+    let samePost := 1_000_000  -- 10,000.00 元
+    let localMin := 250_000    -- 2,500.00 元
+    probationWageFloorFen .implArt15Min agreed samePost localMin = 800_000 ∧
+    probationWageFloorFen .statuteArt20Min agreed samePost localMin = 1_000_000 ∧
+    probationWageFloorFen .implArt15Max agreed samePost localMin = 1_200_000 ∧
+    probationWageFloorFen .statuteArt20Max agreed samePost localMin = 1_200_000 := by
+  decide
+
+/--
+**修法建议草案模型（消除上下位法分裂与“或者”歧义）**：
+修订《劳动合同法》第20条并同步对齐《实施条例》第15条，明确采用“就高保底”规则：
+试用期工资不得低于劳动合同约定工资的 80%，本单位存在相同岗位的亦不得低于相同岗位最低档工资的 80%，
+并不得低于用人单位所在地最低工资标准。
+-/
+def probationWagePatchedFen (agreedWageFen samePostMinFen localMinWageFen : Nat) : Nat :=
+  let eightyAgreed := (agreedWageFen * 80) / 100
+  let eightySamePost := (samePostMinFen * 80) / 100
+  max (max eightyAgreed eightySamePost) localMinWageFen
+
+/-- 修法补丁证明（一）：同时满足约定工资 80%、同岗位最低档 80% 与当地最低工资三重底线。 -/
+theorem probation_wage_patched_bounds (a s l : Nat) :
+    (a * 80) / 100 ≤ probationWagePatchedFen a s l ∧
+    (s * 80) / 100 ≤ probationWagePatchedFen a s l ∧
+    l ≤ probationWagePatchedFen a s l := by
+  unfold probationWagePatchedFen
+  dsimp only
+  omega
+
+/-- 修法补丁证明（二）：关于约定工资、同岗位最低档工资与当地最低工资均全局单调不减。 -/
+theorem probation_wage_patched_monotone
+    (a₁ a₂ s₁ s₂ l₁ l₂ : Nat)
+    (ha : a₁ ≤ a₂) (hs : s₁ ≤ s₂) (hl : l₁ ≤ l₂) :
+    probationWagePatchedFen a₁ s₁ l₁ ≤ probationWagePatchedFen a₂ s₂ l₂ := by
+  unfold probationWagePatchedFen
+  dsimp only
+  omega
+
 /-- 工作年限结构体（完整年度 + 余下未满一年月数）。 -/
 structure Tenure where
   fullYears : Nat

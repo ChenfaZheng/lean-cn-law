@@ -1,11 +1,11 @@
 {
-  "total_faults": 15,
-  "proved": 15,
+  "total_faults": 16,
+  "proved": 16,
   "mechanical": 0,
   "reading": 0,
   "by_taxonomy": {
     "legislativeDefect": 6,
-    "interpretiveGap": 5,
+    "interpretiveGap": 6,
     "constructiveLeave": 4
   },
   "breakdown": [
@@ -13,7 +13,7 @@
       "family": "logic",
       "kind": "ambiguity-or-gap",
       "basis": "proved",
-      "count": 4
+      "count": 5
     },
     {
       "family": "logic",

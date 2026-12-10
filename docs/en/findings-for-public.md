@@ -25,11 +25,11 @@ We first ran a corpus-wide structural check akin to static compiler analysis acr
 
 ---
 
-## II. What Did We Find? 11 Formally Proved Key Findings in Lean 4 (with Worked Examples)
+## II. What Did We Find? 12 Formally Proved Key Findings in Lean 4 (with Worked Examples)
 
-To avoid misclassifying deliberate legislative flexibility or policy design as a "bug," we conducted a strict doctrinal taxonomy of the **11** machine-verified findings exported in [`results/faults.json`](../../results/faults.json):
+To avoid misclassifying deliberate legislative flexibility or policy design as a "bug," we conducted a strict doctrinal taxonomy of the **12** machine-verified findings exported in [`results/faults.json`](../../results/faults.json):
 - **5 genuine legislative technical defects / computational discontinuities (`legislativeDefect`)**;
-- **3 normative gaps awaiting judicial interpretation, administrative interpretation, or tax-administration implementing rules (`interpretiveGap`)**;
+- **4 normative gaps awaiting judicial interpretation, administrative interpretation, or tax-administration implementing rules (`interpretiveGap`)**;
 - **3 instances of deliberate legislative flexibility, institutional step thresholds, or asymmetric structural design (`constructiveLeave`)**.
 
 ---
@@ -62,8 +62,17 @@ To avoid misclassifying deliberate legislative flexibility or policy design as a
 - **Worked Example**: Signing a **35-month** contract permits a maximum probation of **2 months**; extending the term by 1 month to **36 months** instantaneously triples the maximum probationary period to **6 months** (3×). In practice, this step threshold widely incentivizes employers to issue uniform "3-year contracts" even for positions intended to last 1–2 years solely to maximize the 6-month probation cap.
 - **Lean 4 Proof**: [`probation_cliff_at_36_months`](../../CnLaw/Semantics/LaborContract.lean).
 
-> 💡 **Historical Side Note: A Real-World Instance of an Administrative Regulation Patching a Statutory Defect**  
-> The statutory text of Article 20 of the *Labor Contract Law* originally provided that probationary wages "shall not be lower than the lowest wage grade for the same position in the employer or 80 percent of the wage stipulated in the employment contract," leaving a Chinese syntactic ambiguity as to whether "80 percent" also modified the first clause ("the lowest wage grade for the same position"). The State Council subsequently closed this gap in Article 15 of the *Implementing Regulation*, specifying "not lower than 80% of the lowest wage grade for the same position in the employer or not lower than 80% of the wage stipulated in the employment contract." Systematically tracking this pattern—where **implementing regulations patch ambiguities in primary statutes**—is a central focus of this repository.
+#### 4-B. [Interpretive Gap] Article 20 vs. *Implementing Regulation* Article 15: Probationary Wage Floor Downgrade and "Or" Ambiguity
+- **Statutory Text**:
+  - *Labor Contract Law*, Article 20: "An employee's wage during the probationary period shall not be lower than the lowest wage grade for the same position in the employer or 80 percent of the wage stipulated in the employment contract, and shall not be lower than the minimum wage standard where the employer is located."
+  - *Implementing Regulation*, Article 15: "An employee's wage during the probationary period shall not be lower than 80% of the lowest wage grade for the same position in the employer or not lower than 80% of the wage stipulated in the employment contract, and shall not be lower than the minimum wage standard where the employer is located."
+- **Where the Gap Lies**: Two layered ambiguities persist. First, Article 20 leaves open whether "80 percent" modifies the first clause ("lowest wage grade for the same position"); Article 15 of the lower-tier *Implementing Regulation* uniformly applies 80% to both clauses, which strictly lowers the literal statutory floor whenever the same-position floor governs. Second, "not lower than A or B" fails to specify whether the floor takes the **lower** (`min`) or the **higher** (`max`) of the two benchmarks.
+- **Worked Example** (contractual post-probation wage **15,000 RMB/month**, lowest same-position wage **10,000 RMB/month**, local minimum wage **2,500 RMB/month**):
+  - **Lower-tier `min` reading** (`implArt15Min`): `min(8,000, 12,000) =` **8,000 RMB/month**;
+  - **Statutory `min` reading** (`statuteArt20Min`): `min(10,000, 12,000) =` **10,000 RMB/month**;
+  - **Higher-floor `max` reading** (`implArt15Max` / `statuteArt20Max`): **12,000 RMB/month**.
+  - **Result**: Under identical contract facts, the statutory probationary wage floor splits across **8,000, 10,000, and 12,000 RMB/month**—a **4,000 RMB/month (50%)** spread.
+- **Lean 4 Proofs**: [`probation_wage_impl_le_statute`](../../CnLaw/Semantics/LaborContract.lean), [`probation_wage_hierarchy_downgrade`](../../CnLaw/Semantics/LaborContract.lean), and [`probation_wage_or_ambiguity_concrete`](../../CnLaw/Semantics/LaborContract.lean).
 
 ---
 
