@@ -350,6 +350,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalLaw.art69_range_perm
 #print axioms CnLaw.Semantics.CriminalLaw.art69_35_year_boundary
 #print axioms CnLaw.Semantics.CriminalLaw.art69_pairwise_cap_loses_total
+#print axioms CnLaw.Semantics.CriminalLaw.art87_limit_none_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art87_limit_boundaries
+#print axioms CnLaw.Semantics.CriminalLaw.art87_allows_none_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art87_within_limit_allows
+#print axioms CnLaw.Semantics.CriminalLaw.art87_expired_fixed_term_rejected
+#print axioms CnLaw.Semantics.CriminalLaw.art87_expired_life_death_depends_spp
+#print axioms CnLaw.Semantics.CriminalLaw.art89_start_none_iff
+#print axioms CnLaw.Semantics.CriminalLaw.art89_start_spec
+#print axioms CnLaw.Semantics.CriminalLaw.art89_anchor_ge_start
+#print axioms CnLaw.Semantics.CriminalLaw.art89_reset_at_deadline_inclusive
+#print axioms CnLaw.Semantics.CriminalLaw.art89_no_reset_one_day_later
+#print axioms CnLaw.Semantics.CriminalLaw.art89_anchor_chain
+#print axioms CnLaw.Semantics.CriminalLaw.art89_deadline_chain
+#print axioms CnLaw.Semantics.CriminalLaw.art89_deadline_unbounded
 
 -- Dated reference windows & partial-repeal liveness (Issue #14 first slice)
 #print axioms CnLaw.DatedReference.unique_sound

@@ -303,6 +303,28 @@
 - **核验结论与算例**：针对一次判决中数罪均宣告普通有期徒刑（单项介于第 45 条规定的 6 个月至 180 个月）的情形，我们证明了合法执行区间始终非空、与各罪输入顺序无关，且精确对应法定上下限。例如同次判决的三项有期徒刑分别为 15 年、10 年、9 年 11 个月（合计 419 个月）时，第 69 条给出的执行区间为 **15 至 20 年**；若第三项增至 10 年，三项正好合计 35 年（420 个月），区间变为 **15 至 25 年**。增加五年的是法院可选的上限，具体执行刑期仍由法院依法酌定。同时给出软件实现反例：若系统逐对归并并提前截断上限，原始总和丢失会导致同一组宣告刑 `[180, 120, 120]`（单位：月，即 15 年、10 年、10 年）按不同分组顺序分别算出 240 个月（20 年）或 300 个月（25 年），既破坏排列不变性，又可能错误丢失 25 年法定上限。
 - **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_range_spec`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_range_perm`](../CnLaw/Semantics/CriminalLaw.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/CriminalLaw.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/CriminalLaw.lean)（[法条原文](../corpus/criminal_law_general.md)）。
 
+> 💡 **补遗：第 87 条追诉期限分档与第 89 条起算、中断模型（正面核验，不计入缺陷表）**
+>
+> **法条原文**（《刑法》第八十七条、第八十九条）：
+> > “第八十七条 犯罪经过下列期限不再追诉：
+> > （一）法定最高刑为不满五年有期徒刑的，经过五年；
+> > （二）法定最高刑为五年以上不满十年有期徒刑的，经过十年；
+> > （三）法定最高刑为十年以上有期徒刑的，经过十五年；
+> > （四）法定最高刑为无期徒刑、死刑的，经过二十年。如果二十年以后认为必须追诉的，须报请最高人民检察院核准。”
+> > “第八十九条 追诉期限从犯罪之日起计算；犯罪行为有连续或者继续状态的，从犯罪行为终了之日起计算。
+> > 在追诉期限以内又犯罪的，前罪追诉的期限从犯后罪之日起计算。”
+>
+> 本轮把“以日序号计时、1 年按 365 日”的口径写入可执行模型，逐条覆盖分档、起算点与“期限以内又犯罪”的重新起算：
+>
+> 1. **第 87 条分档**：法定最高刑以整月表达（第 45 条普通有期徒刑 6–180 个月）。59 个月落 5 年档、满 60 个月升 10 年档、满 120 个月升 15 年档、180 个月仍为 15 年档；无期徒刑与死刑为 20 年档。月数越界（小于 6 或大于 180）返回 `none`，并由全称定理刻画 `none` 分支。
+> 2. **期限核验与最高检核准**：在截止日（含当日）以前任何档位均可追诉；有期徒刑各档期满后不再追诉，即便输入了核准标志也不改变结论；无期徒刑、死刑档期满后是否继续追诉，完全取决于最高人民检察院核准这一外部布尔输入，模型不代替机关判断。
+> 3. **第 89 条第 1 款起算**：一般犯罪从犯罪之日起算，连续或继续状态从行为终了之日起算；连续状态却给出早于犯罪日的终了日为非法输入，返回 `none`，合法输入的起算点则恰好是犯罪日或终了日。
+> 4. **第 89 条第 2 款中断**：以“当前锚点 + 完整期限”为窗口，后罪落在锚点当日到截止日（含本数）时把锚点改为后罪日，早于锚点或晚于截止日的日期被忽略；证明截止日当天重新起算、晚一天则不再重新起算，并给出任意有限次重新起算的截止日表达式。
+>
+> **边界声明**：**制度性阶梯（constructiveLeave，不计入缺陷表）**——只要每次“又犯罪”都落在当前截止日当天，有限多起后罪即可把前罪截止日不断后推；这是第 89 条第 2 款“从犯后罪之日起计算”自带的结构，不是条文计算错误，是否调整属立法政策。第 88 条“逃避侦查或者审判”“应当立案而不予立案”导致不受追诉期限限制、法定最高刑仅为拘役或管制而未达有期徒刑等情形不在本分档模型内；具体期间的日历计算（闰年、按月计算等）亦不在模型内。
+>
+> **Lean 4 证明**：[`art87_limit_none_iff`](../CnLaw/Semantics/CriminalLaw.lean)、[`art87_limit_boundaries`](../CnLaw/Semantics/CriminalLaw.lean)、[`art87_allows_none_iff`](../CnLaw/Semantics/CriminalLaw.lean)、[`art87_within_limit_allows`](../CnLaw/Semantics/CriminalLaw.lean)、[`art87_expired_fixed_term_rejected`](../CnLaw/Semantics/CriminalLaw.lean)、[`art87_expired_life_death_depends_spp`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_start_none_iff`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_start_spec`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_anchor_ge_start`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_reset_at_deadline_inclusive`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_no_reset_one_day_later`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_anchor_chain`](../CnLaw/Semantics/CriminalLaw.lean)、[`art89_deadline_chain`](../CnLaw/Semantics/CriminalLaw.lean) 与 [`art89_deadline_unbounded`](../CnLaw/Semantics/CriminalLaw.lean)（[法条原文](../corpus/criminal_law_general.md)）。
+
 ### 专题八：担保制度解释第 57 条动产价款优先权：同一天登记，谁先受偿？
 
 《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》（法释〔2020〕28号）第 57 条第 1 款规定谁可以主张优先于在先浮动抵押权，第 3 款规定同一动产上多个价款优先权的清偿顺序。
