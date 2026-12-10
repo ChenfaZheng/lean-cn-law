@@ -102,9 +102,11 @@ We also recognize that even familiar everyday words can become ambiguous in unfo
 
 **Q2: Statutes are concise and read alongside judicial interpretations and legislative intent—how do you avoid flagging normal wording as a "bug"?**
 
-That is a real challenge we actively work on. Statutes often leave obvious branches unstated, and coding them too literally can produce pedantic warnings—for example, legal readers pointed out that our first version of *Civil Code* Article 1121's simultaneous-death rule was too rigid, and the review is documented in [#19](https://github.com/YinkaiYu/lean-cn-law/issues/19) and the proposed model revision in [#25](https://github.com/YinkaiYu/lean-cn-law/pull/25).
+Translating a statute faithfully is one of the hardest parts of this project. Lean can check a proof against the rule we wrote. In translating the text, we may have missed an implicit condition or encoded one disputed reading as the only rule.
 
-So this project is not an automated judge replacing legal scholars. Think of it as a **systematic scanner for statutory edge cases**: it surfaces wording ambiguities, arithmetic cliffs, and broken citations with reproducible proofs, while legal scholars and practitioners help decide which findings truly merit amendment and which reflect settled practice.
+Asking legal specialists to review every line of code would take considerable time. We first use AI to cross-check the translation, then publish counterexamples alongside the provision, assumptions and proof. A reader familiar with the provision can focus on a concrete question: could this situation arise in practice, and would a word in the statute, a judicial interpretation or a case change the result?
+
+For example, our first model of the simultaneous-death presumption in Civil Code Article 1121 checked whether one person had other heirs. Readers pointed out that the clause calls for comparing both people. That observation gives us a direct check on the code: take the other person's circumstances into account and see whether the model can still presume that each died first. See the [review in #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) and the [proposed revision in #25](https://github.com/YinkaiYu/lean-cn-law/pull/25).
 
 **Q3: Can this project automatically decide cases or grade past court judgments?**
 
