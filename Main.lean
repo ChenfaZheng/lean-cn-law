@@ -5,8 +5,11 @@ open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
-open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.ContractDeposit
+open CnLaw.Semantics.Bankruptcy
+open CnLaw.Semantics.LaborDispute
+open CnLaw.Semantics.CivilProcedureAndCompensation
+open CnLaw.Semantics.CompanyLaw
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -29,16 +32,23 @@ def main : IO Unit := do
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
 
-  let totalArts := allStatutes.foldl (fun acc st => acc + st.sections.length) 0
-  let totalOpenTex := allStatutes.foldl (fun acc st => acc + countOpenTextureSections st.sections) 0
+  let allSections := allStatutes.flatMap (·.sections)
+  let numbered := allSections.filter (·.articleNo > 0)
+  let unnumbered := allSections.filter (·.articleNo == 0)
+  let totalArts := numbered.length
+  let totalOpenTex := countOpenTextureSections numbered
   IO.println s!"[1] 规范骨架覆盖与内核证明（Skeleton Layer）"
   IO.println s!"    - 收录法规/解释数量: {allStatutes.length} 部"
-  IO.println s!"    - 收录并验证条文总数: {totalArts} 条"
-  IO.println s!"    - 内核已证明有效的交叉引用: {resolvedRefs.length} 处（allRefsOk = {allRefsOk resolvedRefs}）"
+  IO.println s!"    - 条文总数: {totalArts} 条；无条号正文: {unnumbered.length} 个"
+  IO.println s!"    - 快照有效、可定位的交叉引用: {resolvedRefs.length} 处（allRefsOk = {allRefsOk resolvedRefs}）"
+  IO.println s!"    - 可定位但涉及已废止条款的历史引用: {historicalRefs.length} 处"
   IO.println s!"    - 开放纹理/人类裁量条款数: {totalOpenTex} / {totalArts} 条"
   for st in allStatutes do
     let ot := countOpenTextureSections st.sections
-    IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 条, 编号连续={statuteNumberingOk st}, 开放纹理={ot} 条"
+    if st.expectedStartArticle == 0 then
+      IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 个无条号正文，含开放纹理节点 {ot} 个"
+    else
+      IO.println s!"      * {st.titleZh}（{st.level.labelZh}）: {st.sections.length} 条, 编号连续={statuteNumberingOk st}, 开放纹理={ot} 条"
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
@@ -52,6 +62,11 @@ def main : IO Unit := do
   IO.println s!"      * 修法补丁 | 月薪 30,000 元 -> N = {formatFen (severancePatchedFen t20 wBefore avg)}"
   IO.println s!"      * 修法补丁 | 月薪 30,001 元 -> N = {formatFen (severancePatchedFen t20 wAfter avg)} （已证明全局单调，悬崖消除）"
   IO.println s!"    - 第19条试用期阶梯跳变: 35个月合同上限 = {maxProbationMonths (.fixedTerm 35)} 个月 vs 36个月合同上限 = {maxProbationMonths (.fixedTerm 36)} 个月"
+  let pwAgreed := 1_500_000
+  let pwSamePost := some 1_000_000
+  let pwLocalMin := 250_000
+  IO.println s!"    - 第20条 vs 实施条例第15条试用期工资底线分裂（约定 15,000 元，同岗最低 10,000 元，当地最低 2,500 元）:"
+  IO.println s!"      * 下位法就低口径 = {formatFen (probationWageFloorFen .implArt15Min pwAgreed pwSamePost pwLocalMin)} | 第20条窄域就低口径 = {formatFen (probationWageFloorFen .statuteArt20Min pwAgreed pwSamePost pwLocalMin)} | 现行法就高口径 = {formatFen (probationWageFloorFen .implArt15Max pwAgreed pwSamePost pwLocalMin)} | 修法方案A补丁 = {formatFen (probationWagePatchedFen pwAgreed pwSamePost pwLocalMin)}"
 
   IO.println ""
   IO.println "[3] 专题二：《个人所得税法》年终奖六大悬崖与补丁对比"
@@ -123,10 +138,50 @@ def main : IO Unit := do
     , { claimFen := 400_000_000, secured := false, attends := true, votesYes := false } ]
   IO.println s!"    - 第64条第1款分子口径分裂（3 户担保债权人同意、2 户无担保债权人反对）:"
   IO.println s!"      * 字面口径通过={art64Passes .allYesVoters voters}, 限缩口径通过={art64Passes .unsecuredYesOnly voters}, 同口径补丁通过={art64PatchedPasses voters}"
+  let ordinaryGroup := voters.filter (fun v => !v.secured)
+  let assentingGroup := ordinaryGroup.map (fun v => { v with votesYes := true })
+  let floorFen := dist.ordinaryFen
+  let itemResult := fun group planFen =>
+    match art87OrdinaryCondition estate classes group planFen with
+    | some true => "满足"
+    | some false => "不满足"
+    | none => "无法比较"
+  IO.println s!"    - 第87条第2款第3项（提请批准时普通债权清算可获 {formatFen floorFen}）:"
+  IO.println s!"      * 普通债权组未通过，等额{itemResult ordinaryGroup floorFen}，少一分{itemResult ordinaryGroup (floorFen - 1)}"
+  IO.println s!"      * 普通债权组已通过，少一分{itemResult assentingGroup (floorFen - 1)}"
   IO.println s!"    - 第113条第3款（职工监事月薪 4,000 元、平均工资 6,000 元、欠薪 6 个月）: 实欠 {formatFen (6 * 400_000)}, 字面口径 {formatFen (execWageLiteralFen 6 600_000)}, 补丁口径 {formatFen (execWagePriorityFen 6 400_000 600_000)}"
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println ""
-  IO.println "[6] 专题五：《民法典》定金限额与救济择一核验（适用条件由外部法律判断确定）"
+  IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
+  IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
+  IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
+  IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"
+  IO.println s!"    - 法释〔2026〕14号事业单位全日制学历教育服务期（费用上限抗辩 vs 违约金酌减）: {repr (publicEducationService true .educationIsTrainingClaimingFeeCap)} vs {repr (publicEducationService true .clearlyDisproportionatePenaltyReduction)}"
+  IO.println ""
+  IO.println "[7] 民事司法解释：过渡与赔偿示例（限定场景）"
+  IO.println s!"    - 2026-06-29 已受理的建工一审，建工（二）过渡条款匹配：{constructionIIArt23 20260629}；道交（二）尚未终审的案件匹配：{trafficIIArt12 none}"
+  IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
+  IO.println s!"    - 道交受偿损失上限 100 元、已收到 60 元，新的 70 元给付请求：尚可计入受偿 {formatFen (remainingCappedPayment 10000 6000 7000)}"
+  IO.println s!"    - 人身损害赔偿年限：60 岁 {personalInjuryYears 60} 年，61 岁 {personalInjuryYears 61} 年，75 岁 {personalInjuryYears 75} 年"
+  IO.println ""
+  IO.println "[8] 专题六：《公司法》（2023修订）资本制度、治理表决与法律责任核验"
+  IO.println s!"    - 第214条第3款多轮转增底线（资本 100 万、公积金 80 万）: 单轮 55 万合法={reserveConversionValid 100 80 55}, 56 万合法={reserveConversionValid 100 80 56}; 多轮[20,20]合法={reserveConversionRoundsValid 100 80 [20, 20]}"
+  IO.println s!"    - 第236/237条非破产清算分流（债务总计 100 万，资产 80 万）: 须转破产清算={art237MustApplyBankruptcy 80_000_000 { feesFen := 10_000_000, employeeFen := 30_000_000, taxFen := 10_000_000, debtFen := 50_000_000 }}"
+  IO.println s!"    - 第265条第（二）项50%控股股东字面漏空: 49%={isControllingLiteral 49 100 true}, 50%={isControllingLiteral 50 100 true}, 51%={isControllingLiteral 51 100 true} | 补丁后 50%={isControllingPatched 50 100 true}"
+  IO.println s!"    - 第252条未出资罚款区间倒挂（10 万元，精确整数交叉相乘/分取整）: 一般最低 {formatFen art252GeneralMinFen}, 情节严重最高 {formatFen (art252SeriousMaxFloorFen 10_000_000)} | 101分情节严重精确下限 {art252SeriousMinCeilFen 101} 分"
+  IO.println s!"    - [排期观察] 第115条 vs 第159条排期窗口（第30日开会）: 第15日通知时第12日过户重叠={inRegisterFreezeLiteral 12 30}, 提前至第10日通知时第9日过户重叠={inRegisterFreezeLiteral 9 30}"
+  IO.println s!"    - 第52条+第66条失权补缴（最大余数法）: [1,1,1]分100分={repr (backfillExactFen [1, 1, 1] 100)}, [0,1,1]分1分={repr (backfillExactFen [0, 1, 1] 1)}, [2,1,1]分2分={repr (backfillExactFen [2, 1, 1] 2)}"
+  IO.println s!"    - 第15条第3款特定全员回避（含为实际控制人担保且全部股东受其支配）: 现行内部通过={art15GuaranteePasses 0 0 0}, 补丁一致书面同意={art15GuaranteePatched 0 0 0 true}"
+  IO.println s!"    - 第152条授权资本股本占比（初始100股，假设动态两轮[50,75]）: 总股本={repr (applyDynamicTranches 100 [50, 75])}, 静态允许={authCapStaticValid 100 [50, 75]}"
+  IO.println s!"    - 第116条股份公司无最低出席门槛（限定前提下1亿股中仅1股出席赞成2/3特别决议）: 通过={jscResolutionPasses true 100_000_000 1 1}"
+  IO.println ""
+  IO.println "[9] 专题七：《刑法》第69条：同次判决中数项普通有期徒刑的执行区间"
+  for terms in [[180, 120, 119], [180, 120, 120]] do
+    let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
+      | throw (IO.userError "第69条审计算例的单项刑期超出模型范围")
+    IO.println s!"    - 各罪宣告刑 {terms} 个月，合计 {terms.sum} 个月，可选 {r.lowerMonths} 至 {r.upperMonths} 个月"
+  IO.println ""
+  IO.println "[10] 《民法典》定金限额与救济择一核验（适用条件由外部法律判断确定）"
   let deposit := effectiveDepositFifthFen 1_000_000 300_000
   IO.println s!"    - 标的1万元、实际交付3000元: 有效定金 {formatFifthFen deposit}, 超额交付款 {formatFifthFen (excessFifthFen 1_000_000 300_000)}"
   IO.println s!"      * 收受方违约时有效定金部分双倍返还 {formatFifthFen (receiverDefaultReturnFifthFen 1_000_000 300_000)}，其中本金 {formatFifthFen deposit}；超额款另行处理"

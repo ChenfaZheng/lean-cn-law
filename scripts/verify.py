@@ -3,7 +3,6 @@
 
 Runs:
 1. Corpus SHA-256 checksum verification against `corpus/manifest.json`
-   and Civil Code book-boundary/citation regression checks
 2. Skeleton & results/ synchronization check (`build_skeleton.py --check`)
 3. Balanced lexer scan for zero `sorry` / `admit` / custom `axiom` declarations
 4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
@@ -136,6 +135,9 @@ def verify_corpus_checksums() -> None:
                 f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
             )
     print(f"Verified SHA-256 checksums for {len(corpora)} corpus files.")
+    from civil_sources import verify_civil_corpus
+
+    verify_civil_corpus(ROOT, corpora)
 
 
 def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
@@ -196,14 +198,14 @@ def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
     bad_hits: list[str] = []
     all_public_theorems: list[str] = []
     file_to_theorems: dict[str, set[str]] = {}
-    sorry_pat = re.compile(r"\b(sorry|admit)\b")
+    sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
 
     for f in lean_files:
         raw = f.read_text(encoding="utf-8")
         cleaned = strip_lean_comments_and_strings(raw)
         if sorry_pat.search(cleaned):
-            bad_hits.append(f"{f.relative_to(ROOT)}: contains sorry/admit")
+            bad_hits.append(f"{f.relative_to(ROOT)}: contains sorry/admit/native_decide")
         if axiom_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains custom axiom declaration")
         if f != ROOT / "CnLaw" / "AxiomAudit.lean":
@@ -261,8 +263,10 @@ def verify_axiom_output_allowlist(audit_out: str) -> None:
 
 def main() -> int:
     verify_corpus_checksums()
-    run_cmd([sys.executable, "scripts/test_contract_corpus.py"])
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
+    run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
+    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))

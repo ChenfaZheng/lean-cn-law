@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261209f">
+  <link rel="stylesheet" href="../assets/style.css?v=20261210a">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -126,9 +126,9 @@
         <a class="entry-row" href="research/phase-2.html">
           <div class="entry-meta">Phase 2 / In Progress (v0.2)</div>
           <div>
-            <h3 class="entry-title">Formal Verification of the Enterprise Bankruptcy Law, Full Civil Code, Company Law, and Criminal Law General Provisions</h3>
+            <h3 class="entry-title">Formal Verification of the Enterprise Bankruptcy Law, Company Law, Criminal Law General Provisions &amp; Judicial Interpretations</h3>
             <p class="entry-summary">
-              First completed pillar: the <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, 36 semantic and 2 skeleton Lean 4 theorems), proving conservation and strict priority under Article 113 alongside 4 formally verified findings across Articles 31–32, 43, 64, and 113(3); the remaining Books of the <em>Civil Code</em>, <em>Company Law</em>, and <em>Criminal Law</em> General Provisions remain underway.
+              Completed increments cover the <em>Enterprise Bankruptcy Law</em> (136 articles, 49 in-corpus cross-references, 43 theorems, and 4 proved findings), 6 labor and public-institution judicial interpretations (96 numbered articles plus 1 unnumbered reply, 34 theorems), 26 <em>Civil Code</em> and related civil judicial interpretations (753 numbered articles, 103 live cross-references, and 77 theorems), the <em>Labor Contract Law</em> Art. 20 probationary wage-floor supplement (11 theorems and 1 finding), the 2023 revised <em>Company Law</em> (266 articles, 84 intra-statute + 1 cross-statute live cross-references, 51 theorems, and 6 cataloged findings), Part I (General Provisions) of the <em>Criminal Law</em> with Article 69 combined-punishment sentencing ranges (103 official article numbers, 16 live cross-references, and 8 theorems), dated reference windows for explicit partial-repeal clauses (3 semantic theorems), and the Civil Code Contracts Book (526 articles, 17 earnest-money and 2 skeleton theorems), alongside 7 shared kernel infrastructure lemmas (bringing cumulative verified coverage to 42 official instruments, 2,164 articles + 1 reply, and 344 public theorems with zero <code>sorry</code>); deeper semantics across the remaining Books of the <em>Civil Code</em> and additional <em>Criminal Law</em> General Provisions remain underway.
             </p>
           </div>
           <div class="entry-arrow" aria-hidden="true">→</div>
@@ -172,7 +172,23 @@
             <span>Contributing &amp; Leads</span>
             <span aria-hidden="true">→</span>
           </h3>
-          <p class="doc-item-desc">Submit suspected statutory edge cases or everyday calculations, share legal review feedback, nominate the next statute, or collaborate with AI-assisted formalization.</p>
+          <p class="doc-item-desc">Submit suspected statutory edge cases or everyday calculations, share legal review feedback, nominate the next statute, or contribute directly with Lean 4 and AI workflows.</p>
+        </a>
+
+        <a class="doc-item" href="docs/developer-guide.html">
+          <h3 class="doc-item-title">
+            <span>Architecture &amp; Developer Guide</span>
+            <span aria-hidden="true">→</span>
+          </h3>
+          <p class="doc-item-desc">Repository layout, pinned Lean 4.36.0 setup, end-to-end verification pipeline, and the 5-step recipe for adding new PRC statutes.</p>
+        </a>
+
+        <a class="doc-item" href="docs/maintainer-playbook.html">
+          <h3 class="doc-item-title">
+            <span>Maintainer Playbook &amp; Audit Protocol</span>
+            <span aria-hidden="true">→</span>
+          </h3>
+          <p class="doc-item-desc">Operating rules for maintainers and AI coding agents: PR triage, 3-track adversarial audits, fork CI approval, and contributor-wall automation.</p>
         </a>
 
         <a class="doc-item" href="https://github.com/YinkaiYu/lean-cn-law" target="_blank" rel="noopener">
@@ -189,7 +205,11 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p><strong>Initiator &amp; Lead Author</strong>: Yin-Kai Yu (余荫铠). Contributions from legal scholars, lawmakers, practitioners, and engineers are warmly welcomed. All content in this project is intended solely for legislative-technique research, legal education, and public discussion, and does not constitute formal legal advice, tax-planning guidance, or judicial authority for any specific case.</p>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/YinkaiYu/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>All content in this project is intended solely for legislative-technique research, legal education, and public discussion, and does not constitute formal legal advice, tax-planning guidance, or judicial authority for any specific case.</p>
         <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="Cycle epigraph and tribute">
           <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
@@ -207,6 +227,6 @@
     </div>
   </footer>
 
-  <script src="../assets/app.js?v=20261209c"></script>
+  <script src="../assets/app.js?v=20261210a"></script>
 </body>
 </html>

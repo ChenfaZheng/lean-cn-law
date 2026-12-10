@@ -1,0 +1,53 @@
+name: Sync Contributors Wall
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-contributors
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (trusted base)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync contributors.json and bilingual README tables
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/sync_contributors.py
+          python3 scripts/sync_contributors.py --check
+
+      - name: Commit and push if contributor wall changed
+        run: |
+          if git diff --quiet -- site/assets/contributors.json README.md README_EN.md; then
+            echo "Contributor wall already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/assets/contributors.json README.md README_EN.md
+          git commit -m "chore: sync contributors wall"
+          git pull --rebase origin main
+          git push origin HEAD:main

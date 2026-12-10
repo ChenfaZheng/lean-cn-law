@@ -1,0 +1,166 @@
+"""Deterministic extraction of public court HTML, scoped by source body and text markers."""
+from __future__ import annotations
+
+import hashlib
+import re
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from html.parser import HTMLParser
+
+OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn",
+                  "fgk.chinatax.gov.cn"}
+DEFAULT_BODY_SELECTORS = ("class:txt_txt", "id:zoom", "class:TRS_Editor")
+BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
+          "h6", "li", "p", "section", "td", "th"}
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+        "param", "source", "track", "wbr"}
+IGNORED = {"script", "style", "noscript"}
+NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
+ARTICLE = re.compile(rf"^(第{NUMERAL}条(?:之{NUMERAL})?)\s*")
+HEADING = re.compile(r"^(?:[一二三四五六七八九十]+[、．.]\s*[^。；]{1,36}|第[一二三四五六七八九十]+[章节编]\s*[^。；]{0,36})$")
+WHITESPACE = re.compile(r"[\t\n\r\f \u3000\u00a0]+")
+
+
+@dataclass(frozen=True)
+class OfficialSource:
+    url: str
+    start_marker: str
+    end_marker: str
+    body_selector: str | None = None
+    start_occurrence: int | None = None
+    end_occurrence: int | None = None
+    expected_text_sha256: str | None = None
+    mark_headings: bool = True
+
+
+def _key(value: str) -> str:
+    return WHITESPACE.sub("", value)
+
+
+class _BodyParser(HTMLParser):
+    def __init__(self, selector: str):
+        super().__init__(convert_charrefs=True)
+        kind, sep, key = selector.partition(":")
+        if not sep or kind not in ("class", "id") or not key:
+            raise ValueError(f"Unsupported body selector: {selector!r}")
+        self.kind, self.key = kind, key
+        self.capture: list[str] = []
+        self.matches = 0
+        self.stack: list[str] = []
+        self.lines: list[str] = []
+        self.current: list[str] = []
+
+    def _flush(self) -> None:
+        # Whitespace from source layout is not document wording. Preserve
+        # punctuation, typography and all non-whitespace codepoints exactly.
+        line = WHITESPACE.sub(" ", "".join(self.current)).strip()
+        if line:
+            self.lines.append(line)
+        self.current.clear()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if not self.capture:
+            values = (dict(attrs).get(self.kind) or "").split()
+            if self.key in values and tag not in VOID:
+                self.matches += 1
+                self.capture.append(tag)
+                self.stack = [tag]
+            return
+        if tag in BLOCKS and not any(t in IGNORED for t in self.stack):
+            self._flush()
+        if tag not in VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self.capture or tag not in self.stack:
+            return
+        if tag in BLOCKS and not any(t in IGNORED for t in self.stack):
+            self._flush()
+        while self.stack.pop() != tag:
+            pass
+        if not self.stack:
+            self._flush()
+            self.capture.clear()
+
+    def handle_data(self, data: str) -> None:
+        if self.capture and not any(t in IGNORED for t in self.stack):
+            self.current.append(data)
+
+    def close(self) -> None:
+        super().close()
+        self._flush()
+
+
+def official_paragraphs(raw: str, selector: str | None = None) -> list[str]:
+    """Return official content-body blocks; never fall back to page-wide text."""
+    for candidate in (selector,) if selector else DEFAULT_BODY_SELECTORS:
+        parser = _BodyParser(candidate)
+        parser.feed(raw)
+        parser.close()
+        if parser.matches == 1 and parser.lines:
+            if parser.capture:
+                raise ValueError(f"Unclosed body selector: {candidate}")
+            return parser.lines
+        if parser.matches > 1:
+            raise ValueError(f"Non-unique official body selector {candidate!r}")
+    raise ValueError(f"No official content body for {selector or DEFAULT_BODY_SELECTORS!r}")
+
+
+def _select(lines: list[str], marker: str, occurrence: int | None, start: int = 0) -> int:
+    key = _key(marker)
+    if not key or occurrence is not None and occurrence < 1:
+        raise ValueError(f"Invalid marker or occurrence: {marker!r}, {occurrence!r}")
+    matches = [i for i in range(start, len(lines)) if _key(lines[i]).startswith(key)]
+    if occurrence is None and len(matches) == 1:
+        return matches[0]
+    if occurrence is not None and occurrence <= len(matches):
+        return matches[occurrence - 1]
+    raise ValueError(f"Marker {marker!r}, occurrence {occurrence!r}, matches {len(matches)}")
+
+
+def extract_official_text(source: OfficialSource, raw: str) -> str:
+    lines = official_paragraphs(raw, source.body_selector)
+    first = _select(lines, source.start_marker, source.start_occurrence)
+    last = _select(lines, source.end_marker, source.end_occurrence, first)
+    result = []
+    for line in lines[first:last + 1]:
+        line = ARTICLE.sub(r"\1 ", line).rstrip()
+        if source.mark_headings and HEADING.fullmatch(line):
+            line = "## " + line
+        result.append(line)
+    text = "\n\n".join(result) + "\n"
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    if source.expected_text_sha256 and digest != source.expected_text_sha256:
+        raise ValueError(f"Official source text drift at {source.url}: {digest}")
+    return text
+
+
+def _validate_url(url: str) -> None:
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https" or parts.hostname not in OFFICIAL_HOSTS or (
+        parts.username or parts.password or parts.port not in (None, 443)
+    ):
+        raise ValueError(f"Unsupported official source URL: {url}")
+
+
+class _OfficialRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _validate_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_official_text(source: OfficialSource) -> str:
+    _validate_url(source.url)
+    req = urllib.request.Request(source.url, headers={"User-Agent": "lean-cn-law corpus fetch"})
+    with urllib.request.build_opener(_OfficialRedirectHandler).open(req, timeout=30) as response:
+        _validate_url(response.geturl())
+        if response.headers.get_content_type() not in ("text/html", "application/xhtml+xml"):
+            raise ValueError(f"Expected official HTML at {source.url}")
+        raw = response.read().decode(response.headers.get_content_charset() or "utf-8-sig")
+    return extract_official_text(source, raw)
