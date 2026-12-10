@@ -262,10 +262,11 @@ Once the count is established, the employee's proposal or agreement to renew, an
 
 > **Version Note**: This topic examines the 2023 revised *Company Law of the People's Republic of China* (effective 1 July 2024, 266 articles) as published in the National Laws and Regulations Database, cross-checked against the enacted 2020 SPC *Security System Interpretation* in our corpus. It does not formalize or assess the SPC's September 2025 draft Company Law judicial interpretation for public comment, and all Lean 4 proofs establish model properties under stated rule assumptions rather than replacing purposive judicial interpretation or case-by-case discretion.
 
-> ✅ **First, what works (Three Proved Positive Properties)**:
+> ✅ **First, what works (Four Proved Positive Properties)**:
 > 1. **Article 214(3) (25% Reserve Retention Floor Across Any Finite Rounds)**: Both single-round conversions and multi-round splitting across any non-empty finite sequence conserve shareholder equity and cannot bypass the initial 25% retention floor ([`art214_conversion_equity_conserved`](../../CnLaw/Semantics/CompanyLaw.lean), [`art214_arbitrary_rounds_cannot_exceed_single_round`](../../CnLaw/Semantics/CompanyLaw.lean)).
 > 2. **Articles 142(3) and 213 (No-Par Share Capital Split)**: Proceeds credited to registered capital (at least half) and capital reserve sum identically to total issue proceeds, with capital reserve never exceeding half ([`art142_no_par_conserved`](../../CnLaw/Semantics/CompanyLaw.lean)).
 > 3. **Articles 236(2) and 237 (Liquidation Priority & Insolvency Branch)**: Non-bankruptcy liquidation conserves total distributed assets and guarantees full satisfaction of prior expenses, wages, taxes, and debts whenever shareholders receive a single fen, alongside the Article 237 insolvency branch into bankruptcy liquidation ([`art236_liquidation_conserved`](../../CnLaw/Semantics/CompanyLaw.lean), [`art236_shareholders_paid_implies_all_creditors_full`](../../CnLaw/Semantics/CompanyLaw.lean), [`art237_insolvent_leaves_zero_for_shareholders`](../../CnLaw/Semantics/CompanyLaw.lean)).
+> 4. **Articles 116(3) and 146(1) (class vote on a capital reduction)**. Suppose a proposed reduction may affect the rights of one class. At the general meeting, 210 of the 300 voting rights present support it. At the class meeting, 59 of the 90 rights present support it. Pooling the votes gives 269/390 and appears sufficient, yet the class falls one vote short. With 60 affirmative votes at the class meeting, both thresholds are met. A missing class tally leaves insufficient information to decide. [Official statute](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) · [Lean proofs](../../CnLaw/Semantics/CompanyLaw.lean)
 
 #### 17. [Legislative Technical Defect] Article 265(2): Exact 50% Falls Between "Exceeds 50%" and "Below 50%"
 - **Statutory Text** (*Company Law*, Article 265, Item 2):
@@ -441,6 +442,40 @@ If a court has already combined several sentences, which term enters the next ca
 1. **Time already served and the remaining sentence.** Suppose the prior sentence for a single offense was 15 years, 10 years have been served, and the additional sentence is 15 years. The omitted-offense model gives a cumulative range of 15–20 years. The new-offense model gives a remaining range of 15–20 years, for a cumulative 25–30 years. The Article 69 cap still applies to the remaining sentence at the second sentencing.
 2. **Under the prior-execution-term interpretation, the upper bounds can reverse.** Suppose the prior combined term is 20 years, one year has been served, and the additional sentence is 15 years. For an omitted offense, 20 + 15 reaches the 35-year threshold, giving a cumulative maximum of 25 years. For a new offense, 19 + 15 falls below that threshold, giving a remaining maximum of 20 years and a cumulative maximum of 21. The four-year difference concerns the model’s upper bounds. The court determines the sentence in the applicable range.
 3. **Scope of the 11 theorems.** The prior term is 6–240 months, the additional single-count term is 6–180 months, and time served is less than the prior term. The legally relevant event is discovery of an omitted offense under Article 70 or commission of a new offense under Article 71. The examples use the same whole-month figure at that event and at the sentence calculation. If an offense was discovered during execution but judgment followed expiry of the prior term, those dates need separate treatment. Partial months, custody credits, commutation and parole are outside the model. [Case concerning the timing of discovery and judgment](https://www.tzfyw.gov.cn/InfoPub/ArticleView.aspx?ID=6843)
+
+### Real Rights Topic 2: Priority Between Two Mortgages under Civil Code Article 414(1)
+
+Based on the ingested [Real Rights corpus](../../corpus/civil_code_property.md), this topic adds [`MortgagePriority.lean`](../../CnLaw/Semantics/MortgagePriority.lean). It covers only two legally valid mortgages over the same property and distribution of auction or sale proceeds under Article 414(1). **It adds neither a legal-defect finding nor an amendment proposal.** The paragraph provides:
+
+> Article 414. Where one property is mortgaged to two or more creditors, proceeds from auction or sale of the mortgaged property shall be distributed according to the following rules:
+>
+> (1) registered mortgages rank by the chronological order of registration;
+>
+> (2) a registered mortgage is paid before an unregistered mortgage; and
+>
+> (3) unregistered mortgages are paid in proportion to their claims.
+
+#### 1. Registration Time, Not Input Position, Determines Priority
+
+Where both mortgages are registered at different times, the earlier registration is paid first. A registered mortgage precedes an unregistered one regardless of input order. Proportional distribution applies when both are unregistered. The model proves each routing rule and that a junior claim receives nothing while the relevant senior claim remains underpaid.
+
+For example, the first claim is RMB 6,000 with registration sequence number 20, and the second is RMB 4,000 with sequence number 10. From RMB 5,000 of proceeds, the second claim is paid RMB 4,000 in full because it registered earlier; the first receives the remaining RMB 1,000. If both claims are unregistered and RMB 3,000 is available against claims of RMB 6,000 and RMB 4,000, their respective recoveries are RMB 1,800 and RMB 1,200.
+
+#### 2. Preserve Sub-fen Proportions and Account for Excess Proceeds Separately
+
+Inputs use integer fen, while proportional outputs retain integer numerators over a shared positive denominator. With unregistered claims of one fen and two fen and proceeds of one fen, the exact result is **one third and two thirds of a fen**, rather than rounding both amounts down to zero. The model does not invent a settlement rule for fractional-fen remainders.
+
+The proofs cover conservation, per-claim caps, monotonicity as proceeds increase, symmetry under exchanging unregistered claims, and zero, full and excess proceeds. Proceeds above the two claims' combined amount are recorded separately as `surplusFen`, not paid to those claims. Their subsequent disposition requires separate analysis under Article 413 and other applicable rules.
+
+#### 3. Equal Sequence Numbers and Unconfirmed Premises Require Review
+
+Registration times must use sequence numbers that preserve actual chronological order, not dates accurate only to a day. Equal sequence numbers for two registered mortgages mean that the input has not distinguished their order. The public entry returns `none` rather than breaking the tie by input position or an arbitrary identifier. This conservative behavior **does not establish that the actual registrations were simultaneous and is not presented as an interpretive gap or legislative defect**. Unconfirmed applicability or a zero claim likewise returns `none`; a universal theorem characterizes every rejection branch.
+
+Legal and factual review must establish the mortgages and claims, identity of the property, nature of the proceeds, registration status and actual order. This is not a general ordering engine for an arbitrary number of security interests. It does not automatically extend to other registrable security interests under Article 414(2), or cover mortgage-pledge competition under Article 415, purchase-money priority under Article 416, statutory liens, construction-payment priority, maximum-amount mortgages, claim assignments or enforcement distribution procedures.
+
+### Beneficial ownership filing at exactly RMB 10 million
+
+For an entity eligible to use Article 3 of the beneficial ownership measures, exactly RMB 10 million meets the capital condition. Even if all shareholders are natural persons, a natural person outside that group receiving benefits from the company rules out the exemption. Remove that benefit, satisfy all other conditions and make the declaration, and the entity qualifies. A one-fen increase in capital then changes the outcome. [Provisions and model](legal-mapping.md)
 
 ---
 

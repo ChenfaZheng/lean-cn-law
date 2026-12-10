@@ -115,3 +115,16 @@ The distinctions between participation and approval, headcount and area, and ord
 | Rounding area proportions or treating numerical success as overall resolution validity | Compare using one exact integer area unit; determine facts, procedure and protection of rights separately | No floating point or preliminary truncation; no replacement for Article 279 unanimity, Article 281 emergency repairs or other applicability decisions |
 
 See [`OwnersVoting.lean`](../../CnLaw/Semantics/OwnersVoting.lean) and the [public explanation](findings-for-public.md) for factual boundaries and judicial-interpretation sources. Approval monotonicity with participation fixed does not imply that increasing participation always makes approval easier. A changing denominator is an institutional effect, not a new defect finding.
+
+## Civil Code Article 414(1): Implementing Mortgage Priority, No New Amendment Proposal
+
+Chronological registration order, priority of registered over unregistered mortgages, and proportional distribution between unregistered claims come from Article 414(1). This topic verifies implementation of those existing rules; it does not recast software misordering or remainder handling as legislative defects or invent an amendment.
+
+| Implementation mistake to avoid | Requirement under existing rules | Formal verification and boundary |
+|---|---|---|
+| Ranking by creditor input position rather than registration time | Registered mortgages follow actual registration order and precede unregistered mortgages | Routing theorems and no junior payment while the relevant senior claim is underpaid |
+| Forcing an order when both are unregistered, or rounding each proportional share down | Both unregistered claims share proportionally; preserve exact ratios while actual remainder settlement needs a separate basis | Integer numerators over a shared positive denominator; ratio, symmetry and conservation proofs |
+| Arbitrarily breaking equal sequence numbers, or calling that defensive branch a legal defect | Sequence inputs must preserve actual order; indistinguishable inputs require further factual review | The `none` equivalence covers equal sequence numbers, unconfirmed applicability and zero claims, without adding a finding |
+| Paying excess proceeds to these two claims or ignoring zero/full-payment boundaries | Cap each recovery at its claim and record excess proceeds separately for further legal analysis | Zero, full and excess proceeds, monotonicity, caps and total conservation |
+
+See [`MortgagePriority.lean`](../../CnLaw/Semantics/MortgagePriority.lean) and the [public explanation](findings-for-public.md) for applicability limits and examples. Article 414(2), other security-interest competitions, enforcement distribution and subsequent treatment of excess proceeds require separate analysis and are not subjects of a new amendment proposal here.
