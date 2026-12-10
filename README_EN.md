@@ -24,11 +24,16 @@ Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II 
 
 ---
 
-## 2. What Can This Project Do? Exposing Cross-Article Procedural Deadlocks
+## 2. What Can This Project Do?
 
-Read in isolation, an individual statutory clause often looks completely sound. Yet when two rigid provisions in the same code interact, they can lock each other into an unforeseen **logical contradiction, procedural deadlock, or broken cross-reference**. Encoding statutes in Lean 4 lets us audit those interactions across *all* possible configurations—and mathematically verify whether a proposed judicial interpretation or statutory amendment actually unblocks the deadlock.
+By encoding active PRC statutory law verbatim into a pure Lean 4 foundation, LEAN-CHINA-LAW delivers four core capabilities:
 
-**Consider a real cross-article deadlock in the 2023 revised PRC *Company Law*: a defaulting major shareholder loses equity, yet compliant shareholders can never reach the voting threshold to cancel it.**
+- **System-Wide Statutory Health Checks**: Automatically verify official numbering, cross-code and judicial-interpretation references, partial-repeal effective-date windows, and normative hierarchy—catching broken citations and inter-statute clashes early.
+- **Exposing Logical Deadlocks & Arithmetic Cliffs**: Formalize conditions, priority waterfalls, voting thresholds, and tax/compensation formulas in a theorem prover to uncover cross-article deadlocks, branch blind spots, and "earn more, net less" cliffs across infinitely many inputs.
+- **Legislative Pre-Flight Stress Testing**: Mathematically test proposed statutory amendments and judicial interpretations *before* enactment to prove they genuinely close the gap without breaking settled cases.
+- **A Deterministic Backbone for Trustworthy Legal AI**: Cleanly separate machine-checkable rigid rules from open-textured clauses reserved for human judges, providing a zero-hallucination, auditable reasoning kernel for next-generation Legal AI.
+
+**Here is one concrete example from the 2023 revised PRC *Company Law*: a defaulting major shareholder loses equity, yet compliant shareholders can never reach the voting threshold to cancel it.**
 
 - **Article 52(2)** introduces equity forfeiture for unpaid capital: once a defaulting shareholder receives a forfeiture notice, the forfeited equity must be transferred or **cancelled through a corresponding reduction of registered capital**; if neither occurs within six months, the remaining shareholders must cover the unpaid contribution pro rata.
 - **Article 66(3)** requires any resolution of a limited liability company to **reduce registered capital** to be approved by shareholders representing **at least two-thirds of total voting rights**.
