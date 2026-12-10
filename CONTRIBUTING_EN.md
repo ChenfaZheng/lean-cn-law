@@ -52,5 +52,5 @@ As our contributor base and statutory corpus grow, please follow these standards
      ```
    - Never hand-edit `CnLaw/Generated/`, `reports/`, or `results/`; regenerate them via `python scripts/build_skeleton.py` and regenerate HTML pages via `python scripts/build_site.py` when editing `docs/`.
 4. **Review Process & Documentation System**
-   - Ready PRs go through three independent read-only audit tracks (**Statutory Fidelity**, **Formalization & Engineering**, and **Legislative & Bilingual Site**) until all three converge; for external fork PRs, maintainers review the diff and approve CI execution.
+   - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.
    - Read [`AGENTS.md`](AGENTS.md) for the repository's supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture and the 5-step statute recipe, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.

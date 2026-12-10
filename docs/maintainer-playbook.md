@@ -1,11 +1,6 @@
-# 维护者手册与三路对抗审查规范
+# 维护者手册
 
-> **适用对象**：`lean-cn-law` 仓库维护者（Human Maintainers）与跨会话 AI 协作代理（AI Coding / Review Agents）。  
-> **文档边界**：仓库最高宪法与长期准则见 [`AGENTS.md`](../AGENTS.md)；目录架构、工具链与新增法律开发指南见 [`docs/developer-guide.md`](developer-guide.md)；本手册聚焦维护者的 PR 分流、独立审查与发布实操。
-
-随着社区贡献者规模扩大与法规体量增长，任何新会话的维护者或辅助 Agent 都应按本手册的标准流程接手 PR、组织独立对抗审查、核准外部 CI 并完成合规发版，避免凭记忆操作或误伤归档页面。
-
----
+本手册用于分流贡献、审查变更、合入与发布。[仓库准则](../AGENTS.md)规定长期原则，[开发指南](developer-guide.md)说明如何建模与核验。
 
 ## 一、PR 接收与分流规范
 
@@ -27,22 +22,28 @@
 
 ---
 
-## 二、三路独立对抗审查与收敛标准
+## 二、独立审查
 
-除极小纯排版修正外，所有进入 `main` 的实质性 PR 在合入前均须开启**三路相互独立、仅具只读权限的审查视角**（可在新会话中指派三位独立审查子智能体并行执行）开展对抗性审查，并在每次整改后执行新一轮确认审查，**直至三路同时给出 `VERDICT: CONVERGED`（0 严重 / 0 重要 / 0 实质性次要遗留）** 方可合入：
+实质性 PR 转为 Ready 后，由一名未参与撰写的审查者只读复核，可由独立子智能体承担。对照目标分支读完整差异，按下列三个维度一次给出反馈，注明条款或文件位置。某个维度未受影响时简述原因。作者修订后，审查者复核整改与新增差异；实质问题全部解决时在 PR 留下对应提交和 `VERDICT: CONVERGED`。
 
-1. **第一路：法定原文忠实度审查（Statutory Fidelity）**
+1. **法定原文忠实度审查（Statutory Fidelity）**
    - 对照 `corpus/*.md` 逐字原文与生效日期，核查法条引用、时间边界、局部废止条款（如 `Status.repealed`）、表决组类别隔离（例如 `v.secured` 担保债权人与普通债权组隔离）与条文适用前提（如请求前提、例外条件顺序）。
    - 严格区分 `legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（规范解释空白）与 `constructiveLeave`（有意留白/制度阶梯），禁止把故意留白夸大为漏洞。
-2. **第二路：形式化与工程严谨性审查（Formalization & Engineering）**
+2. **形式化与工程严谨性审查（Formalization & Engineering）**
    - **数学与逻辑边界**：检查分支是否真无遗漏、不存在空真（vacuous truth）、`Option` 防御性 `none` 分支与零值/边界值是否均有**全称量化定理**覆盖。
    - **内核纯净度**：全库扫描零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零全局 `maxRecDepth` 膨胀（骨架交叉引用采用分块 `allRefsOk_append` + 显式右结合括号合并）；公开定理与 `CnLaw/AxiomAudit.lean` 一一对应。
    - **文件与测试卫生**：新增脚本具备 fail-closed 错误校验与单元测试；全仓库保持 **LF (`\n`) 换行**，`lean-toolchain` 为 UTF-8 无 BOM 编码。
-3. **第三路：立法技术与双语站点审查（Legislative & Bilingual Site）**
+3. **立法技术与双语站点审查（Legislative & Bilingual Site）**
    - 检查中英文文档（`docs/*.md` 与 `docs/en/*.md`）双向一致，工作算例数字在 Lean 代码、`Main.lean`、Markdown 文档与网页正文间完全吻合。
-   - 检查标题层级嵌套（如专题下级小节使用 `####`）、内链与锚点无断裂，并在 `docs/audit-log.md`（及英文版）增补本次 PR 的多轮审查收敛记录；确认 `python scripts/build_site.py --check` 零误差通过。
+   - 检查标题层级嵌套（如专题下级小节使用 `####`）、内链与锚点无断裂，并在 `docs/audit-log.md`（及英文版）记录影响研究结论的审查与勘误；确认 `python scripts/build_site.py --check` 零误差通过。
 
 ---
+
+### 哪些问题交给人类维护者
+
+如果选择会改变项目范围、某项发现的公开定性、稳定接口或发布投稿计划，就在对应 issue 或 PR 提问。用一句话写出待决定的事，给出可行选项、推荐项及对贡献者或读者的影响。等待答复时可继续独立工作。收到决定后，将日期、理由、适用范围和讨论链接写入[项目决策记录](decisions.md)，并同步实际受影响的指南。日常实现细节按已有决策推进。
+
+遇到设计难题，可先查 [lean-us-law](https://github.com/lexifina/lean-us-law) 或解决过同类问题的其他开源项目。在提案中链接具体提交下的文件，说明中国法或本库数据的差异，用一个小样例验证可借鉴之处。数据交换从[路线图](ROADMAP.md)中的字段对照开始。
 
 ## 三、本地核验、提交与发布检查清单
 
@@ -70,7 +71,7 @@
 
 1. **单一数据源与平等动态展示**：
    - 贡献者名单统一由 [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) 自动汇总仓库 Commit 作者、PR 作者与非 Bot 的 Issue 作者，按 `@handle` 不区分大小写字母表平等排序，不撰写个人具体贡献文案。
-   - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，免除人工维护 24 个 HTML 文件。
+   - 自动写入 [`site/assets/contributors.json`](../site/assets/contributors.json) 并刷新 [`README.md`](../README.md) 与 [`README_EN.md`](../README_EN.md) 的 `<!-- contributors:start --> ... <!-- contributors:end -->` 区域；网站所有内容页通过 [`site/assets/app.js`](../site/assets/app.js) 在前端动态渲染页脚，统一展示贡献者名单。
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。

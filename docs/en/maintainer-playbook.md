@@ -1,11 +1,6 @@
-# Maintainer Playbook & Three-Track Audit Protocol
+# Maintainer playbook
 
-> **Audience**: Human maintainers of `lean-cn-law` and cross-session AI coding/review agents.  
-> **Document Boundaries**: Supreme principles live in [`AGENTS.md`](../AGENTS.md); architecture, toolchain setup, and the 5-step statute recipe live in [`docs/en/developer-guide.md`](developer-guide.md); this playbook focuses on maintainer PR triage, adversarial audits, and release operations.
-
-As the repository scales in statutes and community contributors, any maintainer or AI agent starting a fresh session should follow this playbook to triage PRs, orchestrate independent adversarial audits, approve external fork CI runs safely, and ship verified updates without breaking archival boundaries.
-
----
+Use this guide to triage contributions, review changes and release verified work. The [repository principles](../../AGENTS.md) govern all contributions. Build instructions live in the [developer guide](developer-guide.md).
 
 ## 1. PR Intake & Triage Rules
 
@@ -26,23 +21,29 @@ As the repository scales in statutes and community contributors, any maintainer 
 
 ---
 
-## 2. Three-Track Independent Adversarial Audit Protocol
+## 2. Independent review
 
-Except for trivial typo fixes, every substantive PR must undergo **three independent read-only audit tracks** (run by separate reviewer agents or fresh sessions) and iterate fixes until all three tracks return **`VERDICT: CONVERGED`** (`0 CRITICAL / 0 MAJOR / 0 substantive MINOR`):
+For each substantive PR marked ready, assign one read-only reviewer who did not author the changes. An independent subagent can fill this role. Review the full diff against its base, cover the three questions below and give the author one set of findings with file or provision references. For an unaffected area, state why. After revisions, check the fixes and any new changes. Record the reviewed commit and `VERDICT: CONVERGED` in the PR when no substantive finding remains.
 
-1. **Track 1 — Statutory Fidelity**
+1. **Statutory Fidelity**
    - Verify verbatim quotations, effective dates, and partial repeals (`Status.repealed`) directly against `corpus/*.md`.
    - Check legal preconditions such as voting-class separation (e.g., excluding `v.secured = true` secured creditors from ordinary creditor voting groups), prior-paragraph conditions, and exception evaluation order.
    - Distinguish honestly among `legislativeDefect`, `interpretiveGap`, and `constructiveLeave`—never misclassify intentional legislative discretion as a defect.
-2. **Track 2 — Formalization & Engineering**
+2. **Formalization & Engineering**
    - Verify mathematical soundness, non-vacuity, defensive `Option` (`none`) characterizations, and universal boundary theorems (zero values, exact integer `fen` steps, exact rational `Frac` arithmetic).
    - Enforce pure kernel checks across all `.lean` files: zero `sorry`, `admit`, `native_decide`, custom `axiom`, or global `maxRecDepth` inflation (generated `SkeletonProofs.lean` scales via chunked `allRefsOk_append` lemmas); verify 1-to-1 coverage in `CnLaw/AxiomAudit.lean`.
    - Check fail-closed error handling, Python unit tests, UTF-8 no-BOM `lean-toolchain`, and strict **LF (`\n`)** line endings.
-3. **Track 3 — Legislative Technique & Bilingual Site**
-   - Verify symmetric ZH/EN parity across `docs/` and `docs/en/`, consistent numeric examples across Lean modules, `Main.lean`, docs, and HTML pages, clean heading hierarchy (`####` under `###`), zero broken internal/asset links, and a new convergence summary in `docs/audit-log.md` (+ EN).
+3. **Legislative Technique & Bilingual Site**
+   - Verify symmetric ZH/EN parity across `docs/` and `docs/en/`, consistent numeric examples across Lean modules, `Main.lean`, docs, and HTML pages, clean heading hierarchy (`####` under `###`), zero broken internal/asset links, and a bilingual audit-log entry for reviews that change research conclusions.
    - Confirm `python scripts/build_site.py --check` passes cleanly.
 
 ---
+
+### When to ask a human maintainer
+
+If a choice changes project scope, the public classification of a finding, a stable interface or the release and publication plan, ask in the relevant issue or PR. State the decision in one sentence, give the viable options, recommend one and explain the consequence for contributors or readers. Continue independent work while the choice is open. Once answered, add the date, rationale, scope and discussion link to the [decision record](../decisions.md) and update the affected guide. Routine implementation choices follow existing decisions.
+
+For a difficult design choice, look for a comparable implementation in [lean-us-law](https://github.com/lexifina/lean-us-law) or another project that solves the same problem. Link the specific file at a commit, explain the relevant difference in PRC law or data, and use a small example to test the idea. For exchange formats, start with the schema comparison in the [roadmap](ROADMAP.md).
 
 ## 3. Local Verification, Commit & Release Checklist
 
@@ -69,8 +70,8 @@ Except for trivial typo fixes, every substantive PR must undergo **three indepen
 ## 4. Automated Contributor Wall & Scalable Tooling Governance
 
 1. **Equal & Dynamic Contributor Wall**:
-   - [`scripts/sync_contributors.py`](../scripts/sync_contributors.py) aggregates commit authors, PR authors, and non-bot issue authors, filters bots and non-human agent handles listed in `exclude` inside [`site/assets/contributors.json`](../site/assets/contributors.json), sorts uniformly by `@handle` (case-insensitive), and refreshes [`README.md`](../README.md) and [`README_EN.md`](../README_EN.md) with zero per-person contribution descriptions.
-   - All 20 content pages in `site/` load contributors dynamically via [`site/assets/app.js`](../site/assets/app.js) from `site/assets/contributors.json`, eliminating manual edits across HTML files.
+   - [`scripts/sync_contributors.py`](../../scripts/sync_contributors.py) aggregates commit authors, PR authors, and non-bot issue authors, filters bots and non-human agent handles listed in `exclude` inside [`site/assets/contributors.json`](../../site/assets/contributors.json), sorts uniformly by `@handle` (case-insensitive), and refreshes [`README.md`](../../README.md) and [`README_EN.md`](../../README_EN.md) with zero per-person contribution descriptions.
+   - Content pages in `site/` load contributors dynamically via [`site/assets/app.js`](../../site/assets/app.js) from `site/assets/contributors.json`, eliminating manual edits across HTML files.
 2. **Live Metrics & Issue Closure**:
    - Phase-2 research report counts in `scripts/build_site.py` are computed dynamically via `compute_repo_metrics()` from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
    - Before closing an associated Issue, verify that all promised articles and theorems are landed on `main`, and post a concise thank-you summary in the Issue thread.

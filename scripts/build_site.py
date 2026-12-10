@@ -59,7 +59,7 @@ ZH_DOC_SPECS = [
         "lang": "zh",
         "lang_switch_href": "../en/docs/roadmap.html",
         "page_title": "中国法律体系形式化演进路线图",
-        "description": "从三部民生法第一期闭环出发，走向《民法典》全编、商刑主干、历次修订全景追溯，直至立法草案事前压力测试与可信法律 AI 规范底座。",
+        "description": "可认领的法域任务、验收条件、版本管理与可复现论文计划。",
     },
     {
         "src": ROOT / "CONTRIBUTING.md",
@@ -94,8 +94,8 @@ ZH_DOC_SPECS = [
         "nav": "contributing",
         "lang": "zh",
         "lang_switch_href": "../en/docs/maintainer-playbook.html",
-        "page_title": "维护者手册与三路对抗审查规范",
-        "description": "面向仓库维护者与 AI 协作代理的 PR 分流、三路独立对抗审查、Fork CI 核准、合并发版与自动化治理手册。",
+        "page_title": "维护者手册",
+        "description": "面向仓库维护者与 AI 协作代理的 PR 分流、独立审查与项目决策、Fork CI 核准、合并发版与自动化治理手册。",
     },
 ]
 
@@ -125,7 +125,7 @@ EN_DOC_SPECS = [
         "lang": "en",
         "lang_switch_href": "../../docs/roadmap.html",
         "page_title": "Evolution Roadmap for Formalizing PRC Law",
-        "description": "From the Phase-1 pilot across three everyday statutes to the full Civil Code, corporate and criminal pillars, historical amendment tracing, Legislative Pre-Flight Verification, and deterministic Legal AI.",
+        "description": "Workstreams, acceptance criteria, versioning and reproducible research for PRC written law.",
     },
     {
         "src": ROOT / "CONTRIBUTING_EN.md",
@@ -160,8 +160,8 @@ EN_DOC_SPECS = [
         "nav": "contributing",
         "lang": "en",
         "lang_switch_href": "../../docs/maintainer-playbook.html",
-        "page_title": "Maintainer Playbook & 3-Track Audit Protocol",
-        "description": "Standard operating playbook for repository maintainers and AI agents covering PR triage, 3-track adversarial audits, fork CI approval, and automated contributor governance.",
+        "page_title": "Maintainer Playbook",
+        "description": "Standard operating playbook for repository maintainers and AI agents covering PR triage, independent review and project decisions, fork CI approval, and automated contributor governance.",
     },
 ]
 
