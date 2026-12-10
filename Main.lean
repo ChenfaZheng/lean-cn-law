@@ -152,6 +152,15 @@ def main : IO Unit := do
     , { claimFen := 400_000_000, secured := false, attends := true, votesYes := false } ]
   IO.println s!"    - 第64条第1款分子口径分裂（3 户担保债权人同意、2 户无担保债权人反对）:"
   IO.println s!"      * 字面口径通过={art64Passes .allYesVoters voters}, 限缩口径通过={art64Passes .unsecuredYesOnly voters}, 同口径补丁通过={art64PatchedPasses voters}"
+  let employees : List PlanCreditor := [⟨1, some true, [⟨.employee, 100, 99⟩]⟩]
+  let taxes := fun paid => [PlanCreditor.mk 2 (some false) [⟨.tax, 100, paid⟩]]
+  let employeeTaxResult := fun group =>
+    match art87EmployeeTaxCondition employees group with
+    | some true => "满足"
+    | some false => "不满足"
+    | none => "名册无效"
+  IO.println s!"    - 第87条第2款第2项：职工组已通过，税款组未通过，税款债权 100 分。"
+  IO.println s!"      * 草案付 100 分：{employeeTaxResult (taxes 100)}；付 99 分：{employeeTaxResult (taxes 99)}"
   let ordinaryGroup := voters.filter (fun v => !v.secured)
   let assentingGroup := ordinaryGroup.map (fun v => { v with votesYes := true })
   let floorFen := dist.ordinaryFen

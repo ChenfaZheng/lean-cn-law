@@ -248,6 +248,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art64_patched_agrees_when_no_secured
 #print axioms CnLaw.Semantics.Bankruptcy.art84_fails_when_attendance_below_two_thirds
 #print axioms CnLaw.Semantics.Bankruptcy.art84_unanimous_attendees_still_fail
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_none_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_pass_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_fail_iff
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_no_claims
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_one_fen
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_no_offset
+#print axioms CnLaw.Semantics.Bankruptcy.art87_employee_tax_one_vote_per_creditor
 #print axioms CnLaw.Semantics.Bankruptcy.art87_none_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art87_dissenting_group_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art87_one_fen_boundary
