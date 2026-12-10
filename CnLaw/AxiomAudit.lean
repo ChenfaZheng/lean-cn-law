@@ -373,6 +373,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art152_static_preserves_two_thirds_share_ratio
 #print axioms CnLaw.Semantics.CompanyLaw.art116_zero_quorum_single_share_passes
 #print axioms CnLaw.Semantics.CompanyLaw.art103_founding_meeting_exceeds_quarter
+#print axioms CnLaw.Semantics.CompanyLaw.art146_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pass_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_fail_iff
+#print axioms CnLaw.Semantics.CompanyLaw.art146_minimum_yes
+#print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff

@@ -154,7 +154,7 @@ Not modeled: collective-agreement wage scales, factual determination of position
 
 - `all_resolved_refs_sound` (adds **84** intra-statute cross-references in the *Company Law* plus **1** cross-statute reference from *Ecological Tort Interpretation* Art. 14 to *Company Law* Art. 21 to the prior 274, bringing the repository cumulative total to **359** unique deduplicated targets proved live and valid, alongside 1 historical repealed location and 329 external cross-Book *Civil Code* references).
 
-### 2. Semantic Modeling & Proof Mapping (49 Semantic + 2 Skeleton Public Theorems)
+### 2. Semantic Modeling & Proof Mapping (55 Semantic + 2 Skeleton Public Theorems)
 
 | Statutory Provision | Normative Subject | Lean 4 Modeling Symbols | Core Theorems |
 |---|---|---|---|
@@ -168,6 +168,9 @@ Not modeled: collective-agreement wage scales, factual determination of position
 | *Company Law* Art. 15(3) (with *Security System Interp.* Art. 10 and Patch) | Specific full-recusal guarantee scenarios (`.guaranteedControllerControlsAll`) & one-person JSC gap | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
 | *Company Law* Art. 152(1) | Authorized capital 50% in 3 years: ordinary share-count ratio (static vs. hypothetical rolling & universal rejection boundary) | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
 | *Company Law* Arts. 116(2)–(3), 103, 104 | Zero statutory attendance quorum under stated preconditions vs. >50% founding-meeting quorum | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
+| *Company Law* Arts. 116(3), 146(1) | Separate two-thirds thresholds at the general meeting and the class meeting for a capital reduction that may affect the rights of one class | `MeetingVotes`, `art146CapitalReductionVote` | `art146_none_iff`, `art146_pass_iff`, `art146_fail_iff`, `art146_minimum_yes`, `art146_one_vote_boundary`, `art146_pooling_counterexample` |
+
+Article 146 takes two tallies for the same proposal. The caller establishes that the rights of exactly one class may be affected and supplies the eligible, present and affirmative voting rights for each meeting. The company’s own shares carry no vote, and class shares count with their applicable voting weight. A missing tally, more affirmative than present voting rights, or more present than eligible rights returns `none`. With two consistent records, zero voting rights present or a shortfall at either meeting returns `some false`. The model checks these two statutory voting thresholds. Convening, notice and additional charter requirements are assessed separately.
 
 Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 companies under Article 266(2) (delegated to State Council regulations), detailed multi-class share combinations under Articles 144–146, listed-company CSRC rules, and the 103 open-textured articles reserved for registry and judicial discretion.
 
