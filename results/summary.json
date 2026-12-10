@@ -1,10 +1,12 @@
 {
-  "total_faults": 22,
-  "proved": 22,
+  "total_faults": 20,
+  "total_registered": 22,
+  "under_review": 2,
+  "proved": 20,
   "mechanical": 0,
   "reading": 0,
   "by_taxonomy": {
-    "legislativeDefect": 8,
+    "legislativeDefect": 6,
     "interpretiveGap": 9,
     "constructiveLeave": 5
   },
@@ -24,12 +26,6 @@
     {
       "family": "logic",
       "kind": "boundary-gap",
-      "basis": "proved",
-      "count": 1
-    },
-    {
-      "family": "logic",
-      "kind": "cross-statute-mismatch",
       "basis": "proved",
       "count": 1
     },
@@ -55,7 +51,7 @@
       "family": "logic",
       "kind": "partial-order-deadlock",
       "basis": "proved",
-      "count": 2
+      "count": 1
     },
     {
       "family": "logic",

@@ -16,6 +16,7 @@ import CnLaw.Kernel.Basic
   - 2 项 `legislativeDefect`（第265条第（二）项严格字面 50% 漏空、第252条法定罚款区间潜在倒挂）；
   - 3 项 `interpretiveGap`（第52条第2款+第66条第3款条件僵局与按分最大余数法精确补缴、第15条第3款特定回避场景与联动《担保制度解释》第10条空白、第152条第1款普通股股本数量占比静态累计与动态滚雪球稀释对照）；
   - 1 项 `constructiveLeave`（第116条第2、3款限定前提下无最低出席门槛 vs 第103条成立大会）。
+- **第11节**核验减资议案依第116条第3款和第146条第1款应同时满足的两场表决门槛。
 -/
 
 namespace CnLaw.Semantics.CompanyLaw
@@ -1002,6 +1003,10 @@ theorem art152_static_preserves_two_thirds_share_ratio (initialShares : Nat) (tr
 
 /-! ## 十、发现六【制度性差异设计】：第116条股份公司股东会无最低出席门槛（限定前提下） -/
 
+/-- 已核实票数后，特别决议须有正数出席表决权，且赞成表决权达到三分之二。 -/
+private def specialVotePasses (present yes : Nat) : Bool :=
+  decide (0 < present ∧ 2 * present ≤ 3 * yes)
+
 /--
 第116条第2、3款：在依法合规通知、公司章程未另设最低出席门槛、且不涉及类别股/回避表决等特别表决规则的前提下，
 股份有限公司股东会仅以“出席会议的股东所持表决权”为分母。
@@ -1009,9 +1014,8 @@ theorem art152_static_preserves_two_thirds_share_ratio (initialShares : Nat) (tr
 def jscResolutionPasses (isSpecial : Bool) (totalShares attendShares yesShares : Nat) : Bool :=
   decide (attendShares ≤ totalShares) &&
   decide (yesShares ≤ attendShares) &&
-  decide (attendShares > 0) &&
-  (if isSpecial then decide (3 * yesShares ≥ 2 * attendShares)
-   else decide (2 * yesShares > attendShares))
+  (if isSpecial then specialVotePasses attendShares yesShares
+   else decide (0 < attendShares ∧ 2 * yesShares > attendShares))
 
 /-- 对照第103条、第104条：募集设立股份有限公司成立大会明确要求“持有表决权过半数的认股人出席”，且须“出席会议的认股人所持表决权过半数通过”。 -/
 def foundingMeetingPasses (totalShares attendShares yesShares : Nat) : Bool :=
@@ -1023,7 +1027,7 @@ def foundingMeetingPasses (totalShares attendShares yesShares : Nat) : Bool :=
 /-- 性质证明（一）：在上述限定前提下，即便总股本中仅 1 股出席并赞成，亦可满足第116条第3款三分之二表决门槛。 -/
 theorem art116_zero_quorum_single_share_passes (totalShares : Nat) (ht : totalShares ≥ 1) :
     jscResolutionPasses true totalShares 1 1 = true := by
-  simp [jscResolutionPasses, ht]
+  simp [jscResolutionPasses, specialVotePasses, ht]
 
 /-- 性质证明（二，对比第103条第1款与第104条第2款）：成立大会因双重过半门槛，在算术上必然保证赞成票严格超过全部表决权的四分之一（`> 25%`）。 -/
 theorem art103_founding_meeting_exceeds_quarter (total attend yes : Nat)
@@ -1031,5 +1035,84 @@ theorem art103_founding_meeting_exceeds_quarter (total attend yes : Nat)
     4 * yes > total := by
   simp only [foundingMeetingPasses, Bool.and_eq_true, decide_eq_true_eq] at h
   omega
+
+/-! ## 十一、第146条第1款：减资议案的两场表决 -/
+
+/-- 同一议案在一场会议中的表决权数。eligible 是该会议就该议案有权行使的总数，
+present 是出席者所持表决权，yes 是其中赞成的表决权。三者均按已核定的票权计。 -/
+structure MeetingVotes where
+  eligible : Nat
+  present : Nat
+  yes : Nat
+  deriving Repr, DecidableEq
+
+/-- 同一场会议中，赞成数不能超过出席表决权，出席数不能超过有权行使的总数。 -/
+def MeetingVotes.consistent (v : MeetingVotes) : Bool :=
+  decide (v.yes ≤ v.present ∧ v.present ≤ v.eligible)
+
+/-- 第116条第3款及第146条第1款。输入是同一项减资议案的两份独立计票记录，
+其中恰有一个类别的股东权利可能受影响，此适用事实由外部核定。假设通知、召集等
+程序及章程附加要求已另行核实。公司持有的本公司股份无表决权，类别股按其实际票权计。
+缺少任一记录或票数矛盾返回 none。已知出席表决权为零时，该场表决未达门槛。 -/
+def art146CapitalReductionVote (general affectedClass : Option MeetingVotes) : Option Bool := do
+  let g ← general
+  let c ← affectedClass
+  if g.consistent && c.consistent then
+    return specialVotePasses g.present g.yes && specialVotePasses c.present c.yes
+  else none
+
+/-- 能够判定的前提是两场会议均有记录，且各份记录内部的票数关系成立。 -/
+theorem art146_none_iff (general affectedClass : Option MeetingVotes) :
+    art146CapitalReductionVote general affectedClass = none ↔
+      ¬ ∃ g c, general = some g ∧ affectedClass = some c ∧
+        (g.yes ≤ g.present ∧ g.present ≤ g.eligible) ∧
+        (c.yes ≤ c.present ∧ c.present ≤ c.eligible) := by
+  cases general <;> cases affectedClass <;> simp [art146CapitalReductionVote, MeetingVotes.consistent]
+
+/-- 两场会议分别以该场出席表决权为分母，各自达标才通过。 -/
+theorem art146_pass_iff (g c : MeetingVotes) :
+    art146CapitalReductionVote (some g) (some c) = some true ↔
+      ∀ v ∈ [g, c], (v.yes ≤ v.present ∧ v.present ≤ v.eligible) ∧
+        0 < v.present ∧ 2 * v.present ≤ 3 * v.yes := by
+  simp [art146CapitalReductionVote, MeetingVotes.consistent, specialVotePasses]
+  omega
+
+/-- 对两份一致的记录，只要有一场无人持票出席，或其赞成表决权不足三分之二，就未达标。 -/
+theorem art146_fail_iff (g c : MeetingVotes) (hg : g.consistent = true)
+    (hc : c.consistent = true) :
+    art146CapitalReductionVote (some g) (some c) = some false ↔
+      ∃ v ∈ [g, c], v.present = 0 ∨ 3 * v.yes < 2 * v.present := by
+  simp [art146CapitalReductionVote, hg, hc, specialVotePasses]
+  simp [MeetingVotes.consistent] at hg hc
+  omega
+
+/-- 出席表决权为正时，每场最少赞成票数都是其出席表决权的三分之二向上取整。 -/
+theorem art146_minimum_yes (g c : MeetingVotes) (hg : g.consistent = true)
+    (hc : c.consistent = true) (hgp : 0 < g.present) (hcp : 0 < c.present) :
+    art146CapitalReductionVote (some g) (some c) = some true ↔
+      (2 * g.present + 2) / 3 ≤ g.yes ∧ (2 * c.present + 2) / 3 ≤ c.yes := by
+  rw [art146_pass_iff]
+  simp [MeetingVotes.consistent] at hg hc
+  simp
+  omega
+
+/-- 每场出席表决权均为 3n（n 为正）时，两场各有 2n 票赞成恰好达标。
+任一场少一票，另一场即使全票赞成也不能补足。 -/
+theorem art146_one_vote_boundary (n : Nat) (hn : 0 < n) :
+    let vote := fun yes => some (MeetingVotes.mk (3 * n) (3 * n) yes)
+    art146CapitalReductionVote (vote (2 * n)) (vote (2 * n)) = some true ∧
+    art146CapitalReductionVote (vote (3 * n)) (vote (2 * n - 1)) = some false ∧
+    art146CapitalReductionVote (vote (2 * n - 1)) (vote (3 * n)) = some false := by
+  simp [art146CapitalReductionVote, MeetingVotes.consistent, specialVotePasses]
+  omega
+
+/-- 错将两场计票合并，会让类别股会议的一票之差消失：269/390 达到三分之二，
+但 59/90 未达标；同一议案的类别股赞成票增至 60 时，两场才都达标。 -/
+theorem art146_pooling_counterexample :
+    let g : MeetingVotes := ⟨500, 300, 210⟩
+    let c : MeetingVotes := ⟨100, 90, 59⟩
+    jscResolutionPasses true (g.eligible + c.eligible) (g.present + c.present) (g.yes + c.yes) = true ∧
+    art146CapitalReductionVote (some g) (some c) = some false ∧
+    art146CapitalReductionVote (some g) (some { c with yes := 60 }) = some true := by decide
 
 end CnLaw.Semantics.CompanyLaw

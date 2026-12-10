@@ -19,10 +19,13 @@
 8. **第31条、第32条撤销权临界期以“受理日”为锚**：同一行为、同一申请日，
    仅因受理裁定作出的迟早不同，可撤销性即发生翻转；
 9. **第87条第2款第3项普通债权清偿底线**：比较同一普通债权组在重整与清算中的受偿比例，
-   并核验该组依第84条通过草案时的另一条路径。
+   并核验该组依第84条通过草案时的另一条路径；
+10. **第87条第2款第2项职工和税款债权**：分别核验各组投票或组内逐笔足额清偿；
+11. **第87条第2款第1、5项**：核验担保组的表决替代路径、特定财产逐笔给付与跨顺位清偿；
+    公平补偿、担保权是否受到实质性损害和同组公平对待由审理者认定。
 
 建模边界：本模块不建模第132条的历史过渡规则（本法公布之日前所欠职工债权相对担保权的优先性）、
-第87条强制批准的其余条件以及任何需要人民法院个案裁量的事项。
+第87条第2款第4、6项与整项强制批准裁判。
 -/
 
 namespace CnLaw.Semantics.Bankruptcy
@@ -476,6 +479,117 @@ theorem art84_unanimous_attendees_still_fail :
     art84GroupPasses vs = false := by
   decide
 
+/-! ### 第87条第2款第2项：职工债权与税款债权 -/
+
+/-- 已核定的债权归类。other 包括第83条所指的其他社会保险费用。 -/
+inductive PlanClaimClass where
+  | employee | tax | other
+  deriving DecidableEq, Repr
+
+/-- 同一笔已确认债权及草案为其安排的现金给付（单位：分）。 -/
+structure PlanClaim where
+  kind : PlanClaimClass
+  owedFen : Nat
+  offeredFen : Nat
+  deriving DecidableEq, Repr
+
+/-- 同一组内每位债权人一行。ballot 为 none 表示未出席，some true 表示出席且同意，
+some false 表示出席且未投同意票。该债权人可以持有多笔债权。 -/
+structure PlanCreditor where
+  creditorId : Nat
+  ballot : Option Bool
+  claims : List PlanClaim
+  deriving DecidableEq, Repr
+
+/-- 第84条按人计票，并按该人在本组的债权额加权。 -/
+def PlanCreditor.toVoter (c : PlanCreditor) : Voter :=
+  { claimFen := (c.claims.map PlanClaim.owedFen).sum, secured := false,
+    attends := c.ballot.isSome, votesYes := c.ballot == some true }
+
+private def validPlanGroup (kind : PlanClaimClass) (group : List PlanCreditor) : Bool :=
+  decide (group.map PlanCreditor.creditorId).Nodup &&
+    group.all (fun c => !c.claims.isEmpty && c.claims.all (fun q => q.kind == kind && 0 < q.owedFen))
+
+private def voteOrFullPayment (group : List PlanCreditor) : Bool :=
+  art84GroupPasses (group.map PlanCreditor.toVoter) ||
+    group.all (fun c => c.claims.all (fun q => q.owedFen ≤ q.offeredFen))
+
+/-- 输入为按第82条第1款第2、3项已分别归类的完整名册，含未出席者。空名册表示
+经核实无此类债权。第83条所指其他社会保险费用不参加表决。仅判断第87条第2款
+第2项的名义现金方案。组内重复债权人、无债权的成员、错组或零额债权使输入无效。 -/
+def art87EmployeeTaxCondition (employees taxes : List PlanCreditor) : Option Bool :=
+  if validPlanGroup .employee employees && validPlanGroup .tax taxes then
+    some (voteOrFullPayment employees && voteOrFullPayment taxes)
+  else none
+
+private theorem validPlanGroup_iff (kind : PlanClaimClass) (g : List PlanCreditor) :
+    validPlanGroup kind g = true ↔ (g.map PlanCreditor.creditorId).Nodup ∧
+      ∀ c ∈ g, c.claims ≠ [] ∧ ∀ q ∈ c.claims, q.kind = kind ∧ 0 < q.owedFen := by
+  simp [validPlanGroup]
+
+/-- 即使某组已通过草案，成员无债权、零额或错组条目、同组重复计人仍返回 none。 -/
+theorem art87_employee_tax_none_iff (employees taxes : List PlanCreditor) :
+    art87EmployeeTaxCondition employees taxes = none ↔
+      ∃ entry ∈ ([(.employee, employees), (.tax, taxes)] : List (PlanClaimClass × List PlanCreditor)),
+        ¬ (entry.2.map PlanCreditor.creditorId).Nodup ∨
+          ∃ c ∈ entry.2, c.claims = [] ∨ ∃ q ∈ c.claims, q.kind ≠ entry.1 ∨ q.owedFen = 0 := by
+  simp [art87EmployeeTaxCondition, validPlanGroup_iff, Classical.not_and_iff_not_or_not, -not_and]
+
+/-- 对每一组，该组依第84条通过草案或组内逐笔足额清偿，均可满足该组条件。 -/
+theorem art87_employee_tax_pass_iff (employees taxes : List PlanCreditor) :
+    art87EmployeeTaxCondition employees taxes = some true ↔
+      ∀ entry ∈ ([(.employee, employees), (.tax, taxes)] : List (PlanClaimClass × List PlanCreditor)),
+        ((entry.2.map PlanCreditor.creditorId).Nodup ∧
+          ∀ c ∈ entry.2, c.claims ≠ [] ∧ ∀ q ∈ c.claims, q.kind = entry.1 ∧ 0 < q.owedFen) ∧
+        (art84GroupPasses (entry.2.map PlanCreditor.toVoter) = true ∨
+          ∀ c ∈ entry.2, ∀ q ∈ c.claims, q.owedFen ≤ q.offeredFen) := by
+  unfold art87EmployeeTaxCondition
+  split <;> simp_all [voteOrFullPayment, validPlanGroup_iff] <;> grind
+
+/-- 合法名册中，某组未通过且有一笔少付，就是本项不满足的充要条件。 -/
+theorem art87_employee_tax_fail_iff (employees taxes : List PlanCreditor)
+    (hv : art87EmployeeTaxCondition employees taxes ≠ none) :
+    art87EmployeeTaxCondition employees taxes = some false ↔
+      ∃ g ∈ [employees, taxes], art84GroupPasses (g.map PlanCreditor.toVoter) = false ∧
+        ∃ c ∈ g, ∃ q ∈ c.claims, q.offeredFen < q.owedFen := by
+  unfold art87EmployeeTaxCondition at hv ⊢
+  split <;> simp_all [voteOrFullPayment, List.all_eq_false] <;> grind
+
+/-- 两组都经核实无此类债权时，本项无待满足的债权。 -/
+theorem art87_employee_tax_no_claims : art87EmployeeTaxCondition [] [] = some true := by
+  decide
+
+/-- 任意正数债权（n+1 分）：另一组已投票通过，本组未通过时，恰好付清与少一分
+得到相反结论。交换职工和税款两组，结果相同。 -/
+theorem art87_employee_tax_one_fen (n : Nat) :
+    let assent := fun kind => [PlanCreditor.mk 1 (some true) [⟨kind, 1, 0⟩]]
+    let dissent := fun kind paid => [PlanCreditor.mk 2 (some false) [⟨kind, n + 1, paid⟩]]
+    art87EmployeeTaxCondition (assent .employee) (dissent .tax (n + 1)) = some true ∧
+    art87EmployeeTaxCondition (assent .employee) (dissent .tax n) = some false ∧
+    art87EmployeeTaxCondition (dissent .employee (n + 1)) (assent .tax) = some true ∧
+    art87EmployeeTaxCondition (dissent .employee n) (assent .tax) = some false := by
+  simp [art87EmployeeTaxCondition, validPlanGroup, voteOrFullPayment, PlanCreditor.toVoter,
+    art84GroupPasses, presentYes, countWhere, amountWhere]
+
+/-- 同一反对组的两人各有一元债权，方案总额两元。一人多一分仍不能填补另一人少一分。 -/
+theorem art87_employee_tax_no_offset :
+    let employees : List PlanCreditor :=
+      [⟨1, some false, [⟨.employee, 100, 101⟩]⟩, ⟨2, some false, [⟨.employee, 100, 99⟩]⟩]
+    let claims := employees.flatMap PlanCreditor.claims
+    (claims.map PlanClaim.owedFen).sum = (claims.map PlanClaim.offeredFen).sum ∧
+    art87EmployeeTaxCondition employees [] = some false := by decide
+
+/-- 两人均出席，赞成者持两笔债权，刚好占全组金额的三分之二。
+人数仍为一人赞成、一人反对，不能以两笔债权充作两张赞成票。 -/
+theorem art87_employee_tax_one_vote_per_creditor :
+    let taxes : List PlanCreditor :=
+      [⟨1, some true, [⟨.tax, 60, 0⟩, ⟨.tax, 60, 0⟩]⟩,
+       ⟨2, some false, [⟨.tax, 60, 0⟩]⟩]
+    let voters := taxes.map PlanCreditor.toVoter
+    3 * amountWhere presentYes voters = 2 * amountWhere (fun _ => true) voters ∧
+    countWhere presentYes voters = 1 ∧ countWhere (fun v => v.attends) voters = 2 ∧
+    art87EmployeeTaxCondition [] taxes = some false := by decide
+
 /-! ### 第87条第2款第3项：普通债权组的清算比较 -/
 
 /--
@@ -612,6 +726,149 @@ theorem art87_assenting_group (assets planFen : Nat) (c : ClaimClasses) (vs : Li
     have hgt := hclaimPos v hv
     simp [Nat.ne_of_gt hgt]
   simp [art87OrdinaryCondition, Nat.ne_of_gt hpos, hnoSec, hnoZero, htotal, hvote]
+
+/-! ### 第87条第2款第（一）（五）项：担保债权组与清偿顺序
+
+第（二）项沿用 art87EmployeeTaxCondition。第（一）项输入已核定的担保债权，
+每笔记录对应确定的特定财产；第（五）项核验各顺位间的清偿顺序。金额以分计。
+-/
+
+/-- 一笔已核定担保债权，及草案就其特定财产安排的给付。两项定性由审理者输入。 -/
+structure SecuredPlanClaim where
+  owedFen : Nat
+  planFromCollateralFen : Nat
+  delayCompensationFair : Bool
+  securityUnimpaired : Bool
+  deriving DecidableEq, Repr
+
+/-- 每位债权人一行；同组多笔担保债权各自核验，在表决人数中只计一次。 -/
+structure SecuredPlanRow where
+  creditorId : Nat
+  ballot : Option Bool
+  claims : List SecuredPlanClaim
+  deriving DecidableEq, Repr
+
+def SecuredPlanRow.toVoter (r : SecuredPlanRow) : Voter :=
+  { claimFen := (r.claims.map SecuredPlanClaim.owedFen).sum, secured := true,
+    attends := r.ballot.isSome, votesYes := r.ballot == some true }
+
+def securedPlanFullAndFair (rows : List SecuredPlanRow) : Bool :=
+  rows.all (fun r => r.claims.all (fun q => q.owedFen ≤ q.planFromCollateralFen &&
+      q.delayCompensationFair && q.securityUnimpaired))
+
+private def validSecuredRows (rows : List SecuredPlanRow) : Bool :=
+  decide (rows.map SecuredPlanRow.creditorId).Nodup &&
+    rows.all (fun r => !r.claims.isEmpty && r.claims.all (fun q => 0 < q.owedFen))
+
+/-- 担保债权组表决通过，或每笔均获全额并符合两项定性。空名册表示已核实无此类债权。 -/
+def art87SecuredCondition (rows : List SecuredPlanRow) : Option Bool :=
+  if validSecuredRows rows then
+    some (art84GroupPasses (rows.map SecuredPlanRow.toVoter) || securedPlanFullAndFair rows)
+  else none
+
+theorem art87_secured_none_iff (rows : List SecuredPlanRow) :
+    art87SecuredCondition rows = none ↔
+      ¬ (rows.map SecuredPlanRow.creditorId).Nodup ∨
+      ∃ r ∈ rows, r.claims = [] ∨ ∃ q ∈ r.claims, q.owedFen = 0 := by
+  simp [art87SecuredCondition, validSecuredRows, Classical.not_and_iff_not_or_not, -not_and]
+
+theorem art87_secured_dissent_value (rows : List SecuredPlanRow)
+    (hvalid : (rows.map SecuredPlanRow.creditorId).Nodup ∧
+      ∀ r ∈ rows, r.claims ≠ [] ∧ ∀ q ∈ r.claims, 0 < q.owedFen)
+    (hvote : art84GroupPasses (rows.map SecuredPlanRow.toVoter) = false) :
+    art87SecuredCondition rows = some (securedPlanFullAndFair rows) := by
+  have hv : validSecuredRows rows = true := by simpa [validSecuredRows] using hvalid
+  simp [art87SecuredCondition, hv, hvote]
+
+theorem art87_secured_assenting_group (rows : List SecuredPlanRow)
+    (hvalid : (rows.map SecuredPlanRow.creditorId).Nodup ∧
+      ∀ r ∈ rows, r.claims ≠ [] ∧ ∀ q ∈ r.claims, 0 < q.owedFen)
+    (hvote : art84GroupPasses (rows.map SecuredPlanRow.toVoter) = true) :
+    art87SecuredCondition rows = some true := by
+  have hv : validSecuredRows rows = true := by simpa [validSecuredRows] using hvalid
+  simp [art87SecuredCondition, hv, hvote]
+
+/-- 组未通过时，同一债权人其他担保物上的额外给付无法补足这笔债权的一分钱短付。 -/
+theorem art87_secured_one_fen_boundary :
+    let q : SecuredPlanClaim := ⟨1_000_000, 999_999, true, true⟩
+    let assess := fun (claims : List SecuredPlanClaim) =>
+      art87SecuredCondition [⟨1, some false, claims⟩]
+    assess [q] = some false ∧
+    assess [{q with planFromCollateralFen := 1_000_000}] = some true ∧
+    assess [{q with planFromCollateralFen := 1_000_000, securityUnimpaired := false}] = some false ∧
+    assess [q, {q with planFromCollateralFen := 1_000_001}] = some false := by
+  decide
+
+/--
+第87条第2款第（五）项中“所规定的债权清偿顺序不违反本法第一百一十三条的规定”的
+确定性部分：后一顺位只要受偿一分钱，其前各顺位必须已经按债权额足额清偿。
+“公平对待同一表决组的成员”属个案裁量，以外部布尔输入表示，不由本谓词推断。
+-/
+abbrev planPriorityOk (claims : ClaimClasses) (plan : Distribution) : Prop :=
+  (0 < plan.commonBenefitFen → claims.feesFen ≤ plan.feesFen) ∧
+  (0 < plan.employeeFen → claims.feesFen ≤ plan.feesFen ∧
+      claims.commonBenefitFen ≤ plan.commonBenefitFen) ∧
+  (0 < plan.taxSocialFen → claims.feesFen ≤ plan.feesFen ∧
+      claims.commonBenefitFen ≤ plan.commonBenefitFen ∧
+      claims.employeeFen ≤ plan.employeeFen) ∧
+  (0 < plan.ordinaryFen → claims.feesFen ≤ plan.feesFen ∧
+      claims.commonBenefitFen ≤ plan.commonBenefitFen ∧
+      claims.employeeFen ≤ plan.employeeFen ∧
+      claims.taxSocialFen ≤ plan.taxSocialFen)
+
+/-- 第（五）项判定：同组公平对待的外部定性与第113条顺序要求的合取。 -/
+def art87PriorityCondition (claims : ClaimClasses) (plan : Distribution)
+    (fairWithinClass : Bool) : Bool :=
+  fairWithinClass && decide (planPriorityOk claims plan)
+
+/-- 第（五）项的“公平对待”外部定性为否定时，本项必不成立。 -/
+theorem art87_priority_rejects_unfair (claims : ClaimClasses) (plan : Distribution) :
+    art87PriorityCondition claims plan false = false := by
+  rfl
+
+/-- 第113条顺序本身的正面性质：依第43条、第113条清算得出的分配不会违反该顺序。 -/
+theorem liquidate_respects_113_priority (assets : Nat) (claims : ClaimClasses) :
+    planPriorityOk claims (liquidate assets claims) := by
+  unfold planPriorityOk
+  constructor
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+  constructor
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+  constructor
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+  · intro h
+    simp only [liquidate] at h ⊢
+    omega
+
+/-- 依第113条清算得出的分配，在“公平对待”外部定性为肯定时满足第（五）项。 -/
+theorem art87_priority_accepts_liquidation (assets : Nat) (claims : ClaimClasses) :
+    art87PriorityCondition claims (liquidate assets claims) true = true := by
+  unfold art87PriorityCondition
+  change (true && decide (planPriorityOk claims (liquidate assets claims))) = true
+  rw [Bool.true_and, decide_eq_true_eq]
+  exact liquidate_respects_113_priority assets claims
+
+/--
+一分钱边界（第（五）项顺序部分）：破产费用债权 100 元、职工债权 200 元。
+草案给普通债权 0.01 元时，职工债权已付清时，破产费用给付 100 元则顺序合规，仅给 99.99 元则不合规。
+-/
+theorem art87_priority_one_fen_boundary :
+    let claims : ClaimClasses :=
+      { feesFen := 10_000, commonBenefitFen := 0, employeeFen := 20_000
+        taxSocialFen := 0, ordinaryFen := 50_000 }
+    let compliant : Distribution :=
+      { feesFen := 10_000, commonBenefitFen := 0, employeeFen := 20_000
+        taxSocialFen := 0, ordinaryFen := 1 }
+    let inverted : Distribution := { compliant with feesFen := 9_999 }
+    art87PriorityCondition claims compliant true = true ∧
+    art87PriorityCondition claims inverted true = false := by
+  decide
 
 /-! ## 六、第113条第3款：董事、监事和高级管理人员工资 -/
 
