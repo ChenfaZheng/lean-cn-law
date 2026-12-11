@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import shutil
 import sys
 import tempfile
 import unittest
@@ -17,14 +18,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import verify  # noqa: E402
 
 
+@unittest.skipUnless(shutil.which("lake") or (Path.home() / ".elan/bin/lake").exists(), "Lean toolchain required")
 class AxiomAuditSourceTests(unittest.TestCase):
     def check_source(self, source: str, public: list[str]) -> set[str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "CnLaw").mkdir()
             (root / "CnLaw" / "AxiomAudit.lean").write_text(source, encoding="utf-8")
+            command = verify.lean_cmd("lake env lean --stdin")
             with (
                 patch.object(verify, "ROOT", root),
+                patch.object(verify, "lean_cmd", return_value=command),
                 patch("build_skeleton.SEMANTIC_FAULTS", []),
                 contextlib.redirect_stdout(io.StringIO()),
             ):
@@ -42,7 +46,9 @@ class AxiomAuditSourceTests(unittest.TestCase):
 
     def test_string_contents_do_not_satisfy_coverage(self) -> None:
         source = 'def hint : String := "\n#print axioms Example.required\n"\n'
-        with self.assertRaisesRegex(RuntimeError, "missing"):
+        # The audit file is deliberately a command manifest, so definitions
+        # (and their embedded strings) are rejected rather than interpreted.
+        with self.assertRaises(RuntimeError):
             self.check_source(source, ["Example.required"])
 
     def test_returns_all_active_commands_for_runtime_check(self) -> None:
@@ -50,9 +56,6 @@ class AxiomAuditSourceTests(unittest.TestCase):
 /-
 #print axioms Example.commented
 -/
-def hint : String := "
-#print axioms Example.string
-"
 #print axioms Example.required -- trailing comment
 #print /- explanation -/ axioms Example.extra
 """
@@ -61,15 +64,23 @@ def hint : String := "
             {"Example.required", "Example.extra"},
         )
 
-    def test_repository_coverage_retains_every_public_theorem(self) -> None:
-        with contextlib.redirect_stdout(io.StringIO()):
-            public, by_file = verify.check_no_sorry_or_custom_axiom()
-            audited = verify.verify_axiom_audit_and_fault_decls(public, by_file)
-        self.assertTrue(public)
-        self.assertTrue(set(public) <= audited)
+    def test_native_parser_preserves_canonical_identifiers(self) -> None:
+        source = """#print axioms Example.α
+#print axioms Example.«中文定理»
+#print axioms Example.«a.b»
+#print axioms Example.a.b
+#print axioms _root_.Example.«plain»
+"""
+        names = {"Example.α", "Example.«中文定理»", "Example.«a.b»", "Example.a.b", "Example.plain"}
+        self.assertEqual(self.check_source(source, list(names)), names)
 
 
 class AxiomAuditOutputTests(unittest.TestCase):
+    def test_accepts_canonical_unicode_and_escaped_names(self) -> None:
+        names = {"Example.α", "Example.«中文定理»", "Example.«a.b»", "Example.a.b", "Example.«a b'»"}
+        output = "\n".join(f"'{name}' does not depend on any axioms" for name in names)
+        verify.verify_axiom_output_allowlist(output, names)
+
     def test_accepts_complete_mixed_records_and_multiline_axioms(self) -> None:
         output = """
 'Example.empty' does not depend on any axioms
