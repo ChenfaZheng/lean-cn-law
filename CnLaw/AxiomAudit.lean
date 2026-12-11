@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Small low-profit enterprise income tax.
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.discounted
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.standard
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.one_yuan_boundary
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.exact_average_boundaries
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.post_threshold_residual_lower_iff
+
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
@@ -511,6 +520,13 @@ import CnLaw
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
+#print axioms CnLaw.CorpusPosition.pinAt_some_iff
+#print axioms CnLaw.CorpusPosition.pinAt_none_iff
+#print axioms CnLaw.CorpusPosition.current_editions_registered
+#print axioms CnLaw.CorpusPosition.current_edition_commencement_boundaries
+
+#print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+#print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
@@ -963,3 +979,9 @@ import CnLaw
 #print axioms CnLaw.Interpretation.inactive_source_not_eligible
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_older_registration_conclusion_open
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_registration_conclusion
+
+#print axioms CnLaw.Semantics.SurvivorPension.exact_shares_conserve_cap
+#print axioms CnLaw.Semantics.SurvivorPension.unknown_province_open
+#print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict

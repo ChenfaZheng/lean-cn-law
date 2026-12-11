@@ -154,8 +154,11 @@ def verify_corpus_checksums() -> None:
                 f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
             )
     print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus files.")
+    from corpus_sources import verify_official_corpus
     from civil_sources import verify_civil_corpus
 
+    pinned = verify_official_corpus(ROOT, manifest)
+    print(f"Verified independent body pins and edition metadata for {pinned} registered official sources.")
     verify_civil_corpus(ROOT, corpora)
 
 

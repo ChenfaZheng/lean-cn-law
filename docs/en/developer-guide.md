@@ -52,7 +52,15 @@ lean-cn-law/
 
 `CorpusPosition.pinPath` validates the full path in a current or archived text. Income Tax Implementation Regulations Article 6(1)(5)(4) has path `[1, 5, 4]`. There is no fifth subitem. The generator reads printed item and subitem labels. Relative references to the preceding article follow the order of that edition. Ordinary and inserted articles share an `ArticleId` representation. Existing Python integer keys and Lean `Loc` calls remain supported.
 
+Citation chains accept “、”, “和”, “或者”, “以及” and “及”. A following paragraph label without an article number inherits the most recent article; a new statute name starts a separate target scope. For example, Construction Contract Interpretation I Article 1(2) refers to Civil Code Article 153(1) and Article 791(2)–(3). [SPC text](https://www.court.gov.cn/zixun/xiangqing/282111.html)
+
+Relative references such as “前两款” and “前三款” expand to the immediately preceding paragraphs in the same article. If too few paragraphs precede the citation, an unresolved diagnostic is retained; the range is neither shortened nor converted into a valid reference. A citation inside an item uses its containing paragraph. Both full-width `（一）` and ASCII `(一)` item labels belong to the preceding paragraph. For example, Article 16 of the General Contract Rules Interpretation has three paragraphs and five items under paragraph 1; the reference to the preceding two paragraphs in paragraph 3 targets paragraphs 1 and 2. [SPC text](https://www.court.gov.cn/zixun/xiangqing/419382.html)
+
+Subsection headings that resemble item labels are recorded explicitly in the source inventory under `section_headings`, with their exact wording and following article. They are excluded from article paragraphs and items. In the Security Interpretation, the headings before Articles 37, 46 and 53 must not create item paths `[4, 1]` under Article 36, `[3, 2]` under Article 45 or `[2, 3]` under Article 52. A single-file corpus must contain each registered heading exactly once at its recorded boundary. Per-article directories may omit headings, but any that appear are checked for position and uniqueness. Ordinary unregistered items remain intact, and corpus bytes and digests are unchanged. [SPC text](https://www.court.gov.cn/zixun/xiangqing/282721.html)
+
 `CorpusPosition.pinAt` selects the text in force on a date before locating its provision. Article 57 of the 2007 Labor Contract Law took effect on 1 January 2008. The 2012 amendment was adopted on 28 December and the old text stayed in force through 30 June 2013. The revised article and its four new items take effect on 1 July. Transitional rules for individual contracts are stated in the amending decision. Archived texts are fetched and verified under `historical_editions` in the manifest. Current coverage counts use `corpora`. The event records changes to four articles, with separate digests for old and new positions. [Amending decision](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html) · [Event data](../../corpus/edition_events.json)
+
+Every current text is registered from its recorded edition effective date, even when no amendment event has been collected. For example, the 2023 Company Law edition starts on 1 July 2024, rather than its original enactment or amendment publication date. Explicit events still determine the end of an old edition; an archived text without an event is not presumed to remain in force. Edition selection locates a recorded snapshot, without inventing missing history or deciding provision-level validity or temporal application to a case.
 
 The generic time and position modules depend only on `Kernel`. `Generated.EditionHistory` is built from corpus metadata and legislative events. Domain semantics import these modules as needed. To add an edition, record its text, effective date and links, then regenerate with `build_skeleton.py`. Unrelated laws need no semantic changes.
 
@@ -74,7 +82,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` executes 8 sequential stages:
-1. Verifies SHA-256 digests for all corpus files and pinned civil interpretation editions (`corpus/manifest.json`);
+1. Verifies whole-file SHA-256 digests for current and historical corpus files against `corpus/manifest.json`; for texts with an official source in `fetch_corpus.SPECS`, also checks pinned body digests and source/version metadata, while retaining the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
@@ -86,6 +94,8 @@ python scripts/verify.py
 The theorem inventory uses canonical names supplied by Lean and supports multiline declarations, Unicode and `«escaped names»`, namespaces, and `_root_`. Private theorems, structure proof-field projections, and compiler-generated auxiliary theorems are excluded from the explicit public inventory. Every explicit public source declaration must match its compiled declaration location; missing matches fail verification. Supported commands include standard declarations and the listed namespace, section, mutual, and `in` forms. Custom command macros, `run_cmd`, and other unsupported commands fail explicitly instead of being skipped. This check does not claim to support arbitrary Lean metaprogramming.
 
 `CnLaw/AxiomAudit.lean` is a manifest containing only imports, comments, and `#print axioms` commands. Definitions, string containers, and other commands are rejected. Register fully qualified declaration names; Lean's parser performs canonicalization, so `Example.«plain»` and `Example.plain` denote the same name, whereas `Example.«a.b»` and `Example.a.b` are distinct. Runtime results are matched against these canonical names.
+
+Offline verification compares local official bodies with `OfficialSource.expected_text_sha256`. Updating both a corpus file and its manifest SHA does not bypass this independent body pin. Missing required source records or pins, malformed body delimiters, and source/version metadata drift fail verification without network access. Mirror texts without an independent official-body pin retain whole-file SHA verification and their existing specialized checks.
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
