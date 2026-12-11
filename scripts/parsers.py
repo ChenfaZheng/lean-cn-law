@@ -8,7 +8,7 @@ Supports:
 Follows PRC 《立法技术规范（试行）》 conventions:
 - 增设条文保留完整条号，例如“第十七条之一”紧接“第十七条”。
 - Paragraphs (款) are top-level prose blocks within an article.
-- Numbered items (项: （一）, （二）, ...) belong to the immediately preceding paragraph (款).
+- Numbered items (项: （一） or (一), ...) belong to the immediately preceding paragraph (款).
 """
 
 from __future__ import annotations
@@ -137,7 +137,7 @@ def parse_article_label(label: str) -> ArticleNumber:
     return number if number.suffix else number.base
 
 
-ITEM_RE = re.compile(r"^（([一二三四五六七八九十百零]+)）")
+ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([一二三四五六七八九十百零]+)\))")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
@@ -202,7 +202,7 @@ def child_paths(article: Article) -> list[list[int]]:
         for item in para.items:
             lines = item.splitlines()
             label = ITEM_RE.match(lines[0])
-            ordinal = parse_cn_numeral(label.group(1)) if label else None
+            ordinal = parse_cn_numeral(label.group(1) or label.group(2)) if label else None
             if ordinal is None or ordinal < 1:
                 raise ValueError(f"Invalid item label in {article.law_id}: {lines[0]}")
             prefix = [para.para_no, ordinal]
@@ -521,6 +521,7 @@ THIS_ART_PARA_RE = re.compile(
 )
 PARA_ONLY_RE = re.compile(r"第([零〇一二三四五六七八九十]+)款")
 PREV_PARA_RE = re.compile(r"前款")
+PREV_PARAS_RE = re.compile(rf"前({NUMERAL})款")
 PREV_ART_RE = re.compile(r"前条(?:第([零〇一二三四五六七八九十]+)款)?")
 
 
@@ -586,6 +587,7 @@ def extract_refs_for_corpus(
         expected_self_kw = SELF_SCOPE_MAP.get(law_id)
         for art_no in sorted(art_map, key=article_parts):
             art = art_map[art_no]
+            paragraph_numbers = {p.para_no for p in art.paragraphs}
             for para in art.paragraphs:
                 para_text = "\n".join([para.text] + para.items)
 
@@ -689,7 +691,40 @@ def extract_refs_for_corpus(
                             )
                         )
 
-                # 3. "前款"
+                # 3. "前两款" / "前三款": the immediately preceding N paragraphs.
+                for m in PREV_PARAS_RE.finditer(para_text):
+                    count = parse_cn_numeral(m.group(1))
+                    targets = []
+                    # Bound enumeration by the actual article size, even when a
+                    # malformed citation asks for an arbitrarily large count.
+                    if count is not None and 0 < count < para.para_no and count <= len(paragraph_numbers):
+                        candidates = list(range(para.para_no - count, para.para_no))
+                        if all(number in paragraph_numbers for number in candidates):
+                            targets = candidates
+                    resolved = bool(targets)
+                    note = "" if resolved else (
+                        f"{m.group(0)} requires {count} consecutive preceding paragraphs "
+                        f"before {law_id}#{art_no}p{para.para_no}"
+                    )
+                    # Zero is an unresolved sentinel, never an alias for a real
+                    # paragraph. An invalid range must not become a valid prefix.
+                    for target_p in targets or [0]:
+                        append_ref(
+                            ExtractedRef(
+                                source_law_id=law_id,
+                                source_article=art_no,
+                                source_para=para.para_no,
+                                target_law_id=law_id,
+                                target_article=art_no,
+                                target_para=target_p,
+                                words=m.group(0),
+                                is_external=False,
+                                resolved=resolved,
+                                resolution_note=note,
+                            )
+                        )
+
+                # 4. "前款" (the existing single-paragraph branch)
                 for m in PREV_PARA_RE.finditer(para_text):
                     target_p = para.para_no - 1
                     resolved = target_p >= 1 and any(p.para_no == target_p for p in art.paragraphs)
@@ -708,7 +743,7 @@ def extract_refs_for_corpus(
                         )
                     )
 
-                # 4. "前条" (optionally "前条第X款")
+                # 5. "前条" (optionally "前条第X款")
                 for m in PREV_ART_RE.finditer(para_text):
                     # The first observed article may start mid-document. Zero is the
                     # legacy missing-target sentinel and must never resolve as a prior article.
