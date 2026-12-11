@@ -150,6 +150,12 @@ python scripts/verify.py
 
 ---
 
+### 单独编译合同编
+
+第 463 至 988 条分为五个 Lean 文件，每片最多 120 条。运行 `lake build CnLaw.Generated.CivilCodeContracts.Part001` 可仅编译第一片及其依赖。运行 `lake build CnLaw.Generated.CivilCodeContracts` 可编译全部五片和原有汇总模块。既有调用仍可导入该汇总模块，通过同一命名空间访问 `sec_463`、`sec_988` 和 `sections`。
+
+`python3 scripts/build_skeleton.py --check` 同时核对内容和已移除的生成片。去掉 `--check` 可重新生成；只重写内容发生变化的文件。第 602 条跨片引用第 510 条，条号连续性和引用证明仍按每组 64 项核验。
+
 ## 四、常见工程排障与约定
 
 - **换行符**：Windows 下编辑后务必确保文件为 LF（`\n`）换行，避免触发 `--check` 失败或破坏 WSL 下的 `lean-toolchain`。

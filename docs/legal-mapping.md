@@ -655,3 +655,9 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 议题提出的比较方案 | 后段取平年剩余日数。只向后段加入前段未发整天的余数，原单位折算整天与后段假设整天之和恰为全年档位。15天档中6+9=15，原单位已安排8天则保留8天，8+9=17。 | `carry_conserves` |
 
 《办法》第13条保留劳动合同、集体合同或用人单位规章中的较高标准。算例以没有其他折抵的法定基准为限，工资金额、实际休假、年内跨档及闰年全年切分均须另算。第5、12条公式明定分母365。查核上述规范和人社部复函，未见要求跨单位传递小数余量的条款。原议题由 Nimm0ny 提出，tongkeliu 的独立工作核验了5天档的四个完整切分点并收录两部法规。这里复用其151/214日及146/219日作为对照。[模型与定理](../CnLaw/Semantics/AnnualLeaveTransfer.lean) · [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [五天档与语料 PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177)
+
+## 交强险的同时起诉与先诉预留
+
+适用同一事故、同一交强险限额、两名受害者已知的场景。2020 年修正的道交损害赔偿司法解释第 19 条处理同时起诉，按各被侵权人损失比例确定交强险赔偿额。粤高法发〔2024〕3 号第 4 条另规定，部分当事人先起诉时，应通知其他已知被侵权人，并为未表示放弃的人预留份额。地方指引是否适用于个案须先核实。2026 年 6 月 30 日起施行的解释（二）另处理多项道交赔偿问题。[第 19 条原文](../corpus/traffic_accident_interp1.md) · [最高法 2020 年修正决定第 24 项](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [广东高院指引第 4 条转载](https://www.szline.cn/law/2024/1215/903.html) · [深圳市律师协会转载](https://www.szlawyers.com/file/upload/20240305/file/20240305112024_4e15f9d473274917b95150484e267a42.pdf#page=5) · [最高法解释（二）](https://www.court.gov.cn/zixun/xiangqing/499051.html)
+
+`outstandingNotice` 记录法定通知是否已经履行。`reservesUnderGuangdong` 核验该指引要求的预留。已收通知和尚未起诉可以同时成立，此时查明没有有效的弃权表示，仍应预留。查明有效弃权时，本项预留义务不成立；弃权证据待查则返回待核。具体预留金额由法院结合案情酌定，保险机构理赔流程、后诉救济及其他地区做法各自核验。[Lean 证明](../CnLaw/Semantics/TrafficVictimReservation.lean) · [讨论 #230](https://github.com/lean-cn-law/lean-cn-law/issues/230)
