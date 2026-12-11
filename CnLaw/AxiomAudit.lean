@@ -240,6 +240,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.art10_ordinary_count_compatible
 #print axioms CnLaw.Semantics.LaborContract.art10_extension_boundary_examples
 #print axioms CnLaw.Semantics.LaborContract.art10_renewal_example
+#print axioms CnLaw.Semantics.LaborContract.current_renewal_agrees_with_interpretation
+#print axioms CnLaw.Semantics.LaborContract.current_renewal_employer_consent_irrelevant
+#print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
 -- Individual Income Tax Law semantics & patch theorems
@@ -521,6 +524,14 @@ import CnLaw
 #print axioms CnLaw.Edition.unique_sound
 #print axioms CnLaw.Edition.unique_of_singleton
 #print axioms CnLaw.Edition.successor_iff
+#print axioms CnLaw.Edition.successor_iff_origin
+#print axioms CnLaw.CorpusPosition.legislation_edition_cutover
+#print axioms CnLaw.CorpusPosition.legislation_recorded_origins
+#print axioms CnLaw.Edition.successors?_agrees
+#print axioms CnLaw.Edition.recorded_removal
+#print axioms CnLaw.CorpusPosition.legislation_split_and_unknown_source
+#print axioms CnLaw.Edition.origins?_agrees
+#print axioms CnLaw.CorpusPosition.legislation_paragraph_origins
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
@@ -971,10 +982,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.SpousalJointDebt.art1064_daily_needs
 #print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_supported_iff
 #print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_not_established_iff
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_evidence_pending_iff
 #print axioms CnLaw.Semantics.SpousalJointDebt.art1064_needs_scope_unresolved
 #print axioms CnLaw.Semantics.SpousalJointDebt.art34_ground_controls
 #print axioms CnLaw.Semantics.SpousalJointDebt.art34_review_unresolved
 #print axioms CnLaw.Semantics.SpousalJointDebt.joint_business_evidence_boundary
+#print axioms CnLaw.Semantics.SpousalJointDebt.joint_business_evidence_pending_boundary
 
 #print axioms CnLaw.Generated.civil_code_tort_numbering_ok
 #print axioms CnLaw.Generated.civil_code_tort_increasing_ok
@@ -1110,3 +1123,55 @@ import CnLaw
 #print axioms CnLaw.Semantics.TaxRecovery.outside_iff
 #print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
 #print axioms CnLaw.Semantics.TaxRecovery.end_day_examples
+
+-- Personal knowledge and time to act in organisational notice records.
+#print axioms CnLaw.Semantics.PersonalNotice.opportunity_iff
+#print axioms CnLaw.Semantics.PersonalNotice.company_receipt_is_independent
+#print axioms CnLaw.Semantics.PersonalNotice.unproved_transmission
+#print axioms CnLaw.Semantics.PersonalNotice.no_opportunity_despite_knowledge
+
+-- Pronounced custody months at the cross-kind combination boundary.
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_to_imprisonment_month_boundary
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.principal_months_six_against_ten
+
+#print axioms CnLaw.Semantics.LeaseTerms.term_end_spec
+#print axioms CnLaw.Semantics.LeaseTerms.renewal_excess_only
+#print axioms CnLaw.Semantics.LeaseTerms.writing_threshold
+#print axioms CnLaw.Semantics.LeaseTerms.invalid_term_dates
+#print axioms CnLaw.Semantics.LeaseTerms.unwritten_indefinite_iff
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_effects
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_term_domain
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_term_partition
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_silent
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_objection
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_domain
+#print axioms CnLaw.Semantics.LeaseTerms.unknown_objection_record
+#print axioms CnLaw.Semantics.LeaseTerms.consent_resolution
+#print axioms CnLaw.Semantics.LeaseTerms.silent_sublet
+#print axioms CnLaw.Semantics.LeaseTerms.eight_months_remaining
+
+#print axioms CnLaw.Semantics.EstateDebts.ownership_domain
+#print axioms CnLaw.Semantics.EstateDebts.ownership_conserved
+#print axioms CnLaw.Semantics.EstateDebts.default_spouse_half
+#print axioms CnLaw.Semantics.EstateDebts.qualified_reserve_iff
+#print axioms CnLaw.Semantics.EstateDebts.reserve_requires_both_conditions
+#print axioms CnLaw.Semantics.EstateDebts.accepting_heir_limits
+#print axioms CnLaw.Semantics.EstateDebts.protected_receipt
+#print axioms CnLaw.Semantics.EstateDebts.renunciation_needs_confirmation
+#print axioms CnLaw.Semantics.EstateDebts.cash_legacy_exact_limit
+#print axioms CnLaw.Semantics.EstateDebts.reserved_cash_legacy
+#print axioms CnLaw.Semantics.EstateDebts.mixed_domain
+#print axioms CnLaw.Semantics.EstateDebts.mixed_priority_and_shares
+#print axioms CnLaw.Semantics.EstateDebts.mixed_conservation
+#print axioms CnLaw.Semantics.EstateDebts.mixed_individual_cap
+#print axioms CnLaw.Semantics.EstateDebts.mixed_cash_example
+
+-- Shanghai 2025 disability employment security fund pilot (#223).
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.smallEnterpriseThreshold
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.exemption_independent_of_disability_certification
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.nonExempt_unconfirmed_stays_open
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.positive_fee_below_required_ratio
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.earlier_hire_crosses_exemption
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.same_headcount_employment_credit
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.unrounded_ratio_comparison
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.other_assessment_year_open

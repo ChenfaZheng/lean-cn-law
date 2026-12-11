@@ -571,7 +571,9 @@
 | 婚内个人名义举债超出家庭日常生活需要 | 当且仅当债权人证明用于夫妻共同生活、共同生产经营或基于双方共同意思表示，才具备共同债务认定依据 |
 | 一方与第三人串通虚构债务，或一方从事违法犯罪活动中所负债务 | 第 34 条对应的排除情形成立时，第三人的共同债务请求不受支持 |
 
-`joint_business_evidence_boundary` 复算同一笔婚内个人名义举借、已认定超出日常生活需要的债务。共同生活用途和共同意思表示均未获证明时，只有共同生产经营用途获证明的那组输入具备共同债务认定依据。两条全称定理覆盖第 1064 条第 2 款三项证据的全部组合，`art34_ground_controls` 核验第 34 条任一排除情形优先于所有第 1064 条分支。家庭日常生活需要范围或第 34 条的审查尚待认定时，模型保留对应的未决状态。适用范围为共同债务资格，基础债务的效力和具体清偿责任须另行认定。[Lean 模型](../CnLaw/Semantics/SpousalJointDebt.lean) · [认领 #235](https://github.com/lean-cn-law/lean-cn-law/issues/235)
+第 1064 条第 2 款的三项事由各自记录已证明、核验结束未证明或待核验。任一项已证明即具备共同债务认定依据。三项均核验结束且均未证明时，依据不足。没有已证明的事由且至少一项待核验时，结果仍为待核验。三条全称定理覆盖这三种结论与全部证据组合。
+
+`joint_business_evidence_pending_boundary` 复算同一笔婚内个人名义举借、已认定超出日常生活需要的债务。共同生活用途和共同意思表示均已核验且未证明时，共同生产经营用途从待核验变为已证明，结果由待核验变为具备认定依据。`art34_ground_controls` 核验第 34 条任一排除情形优先于所有第 1064 条分支，包括证据待核验的分支。家庭日常生活需要范围或第 34 条的审查尚待认定时，模型保留对应的未决状态。适用范围为共同债务资格，基础债务的效力和具体清偿责任须另行认定。[Lean 模型](../CnLaw/Semantics/SpousalJointDebt.lean) · [认领 #235](https://github.com/lean-cn-law/lean-cn-law/issues/235)
 
 ## 企业职工同年度换单位的年休假折算
 
@@ -596,3 +598,57 @@
 2015 年修正本的记录区间自 2015 年 3 月 15 日起，至 2023 年 3 月 15 日 2023 年修正本生效时止。按日期查询条文时，得到当时对应的文本和语料摘要。条文沿革按 2023 年修改决定逐项登记。第 1 项把旧第 3 条拆成新第 3、4 条，第 19 项把旧第 61 条改为新第 65 条并增补第四款，第 24 项把旧第 72 条拆成新第 80、81 条，旧第 1 款单列为新第 80 条，旧第 2–6 款依次对应新第 81 条第 1–5 款。
 
 正向和逆向查询共用同一组已核对的沿革关系。查到新第 65 条时可以追溯到旧第 61 条；条号相同本身不足以建立承继。当前事件记录了上述三项。其余条文的映射继续在 #137 核对，缺少记录时保持待查。版本查询提供文本版本，个案适用还要核对时际规则。[2015 年文本](https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm) · [2023 年修改决定](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [法学复核 #137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
+
+## 《立法法》修改决定的逐款查询
+
+修改决定第 19 项把旧第 61 条前三款依次转为新第 65 条前三款，并新增第 4 款。第 24 项将旧第 72 条第 1 款改为新第 80 条，该条只有一款，数据库支持整条和第 1 款两种定位。其余五款对应新第 81 条第 1 至 5 款。沿 `Event.successors?` 正查时，`some []` 表示有明确删除记录；沿 `Event.origins?` 反查时，同一结果表示明确新增。两个方向的 `none` 均表示未登记。核验覆盖三项修改决定、施行日和相反方向的查询。 [2015 年文本](https://www.gzns.gov.cn/rd/flfg/gjflfg/201601/t20160131_306092.html) · [修改决定](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [双向查询](../CnLaw/Kernel/Edition.lean)
+
+## 税务文书送达、个人知情与实际补缴机会
+
+《刑法》第 201 条第 4 款规定附条件的补救规则，第 211 条另规定单位犯罪中直接负责人员的责任。税收征管法实施细则第 101、102 条规定单位签收及送达回证。模型分别记录单位收件、负责人知悉文书实质内容、知悉是否及时，以及能否在经核定期限内履行或配合补缴。仅有单位收件证据时，个人的事实仍待查。个人受羁押、离任等情况需要结合实际转达和行动能力核实。
+
+最高法公布的孟丙祥案中，单位人员于 2012 年 10 月 16 日收到文书，羁押中的负责人未收到也不知晓。再审宣告无罪，二审维持。回放核验个人补救机会的这一项事实。梁某尧案的公开转载记载文书复印转交和多次要求配合。对照回放可记录个人知情，法律上是否有充分期限和实际履行条件仍取决于核定事实。补缴、滞纳金、行政处罚履行和既往处罚等条件，应按适用版本另核。法释〔2024〕4 号第 3 条自 2024 年 3 月 20 日施行，用于核对其适用时期的补救规则。两个案例的终局裁判均早于该解释施行。
+
+[最高法再审案例第五案](https://www.mee.gov.cn/home/ztbd/2022/sthjpf/sthjshpcdxal/202311/t20231106_1055113.shtml) · [梁某尧案案例库材料转载](https://www.055110.com/xs/1/24768.html) · [《刑法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [孟案送达时的实施细则（2002 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=1385) · [梁案送达时的实施细则（2016 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=602) · [两高司法解释](https://www.court.gov.cn/fabu/xiangqing/428482.html) · [Lean 回放](../scripts/judgments/tax_notice_opportunity.lean) · [法学复核 #234](https://github.com/lean-cn-law/lean-cn-law/issues/234)
+
+## 《刑法》第 69 条同种并罚与异种吸收的月数边界
+
+两个判决宣告前的罪行分别判拘役 5 个月与 6 个月时，第 69 条第 1 款允许在 6–11 个月内酌定，10 个月是其中一种结果。仅将第一罪的主刑换为有期徒刑 6 个月时，第 2 款规定执行有期徒刑 6 个月。Lean 复用 `principalPlan` 验证两组输入。对第二罪为合法的 1–6 个月拘役的所有情况，第二罪超过 1 个月时，这一转换会使可决定执行的主刑月数上限下降。
+
+上海虹口法院（2024）沪0109刑初448号判决记载过 5 与 6 个月拘役并罚为 10 个月的既往裁判。上面的两组输入是控制同一因素的规则比较。主刑种类和判决月数分别记录。羁押折抵、附加刑和实际执行另按适用规定处理；法答网第三十八批第 1 问讨论的是特定漏罪情形的羁押折抵。[《刑法》第 42、45、69 条](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250311_1958931.html) · [虹口法院文书](https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNKOpu6YwMTA50Myz9TQ0OLrFJndzeGg9MQPdcssPdcssz) · [最高法答问](https://www.court.gov.cn/zixun/xiangqing/504661.html) · [讨论 #232](https://github.com/lean-cn-law/lean-cn-law/issues/232)
+
+## 无固定期限劳动合同续订的法学复核
+
+Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对照了最高人民法院 2024 年张某与某公交公司典型案例、法答网第六批第 2 问和自 2025 年 9 月 1 日施行的法释〔2025〕12 号第 10、11 条。典型案例明确，在符合第 14 条续订条件且劳动者作出相应请求的场景，用人单位不能以自己不同意为由拒绝。第 10 条核验连续订约次数，第 11 条规定期满继续用工及符合无固定期限合同条件的续订请求。第 39 条、第 40 条第一、二项排除及劳动者提出固定期限合同的情形仍按法条核对。
+
+`mustSignOpenEndedAt` 复用原次数与请求条件，通过现有多解释内核核验解释的生效日期和个案适用。原先使用“双方同意”得到相反结果的定理留作历史比较。2025 年 8 月 31 日不能调用这项新解释作答，个案是否适用解释未核实也保留待查。施行日与已确认的典型输入组合时，单位不同意不改变结果。违法终止、继续履行与赔偿仍须各查具体依据。[最高法解释](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [2024 年典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html) · [法答网第六批](https://www.court.gov.cn/zixun/xiangqing/434921.html) · [Lean 模型](../CnLaw/Semantics/LaborContract.lean)
+
+## 租赁期限与转租
+
+| 条款 | 已查明的事实与计算结果 | Lean 定理 |
+|---|---|---|
+| 705 | 固定租期截至约定末日与二十年上限中的较早者。期满续订的，从续订之日另算。 | `term_end_spec`、`renewal_excess_only` |
+| 707 | 恰好六个月即应书面订立。未书面订立且期限无法确定时，视为不定期租赁。 | `writing_threshold`、`unwritten_indefinite_iff`、`invalid_term_dates` |
+| 716 | 经同意转租，原合同继续有效，第三人造成租赁物损失时由承租人赔偿。未经同意转租，出租人可以解除合同。 | `sublet_effects`、`consent_resolution` |
+| 717 | 已获同意、期限已知且出租人与承租人无其他约定时，超出剩余租期的部分对出租人无约束力。另有约定须审查其内容。 | `sublet_term_domain`、`sublet_term_partition`、`eight_months_remaining` |
+| 718 | 从出租人知道或应当知道转租时起算，末日截止时刻仍可异议。已核实期满无异议形成的同意可用于第716、717条。证据未知时保留待查。 | `deemed_consent_silent`、`deemed_consent_objection`、`deemed_consent_domain`、`unknown_objection_record`、`silent_sublet` |
+
+固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/LeaseTerms.lean)
+
+## 遗产分割与税债清偿
+
+| 条款 | 模型适用条件与输出 | Lean 定理 |
+|---|---|---|
+| 1153 | 个人财产、夫妻共有财产和其余家庭共有财产互不重叠。先析出家庭其他成员的财产。夫妻共有财产默认对半析出，另有约定依核定金额处理。 | `ownership_domain`、`default_spouse_half`、`ownership_conserved` |
+| 1159 | 在只有一名待审查继承人的算例中，两项条件须落在同一人身上。遗产为正时，依法核定的必要保留额须大于零且不超过遗产。 | `qualified_reserve_iff`、`reserve_requires_both_conditions` |
+| 1161 | 输入已分配给该继承人的税债及其实际所得。强制清偿须留足所得内受第1159条保护的部分。对超出实际所得总值的税债，自愿用自有资金支付的金额单列。有效放弃继承者可免负该项清偿。 | `accepting_heir_limits`、`protected_receipt`、`renunciation_needs_confirmation` |
+| 1162 | 在已扣除前序保留的现金中，执行遗赠须留下足以清偿税债的部分。按遗赠额与清偿后余额两者中的较低者确定执行上限。 | `cash_legacy_exact_limit`、`reserved_cash_legacy` |
+| 1163 | 已确认法定继承与遗嘱继承或遗赠并存。先以法定继承所得清偿，其余受领人按各自所得比例分担余额，以所得为限。 | `mixed_domain`、`mixed_priority_and_shares`、`mixed_conservation`、`mixed_individual_cap`、`mixed_cash_example` |
+
+分割前先核实权属、共同债务、必要管理费用及应缴税债。第1153条输入按整分估值，默认对半析出的结果以半分表示。后续规则中所有金额须采用同一单位。第1163条保留精确分数和未清偿余额，法定继承人内部份额另行判断。[继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）第32–35条](../corpus/civil_code_succession_interp1.md) · [模型与证明](../CnLaw/Semantics/EstateDebts.lean)
+
+## 上海残疾人就业保障金的三十人免征边界
+
+适用上海普通企业 2025 年度、2026 年 8 月 19 日开始征收，试点只覆盖当年内的申报。税务指南第三部分对职工人数四舍五入，残联核定就业人月则按实际参保月数计算平均值。指南第十部分和财政部公告规定，企业取整后职工人数不超过 30 时免征。地方实施办法第 8 条以核定的社保缴费基数之和计算，优惠公告规定低于 1% 按 90% 缴纳、达到 1% 但低于上海 1.5% 的按 50% 缴纳。[上海实施办法](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/fssr/202008/t455007.html) · [有效期通知](https://shanghai.chinatax.gov.cn/zzzb/zcwj/202601/t479013.html) · [财政部公告](https://app.www.gov.cn/govdata/gov/202303/29/498539/article.html) · [上海 2025 年度申报指南](https://shanghai.chinatax.gov.cn/tax/xwdt/ztzl/zcgll/cjrbzj/jfzy/202608/t481322.html)
+
+`smallEnterpriseThreshold` 对任意非零参保月数证明，月均至少 30.5 时跨出免征线。`assess` 分开处理主体、年度、免征、就业认证和费率。普通申报用已核定的计费基数和残联认可的人月，非免征支路中就业数据未核定则保留待核。受集中就业豁免及特殊减免等影响的主体需按各自依据处理。主模型以申报表取整后的人数判断免征，并将同一人数用于第 8 条的就业比例。第 8 条对照模型保留免征判断，仅对就业比例改用未取整的人数。两种算法均给出精确分数，系统实际使用的分母和中间精度留作实务核验。[Lean 源码](../CnLaw/Semantics/ShanghaiDisabilityFund.lean) · [讨论 #223](https://github.com/lean-cn-law/lean-cn-law/issues/223)
