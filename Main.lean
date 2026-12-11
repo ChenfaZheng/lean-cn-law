@@ -254,6 +254,7 @@ def main : IO Unit := do
   IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
   IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
   IO.println ""
+  IO.println s!"债权人代位权：裁判确认两层债权为 8 万、5 万元，累计收款 3 万元后余额（分）为 {repr (CnLaw.Semantics.CreditorSubrogation.settle .ordinary (some 5_000_000) .ordinary 8_000_000 5_000_000 3_000_000)}。"
   IO.println "《民法典》第716–718条：经同意转租，出租人与承租人未另行约定"
   let some term := CnLaw.Semantics.LeaseTerms.subletTerm (some true) (some false) 8 12
     | throw (IO.userError "已知同意和确定租期的转租应当适用第717条")

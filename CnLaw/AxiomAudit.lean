@@ -641,6 +641,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDebtAllocation.fractional_fen_preserved
 #print axioms CnLaw.Semantics.ContractDebtAllocation.priority_dimension_examples
 #print axioms CnLaw.Semantics.ContractDebtAllocation.designation_and_review_examples
+#print axioms CnLaw.Semantics.CreditorSubrogation.known_inaction_is_permissive
+#print axioms CnLaw.Semantics.CreditorSubrogation.wage_protected_iff
+#print axioms CnLaw.Semantics.CreditorSubrogation.wage_one_fen
+#print axioms CnLaw.Semantics.CreditorSubrogation.personal_right_excluded
+#print axioms CnLaw.Semantics.CreditorSubrogation.ordinary_limit
+#print axioms CnLaw.Semantics.CreditorSubrogation.unknown_wage_reserve
+#print axioms CnLaw.Semantics.CreditorSubrogation.preservation_destinations
+#print axioms CnLaw.Semantics.CreditorSubrogation.eligible_le_balance
+#print axioms CnLaw.Semantics.CreditorSubrogation.receipts_conserve_both
+#print axioms CnLaw.Semantics.CreditorSubrogation.cumulative_receipt_limit
+#print axioms CnLaw.Semantics.CreditorSubrogation.collection_requires_ordinary
+#print axioms CnLaw.Semantics.CreditorSubrogation.protected_wage_receipt
+#print axioms CnLaw.Semantics.CreditorSubrogation.shares_conserve
+#print axioms CnLaw.Semantics.CreditorSubrogation.two_debts_example
+
 #print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_iff
 #print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_none_iff
 #print axioms CnLaw.Semantics.ContractPayment.allocation_total
@@ -1008,6 +1023,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceRegistration.actual_withdrawal_precludes_deemed
 #print axioms CnLaw.Semantics.DivorceRegistration.certificate_iff
 #print axioms CnLaw.Semantics.DivorceRegistration.calendar_boundaries
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_common_intent
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_daily_needs
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_supported_iff
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_not_established_iff
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_evidence_pending_iff
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_needs_scope_unresolved
+#print axioms CnLaw.Semantics.SpousalJointDebt.art34_ground_controls
+#print axioms CnLaw.Semantics.SpousalJointDebt.art34_review_unresolved
+#print axioms CnLaw.Semantics.SpousalJointDebt.joint_business_evidence_boundary
+#print axioms CnLaw.Semantics.SpousalJointDebt.joint_business_evidence_pending_boundary
 
 #print axioms CnLaw.Generated.civil_code_tort_numbering_ok
 #print axioms CnLaw.Generated.civil_code_tort_increasing_ok
@@ -1197,3 +1222,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiDisabilityFund.other_assessment_year_open
 
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave
+
+-- Motor insurance reservation under Guangdong's trial guidance.
+#print axioms CnLaw.Semantics.TrafficVictimReservation.split_filing_does_not_select_article19
+#print axioms CnLaw.Semantics.TrafficVictimReservation.completed_notice_leaves_reservation_to_waiver_record
+#print axioms CnLaw.Semantics.TrafficVictimReservation.outstanding_notice_independent_of_reservation
+#print axioms CnLaw.Semantics.TrafficVictimReservation.unresolved_waiver_stays_unresolved
+#print axioms CnLaw.Semantics.TrafficVictimReservation.outside_guangdong_scope_stays_open
+#print axioms CnLaw.Semantics.TrafficVictimReservation.express_waiver_takes_this_victim_out_of_reservation
+#print axioms CnLaw.Semantics.TrafficVictimReservation.concurrent_claims_follow_article19
+
+-- Special and general sentencing routes for unpaid wages.
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.post_prosecution_special_route
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_consequences_apply_separate_discretion
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.unconfirmed_cure_does_not_open_special_route
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.unconfirmed_severity_stays_open
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.art67_exemption_requires_both_findings
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.surrender_alone_leaves_exemption_open
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_unconfirmed_cure_stays_open
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.distinct_routes_can_coexist
