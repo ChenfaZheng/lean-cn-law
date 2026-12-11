@@ -147,3 +147,5 @@
 新核验 `art81_amount_within_electorate` 证明同意方金额总和不超过该事项有表决权的债权总额。`art81_ineligible_excluded` 与 `art81_absent_eligible_amount_boundary` 分别检验无表决权者和有权但缺席者。其余三行复用已审计的 `art43_pay_as_you_go_path_dependence`、`art113_exec_wage_literal_exceeds_actual_debt` 和 `avoidance_lost_by_acceptance_delay`，只将前提仍然相符的模型结论用于比较。[草案核验](../CnLaw/Semantics/BankruptcyDraft20260828.lean) · [现行法模型](../CnLaw/Semantics/Bankruptcy.lean) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
 
 对应 PDF 的 SHA-256 为 `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`。
+
+<!-- phase:v0.3 -->
