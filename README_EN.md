@@ -242,6 +242,12 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/xueli142">
+        <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
+        <sub><b>@xueli142</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
         <sub><b>@YinkaiYu</b></sub>
@@ -253,6 +259,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zhoukirk">
         <img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="64" height="64" alt="zhoukirk" /><br />
