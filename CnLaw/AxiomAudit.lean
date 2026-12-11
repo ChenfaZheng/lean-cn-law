@@ -932,3 +932,35 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilCodeSupplement.nine_distinct_repeals
 #print axioms CnLaw.Semantics.CivilCodeSupplement.commencement_boundaries
 #print axioms CnLaw.CivilCode.complete_numbering
+
+#print axioms CnLaw.Interpretation.not_disagree_of_equivalent
+#print axioms CnLaw.Interpretation.disagree_symmetric
+#print axioms CnLaw.Interpretation.disjoint_domains_no_disagreement
+#print axioms CnLaw.Interpretation.unverified_not_in_current
+#print axioms CnLaw.Interpretation.superseded_not_in_current
+#print axioms CnLaw.Interpretation.counterfactual_not_in_current
+#print axioms CnLaw.Interpretation.robustOn_not_vacuous_nil
+#print axioms CnLaw.Interpretation.single_branch_failure_refutes_robustOn
+#print axioms CnLaw.Interpretation.non_current_branch_isolated
+#print axioms CnLaw.Interpretation.out_of_scope_branch_isolated
+#print axioms CnLaw.Interpretation.authority_activeOn_before_start_false
+#print axioms CnLaw.Interpretation.authority_activeOn_after_end_false
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_samr2026_active_boundaries
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_samr2026_not_applicable_before_effective_date
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_equiv_ceil
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_no_false_conflict
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_unanimous_passes
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_zero_remaining_false
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_exceeds_remaining_false
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_below_two_thirds_false
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_effective_threshold_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_charter_override_controls
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_voting_rights_independent_of_capital
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_branches_disagree_above_one_third
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_deadlock_not_robust
+
+#print axioms CnLaw.Interpretation.conclusionAt_requires_eligible
+#print axioms CnLaw.Interpretation.eligible_branch_refutes_conclusionAt
+#print axioms CnLaw.Interpretation.inactive_source_not_eligible
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_older_registration_conclusion_open
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_registration_conclusion
