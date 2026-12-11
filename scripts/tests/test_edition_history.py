@@ -8,6 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+from build_skeleton import MODULE_NAMES
 from edition_history import render_history
 from parsers import ArticleId, article_parts, child_paths, parse_article_identity, parse_single_markdown
 
@@ -174,7 +175,7 @@ class EditionHistoryTests(unittest.TestCase):
     def test_every_current_edition_registered_once_alongside_recorded_history(self):
         current = self.manifest["corpora"]
         archived = self.manifest["historical_editions"]
-        args = (archived, self.texts, [self.event], {self.old["id"]: "LaborContractLaw2007"})
+        args = (archived, self.texts, [self.event], MODULE_NAMES)
         rendered = render_history(current + archived, *args)
         rows = self.version_rows(rendered)
         self.assertEqual(len(rows), len(current) + 1)
