@@ -524,6 +524,14 @@ import CnLaw
 #print axioms CnLaw.Edition.unique_sound
 #print axioms CnLaw.Edition.unique_of_singleton
 #print axioms CnLaw.Edition.successor_iff
+#print axioms CnLaw.Edition.successor_iff_origin
+#print axioms CnLaw.CorpusPosition.legislation_edition_cutover
+#print axioms CnLaw.CorpusPosition.legislation_recorded_origins
+#print axioms CnLaw.Edition.successors?_agrees
+#print axioms CnLaw.Edition.recorded_removal
+#print axioms CnLaw.CorpusPosition.legislation_split_and_unknown_source
+#print axioms CnLaw.Edition.origins?_agrees
+#print axioms CnLaw.CorpusPosition.legislation_paragraph_origins
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
