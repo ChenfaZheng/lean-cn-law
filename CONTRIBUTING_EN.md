@@ -53,6 +53,7 @@ As our contributor base and statutory corpus grow, please follow these standards
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
+   - Place judgment replays directly under `scripts/judgments/` as `.lean` files. Cite the decision and identify the issue being checked. Each script supplies `main : IO UInt32` and returns a nonzero code on disagreement. To run one from the repository root, run `lake build` and then `lake env lean --run scripts/judgments/<filename>.lean`. The full verifier scans replays for forbidden proof constructs and runs them in filename order, stopping on failure. An empty or absent directory contributes zero replays and all other checks still run.
    - Never hand-edit `CnLaw/Generated/`, `reports/`, or `results/`; regenerate them via `python scripts/build_skeleton.py` and regenerate HTML pages via `python scripts/build_site.py` when editing `docs/`.
 4. **Review Process & Documentation System**
    - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.

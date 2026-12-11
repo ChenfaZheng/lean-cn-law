@@ -53,6 +53,7 @@
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
+   - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源和要核对的争点。每个脚本提供 `main : IO UInt32`，核对失败时返回非零。单独复测时，在仓库根目录执行 `lake build` 和 `lake env lean --run scripts/judgments/<文件名>.lean`。统一核验会扫描脚本中的禁用证明写法，按文件名依次执行，任一失败就中止。目录为空或不存在时没有回放，其他核验照常执行。
    - 若修改了 `docs/` Markdown，请先运行 `python scripts/build_site.py` 重新生成 HTML 页面；若修改了语料或 `scripts/build_skeleton.py`，请运行 `python scripts/build_skeleton.py` 更新自动生成文件（严禁手改 `CnLaw/Generated/`、`reports/` 与 `results/`）。
 4. **PR 审查流程与文档体系**
    - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。

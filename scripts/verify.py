@@ -8,7 +8,7 @@ Runs:
 4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
    appears in `CnLaw/AxiomAudit.lean`
 5. Full Lean 4.36.0 build (`lake build`)
-6. Executable audit run (`lake exe cnlaw-audit`)
+6. Executable audit and standalone judgment replays in `scripts/judgments/`
 7. Kernel axiom audit (`lake env lean CnLaw/AxiomAudit.lean`) asserting no `sorryAx` or errors
 """
 
@@ -19,6 +19,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 
@@ -195,7 +196,18 @@ def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
     return public_thms
 
 
-def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
+def judgment_replays() -> list[pathlib.Path]:
+    directory = ROOT / "scripts" / "judgments"
+    return sorted((p for p in directory.glob("*.lean") if p.is_file()), key=lambda p: p.name)
+
+
+def run_judgment_replays(replays: list[pathlib.Path]) -> None:
+    for path in replays:
+        relative = shlex.quote(path.relative_to(ROOT).as_posix())
+        run_cmd(lean_cmd(f"lake env lean --run {relative}"))
+
+
+def check_no_sorry_or_custom_axiom(replays: list[pathlib.Path]) -> tuple[list[str], dict[str, set[str]]]:
     lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
     bad_hits: list[str] = []
     all_public_theorems: list[str] = []
@@ -203,21 +215,22 @@ def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
 
-    for f in lean_files:
+    for f in lean_files + replays:
         raw = f.read_text(encoding="utf-8")
         cleaned = strip_lean_comments_and_strings(raw)
         if sorry_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains sorry/admit/native_decide")
         if axiom_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains custom axiom declaration")
-        if f != ROOT / "CnLaw" / "AxiomAudit.lean":
+        if f not in replays and f != ROOT / "CnLaw" / "AxiomAudit.lean":
             thms = collect_public_theorems(f)
             all_public_theorems.extend(thms)
             file_to_theorems[f.relative_to(ROOT).as_posix()] = set(thms)
 
     if bad_hits:
         raise RuntimeError("Forbidden proof placeholders found:\n  " + "\n  ".join(bad_hits))
-    print(f"Verified {len(lean_files)} Lean files: 0 sorry/admit, 0 custom axiom declarations.")
+    print(f"Verified {len(lean_files)} Lean files and {len(replays)} judgment replays: "
+          "0 sorry/admit/native_decide, 0 custom axiom declarations.")
     return all_public_theorems, file_to_theorems
 
 
@@ -271,13 +284,15 @@ def main() -> int:
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
-    public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
+    replays = judgment_replays()
+    public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom(replays)
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")
     run_cmd(lean_cmd("lake exe cnlaw-audit"))
+    run_judgment_replays(replays)
     audit_out = run_cmd(lean_cmd("lake env lean CnLaw/AxiomAudit.lean"))
     if "sorryAx" in audit_out:
         raise RuntimeError("Axiom audit detected sorryAx!")
