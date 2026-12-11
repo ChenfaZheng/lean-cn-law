@@ -13,6 +13,8 @@ def events : List RepealEvent := [
 ]
 
 def provisionWindows : List ProvisionWindow := [
+  ⟨.corpus "annual_leave_measures", 20080918, none⟩,
+  ⟨.corpus "annual_leave_regulation", 20080101, none⟩,
   ⟨.corpus "bankruptcy_interp2", 20210101, none⟩,
   ⟨.corpus "bankruptcy_pending_cases", 20070601, none⟩,
   ⟨.corpus "beneficial_ownership_measures", 20241101, none⟩,
