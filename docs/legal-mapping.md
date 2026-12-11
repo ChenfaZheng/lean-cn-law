@@ -566,8 +566,8 @@
 
 ## 税务文书送达、个人知情与实际补缴机会
 
-《刑法》第 201 条第 4 款规定附条件的补救规则，第 211 条另规定单位犯罪中直接负责人员的责任。税收征管法实施细则第 101、102 条规定单位签收及送达回证。模型分别记录单位收件、负责人及时知悉文书实质内容、能否在经核定期限内履行或配合补缴。仅有单位收件证据时，个人的事实仍待查。个人受羁押、离任等情况需要结合实际转达和行动能力核实。
+《刑法》第 201 条第 4 款规定附条件的补救规则，第 211 条另规定单位犯罪中直接负责人员的责任。税收征管法实施细则第 101、102 条规定单位签收及送达回证。模型分别记录单位收件、负责人知悉文书实质内容、知悉是否及时，以及能否在经核定期限内履行或配合补缴。仅有单位收件证据时，个人的事实仍待查。个人受羁押、离任等情况需要结合实际转达和行动能力核实。
 
 最高法公布的孟丙祥案中，单位人员于 2012 年 10 月 16 日收到文书，羁押中的负责人未收到也不知晓。再审宣告无罪，二审维持。回放核验个人补救机会的这一项事实。梁某尧案的公开转载记载文书复印转交和多次要求配合。对照回放可记录个人知情，法律上是否有充分期限和实际履行条件仍取决于核定事实。补缴、滞纳金、行政处罚履行和既往处罚等条件，应按适用版本另核。法释〔2024〕4 号第 3 条自 2024 年 3 月 20 日施行，用于核对其适用时期的补救规则。两个案例的终局裁判均早于该解释施行。
 
-[最高法再审案例第五案](https://www.mee.gov.cn/home/ztbd/2022/sthjpf/sthjshpcdxal/202311/t20231106_1055113.shtml) · [梁某尧案案例库材料转载](https://www.055110.com/xs/1/24768.html) · [《刑法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [实施细则](https://xzfg.moj.gov.cn/front/law/detail?LawID=1386) · [两高司法解释](https://www.court.gov.cn/fabu/xiangqing/428482.html) · [Lean 回放](../scripts/judgments/tax_notice_opportunity.lean) · [法学复核 #234](https://github.com/lean-cn-law/lean-cn-law/issues/234)
+[最高法再审案例第五案](https://www.mee.gov.cn/home/ztbd/2022/sthjpf/sthjshpcdxal/202311/t20231106_1055113.shtml) · [梁某尧案案例库材料转载](https://www.055110.com/xs/1/24768.html) · [《刑法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [孟案送达时的实施细则（2002 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=1385) · [梁案送达时的实施细则（2016 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=602) · [两高司法解释](https://www.court.gov.cn/fabu/xiangqing/428482.html) · [Lean 回放](../scripts/judgments/tax_notice_opportunity.lean) · [法学复核 #234](https://github.com/lean-cn-law/lean-cn-law/issues/234)

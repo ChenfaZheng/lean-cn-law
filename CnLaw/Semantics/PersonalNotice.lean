@@ -45,7 +45,7 @@ theorem company_receipt_is_independent (r r' k t a : Option Bool) :
     personalOpportunity ⟨r, k, t, a⟩ = personalOpportunity ⟨r', k, t, a⟩ := rfl
 
 theorem unproved_transmission (received : Option Bool) :
-    personalOpportunity ⟨received, none, some true, some true⟩ = none := rfl
+    personalOpportunity ⟨received, none, none, some true⟩ = none := rfl
 
 theorem no_opportunity_despite_knowledge (received : Option Bool) :
     personalOpportunity ⟨received, some true, some true, some false⟩ = some false := rfl
