@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase-3 Research Report (In Progress) — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Yin-Kai Yu (余荫铠)">
+  <meta name="description" content="Findings, legal review, amendment proposals, and Lean proofs from Stage III.">
+  <link rel="canonical" href="https://lean-cn-law.github.io/en/research/phase-3.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../public/phase-1.html">Public Reports</a>
+        <a href="../research/phase-1.html" aria-current="page">Research Reports</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../research/phase-3.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+          <li><a href="#findings">Findings and review</a></li>
+          <li><a href="#amendments">Amendment proposals</a></li>
+          <li><a href="#mapping">Provisions and proofs</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Phase-3 Research Report (In Progress)</h1>
+        <p class="article-lead">Findings, legal review, amendment proposals, and Lean proofs from Stage III. <a href="phase-2.html">Phase-2 Research Report (v0.2.0 archive)</a></p>
+      </header>
+      <section id="findings"><h2>Findings and review</h2><h3>Initial Stage III verification</h3>
+<ul><li><strong>Dated provision lookup.</strong> The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. <a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">Example and proofs</a></li><li><strong>Cross-provision conflicts and false positives.</strong> A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/rule-pairs.md" target="_blank" rel="noopener">Reproducible examples</a></li></ul>
+<h3>Can a tenant sublet for a year with eight months left?</h3>
+<p>The lessor consents to a sublet. Eight months remain on the head lease, but the tenant grants a twelve-month sublease. If both periods start together and the lessor and tenant have no contrary agreement, Article 717 leaves the extra four months without binding force on the lessor. The head lease continues, and the tenant must compensate for damage the third party causes to the leased property. If the sublet is established to be unauthorized, the lessor can choose whether to terminate. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">Civil Code Articles 716–717</a></p>
+<p>Consent can also follow from established silence. Once the lessor knows or ought to know about the sublet, six calendar months without an objection give rise to deemed consent on expiry. On the final day an effective objection made by the applicable cutoff, including the cutoff itself, is timely. Where business hours apply, the closing time matters. Unknown objection evidence leaves the result open. The number of days in six calendar months depends on the starting date. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">Civil Code Article 718</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_general.md" target="_blank" rel="noopener">Rules on periods</a></p>
+<p>On a single ordinary fixed lease for twenty-one years, the excess year is invalid. Renewal at expiry starts a fresh twenty-year limit from the date of renewal. A term of exactly six months calls for writing. If other evidence establishes the term of an oral lease, Article 707's condition for deeming the lease indefinite is unsatisfied. A temporary urban building also has an approved use period. If the competent authority extends that period before the close of first-instance court debate, the lease term can be valid during the approved extension. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">Civil Code Articles 705 and 707</a> · <a href="https://fg.taian.gov.cn/art/2022/11/15/art_47741_3412251.html" target="_blank" rel="noopener">Urban House Lease Interpretation, Article 3, as amended in 2020</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/LeaseTerms.lean" target="_blank" rel="noopener">Executable proofs</a></p></section>
+<section id="amendments"><h2>Amendment proposals</h2><p>No entries in this section yet.</p></section>
+<section id="mapping"><h2>Provisions and proofs</h2><h3>Checking a case conclusion after legal review</h3>
+<p>Identify the facts, date, jurisdiction and any findings reserved for the competent authority. <code>Candidate.eligibleAt</code> checks the interpretation's review status, the source's effective dates and its applicability to the case. <code>ConclusionAt</code> requires at least one eligible interpretation and checks that <strong>every</strong> eligible interpretation yields the stated conclusion. A local rule or exception enters the comparison for the cases it covers.</p>
+<p>The first real regression comes from Company Law issues #160 and #169. The model selects the registration specification by the date the registration authority processes the change. That date can differ from the date of the shareholders’ resolution. For registrations processed before May 1, 2026, this candidate set leaves the conclusion open. From that date, the same candidates reproduce the voting result after excluding forfeited equity, using the verified articles of association when they provide otherwise. The proof addresses the voting condition under those sources and facts. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CompanyLaw.lean" target="_blank" rel="noopener">Company Law proof</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/Interpretation.lean" target="_blank" rel="noopener">Generic comparison</a> <a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html" target="_blank" rel="noopener">SAMR notice, section II(1)</a> · <a href="https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9" target="_blank" rel="noopener">Annex 2, p. 9</a></p>
+<h3>Lease terms and subletting</h3>
+<div class="table-scroll"><table><thead><tr><th>Article</th><th>Established facts and result</th><th>Lean theorems</th></tr></thead><tbody><tr><td>705</td><td>A fixed term ends at the earlier of its agreed end and the twenty-year limit for this term. Renewal at expiry starts a fresh limit on the date of renewal.</td><td><code>term_end_spec</code>, <code>renewal_excess_only</code></td></tr><tr><td>707</td><td>The writing requirement includes a term of exactly six months. An unwritten lease with an unascertainable term is deemed indefinite.</td><td><code>writing_threshold</code>, <code>unwritten_indefinite_iff</code>, <code>invalid_term_dates</code></td></tr><tr><td>716</td><td>With consent, the head lease continues and the tenant owes compensation for damage the third party causes to the leased property. An unauthorized sublet gives the lessor the option to terminate.</td><td><code>sublet_effects</code>, <code>consent_resolution</code></td></tr><tr><td>717</td><td>Where consent and both fixed terms are established and the lessor and tenant have no contrary agreement, the excess over the remaining head term has no binding force on the lessor. A contrary agreement needs its own assessment.</td><td><code>sublet_term_domain</code>, <code>sublet_term_partition</code>, <code>eight_months_remaining</code></td></tr><tr><td>718</td><td>The period runs from actual or constructive knowledge and includes the final admissible instant. Confirmed silence through expiry can supply consent under Articles 716 and 717. An unknown objection record leaves the result open.</td><td><code>deemed_consent_silent</code>, <code>deemed_consent_objection</code>, <code>deemed_consent_domain</code>, <code>unknown_objection_record</code>, <code>silent_sublet</code></td></tr></tbody></table></div>
+<p>The fixed-term thresholds use Gregorian day numbers. For Article 718, the caller establishes the deadline from the knowledge time, applying Article 203 on holidays and business closing hours. The observation, first effective objection and deadline must use one time scale with intraday precision where needed. Evidence can establish the first objection, confirm silence through observation, or remain unknown. Missing evidence or inconsistent chronology leaves the result open. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">Contracts Book</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_general.md" target="_blank" rel="noopener">General Provisions, Articles 200–204</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/LeaseTerms.lean" target="_blank" rel="noopener">Model and proofs</a></p></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a><a href="../public/phase-1.html">Phase-1 Public Report</a><a href="../research/phase-1.html">Phase-1 Research Report</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>
