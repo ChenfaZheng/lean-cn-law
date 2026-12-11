@@ -29,6 +29,8 @@
 
 可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。
 
+第三阶段财税专题：[税款追征期限与十万元边界](tax-recovery.md)。
+
 ## 三、仓库文档体系分工
 
 为避免长期规范与阶段性数字混杂，仓库文档按职责严格分层：
