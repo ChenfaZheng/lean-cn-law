@@ -1214,3 +1214,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.TrafficVictimReservation.outside_guangdong_scope_stays_open
 #print axioms CnLaw.Semantics.TrafficVictimReservation.express_waiver_takes_this_victim_out_of_reservation
 #print axioms CnLaw.Semantics.TrafficVictimReservation.concurrent_claims_follow_article19
+
+-- Special and general sentencing routes for unpaid wages.
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.post_prosecution_special_route
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_consequences_apply_separate_discretion
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.unconfirmed_cure_does_not_open_special_route
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.unconfirmed_severity_stays_open
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.art67_exemption_requires_both_findings
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.surrender_alone_leaves_exemption_open
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_unconfirmed_cure_stays_open
+#print axioms CnLaw.Semantics.UnpaidWagesSentencing.distinct_routes_can_coexist
