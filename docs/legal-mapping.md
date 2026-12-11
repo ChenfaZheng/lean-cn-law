@@ -401,6 +401,18 @@
 
 ---
 
+## 遗产分割与税债清偿（民法典第1153、1159、1161–1163条）
+
+| 条款 | 模型适用条件与输出 | Lean 定理 |
+|---|---|---|
+| 1153 | 个人财产、夫妻共有财产和其余家庭共有财产互不重叠。先析出家庭其他成员的财产。夫妻共有财产默认对半析出，另有约定依核定金额处理。 | `ownership_domain`、`default_spouse_half`、`ownership_conserved` |
+| 1159 | 在只有一名待审查继承人的算例中，两项条件须落在同一人身上。遗产为正时，依法核定的必要保留额须大于零且不超过遗产。 | `qualified_reserve_iff`、`reserve_requires_both_conditions` |
+| 1161 | 输入已分配给该继承人的税债及其实际所得。强制清偿须留足所得内受第1159条保护的部分。对超出实际所得总值的税债，自愿用自有资金支付的金额单列。有效放弃继承者可免负该项清偿。 | `accepting_heir_limits`、`protected_receipt`、`renunciation_needs_confirmation` |
+| 1162 | 在已扣除前序保留的现金中，执行遗赠须留下足以清偿税债的部分。按遗赠额与清偿后余额两者中的较低者确定执行上限。 | `cash_legacy_exact_limit`、`reserved_cash_legacy` |
+| 1163 | 已确认法定继承与遗嘱继承或遗赠并存。先以法定继承所得清偿，其余受领人按各自所得比例分担余额，以所得为限。 | `mixed_domain`、`mixed_priority_and_shares`、`mixed_conservation`、`mixed_individual_cap`、`mixed_cash_example` |
+
+分割前先核实权属、共同债务、必要管理费用及应缴税债。第1153条输入按整分估值，默认对半析出的结果以半分表示。后续规则中所有金额须采用同一单位。第1163条保留精确分数和未清偿余额，法定继承人内部份额另行判断。[继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）第32–35条](../corpus/civil_code_succession_interp1.md) · [模型与证明](../CnLaw/Semantics/EstateDebts.lean)
+
 ## 《民法典》第1121条第2款 v0.2 精校映射（`CnLaw/Semantics/Succession.lean`，第二阶段 v0.2 增量）
 
 > 本节仅补充 v0.2 精校内容；上方第一期中关于第 1121 条的映射与“死锁”表述作为归档保持不变。
