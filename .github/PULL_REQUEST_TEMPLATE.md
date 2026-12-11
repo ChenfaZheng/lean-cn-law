@@ -19,4 +19,4 @@ Briefly describe the scope of this PR (e.g., statute skeleton addition, bounded 
   - `python scripts/build_site.py --check`
   - `python scripts/sync_contributors.py --check`
   - `python scripts/verify.py`
-- [ ] **文档与审计日志同步**：涉及新增模型或规则边界时，已同步更新 `docs/findings-for-public.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）并重新运行 `python scripts/build_site.py`（审查收敛后将一并计入 `docs/audit-log.md`）
+- [ ] **文档与审计日志同步**：涉及新增模型或规则边界时，已同步更新 `docs/findings-for-public.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）并纳入同步生成的 HTML（审查收敛后将一并计入 `docs/audit-log.md`）
