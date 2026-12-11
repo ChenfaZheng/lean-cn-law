@@ -10,7 +10,7 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 2. **Separate Dev PRs from Illustrated Public Reports**
    - Engineering and formalization PRs (`corpus/`, `CnLaw/`, `scripts/`, `docs/findings-for-public.md`, `docs/legal-mapping.md`, `docs/amendment-proposals.md`) must **not** bundle illustrated public reports (`site/public/`). Keep popular-science reports in dedicated PRs or issues so formal verification never stalls on editorial layout.
 3. **Preserve Phase-1 Archive Purity**
-   - For Stage II (v0.2) and later increments, all new sections in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) **must go below `<!-- phase:v0.2 -->`**.
+   - Place new Stage III sections below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`). The Phase-2 report uses the text between the v0.2 and v0.3 markers.
    - Confirm before merge that `site/research/phase-1.html` and `site/en/research/phase-1.html` remain free of unintended diffs against `main`.
 4. **Stacked PR Merge Safety**
    - If another open PR (PR #B) targets the branch of an earlier PR (PR #A), **never pass `--delete-branch` when merging PR #A**.
@@ -88,5 +88,5 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    - New conversation comments trigger a refresh. Inline review comments on PRs from forks are picked up on the next push to `main` or the daily refresh.
    - Content pages in `site/` load contributors dynamically via [`site/assets/app.js`](../../site/assets/app.js) from `site/assets/contributors.json`, eliminating manual edits across HTML files.
 2. **Live Metrics & Issue Closure**:
-   - Phase-2 research report counts in `scripts/build_site.py` are computed dynamically via `compute_repo_metrics()` from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
+   - The Phase-2 research report uses `scripts/phase2_report_metrics.json`, which records the source Git commit. `compute_repo_metrics()` aggregates current totals from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
    - Before closing an associated Issue, verify that all promised articles and theorems are landed on `main`, and post a concise thank-you summary in the Issue thread.

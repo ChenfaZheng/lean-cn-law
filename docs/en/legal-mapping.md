@@ -401,18 +401,6 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 414, 415, 416, 456) and `
 
 ---
 
-## Dividing an Estate and Paying Its Taxes and Debts (Civil Code Articles 1153, 1159 and 1161–1163)
-
-| Article | Model inputs and result | Lean theorems |
-|---|---|---|
-| 1153 | Separate assets, marital community property and other family property are disjoint. Other family members' property is set aside. The surviving spouse takes half the marital pool by default or the established amount under a different agreement. | `ownership_domain`, `default_spouse_half`, `ownership_conserved` |
-| 1159 | In a case with one candidate for the reserve, the same heir must lack capacity to work and have no source of livelihood. For a positive estate, the assessed necessary reserve must be positive and within the estate. | `qualified_reserve_iff`, `reserve_requires_both_conditions` |
-| 1161 | Inputs are the debt allocated to this heir and the actual value received. Compulsory payment preserves any Article 1159 reserve within that receipt. An offer from the heir's own funds towards debt above the gross receipt is recorded separately. Effective renunciation permits the heir to decline this liability. | `accepting_heir_limits`, `protected_receipt`, `renunciation_needs_confirmation` |
-| 1162 | Cash available after prior reservations must cover outstanding taxes and debts before a cash legacy can be executed. The executable amount is capped by both the promised legacy and the balance after payment. | `cash_legacy_exact_limit`, `reserved_cash_legacy` |
-| 1163 | Where intestate succession coexists with testamentary succession or a legacy, the intestate pool is charged first. Other recipients share the remainder in proportion to what each received, up to their receipts. | `mixed_domain`, `mixed_priority_and_shares`, `mixed_conservation`, `mixed_individual_cap`, `mixed_cash_example` |
-
-Ownership, joint liabilities, necessary administration expenses and the decedent's taxes and debts need prior determination. Article 1153 takes whole-fen valuations and returns half-fen units for exact halves. All amounts in any subsequent calculation must use the same unit. Article 1163 keeps exact fractions and any unpaid shortfall. Allocation within the intestate group is a separate question. [Succession Book](../../corpus/civil_code_succession.md) · [Succession Interpretation I, Articles 32–35](../../corpus/civil_code_succession_interp1.md) · [Model and proofs](../../CnLaw/Semantics/EstateDebts.lean)
-
 ## Article 1121(2) of the *Civil Code*: v0.2 Refinement Mapping (`CnLaw/Semantics/Succession.lean`, Stage II v0.2 Increment)
 
 > This section adds only the v0.2 refinement. The Phase 1 mapping and "deadlock" wording for Article 1121 above remain unchanged as an archive.
@@ -536,3 +524,17 @@ The published ranges are I, 1–204; II, 205–462; III, 463–988; IV, 989–10
 The text adopted on 28 May 2020 and effective 1 January 2021 was compared against the Supreme People's Court publication and Yueyang municipal government's publication of Presidential Order No. 45. The comparison preserves the numeric article identifier, paragraph and item breaks and punctuation, ignoring whitespace within each segment. The repository and both publications produce the same SHA-256 over all 1,260 articles. The regression test separately scans all 62 explicit article-number mentions in the body and its items and verifies a resolved target for each. Contracts Articles 466, 474, 475, 484 and 485 point to General Provisions Articles 142, 137, 141, 137 and 141 respectively. No external target in the repository audit refers to a Civil Code article. [SPC text](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Yueyang publication](https://www.yueyang.gov.cn/web/2570/2611/3940/content_1738813.html) · [Full-text and reference regression tests](../../scripts/test_civil_code_complete.py)
 
 [Supplementary Article 1259](../../corpus/civil_code_supplementary.md) supplies inclusive endpoints for the terms rendered as “at least”, “at most”, “within” and “expiry”, and excludes equality for “short of”, “exceeds” and “outside”. `exact_endpoint` checks that classification, with `within_iff` and `exceeds_iff` as concrete interval rules. Article 1260 specifies the Code's commencement and nine simultaneous repeals. `repeal_iff`, `nine_distinct_repeals` and `commencement_boundaries` verify the list and the effective day. Which law applies to earlier facts is separately governed by the SPC transitional provisions. [Model and theorems](../../CnLaw/Semantics/CivilCodeSupplement.lean) · [SPC transitional provisions](../../corpus/civil_code_time_effect.md)
+
+<!-- phase:v0.3 -->
+
+## Dividing an estate and paying its taxes and debts
+
+| Article | Model inputs and result | Lean theorems |
+|---|---|---|
+| 1153 | Separate assets, marital community property and other family property are disjoint. Other family members' property is set aside. The surviving spouse takes half the marital pool by default or the established amount under a different agreement. | `ownership_domain`, `default_spouse_half`, `ownership_conserved` |
+| 1159 | In a case with one candidate for the reserve, the same heir must lack capacity to work and have no source of livelihood. For a positive estate, the assessed necessary reserve must be positive and within the estate. | `qualified_reserve_iff`, `reserve_requires_both_conditions` |
+| 1161 | Inputs are the debt allocated to this heir and the actual value received. Compulsory payment preserves any Article 1159 reserve within that receipt. An offer from the heir's own funds towards debt above the gross receipt is recorded separately. Effective renunciation permits the heir to decline this liability. | `accepting_heir_limits`, `protected_receipt`, `renunciation_needs_confirmation` |
+| 1162 | Cash available after prior reservations must cover outstanding taxes and debts before a cash legacy can be executed. The executable amount is capped by both the promised legacy and the balance after payment. | `cash_legacy_exact_limit`, `reserved_cash_legacy` |
+| 1163 | Where intestate succession coexists with testamentary succession or a legacy, the intestate pool is charged first. Other recipients share the remainder in proportion to what each received, up to their receipts. | `mixed_domain`, `mixed_priority_and_shares`, `mixed_conservation`, `mixed_individual_cap`, `mixed_cash_example` |
+
+Ownership, joint liabilities, necessary administration expenses and the decedent's taxes and debts need prior determination. Article 1153 takes whole-fen valuations and returns half-fen units for exact halves. All amounts in any subsequent calculation must use the same unit. Article 1163 keeps exact fractions and any unpaid shortfall. Allocation within the intestate group is a separate question. [Succession Book](../../corpus/civil_code_succession.md) · [Succession Interpretation I, Articles 32–35](../../corpus/civil_code_succession_interp1.md) · [Model and proofs](../../CnLaw/Semantics/EstateDebts.lean)
