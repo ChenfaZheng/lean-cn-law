@@ -224,9 +224,14 @@ def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
 def verify_axiom_audit_and_fault_decls(
     public_theorems: list[str],
     file_to_theorems: dict[str, set[str]],
-) -> None:
+) -> set[str]:
     audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
-    audited = set(re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE))
+    audit_code = strip_lean_comments_and_strings(audit_text)
+    audited = set(re.findall(
+        r"^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)(?=\s|$)",
+        audit_code,
+        flags=re.MULTILINE,
+    ))
 
     missing_audit = [thm for thm in public_theorems if thm not in audited]
     if missing_audit:
@@ -251,16 +256,55 @@ def verify_axiom_audit_and_fault_decls(
         f"Verified AxiomAudit.lean coverage ({len(public_theorems)} public theorems) "
         f"and {len(SEMANTIC_FAULTS)} SEMANTIC_FAULTS declarations."
     )
+    return audited
 
 
-def verify_axiom_output_allowlist(audit_out: str) -> None:
+def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> None:
+    """Require a complete Lean audit record for every active ``#print axioms``.
+
+    Lean emits either a possibly wrapped axiom list or an explicit axiom-free
+    record. Parse the entire output so an empty, truncated or changed output
+    format cannot silently pass the allowlist check.
+    """
+    if not expected_decls:
+        raise RuntimeError("Axiom audit has no expected declarations.")
+
     allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
-    # Collapse multi-line "depends on axioms: [...]" blocks from Lean output
-    for match in re.finditer(r"depends on axioms:\s*\[([^\]]*)\]", audit_out, flags=re.DOTALL):
-        items = [x.strip() for x in match.group(1).split(",") if x.strip()]
+    record_re = re.compile(
+        r"'(?P<decl>[A-Za-z0-9_.']+)'[ \t]+(?:"
+        r"does not depend on any axioms|"
+        r"depends on axioms:\s*\[(?P<axioms>[^\[\]]*)\])(?=\s|$)"
+    )
+    seen: set[str] = set()
+    pos = 0
+    while pos < len(audit_out):
+        if audit_out[pos].isspace():
+            pos += 1
+            continue
+        match = record_re.match(audit_out, pos)
+        if match is None:
+            excerpt = audit_out[pos:pos + 160]
+            raise RuntimeError(f"Malformed or unexpected axiom audit output: {excerpt!r}")
+
+        decl = match.group("decl")
+        if decl not in expected_decls:
+            raise RuntimeError(f"Unexpected declaration in axiom audit output: {decl}")
+        if decl in seen:
+            raise RuntimeError(f"Duplicate declaration in axiom audit output: {decl}")
+        seen.add(decl)
+
+        axioms = match.group("axioms")
+        items = [x.strip() for x in axioms.split(",")] if axioms and axioms.strip() else []
+        if any(not item for item in items):
+            raise RuntimeError(f"Malformed axiom list for {decl}: {axioms!r}")
         disallowed = [x for x in items if x not in allowed_axioms]
         if disallowed:
-            raise RuntimeError(f"Disallowed axioms detected: {disallowed}")
+            raise RuntimeError(f"Disallowed axioms detected for {decl}: {disallowed}")
+        pos = match.end()
+
+    missing = expected_decls - seen
+    if missing:
+        raise RuntimeError("Declarations missing from axiom audit output:\n  " + "\n  ".join(sorted(missing)))
 
 
 def main() -> int:
@@ -272,7 +316,7 @@ def main() -> int:
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
-    verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
+    audited_decls = verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
@@ -283,7 +327,7 @@ def main() -> int:
         raise RuntimeError("Axiom audit detected sorryAx!")
     if "error:" in audit_out:
         raise RuntimeError("Axiom audit reported errors!")
-    verify_axiom_output_allowlist(audit_out)
+    verify_axiom_output_allowlist(audit_out, audited_decls)
     print("\nALL VERIFICATION CHECKS PASSED SUCCESSFULLY.")
     return 0
 

@@ -76,9 +76,9 @@ python scripts/verify.py
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
 5. Strips Lean comments and string literals and asserts zero `sorry`, `admit`, `native_decide`, or custom `axiom` declarations across all `.lean` files;
-6. Verifies 1-to-1 registration of every public theorem and every `SEMANTIC_FAULTS` declaration in `CnLaw/AxiomAudit.lean`;
+6. Strips comments and strings from `CnLaw/AxiomAudit.lean` and verifies that every public theorem and every `SEMANTIC_FAULTS` declaration has an active audit command;
 7. Builds the entire project (`lake build`) and executes `lake exe cnlaw-audit`;
-8. Runs `lake env lean CnLaw/AxiomAudit.lean` and asserts axiom dependencies remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
+8. Runs `lake env lean CnLaw/AxiomAudit.lean` and checks that every registered declaration actually produces an audit result, including declarations with no axioms. Empty output, missing results, and malformed records fail verification; dependencies must remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
 
 ---
 
