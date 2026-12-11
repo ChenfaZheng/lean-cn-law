@@ -599,6 +599,10 @@ A continuously employed worker in the five-day band spends 151 calendar days wit
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
 
+## Renewal after two fixed-term contracts
+
+The earlier model compared two readings on the same inputs. Following community review, the current model checks the duty to conclude an open-ended contract in a qualifying case governed by the 2025 SPC interpretation. Employer refusal does not change the result in that case. The historical divergence is removed from the current confirmed findings count. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Provisions and model](legal-mapping.md#doctrinal-review-of-open-ended-labor-contract-renewal)
+
 ## Can a tenant sublet for a year with eight months left?
 
 The lessor consents to a sublet. Eight months remain on the head lease, but the tenant grants a twelve-month sublease. If both periods start together and the lessor and tenant have no contrary agreement, Article 717 leaves the extra four months without binding force on the lessor. The head lease continues, and the tenant must compensate for damage the third party causes to the leased property. If the sublet is established to be unauthorized, the lessor can choose whether to terminate. [Civil Code Articles 716–717](../../corpus/civil_code_contracts.md)
