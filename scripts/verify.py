@@ -10,6 +10,7 @@ Runs:
    check their active audit commands and every SEMANTIC_FAULTS `lean_decl`
 6. Executable audit run (`lake exe cnlaw-audit`)
 7. Kernel axiom audit with complete per-declaration results and the standard axiom allowlist
+8. Run standalone judgment replays in filename order
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 
@@ -203,13 +205,14 @@ def read_active_audit_declarations(audit_path: pathlib.Path) -> set[str]:
 
 
 def collect_native_theorems(
-    modules: list[str],
+    modules: list[str], replays: list[pathlib.Path] | None = None,
 ) -> tuple[list[str], dict[str, set[str]], set[str]]:
     module_names = "#[" + ", ".join(f"`{module}" for module in modules) + "]"
     root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
     audit_literal = json.dumps(lean_file_path(ROOT / "CnLaw" / "AxiomAudit.lean"), ensure_ascii=False)
+    replay_paths = ", ".join(json.dumps(lean_file_path(p), ensure_ascii=False) for p in replays or [])
     result = run_native_inventory_query(
-        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal}",
+        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[{replay_paths}]",
         modules,
     )
     if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
@@ -238,8 +241,23 @@ def collect_native_theorems(
     return sorted(public), by_file, set(audited)
 
 
-def check_no_sorry_or_custom_axiom() -> None:
+def judgment_replays() -> list[pathlib.Path]:
+    directory = ROOT / "scripts" / "judgments"
+    return sorted((p for p in directory.glob("*.lean") if p.is_file()), key=lambda p: p.name)
+
+
+def run_judgment_replays(replays: list[pathlib.Path]) -> None:
+    for path in replays:
+        relative = path.relative_to(ROOT).as_posix()
+        try:
+            run_cmd(lean_cmd(f"lake env lean --run {shlex.quote(relative)}"), cwd=ROOT)
+        except RuntimeError as error:
+            raise RuntimeError(f"Judgment replay failed: {relative}") from error
+
+
+def check_no_sorry_or_custom_axiom(replays: list[pathlib.Path] | None = None) -> None:
     lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
+    lean_files.extend(replays or [])
     bad_hits: list[str] = []
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
@@ -347,17 +365,25 @@ def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> N
 
 def main() -> int:
     from tax_schedules import comprehensive_schedule_check
+    from norm_batch import CorpusIndex, compile_lines, render_lean
 
     verify_corpus_checksums()
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
-    check_no_sorry_or_custom_axiom()
+    replays = judgment_replays()
+    check_no_sorry_or_custom_axiom(replays)
     modules = project_lean_modules()
     run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
-    public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules)
+    public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems, audited_decls)
+    index = CorpusIndex()
+    with (ROOT / "scripts/tests/fixtures/norm_candidates.jsonl").open("rb") as candidates:
+        batch = compile_lines(candidates, index)
+    if [record["line"] for record in batch["accepted"]] != [1, 2]:
+        raise RuntimeError("Unexpected accepted records in the norm compiler fixture")
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=render_lean(batch))
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")
@@ -368,6 +394,7 @@ def main() -> int:
     if "error:" in audit_out:
         raise RuntimeError("Axiom audit reported errors!")
     verify_axiom_output_allowlist(audit_out, audited_decls)
+    run_judgment_replays(replays)
     print("\nALL VERIFICATION CHECKS PASSED SUCCESSFULLY.")
     return 0
 
