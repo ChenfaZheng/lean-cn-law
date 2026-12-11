@@ -1285,3 +1285,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_three_cases
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_additional_credit_boundary
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_bridge
+
+-- Mental-distress awards: applicable edition and the ordinary benchmark.
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.accepted_pending_uses_new_rule
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.unconfirmed_posture_leaves_modern_version_open
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.concluded_case_is_not_a_pending_transition
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.insufficiency_ground_requires_both_findings
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.exactly_half_within_ordinary_band
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.either_exception_suffices
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown

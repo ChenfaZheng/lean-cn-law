@@ -721,3 +721,9 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 国家税务总局公告2026年第24号第四条及官方解读第七节 | 仅一般项目，旧表第20栏到首次新表第0B03行，不推断退税资格 | `VatCreditTransition.migrate_preserves_ending` |
 
 适用条件及官方表样见[换表映射](vat-credit-transition.md)。
+
+## 国家赔偿精神损害抚慰金的通常比例与例外
+
+《国家赔偿法》第35条要求造成严重后果，才适用抚慰金救济。2014 年最高法意见第七部分以人身自由和生命健康赔偿金合计的 35% 为原则上限。2021 年 4 月 1 日施行的法释〔2021〕3号第 8 条改为通常在 50%（含）以内酌定。经核实后果特别严重，或经查不具备第 7 条第二款列明情形、且确有证据证明通常比例不足以抚慰的，可以超过 50%。第 7 条列出可支持严重程度认定的情形，第 9 条要求结合多个因素确定金额。模型把上述认定作为已核实的输入。[国家赔偿法](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250306_1958899.html) · [旧意见](https://www.court.gov.cn/fabu/xiangqing/13604.html) · [新解释](https://www.court.gov.cn/zixun/xiangqing/292671.html)
+
+吴春红案在新解释施行时已立案且尚未审结。过渡依据按（2020）最高法委赔25号决定引述的法〔2021〕83号第一条核对。案例回放保留人身自由赔偿 1,945,961 元，并分别检验 68 万元在旧比例以内、120 万元可以按已确认的特别严重情形进入新规则的超比例分支。通常比例为 972,980.50 元，终局金额超过这一数额 227,019.50 元，较原决定增加 520,000 元。缺少例外证据时保留待核；具体金额采用裁判记载。模型范围限于抚慰金通常比例和例外，其他救济和金额裁量另查对应依据。[最高法典型案例一](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [赔偿决定全文转载](https://www.chinalawyer.co/blog/wuchunhong202512222316/) · [Lean 模型](../CnLaw/Semantics/StateCompensationDiscretion.lean)
