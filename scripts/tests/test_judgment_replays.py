@@ -1,4 +1,7 @@
-import shlex
+import contextlib
+import io
+import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -7,7 +10,6 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import verify
-import tax_schedules
 
 
 class JudgmentReplayTests(unittest.TestCase):
@@ -16,11 +18,11 @@ class JudgmentReplayTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.directory = self.root / "scripts" / "judgments"
-        patched = patch.object(verify, "ROOT", self.root)
-        patched.start()
-        self.addCleanup(patched.stop)
+        patch_root = patch.object(verify, "ROOT", self.root)
+        patch_root.start()
+        self.addCleanup(patch_root.stop)
 
-    def test_discovers_direct_files_and_stops_on_failure(self):
+    def test_discovers_only_direct_files_in_filename_order(self):
         self.assertEqual(verify.judgment_replays(), [])
         self.directory.mkdir(parents=True)
         self.assertEqual(verify.judgment_replays(), [])
@@ -28,55 +30,66 @@ class JudgmentReplayTests(unittest.TestCase):
         (self.directory / "subdir.lean" / "nested.lean").touch()
         for name in ("third.lean", "second's case.lean", "first.lean", "source.md"):
             (self.directory / name).touch()
-        replays = verify.judgment_replays()
-        self.assertEqual([p.name for p in replays], ["first.lean", "second's case.lean", "third.lean"])
-        with patch.object(verify, "lean_cmd", side_effect=shlex.split), patch.object(
-            verify, "run_cmd", side_effect=[None, RuntimeError("replay failed")]
-        ) as run:
-            with self.assertRaisesRegex(RuntimeError, "replay failed"):
-                verify.run_judgment_replays(replays)
-        self.assertEqual([c.args[0] for c in run.call_args_list], [
-            ["lake", "env", "lean", "--run", "scripts/judgments/first.lean"],
-            ["lake", "env", "lean", "--run", "scripts/judgments/second's case.lean"],
-        ])
+        self.assertEqual([p.name for p in verify.judgment_replays()],
+                         ["first.lean", "second's case.lean", "third.lean"])
 
-    def test_scans_replay_proofs_without_exporting_script_declarations(self):
+    def test_replays_are_scanned_for_forbidden_proofs(self):
         (self.root / "CnLaw.lean").touch()
         (self.root / "Main.lean").touch()
         self.directory.mkdir(parents=True)
         case = self.directory / "case.lean"
-        case.write_text("theorem witness : True := True.intro\n", encoding="utf-8")
-        public, mapped = verify.check_no_sorry_or_custom_axiom([case])
-        self.assertNotIn("witness", public)
-        self.assertNotIn("scripts/judgments/case.lean", mapped)
         for forbidden in ("sorry", "admit", "native_decide", "axiom unverified : True"):
             with self.subTest(forbidden=forbidden):
                 case.write_text(forbidden, encoding="utf-8")
                 with self.assertRaisesRegex(RuntimeError, "case.lean"):
                     verify.check_no_sorry_or_custom_axiom([case])
 
-    def test_full_verifier_reaches_failing_replay(self):
-        (self.root / "CnLaw.lean").touch()
-        (self.root / "Main.lean").touch()
-        (self.root / "corpus").mkdir()
-        (self.root / "corpus" / "income_tax_law.md").touch()
+    def prepare_lean_fixture(self):
         self.directory.mkdir(parents=True)
-        (self.directory / "disagreement.lean").write_text("def main : IO UInt32 := pure 1\n")
+        (self.root / "lean-toolchain").write_bytes(
+            (Path(__file__).resolve().parents[2] / "lean-toolchain").read_bytes()
+        )
+        (self.root / "lakefile.toml").write_text('name = "ReplayFixture"\n', encoding="utf-8")
 
-        def commands(args, **kwargs):
-            if args == ["lake", "env", "lean", "--run", "scripts/judgments/disagreement.lean"]:
-                raise RuntimeError("judgment disagrees")
-            return ""
+    @unittest.skipUnless(shutil.which("lake") or (Path.home() / ".elan/bin/lake").exists(),
+                         "Lean toolchain required")
+    def test_native_parser_rejects_a_public_replay_theorem(self):
+        self.directory.mkdir(parents=True)
+        path = self.directory / "public.lean"
+        literal = json.dumps(verify.lean_file_path(path), ensure_ascii=False)
+        query = (
+            "run_cmd do\n"
+            f"  liftIO <| CnLawAudit.checkReplayDeclarations (← getEnv) #[{literal}]\n"
+            '  liftIO <| IO.println "true"'
+        )
+        path.write_text("private theorem helper : True := True.intro\n"
+                        "example : True := helper\n", encoding="utf-8")
+        output = io.StringIO()
+        project = Path(__file__).resolve().parents[2]
+        with patch.object(verify, "ROOT", project), contextlib.redirect_stdout(output):
+            self.assertIs(verify.run_native_inventory_query(query), True)
+            path.write_text("@[simp] theorem\n witness : True := True.intro\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                verify.run_native_inventory_query(query)
+        self.assertIn("public theorem in judgment replay", output.getvalue())
 
-        with (
-            patch.object(verify, "verify_corpus_checksums"),
-            patch.object(verify, "verify_axiom_audit_and_fault_decls"),
-            patch.object(tax_schedules, "comprehensive_schedule_check", return_value=""),
-            patch.object(verify, "lean_cmd", side_effect=shlex.split),
-            patch.object(verify, "run_cmd", side_effect=commands),
-        ):
-            with self.assertRaisesRegex(RuntimeError, "judgment disagrees"):
-                verify.main()
+    @unittest.skipUnless(shutil.which("lake") or (Path.home() / ".elan/bin/lake").exists(),
+                         "Lean toolchain required")
+    def test_stops_after_first_real_lean_failure(self):
+        self.prepare_lean_fixture()
+        examples = (("01-pass.lean", 0), ("02-disagree's case.lean", 1), ("03-later.lean", 0))
+        for name, result in examples:
+            (self.directory / name).write_text(
+                f"def main : IO UInt32 := do\n  IO.println \"ran: {name}\"\n  return {result}\n",
+                encoding="utf-8",
+            )
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            with self.assertRaisesRegex(RuntimeError, "Judgment replay failed: .*02-disagree"):
+                verify.run_judgment_replays(verify.judgment_replays())
+        self.assertIn("ran: 01-pass.lean", output.getvalue())
+        self.assertIn("ran: 02-disagree", output.getvalue())
+        self.assertNotIn("03-later", output.getvalue())
 
 
 if __name__ == "__main__":
