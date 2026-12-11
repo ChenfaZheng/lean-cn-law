@@ -186,6 +186,10 @@
 
 根据[法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160)与[多解释架构建议 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169)，复核并修正《公司法》第 52 条第 2 款与第 66 条第 3 款登记项（`98879a7ec5f6`）：国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定）。经人类维护者决定（见[项目决策记录](decisions.md)）：（1）保留原未扣减分母定理作条件对照，将 `98879a7ec5f6` 移入 `underReview`（移出已确认统计）；（2）新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`（12 条通用定理，含适用域隔离 `out_of_scope_branch_isolated`），并在 `CompanyLaw.lean` 第十二节新增 13 条定理，补齐计票良构性、零剩余与不足三分之二反面边界，区分表决权权重与注册资本、2026 年 5 月 1 日施行界点及章程例外，证明单分支字面死锁在现行登记口径下不具稳健性（`art52_art66_deadlock_not_robust`）；（3）更新维护者手册强制联核行政规范性文件与登记规范，并将首页示范案例更换为《企业破产法》第 59 条第 3 款与第 64 条第 1 款逻辑错位及 2026 年二审稿第 81 条对照。[条文与证明映射](legal-mapping.md)
 
+## 合同提存的成立、领取与取回
+
+欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
 ## 跨单位年休假的资格与余数
 
 对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)

@@ -48,7 +48,7 @@ lean-cn-law/
 
 `CnLaw.CorpusPosition.pin` 接收已有的 `Loc`，在生成骨架中查找条号及款位，返回含语料 ID、清单 SHA-256、`ArticleId` 和条内路径的 `TextPosition`。刑法第十七条之一的条号是 `⟨17, 1⟩`、路径为 `[]`；第十七条第一款的条号是 `⟨17, 0⟩`、路径为 `[1]`。
 
-`CorpusPosition.resolveAt` 按指定日期查询仓库已登记的效力时间窗。当前支持条与款；未知文本版本、缺少时间窗的条款和更深的路径返回 `unknownTarget`。例如《劳动争议司法解释（一）》第 32 条第 1 款的时间窗在 2025 年 9 月 1 日结束，第 2 款仍在窗内。[接口与机检算例](../CnLaw/Semantics/CorpusPosition.lean)
+`CorpusPosition.resolveAt` 按指定日期查询条、款、项、目及任意更深位置的文本效力（与个案时际适用分离）。查询前先核验快照 SHA-256 摘要与骨架结构存在性，再按最具体作用域匹配，并默认强制下级有效区间受限于所有覆盖它的上级窗口（无依据的提前施行或超期终止一律返回 `conflict`；确有特别施行或保留效力依据的，通过 `CorpusPosition.resolveAtWith` 传入由独立规则/权限层核验的 `BoundaryException`，内核不把任意来源字符串当作授权）。法律整体的施行与终止效力通过显式 `inherited` 依据继承到未另有规定的子条款，局部提前废止、延迟施行等不冲突规则精确覆盖目标子树而不波及同法其他条款，明确区分 `notYetInForce`、`inForce`、`superseded`、`repealed`、`expired`、`unknown`（含摘要未核验、节点不存在、缺少时间数据）与 `conflict`。例如《个人所得税法实施条例》第 6 条第 1 款第 5 项第 4 目（`[1, 5, 4]`）显式继承条例整体生效窗；《劳动争议司法解释（一）》第 32 条第 1 款自 2025 年 9 月 1 日起为 `repealed`（直接记录），第 2 款与条文本身仍继承 `inForce`。旧版条/款适配器保留为 `CorpusPosition.resolveLegacyAt`。[接口与机检算例](../CnLaw/Semantics/CorpusPosition.lean)
 
 `CorpusPosition.pinPath` 在现行或历史文本中校验完整路径。例如《个人所得税法实施条例》第六条第一款第五项第四目的路径为 `[1, 5, 4]`，同项第五目返回空。生成器读取原文所印的项、目编号；“前条”按本版正文顺序解析。普通条和增设条使用同一 `ArticleId` 身份，旧的 Python 整数键和 Lean `Loc` 入口仍可使用。
 
@@ -158,3 +158,25 @@ lake build
 《立法法》第 27、44、52 条的搜索条件是赞成票超过出席人数的一半，同时未超过全体人数的一半。约束另取至少三分之二出席且有反对或弃权者的情形。最小人数例是全体 4 人、出席 3 人、赞成 2 人，在线性的整数约束中可以复现，无须指定会议规模。示例检验表决分母。年终奖示例在所有非负整数分上搜索，多发一分钱会使单独计税模型的税后净额降低的输入共有六个。求解器每找到一个输入，就排除它并继续搜索；Lean 独立证明每一对输入的净额关系。法学复核时应保留“居民个人符合单独计税条件并选择该方式”的前提。[2023 年《立法法》](../corpus/legislation_law.md) · [财政部、税务总局公告 2023 年第 30 号第一项及附表](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
 
 两个跨条文算例沿用相同的复现命令，分别核验期满续延的例外和旧继承模型中的互斥推定。[规则、事实和核验结果](rule-pairs.md)
+
+## 离线核验候选规范
+
+每行一个 JSON 对象组成一批待核规则。运行下列命令可以检查同一份输入，并把合格记录生成 Lean 文件。示例中的第1、2行通过，第3行将相邻款的“劳务关系”误作本款引文，第4行在2025年9月1日引用当日已废止的第32条第1款。程序保留两条合格记录，每条错误均报告原始行号、字段和原因。只要有拒绝项，两种输出模式的退出码都是 1。空批与全数通过返回 0。
+
+```sh
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl --emit lean > NormSample.lean
+lake env lean NormSample.lean
+```
+
+| 输入 | 约定 |
+| --- | --- |
+| `schema`、`model`、`prompt` | 格式版本为 `cnlaw.norm.v1`，另两个字段记录模型与提示词版本。人工标注也应注明来源。 |
+| `as_of` | ISO 公历日期。按该日核验文本效力。 |
+| `source`、`refs` | 来源和每个引用均包含语料版本 `corpus`、锁定的 `sha256`、整数条号 `article`、可选增设号 `suffix` 与一基路径数组 `path`。空数组代表整条。 |
+| `kind`、`who`、`what`、`quote` | 规范类型、主体、行为和指定节点内的连续逐字引文。空白、标点和款项位置均参与比对。 |
+| 可选字段 | 字符串 `when`、`amt`、`scope`，字符串列表 `cond`、`exc`、`external_facts`。最后一项保留须由外部查明的事实。 |
+
+程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 `unknown_validity`。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。
+
+Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。 [混合样本](../scripts/tests/fixtures/norm_candidates.jsonl) · [议题 #188](https://github.com/lean-cn-law/lean-cn-law/issues/188)

@@ -37,6 +37,7 @@ from parsers import (  # noqa: E402
 
 MODULE_NAMES: Dict[str, str] = {
     "legislation_law": "LegislationLaw",
+    "legislation_law_2015": "LegislationLaw2015",
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
@@ -1002,20 +1003,18 @@ def main() -> int:
         )
 
     # Snapshot liveness is not the same thing as locating a historical reference.
-    repeal_rows = []
-    repealed_locations = set()
-    for c in corpora:
-        for row in c.get("repealed_paragraphs", []):
-            article, paragraph = row["article"], row["paragraph"]
-            location = (c["id"], article, paragraph)
-            if location in repealed_locations or not any(
-                p.para_no == paragraph for p in statutes[c["id"]][article].paragraphs
-            ):
-                raise ValueError(f"Bad/duplicate paragraph repeal location: {location}")
-            if row["authority_article"] not in statutes[row["authority_id"]]:
-                raise ValueError(f"Missing authority article for repeal: {row}")
-            repealed_locations.add(location)
-            repeal_rows.append({"law_id": c["id"], **row})
+    archived = manifest.get("historical_editions", [])
+    editions = corpora + archived
+    for c in archived:
+        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        parsed_articles[c["id"]] = arts
+    from dated_references import collect_repeal_rows, render_dated_references
+
+    all_statutes = {
+        id_: {article.article_no: article for article in articles}
+        for id_, articles in parsed_articles.items()
+    }
+    repeal_rows, repealed_locations = collect_repeal_rows(editions, all_statutes, set(statutes))
 
     def has_repealed_endpoint(r: ExtractedRef) -> bool:
         return (
@@ -1081,11 +1080,6 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
-    archived = manifest.get("historical_editions", [])
-    editions = corpora + archived
-    for c in archived:
-        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
-        parsed_articles[c["id"]] = arts
     from edition_history import render_history
 
     events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
@@ -1112,10 +1106,13 @@ def main() -> int:
         corpora, statutes, parsed_articles, in_scope_resolved, historical_refs
     )
 
-    from dated_references import render_dated_references
-
     outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
-        corpora, statutes, repeal_rows, historical_refs
+        corpora,
+        all_statutes,
+        repeal_rows,
+        historical_refs,
+        historical_editions=archived,
+        edition_events=events,
     )
 
     audit_report = {

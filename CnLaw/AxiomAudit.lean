@@ -545,6 +545,29 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
 #print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 
+-- Civil Code Arts. 570–574: statutory deposit, collection and recovery
+#print axioms CnLaw.Semantics.StatutoryDeposit.difficulty_required
+#print axioms CnLaw.Semantics.StatutoryDeposit.listed_grounds
+#print axioms CnLaw.Semantics.StatutoryDeposit.original_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.sale_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.original_effects
+#print axioms CnLaw.Semantics.StatutoryDeposit.offer_is_insufficient
+#print axioms CnLaw.Semantics.StatutoryDeposit.nonconforming_rejected
+#print axioms CnLaw.Semantics.StatutoryDeposit.death_does_not_cancel_notice
+#print axioms CnLaw.Semantics.StatutoryDeposit.collection_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.state_destination_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.expiry_recovery_iff
+#print axioms CnLaw.Semantics.CivilTimeLimits.after_cutoff_later
+#print axioms CnLaw.Semantics.CivilTimeLimits.cutoff_day_needs_clock
+#print axioms CnLaw.Semantics.StatutoryDeposit.waiver_recovery_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.late_waiver_has_no_effect
+#print axioms CnLaw.Semantics.StatutoryDeposit.waiver_on_cutoff_day
+#print axioms CnLaw.Semantics.StatutoryDeposit.expiry_boundary
+#print axioms CnLaw.Semantics.StatutoryDeposit.timely_exercise_prevents_disposition
+#print axioms CnLaw.Semantics.StatutoryDeposit.missing_calendar
+#print axioms CnLaw.Semantics.StatutoryDeposit.invalid_date_order
+#print axioms CnLaw.Semantics.StatutoryDeposit.hundred_units
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds
@@ -633,7 +656,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
--- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 24–29
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed_600
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAt_after_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_statutory_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_agreement_regressions
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_evidence_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_no_claim
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_before_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_first_day
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
 #print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
@@ -647,6 +679,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
 #print axioms CnLaw.Semantics.PrivateLending.art29_monotone
 #print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
+#print axioms CnLaw.Semantics.PrivateLending.termRateFinding_preserves_raw
+#print axioms CnLaw.Semantics.PrivateLending.termInterestWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_priority
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
@@ -1007,9 +1043,87 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_older_registration_conclusion_open
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_registration_conclusion
 
+-- Unified structural paths and provision-level validity (Issue #136)
+#print axioms CnLaw.Sec.hasPath_nil
+#print axioms CnLaw.Sec.hasPath_paragraph
+#print axioms CnLaw.Loc.structuralPath_hasPath
+#print axioms CnLaw.DatedReference.pathPrefix_refl
+#print axioms CnLaw.DatedReference.pathPrefix_length_le
+#print axioms CnLaw.DatedReference.pathPrefix_same_length_eq
+#print axioms CnLaw.DatedReference.ValidityScope.isExact_covers
+#print axioms CnLaw.DatedReference.ValidityScope.covers_specificity_le
+#print axioms CnLaw.DatedReference.ValidityScope.isExact_specificity
+#print axioms CnLaw.DatedReference.ValidityScope.covers_same_specificity_eq
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_before_begins
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_inForce_iff
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_ended
+#print axioms CnLaw.DatedReference.ProvisionWindow.not_inForce_cases
+#print axioms CnLaw.DatedReference.intervalsCoverRange_sound
+#print axioms CnLaw.DatedReference.resolveProvisionWith_determined_sound
+#print axioms CnLaw.DatedReference.resolveProvision_determined_sound
+#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
+#print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
+#print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
+#print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
+#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_late_child_end
+#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_early_child_start
+#print axioms CnLaw.DatedReference.resolveProvision_inherits_corpus_end
+#print axioms CnLaw.DatedReference.resolveProvisionWith_authorized_child_inForce
+#print axioms CnLaw.TextPosition.ofLoc_hasPath
+#print axioms CnLaw.TextPosition.ofPath_hasPath
+#print axioms CnLaw.TextPosition.resolveValidity_unverified_digest
+#print axioms CnLaw.TextPosition.resolveValidity_nonexistent_position
+#print axioms CnLaw.TextPosition.resolveValidityWith_determined_sound
+#print axioms CnLaw.TextPosition.resolveValidity_determined_sound
+#print axioms CnLaw.TextPosition.resolveValidityWith_inForce_ancestors_authorized
+#print axioms CnLaw.TextPosition.resolveValidity_inForce_all_ancestors_inForce
+#print axioms CnLaw.PinnedRef.validIn_sound
+#print axioms CnLaw.CorpusPosition.resolveAt_determined_sound
+#print axioms CnLaw.CorpusPosition.resolveAtWith_inForce_ancestors_authorized
+#print axioms CnLaw.CorpusPosition.resolveAt_inForce_all_ancestors_inForce
+#print axioms CnLaw.CorpusPosition.income_tax_subitem_validity
+#print axioms CnLaw.CorpusPosition.labor_2007_superseded_validity
+#print axioms CnLaw.CorpusPosition.pinned_deep_citation_example
+#print axioms CnLaw.CorpusPosition.provision_validity_cases
+#print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
+#print axioms CnLaw.CorpusPosition.disjoint_and_chained_boundary_exceptions
+
 #print axioms CnLaw.Semantics.SurvivorPension.exact_shares_conserve_cap
 #print axioms CnLaw.Semantics.SurvivorPension.unknown_province_open
 #print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
+
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_is_used_first
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.younger_cannot_skip_oldest
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.income_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.loss_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
+
+-- Legislation Law (Issue #137).
+#print axioms CnLaw.Edition.predecessor_iff_successor
+#print axioms CnLaw.CorpusPosition.legislation_edition_switch
+#print axioms CnLaw.CorpusPosition.legislation_renumbering_and_split
+
+#print axioms CnLaw.Semantics.TaxRecovery.invalid_iff
+#print axioms CnLaw.Semantics.TaxRecovery.ordinary_iff
+#print axioms CnLaw.Semantics.TaxRecovery.extension_iff
+#print axioms CnLaw.Semantics.TaxRecovery.outside_iff
+#print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
+#print axioms CnLaw.Semantics.TaxRecovery.end_day_examples
+
+-- Personal knowledge and time to act in organisational notice records.
+#print axioms CnLaw.Semantics.PersonalNotice.opportunity_iff
+#print axioms CnLaw.Semantics.PersonalNotice.company_receipt_is_independent
+#print axioms CnLaw.Semantics.PersonalNotice.unproved_transmission
+#print axioms CnLaw.Semantics.PersonalNotice.no_opportunity_despite_knowledge
+
+-- Pronounced custody months at the cross-kind combination boundary.
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_to_imprisonment_month_boundary
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.principal_months_six_against_ten
+
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave
