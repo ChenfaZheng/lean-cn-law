@@ -37,7 +37,7 @@ As our contributor base and statutory corpus grow, please follow these standards
 1. **Keep PRs Focused & Separate Dev Work from Public Reports**
    - Keep each PR scoped to one clear goal (a Stage III M3.1–M3.4 batch-compiler/scanner slice, a focused Lean 4 statutory model, a judicial-interpretation or case-law calibration review, or tooling/docs improvements).
    - **Do not include illustrated public reports (`site/public/`) inside development PRs**; handle public-facing visual articles in dedicated PRs or issues.
-   - All Stage II (v0.2) additions in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (and their `docs/en/` counterparts) **must be placed below `<!-- phase:v0.2 -->`** so the Phase-1 research archive remains untouched.
+   - Add Stage III findings, amendment proposals and provision mappings below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md` and `docs/legal-mapping.md` and their English counterparts. The `v0.2.0` tag pins both published research reports.
 2. **Statutory Fidelity & Formalization Quality**
    - **Verbatim grounding**: Quote only verified statutory text matching `corpus/*.md` and official PRC databases.
    - For a new finding, cite the applicable judicial interpretations and implementing rules checked, including the provisions. Identify which part of the scenario they resolve or leave open. If you find no applicable provision, record the source searched and the date.

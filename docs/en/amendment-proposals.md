@@ -147,3 +147,5 @@ This comparison uses the second-reading draft released by the NPC Standing Commi
 The new `art81_amount_within_electorate` theorem bounds the yes-vote amount by the total eligible amount. `art81_ineligible_excluded` and `art81_absent_eligible_amount_boundary` check ineligible voters and absent eligible creditors. The other three rows use the audited `art43_pay_as_you_go_path_dependence`, `art113_exec_wage_literal_exceeds_actual_debt` and `avoidance_lost_by_acceptance_delay` results where the stated model premises carry over. [Draft verification](../../CnLaw/Semantics/BankruptcyDraft20260828.lean) · [Enacted-law model](../../CnLaw/Semantics/Bankruptcy.lean) · [Community review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
 
 The PDF SHA-256 is `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`.
+
+<!-- phase:v0.3 -->
