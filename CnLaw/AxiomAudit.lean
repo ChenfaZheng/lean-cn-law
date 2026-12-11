@@ -532,6 +532,29 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
 #print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 
+-- Civil Code Arts. 570–574: statutory deposit, collection and recovery
+#print axioms CnLaw.Semantics.StatutoryDeposit.difficulty_required
+#print axioms CnLaw.Semantics.StatutoryDeposit.listed_grounds
+#print axioms CnLaw.Semantics.StatutoryDeposit.original_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.sale_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.original_effects
+#print axioms CnLaw.Semantics.StatutoryDeposit.offer_is_insufficient
+#print axioms CnLaw.Semantics.StatutoryDeposit.nonconforming_rejected
+#print axioms CnLaw.Semantics.StatutoryDeposit.death_does_not_cancel_notice
+#print axioms CnLaw.Semantics.StatutoryDeposit.collection_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.state_destination_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.expiry_recovery_iff
+#print axioms CnLaw.Semantics.CivilTimeLimits.after_cutoff_later
+#print axioms CnLaw.Semantics.CivilTimeLimits.cutoff_day_needs_clock
+#print axioms CnLaw.Semantics.StatutoryDeposit.waiver_recovery_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.late_waiver_has_no_effect
+#print axioms CnLaw.Semantics.StatutoryDeposit.waiver_on_cutoff_day
+#print axioms CnLaw.Semantics.StatutoryDeposit.expiry_boundary
+#print axioms CnLaw.Semantics.StatutoryDeposit.timely_exercise_prevents_disposition
+#print axioms CnLaw.Semantics.StatutoryDeposit.missing_calendar
+#print axioms CnLaw.Semantics.StatutoryDeposit.invalid_date_order
+#print axioms CnLaw.Semantics.StatutoryDeposit.hundred_units
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds
@@ -1045,3 +1068,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
+
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_is_used_first
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.younger_cannot_skip_oldest
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.income_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.loss_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
