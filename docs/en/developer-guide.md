@@ -55,6 +55,8 @@ lean-cn-law/
 
 The generic time and position modules depend only on `Kernel`. `Generated.EditionHistory` is built from corpus metadata and legislative events. Domain semantics import these modules as needed. To add an edition, record its text, effective date and links, then regenerate with `build_skeleton.py`. Unrelated laws need no semantic changes.
 
+The history generator rejects duplicate source or target positions within a change, and duplicate source-to-target links within an event, including repeated insertions or deletions. Distinct links may still share endpoints to support splits, mergers and many-to-many changes; errors identify the event and change entry. This check only ensures that recorded links are not repeated. It does not prove completeness or fidelity to the official amending decision, and an empty event change list is not treated as deletion.
+
 ## 2. Development Environment & Verification Pipeline
 
 - **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
@@ -95,9 +97,9 @@ This repository supports two parallel engineering tracks: the **5-step single-st
    - For `Option`-returning rules, enforce fail-closed defensive guards (e.g., class separation, positive-claim checks) and prove universal theorems for both `none` branches and boundary values.
 4. **Register Audit & Structured Findings**: Import the new module in `CnLaw.lean`, `Main.lean`, and `CnLaw/AxiomAudit.lean`; add any formally proved defects to `SEMANTIC_FAULTS` in `scripts/build_skeleton.py` and regenerate.
 5. **Sync Bilingual Documentation & Verify**:
-   - Place all Stage II (v0.2) additions strictly **below `<!-- phase:v0.2 -->`** in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) so Phase-1 archives remain untouched;
+   - Add Stage III findings, amendment proposals and provision mappings below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md` and `docs/legal-mapping.md` and their English counterparts. The `v0.2.0` tag pins both published research reports.
    - Keep development PRs separate from illustrated public reports (`site/public/`);
-   - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
+   - Run `python scripts/build_site.py` to generate the bilingual Phase-3 report and check the published archives.
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)
