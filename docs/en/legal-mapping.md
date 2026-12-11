@@ -564,6 +564,12 @@ The five-year inquiry uses a certified Gregorian deadline including applicable a
 
 [StatutoryDeposit](../../CnLaw/Semantics/StatutoryDeposit.lean) · [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187)
 
+## The 2015 and 2023 editions of the Legislation Law
+
+The 2015 revision is recorded from 15 March 2015 until the 2023 revision took effect on 15 March 2023. Looking up a provision by date returns the text and corpus digest for that edition. The 2023 amendment decision supplies the links. Item 1 split former Article 3 into new Articles 3 and 4. Item 19 renumbered former Article 61 as Article 65 and added a fourth paragraph. Item 24 split former Article 72 into new Articles 80 and 81. Its first paragraph became Article 80, and its second through sixth paragraphs became paragraphs 1 through 5 of Article 81.
+
+Forward and reverse lookups use the same verified links. Looking up the predecessor of new Article 65 returns former Article 61. The three documented changes are included in this record. Issue #137 tracks the remaining links, which stay open where evidence is missing. A dated lookup identifies the text. Application to a particular case also requires the relevant temporal rules. [2015 text](https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm) · [2023 amendment decision](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [Review #137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
+
 ## Work injury caused by a third party
 
 Article 8 of SPC Interpretation [2014] No. 9, effective 1 September 2014, concerns an employee injured through a third party and proceedings brought by that employee or a close relative. The functions take the cause of the injury, procedural history and evidence of payment as inputs. [SPC publication](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [Archived text](../../corpus/work_injury_admin_interp.md) · [Model and proofs](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)

@@ -564,6 +564,12 @@
 
 [StatutoryDeposit](../CnLaw/Semantics/StatutoryDeposit.lean) · [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187)
 
+## 《立法法》2015 年与 2023 年版本沿革
+
+2015 年修正本的记录区间自 2015 年 3 月 15 日起，至 2023 年 3 月 15 日 2023 年修正本生效时止。按日期查询条文时，得到当时对应的文本和语料摘要。条文沿革按 2023 年修改决定逐项登记。第 1 项把旧第 3 条拆成新第 3、4 条，第 19 项把旧第 61 条改为新第 65 条并增补第四款，第 24 项把旧第 72 条拆成新第 80、81 条，旧第 1 款单列为新第 80 条，旧第 2–6 款依次对应新第 81 条第 1–5 款。
+
+正向和逆向查询共用同一组已核对的沿革关系。查到新第 65 条时可以追溯到旧第 61 条；条号相同本身不足以建立承继。当前事件记录了上述三项。其余条文的映射继续在 #137 核对，缺少记录时保持待查。版本查询提供文本版本，个案适用还要核对时际规则。[2015 年文本](https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm) · [2023 年修改决定](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [法学复核 #137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
+
 ## 第三人致伤与工伤保险待遇
 
 法释〔2014〕9号自2014年9月1日起施行。第八条处理职工因第三人原因受伤后，职工或者其近亲属有关工伤认定与待遇的请求。模型以致伤原因、诉讼经过、收款和医疗费归属的查明结果为输入。[最高人民法院公布文本](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [归档条文](../corpus/work_injury_admin_interp.md) · [模型与定理](../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
