@@ -900,12 +900,12 @@
   },
   "repealed_paragraphs": [
     {
-      "law_id": "labor_dispute_interp1",
       "article": 32,
       "paragraph": 1,
       "effective_date": "2025-09-01",
       "authority_id": "labor_dispute_interp2",
-      "authority_article": 21
+      "authority_article": 21,
+      "law_id": "labor_dispute_interp1"
     }
   ],
   "historical_ref_details": [
