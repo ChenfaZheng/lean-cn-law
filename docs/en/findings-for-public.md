@@ -593,3 +593,7 @@ In a separate example, two insurers cover the same property, interest and event.
 ### Annual leave after one employer change in a 365-day year
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+## Establishing a statutory deposit and recovering it
+
+Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)

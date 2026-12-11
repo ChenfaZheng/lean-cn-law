@@ -191,3 +191,7 @@
 [PR #199](https://github.com/lean-cn-law/lean-cn-law/pull/199) 对照第56条第2、4款，分别核对有效合同数、保险人数和事故发生时受保的利益。上海案中，一张保单由六家共保，仍只算一份合同。两家不同保险人已知的承保份额合计达到设备价值的130%，足以确认超过保险价值。仅凭这两笔份额，逐家赔款仍待核实完整名册。德惠案分别检验房屋分项的重复保险认定，并按法院的多项目公式复算出86,708.03元。
 
 提交前，独立审查者核对了[模型与案例 c04cacc](https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318)的法条依据、Lean 证明和中英说明。该版本的两案七项检查均通过，882条公开定理通过公理审计。
+
+## 合同提存的成立、领取与取回
+
+欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
