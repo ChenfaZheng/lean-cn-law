@@ -528,6 +528,12 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Checking a case conclusion after legal review
+
+Identify the facts, date, jurisdiction and any findings reserved for the competent authority. `Candidate.eligibleAt` checks the interpretation's review status, the source's effective dates and its applicability to the case. `ConclusionAt` requires at least one eligible interpretation and checks that **every** eligible interpretation yields the stated conclusion. A local rule or exception enters the comparison for the cases it covers.
+
+The first real regression comes from Company Law issues #160 and #169. The model selects the registration specification by the date the registration authority processes the change. That date can differ from the date of the shareholders’ resolution. For registrations processed before May 1, 2026, this candidate set leaves the conclusion open. From that date, the same candidates reproduce the voting result after excluding forfeited equity, using the verified articles of association when they provide otherwise. The proof addresses the voting condition under those sources and facts. [Company Law proof](../../CnLaw/Semantics/CompanyLaw.lean) · [Generic comparison](../../CnLaw/Kernel/Interpretation.lean) [SAMR notice, section II(1)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [Annex 2, p. 9](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+
 ## Establishing a statutory deposit and recovering it
 
 Article 570 requires difficulty performing and a statutory ground, including unjustified refusal, a missing creditor, no identified heir or administrator after death, no identified guardian after loss of capacity, or another ground supplied by law. Unsuitable goods or excessive deposit cost permit lawful sale and deposit of the price. Under Article 571 receipt by the deposit authority establishes the deposit. Article 531 and conformity of the tendered goods are separate prerequisites. Where performance in part is permissible, of a homogeneous obligation of 100 units, 40 lawfully deposited count as delivered and 60 remain. For a sale, the covered quantity refers to the original goods.
