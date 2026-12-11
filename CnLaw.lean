@@ -84,3 +84,5 @@ import CnLaw.Semantics.LeaseTerms
 import CnLaw.Semantics.EstateDebts
 
 import CnLaw.Semantics.ShanghaiDisabilityFund
+
+import CnLaw.Semantics.TrafficVictimReservation
