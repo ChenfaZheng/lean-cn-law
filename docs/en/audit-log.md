@@ -195,4 +195,4 @@ Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover
 
 An independent review of [commit `a9bd195`](https://github.com/lean-cn-law/lean-cn-law/pull/200/commits/a9bd1956671c482abb80c38fd937519dfd983884) covered the statutory basis, Lean proofs, scope of both case comparisons and bilingual guidance. All 15 new theorems were registered. The repository-wide axiom audit covered 868 public theorems and all 77 Python tests passed. Changing the expected result for either case made the replay fail.
 
-On upstream `72b77f1`, the standard verification command ran the private-lending and work-injury cases. The statutory mapping and case notes for both topics appear in the Chinese and English Phase 3 reports. Both language versions of the Phase 1 and Phase 2 reports match `v0.2.0` byte for byte.
+On upstream `9d9a40f`, the standard verification command ran the private-lending, tax-notice and work-injury case replays. The Chinese and English Phase 3 reports retain the statutory mapping for all three topics. Both language versions of the Phase 1 and Phase 2 reports match `v0.2.0` byte for byte.
