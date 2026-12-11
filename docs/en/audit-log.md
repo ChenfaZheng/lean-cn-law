@@ -193,6 +193,12 @@ Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/iss
 
 Review checked decision items 1, 19 and 24. Item 19 adds Article 65(4). Former Article 72(1) has one formal successor. The sole paragraph of new Article 80 can also be addressed directly. `VERDICT: CONVERGED`. [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
 
+## Insurance Law Article 56 · double insurance and allocation of indemnity
+
+[PR #199](https://github.com/lean-cn-law/lean-cn-law/pull/199) checks the number of effective contracts, the number of insurers and the interest covered at the time of loss under Article 56(2) and (4). In the Shanghai case, six insurers issued one policy jointly. The known shares of two distinct insurers totaled 130% of the equipment value, establishing excess cover. Calculating each insurer’s payment still requires the complete roster. In Dehui, the replay checks double insurance for the house and separately reproduces RMB 86,708.03 using the court’s multi-item formula.
+
+An independent pre-submission review covered the statutory basis, Lean proofs and bilingual guidance at [c04cacc](https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318). All seven checks across the two cases passed, as did the axiom audit of 882 public theorems.
+
 ## Third-party work injuries: recognition and payment of medical expenses
 
 [PR #200](https://github.com/lean-cn-law/lean-cn-law/pull/200) separates acceptance of an application, recognition of a work injury and assessment of benefits under Article 8 of the SPC provisions on administrative cases concerning work-injury insurance. The Zaozhuang case checks whether payment of individual medical bills still requires evidence. In Jinchuan, the agency deducted civil compensation from disability benefits. Its stated ground falls outside the paragraph 3 model.
