@@ -660,7 +660,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
--- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 24–29
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed_600
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAt_after_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_statutory_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_agreement_regressions
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_evidence_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_no_claim
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_before_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_first_day
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
 #print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
@@ -674,6 +683,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
 #print axioms CnLaw.Semantics.PrivateLending.art29_monotone
 #print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
+#print axioms CnLaw.Semantics.PrivateLending.termRateFinding_preserves_raw
+#print axioms CnLaw.Semantics.PrivateLending.termInterestWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_priority
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
