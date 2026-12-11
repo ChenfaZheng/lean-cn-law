@@ -14,7 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from corpus_sources import BODY_SEPARATOR, verify_official_corpus
+from corpus_sources import BODY_MARKER, BODY_SEPARATOR, verify_official_corpus
 from court_sources import OfficialSource
 from fetch_corpus import CorpusSpec, SPECS
 import verify
@@ -142,7 +142,12 @@ class OfficialCorpusTests(unittest.TestCase):
 
     def test_missing_or_ambiguous_separator_is_rejected(self):
         path = self.root / "corpus/example.md"
-        for raw in (self.body, BODY_SEPARATOR + self.body + BODY_SEPARATOR):
+        for raw in (
+            self.body,
+            BODY_SEPARATOR + self.body + BODY_SEPARATOR,
+            BODY_MARKER + b"\n" + self.body + b"\n" + BODY_SEPARATOR + self.body,
+            b"Not a standalone delimiter: " + BODY_SEPARATOR + self.body,
+        ):
             with self.subTest(raw=raw):
                 path.write_bytes(raw)
                 with self.assertRaisesRegex(ValueError, "exactly one official body separator"):
