@@ -186,10 +186,14 @@
 
 根据[法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160)与[多解释架构建议 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169)，复核并修正《公司法》第 52 条第 2 款与第 66 条第 3 款登记项（`98879a7ec5f6`）：国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定）。经人类维护者决定（见[项目决策记录](decisions.md)）：（1）保留原未扣减分母定理作条件对照，将 `98879a7ec5f6` 移入 `underReview`（移出已确认统计）；（2）新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`（12 条通用定理，含适用域隔离 `out_of_scope_branch_isolated`），并在 `CompanyLaw.lean` 第十二节新增 13 条定理，补齐计票良构性、零剩余与不足三分之二反面边界，区分表决权权重与注册资本、2026 年 5 月 1 日施行界点及章程例外，证明单分支字面死锁在现行登记口径下不具稳健性（`art52_art66_deadlock_not_robust`）；（3）更新维护者手册强制联核行政规范性文件与登记规范，并将首页示范案例更换为《企业破产法》第 59 条第 3 款与第 64 条第 1 款逻辑错位及 2026 年二审稿第 81 条对照。[条文与证明映射](legal-mapping.md)
 
-## 第三阶段复核 · 《立法法》第 65 条第四款从哪一款改来
+### 第三阶段复核 · 《立法法》第 65 条第四款从哪一款改来
 
 复核了修改决定第 1、19、24 项。第 19 项新增第 65 条第四款。旧第 72 条第一款只有一条正式承继，新第 80 条的唯一一款可按款定位。 `VERDICT: CONVERGED`. [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
 
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
+## 租赁期限与转租的五项边界
+
+独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 `VERDICT: CONVERGED`。[认领议题 #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租)
