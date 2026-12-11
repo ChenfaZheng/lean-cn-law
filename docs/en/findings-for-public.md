@@ -599,6 +599,10 @@ A continuously employed worker in the five-day band spends 151 calendar days wit
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
 
+## Renewal after two fixed-term contracts
+
+The earlier model compared two readings on the same inputs. Following community review, the current model checks the duty to conclude an open-ended contract in a qualifying case governed by the 2025 SPC interpretation. Employer refusal does not change the result in that case. The historical divergence is removed from the current confirmed findings count. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Provisions and model](legal-mapping.md#doctrinal-review-of-open-ended-labor-contract-renewal)
+
 ## Who pays a CNY 900,000 estate debt when the estate includes a legacy?
 
 Assume that ownership, necessary expenses and reserves have been settled. The intestate heirs receive CNY 600,000, a testamentary heir receives CNY 300,000, and a legatee receives CNY 300,000, all available for payment. Of CNY 900,000 owed in taxes and debts, the intestate pool bears the first CNY 600,000. The other two recipients each bear CNY 150,000 because their receipts are equal. If just one fen remained and their receipts were in a 1-to-2 ratio, the exact charges would be one-third and two-thirds of a fen. Rounding for an actual payment requires a separate decision. [Civil Code Article 1163](../../corpus/civil_code_succession.md) · [Executable proofs](../../CnLaw/Semantics/EstateDebts.lean)
