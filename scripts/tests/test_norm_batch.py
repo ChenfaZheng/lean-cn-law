@@ -32,16 +32,16 @@ class NormBatchTest(unittest.TestCase):
         result = compile_lines(self.lines, self.index)
         self.assertEqual([x["line"] for x in result["accepted"]], [1, 2])
         self.assertEqual([x["semantic_review"] for x in result["accepted"]], ["pending", "pending"])
-        self.assertEqual(result["accepted"][0]["validity_bases"], ["provision"])
+        self.assertEqual(result["accepted"][0]["validity_bases"], ["edition"])
         self.assertEqual(result["accepted"][1]["validity_bases"], ["edition"] * 4)
         self.assertEqual(result["counts"]["by_reason"], {"quote_mismatch": 1, "no_longer_effective": 1})
         self.assertEqual(result["rejected"][1], dict(line=4, code="no_longer_effective", field="refs[0]"))
-        lean = render_lean(result, self.index)
-        self.assertEqual(lean, render_lean(compile_lines(self.lines, self.index), self.index))
+        lean = render_lean(result)
+        self.assertEqual(lean, render_lean(compile_lines(self.lines, self.index)))
         self.assertIn("def record_2", lean)
         self.assertNotIn("def record_3", lean)
         self.assertIn("CorpusPosition.resolveAt", lean)
-        self.assertIn("Edition.lookup", lean)
+        self.assertIn(".determined .inForce", lean)
 
     def test_provenance_rejections(self):
         for key in ("model", "prompt", "schema"):
@@ -91,9 +91,48 @@ class NormBatchTest(unittest.TestCase):
         p["article"] = 999
         self.rejected(row, "missing_path", "refs[0]")
         p.update(article=33, path=[1])
-        self.rejected(row, "unknown_validity", "refs[0]")
+        self.assertEqual(self.check(row)["accepted"][0]["validity_bases"], ["edition", "edition"])
         p.update(article=32, path=[])
-        self.rejected(row, "unknown_validity", "refs[0]")
+        self.assertEqual(self.check(row)["accepted"][0]["validity_bases"], ["edition", "edition"])
+
+    def test_deep_path_uses_same_edition_window_as_lean(self):
+        law = "income_tax_impl"
+        p = Position(law, self.index.meta[law]["sha256"], 6, 0, (1, 5, 4))
+        self.assertTrue(self.index.locate(p, "source"))
+        self.assertEqual(self.index.evidence(p, 20190101, "source"), "edition")
+        with self.assertRaises(Rejection) as error:
+            self.index.evidence(p, 20181231, "source")
+        self.assertEqual(error.exception.code, "not_yet_effective")
+
+    def test_deeper_child_inherits_nearest_override(self):
+        law = "income_tax_impl"
+        p = Position(law, self.index.meta[law]["sha256"], 6, 0, (1, 5, 4))
+        old_windows = self.index.windows
+        self.index.windows = {**old_windows, (law, 1, 6, 0, (1, 5)): (20190101, (20250101, "repealed"))}
+        try:
+            self.assertEqual(self.index.evidence(p, 20241231, "source"), "provision")
+            with self.assertRaises(Rejection) as error:
+                self.index.evidence(p, 20250101, "source")
+            self.assertEqual(error.exception.code, "no_longer_effective")
+        finally:
+            self.index.windows = old_windows
+
+    def test_broad_quote_cannot_hide_partial_repeal(self):
+        row = self.first()
+        row["source"]["path"] = []
+        row["quote"] = "人民法院应当按劳务关系处理。"
+        row["as_of"] = "2025-08-31"
+        self.assertEqual(self.check(row)["counts"]["accepted"], 1)
+        row["as_of"] = "2025-09-01"
+        self.rejected(row, "quote_overlaps_inactive_text", "quote")
+        row["quote"] = "人民法院应当按劳动关系处理。"
+        self.assertEqual(self.check(row)["counts"]["accepted"], 1)
+
+    def test_ascii_parentheses_in_pinned_corpus(self):
+        law = "annual_leave_regulation"
+        path = (1, 1)
+        candidates = self.index.excerpts((law, 4, 0))
+        self.assertIn(path, candidates)
 
     def test_historical_version_cutover(self):
         row = deepcopy(self.rows[1])
@@ -125,7 +164,7 @@ class NormBatchTest(unittest.TestCase):
         self.assertEqual([x["line"] for x in result["accepted"]], [4])
         row = self.first()
         row["what"] = 'An actual quotation: "example", a \\ and a tab\t.'
-        lean = render_lean(self.check(row), self.index)
+        lean = render_lean(self.check(row))
         self.assertIn('\\"example\\"', lean)
         self.assertIn('a \\\\ and a tab\\t', lean)
         self.assertEqual(compile_lines([], self.index)["counts"], dict(accepted=0, rejected=0, by_reason={}))

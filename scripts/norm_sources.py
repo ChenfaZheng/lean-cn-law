@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 import re
 
-from dated_references import day_key, recorded_windows
-from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, article_parts, extract_refs_for_corpus,
+from dated_references import collect_dated_reference_data, collect_repeal_rows
+from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, article_parts,
                      parse_cn_numeral, parse_single_markdown, parse_unnumbered_reply)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +47,7 @@ def indexed_excerpts(article, raw, lines, offsets):
         blocks = [(paragraph, para.text)]
         for item in para.items:
             label = ITEM_RE.match(item)
-            blocks.append((paragraph + (parse_cn_numeral(label[1]),), item))
+            blocks.append((paragraph + (parse_cn_numeral(label[1] or label[2]),), item))
         for parent, block in blocks:
             path = parent
             for segment in block.splitlines():
@@ -109,27 +109,11 @@ class CorpusIndex:
                     raise ValueError(f"Ambiguous article: {key}")
                 self.articles[key] = art
 
-        statutes = {entry["id"]: self.parsed[entry["id"]] for entry in current}
-        repeals = [{"law_id": entry["id"], **row} for entry in current
-                   for row in entry.get("repealed_paragraphs", [])]
-        refs = [ref for ref in extract_refs_for_corpus(statutes) if ref.resolved and not ref.is_external]
-        self.windows, _ = recorded_windows(current, statutes, repeals, refs)
-        # Only editions in the repository's edition history can supply an edition
-        # window. No inheritance across a registered local repeal.
-        self.editions = {}
-        ids = {e["id"] for e in entries if "historical_edition_of" in e}
-        ids.update(e["historical_edition_of"] for e in entries if "historical_edition_of" in e)
-        ends = {}
-        for event in events:
-            ids.update(event["new_editions"])
-            ids.update(event["old_editions"])
-            for law in event["old_editions"]:
-                if law in ends:
-                    raise ValueError(f"Multiple end dates for {law}")
-                ends[law] = day_key(event["effective"])
-        for law in ids:
-            if not self.meta[law].get("repealed_paragraphs"):
-                self.editions[law] = (day_key(self.meta[law]["effective_date"]), ends.get(law))
+        archived = manifest.get("historical_editions", [])
+        repeal_rows, _ = collect_repeal_rows(entries, self.parsed, {row["id"] for row in current})
+        _, _, self.windows = collect_dated_reference_data(
+            current, self.parsed, repeal_rows, [], historical_editions=archived, edition_events=events,
+        )
 
     @lru_cache(maxsize=256)
     def excerpts(self, key):
@@ -146,18 +130,44 @@ class CorpusIndex:
             raise Rejection("missing_path", field)
         return self.excerpts(key)[p.path]
 
+    def check_quote(self, p, quote, day):
+        spans = self.locate(p, "source")
+        article_key = (p.corpus, p.article, p.suffix)
+        article_spans = self.excerpts(article_key)
+        inactive_spans = [
+            (start, stop)
+            for (corpus, rank, article, suffix, path), (begins, ends) in self.windows.items()
+            if rank == 1 and (corpus, article, suffix) == article_key
+            and path[:len(p.path)] == p.path and len(path) > len(p.path)
+            and (day < begins or (ends is not None and ends[0] <= day))
+            for start, stop in article_spans.get(path, [])
+        ]
+        raw = self.raw[p.corpus]
+        found_in_inactive_text = False
+        for first, last in spans:
+            offset = raw.find(quote, first, last)
+            while offset != -1:
+                if not any(offset < stop and start < offset + len(quote) for start, stop in inactive_spans):
+                    return
+                found_in_inactive_text = True
+                offset = raw.find(quote, offset + 1, last)
+        code = "quote_overlaps_inactive_text" if found_in_inactive_text else "quote_mismatch"
+        raise Rejection(code, "quote")
+
     def evidence(self, p, day, field):
-        key = (p.corpus, p.article, p.suffix)
-        window = self.windows.get((*key, p.path[0] if p.path else 0)) if len(p.path) <= 1 else None
-        basis = "provision"
-        if window is None:
-            window = self.editions.get(p.corpus)
-            basis = "edition"
+        window = self.windows.get((p.corpus, 0, 0, 0, ()))
+        basis = "edition"
+        for length in range(len(p.path), -1, -1):
+            override = self.windows.get((p.corpus, 1, p.article, p.suffix, p.path[:length]))
+            if override is not None:
+                window = override
+                basis = "provision"
+                break
         if window is None:
             raise Rejection("unknown_validity", field)
-        start, end = window
+        start, ending = window
         if day < start:
             raise Rejection("not_yet_effective", field)
-        if end is not None and day >= end:
+        if ending is not None and day >= ending[0]:
             raise Rejection("no_longer_effective", field)
         return basis

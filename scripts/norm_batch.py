@@ -77,9 +77,7 @@ def check(row, index):
     except ValueError as exc:
         raise Rejection("invalid_date", "as_of") from exc
     source = position(row["source"], "source")
-    spans = index.locate(source, "source")
-    if not any(row["quote"] in index.raw[source.corpus][lo:hi] for lo, hi in spans):
-        raise Rejection("quote_mismatch", "quote")
+    index.check_quote(source, row["quote"], day)
     bases = [index.evidence(source, day, "source")]
     for n, target in enumerate(array(row["refs"], "refs")):
         field = f"refs[{n}]"
@@ -148,7 +146,7 @@ def owner_loc(p):
     return f"⟨{section(p)}, {literal(path)}, {idx}⟩"
 
 
-def render_lean(result, index):
+def render_lean(result):
     out = ["import CnLaw.Kernel.Norm", "import CnLaw.Semantics.CorpusPosition", "",
            "namespace CnLaw.OfflineNormBatch",
            "/-- A candidate with checked provenance; its legal interpretation is pending review.",
@@ -173,17 +171,14 @@ def render_lean(result, index):
         out.append("  externalFacts := " + lean_list(map(literal, row.get("external_facts", []))) + " }")
         loc = owner_loc(ps[0])
         out.append(f"example : (Coverage.mk {section(ps[0])} [⟨{loc}, [{name}.rule], true⟩] []).ok = true := by decide")
-        for i, (p, basis) in enumerate(zip(ps, entry["validity_bases"])):
+        for i, p in enumerate(ps):
             expr = name + ".source" if i == 0 else f"({name}.targets[{i-1}]'(by decide))"
             path = lean_list(map(str, p.path))
             out.append(f"example : TextPosition.ofPath? Generated.corpusDigest? {section(p)} {path} = some {expr} := by decide")
-            if basis == "provision":
-                test = f"match CorpusPosition.resolveAt {expr} {name}.asOf with | .unique _ => true | _ => false"
-            else:
-                law = index.meta[p.corpus].get("historical_edition_of", p.corpus)
-                test = (f"match Edition.lookup Generated.EditionHistory.versions {literal(law)} {name}.asOf with "
-                        f"| .unique v => v.corpusId == {literal(p.corpus)} | _ => false")
-            out.append(f"example : ({test}) = true := by decide")
+            out.append(
+                f"example : (match CorpusPosition.resolveAt {expr} {name}.asOf with "
+                "| .determined .inForce _ => true | _ => false) = true := by decide"
+            )
         out.append("")
     return "\n".join(out + ["end CnLaw.OfflineNormBatch", ""])
 
@@ -197,7 +192,7 @@ def main():
     with args.input.open("rb") as source:
         result = compile_lines(source, index)
     if args.emit == "lean":
-        sys.stdout.write(render_lean(result, index))
+        sys.stdout.write(render_lean(result))
     else:
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     return 1 if result["rejected"] else 0
