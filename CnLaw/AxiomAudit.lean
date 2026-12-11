@@ -32,6 +32,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
 #print axioms CnLaw.Semantics.Legislation.department_local_routes
 
+-- A106000: ordinary domestic five-year losses.
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_is_used_first
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.younger_cannot_skip_oldest
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.income_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.loss_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
+
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
 #print axioms CnLaw.Semantics.CompanyLaw.capital_reduction_all_classes
