@@ -75,3 +75,5 @@ import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.CivilCode
 import CnLaw.Semantics.SurvivorPension
+
+import CnLaw.Semantics.PersonalNotice
