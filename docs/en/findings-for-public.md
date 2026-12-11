@@ -573,3 +573,11 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
+
+<!-- phase:v0.3 -->
+
+## Stage III (v0.3) rule checks
+
+### Annual leave after one employer change in a 365-day year
+
+A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)

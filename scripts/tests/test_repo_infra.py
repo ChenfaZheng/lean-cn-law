@@ -46,8 +46,8 @@ class RepoInfraTests(unittest.TestCase):
             "Missing EcologicalTortInterp.sec_14 -> CompanyLaw.sec_21 edge in SkeletonProofs.lean",
         )
 
-    def test_phase2_reports_match_current_criminal_and_total_coverage(self) -> None:
-        metrics = build_site.compute_repo_metrics()
+    def test_phase2_reports_match_archived_criminal_and_total_coverage(self) -> None:
+        metrics = build_site.load_phase2_metrics()
         zh = build_site.render_phase2_research_zh()
         zh_skel = zh.split('<section id="skeleton">', 1)[1].split("</section>", 1)[0]
         self.assertIn(f'<strong>{metrics["total_articles"]:,} (+{metrics["total_unnumbered"]} 批复)</strong>', zh_skel)
@@ -65,6 +65,8 @@ class RepoInfraTests(unittest.TestCase):
         en_findings = en.split('<section id="findings">', 1)[1].split("</section>", 1)[0]
         self.assertIn("15 to 20 years", en_findings)
         self.assertIn("15 to 25 years", en_findings)
+        for report in (zh, en):
+            self.assertNotIn("CnLaw/Semantics/AnnualLeave.lean", report)
 
     def test_bilingual_governance_and_dev_docs_generated(self) -> None:
         for rel in (

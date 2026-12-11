@@ -21,7 +21,7 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
 │   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
-│   ├── build_site.py       # 合成双语研究报告（实时计算定理与语料指标）与在线项目文档（含 --check）
+│   ├── build_site.py       # 重现双语研究报告并生成在线项目文档（含 --check）
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
 │   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试
@@ -95,9 +95,9 @@ python scripts/verify.py
    - 对返回 `Option` 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 `none` 分支与边界值的全称量化定理。
 4. **注册审计入口与结构化报表**：将新模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若存在经严格证明的漏洞或规则盲区，将其登记入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 并重跑 `python scripts/build_skeleton.py`。
 5. **双语文档同步与全量核验**：
-   - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）的 **`<!-- phase:v0.2 -->` 标记下方**追加增量内容（保持第一期归档纯度零变动）；
+   - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）的 **`<!-- phase:v0.3 -->` 标记下方**追加第三阶段内容，首次追加时补上该标记；
    - 不要在开发 PR 中混入 `site/public/` 图文公众报告；
-   - 运行 `python scripts/build_site.py`（第二期语料与定理计数将通过 `compute_repo_metrics()` 自动实时聚合，无需手改硬编码数字）；
+   - 运行 `python scripts/build_site.py`。第二期报告使用 `scripts/phase2_report_metrics.json` 中记录的快照统计，当前全库覆盖量可通过 `compute_repo_metrics()` 获取；
    - 依次跑通 `build_skeleton.py --check`、`build_site.py --check`、`sync_contributors.py --check` 与 `verify.py`。
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.5）
