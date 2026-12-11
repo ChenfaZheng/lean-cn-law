@@ -15,7 +15,6 @@ Runs:
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import pathlib
@@ -142,20 +141,17 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
 
 def verify_corpus_checksums() -> None:
+    from corpus_checksums import read_verified_corpus
+
     manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
     corpora = manifest.get("corpora", [])
     texts = corpora + manifest.get("historical_editions", [])
-    for c in texts:
-        p = ROOT / c["local_file"]
-        if not p.exists():
-            raise RuntimeError(f"Missing corpus file: {c['local_file']}")
-        actual = hashlib.sha256(p.read_bytes()).hexdigest()
-        expected = c.get("sha256", "")
-        if actual != expected:
-            raise RuntimeError(
-                f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
-            )
-    print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus files.")
+    for entry in texts:
+        try:
+            read_verified_corpus(ROOT, entry)
+        except ValueError as error:
+            raise RuntimeError(str(error)) from error
+    print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus entries.")
     from corpus_sources import verify_official_corpus
     from civil_sources import verify_civil_corpus
 
