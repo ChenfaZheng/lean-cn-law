@@ -240,6 +240,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.art10_ordinary_count_compatible
 #print axioms CnLaw.Semantics.LaborContract.art10_extension_boundary_examples
 #print axioms CnLaw.Semantics.LaborContract.art10_renewal_example
+#print axioms CnLaw.Semantics.LaborContract.current_renewal_agrees_with_interpretation
+#print axioms CnLaw.Semantics.LaborContract.current_renewal_employer_consent_irrelevant
+#print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
 -- Annual leave: eligibility and exact whole-year transfer comparison.

@@ -599,6 +599,10 @@ A continuously employed worker in the five-day band spends 151 calendar days wit
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
 
+## Renewal after two fixed-term contracts
+
+The earlier model compared two readings on the same inputs. Following community review, the current model checks the duty to conclude an open-ended contract in a qualifying case governed by the 2025 SPC interpretation. Employer refusal does not change the result in that case. The historical divergence is removed from the current confirmed findings count. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Provisions and model](legal-mapping.md#doctrinal-review-of-open-ended-labor-contract-renewal)
+
 ## How many days are payable on departure and available at the new job?
 
 Suppose an employee stays in the 10-day band throughout a common year, working 151 days for one employer and 214 for the next. The old segment yields 4 whole days. If the employer arranged 2 days, another 2 days form the wage-payment base at termination. The new employer's formula gives 5 days. In the 15-day band, the old segment gives 6 days. If 8 were already arranged, the employer recovers none of them. The new segment gives 8 days. Actual leave taken requires evidence from both jobs. [Implementing Measures, Arts. 5, 12 and 13](https://rsj.sjz.gov.cn/atm/7/20220324094537932.pdf)
