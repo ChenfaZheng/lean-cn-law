@@ -110,7 +110,7 @@ For example, our first model of the simultaneous-death presumption in Civil Code
 
 **Q3: Can this project automatically decide cases or grade past court judgments?**
 
-No, and we don't try to. Real court decisions involve evidence, fact-finding, fairness, and judicial discretion that go far beyond pure rule checking. This project focuses strictly on the **statutory text itself**—checking for logical contradictions, missing branches, arithmetic bugs, and outdated citations to support better lawmaking and legal research.
+No, and we don't try to. Real court decisions involve evidence, fact-finding, fairness, and judicial discretion that go far beyond pure rule checking. This project focuses strictly on the **statutory text itself**—checking for logical contradictions, missing branches, arithmetic bugs, and outdated citations to support better lawmaking and legal research. That said, in Stage III review we do plan to cross-check guiding cases and publicly available anonymized judgments to **calibrate our own statutory models** (catching over-rigid false positives) and verify whether a flagged statutory edge case actually causes divergent court outcomes in practice.
 
 **Q4: Does this only work for civil-law countries like China, or can it work in common-law systems too?**
 
