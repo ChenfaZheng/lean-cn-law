@@ -191,4 +191,4 @@ Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/iss
 
 An independent review of [commit `a9bd195`](https://github.com/lean-cn-law/lean-cn-law/pull/200/commits/a9bd1956671c482abb80c38fd937519dfd983884) covered the statutory basis, Lean proofs, scope of both case comparisons and bilingual guidance. All 15 new theorems were registered. The repository-wide axiom audit covered 868 public theorems and all 77 Python tests passed. Changing the expected result for either case made the replay fail.
 
-After merging upstream `28bf2c1`, the statutory mapping and case notes appear in the Chinese and English Phase 3 reports. Both language versions of the Phase 1 and Phase 2 reports match upstream byte for byte.
+After merging upstream `5882e20`, the statutory mapping and case notes appear in the Chinese and English Phase 3 reports. Both language versions of the Phase 1 and Phase 2 reports match `v0.2.0` byte for byte.
