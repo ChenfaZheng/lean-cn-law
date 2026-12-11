@@ -1145,4 +1145,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.LeaseTerms.silent_sublet
 #print axioms CnLaw.Semantics.LeaseTerms.eight_months_remaining
 
+#print axioms CnLaw.Semantics.EstateDebts.ownership_domain
+#print axioms CnLaw.Semantics.EstateDebts.ownership_conserved
+#print axioms CnLaw.Semantics.EstateDebts.default_spouse_half
+#print axioms CnLaw.Semantics.EstateDebts.qualified_reserve_iff
+#print axioms CnLaw.Semantics.EstateDebts.reserve_requires_both_conditions
+#print axioms CnLaw.Semantics.EstateDebts.accepting_heir_limits
+#print axioms CnLaw.Semantics.EstateDebts.protected_receipt
+#print axioms CnLaw.Semantics.EstateDebts.renunciation_needs_confirmation
+#print axioms CnLaw.Semantics.EstateDebts.cash_legacy_exact_limit
+#print axioms CnLaw.Semantics.EstateDebts.reserved_cash_legacy
+#print axioms CnLaw.Semantics.EstateDebts.mixed_domain
+#print axioms CnLaw.Semantics.EstateDebts.mixed_priority_and_shares
+#print axioms CnLaw.Semantics.EstateDebts.mixed_conservation
+#print axioms CnLaw.Semantics.EstateDebts.mixed_individual_cap
+#print axioms CnLaw.Semantics.EstateDebts.mixed_cash_example
+
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave
