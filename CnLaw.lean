@@ -53,6 +53,7 @@ import CnLaw.Semantics.ContractPayment
 import CnLaw.Semantics.CreditorSubrogation
 
 import CnLaw.Semantics.OwnersVoting
+import CnLaw.Semantics.DoubleInsurance
 import CnLaw.Semantics.PrivateLending
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.CriminalSentenceMerge
@@ -88,5 +89,9 @@ import CnLaw.Semantics.EstateDebts
 import CnLaw.Semantics.ShanghaiDisabilityFund
 
 import CnLaw.Semantics.TrafficVictimReservation
+
+import CnLaw.Semantics.UnpaidWagesSentencing
+
+import CnLaw.Semantics.VatCreditTransition
 
 import CnLaw.Semantics.StateCompensationDiscretion
