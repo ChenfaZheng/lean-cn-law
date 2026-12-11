@@ -99,6 +99,8 @@ Offline verification compares local official bodies with `OfficialSource.expecte
 
 For a per-article corpus, set `format` to `per_article_dir` and `local_file` to the directory path. Set `files_sha256` to an object mapping every file's path relative to that directory (such as `第001条.md` or `attachments/notice.pdf`) to its whole-file SHA-256 digest. The skeleton and source quotation checks read article Markdown files from the top level. The edition's `sha256` hashes the UTF-8 bytes of `json.dumps(files_sha256, ensure_ascii=False, sort_keys=True, separators=(",", ":"))` without a trailing newline. Verification reports the repository-relative path of any missing, added, or changed file.
 
+Use a repository-relative `local_file` for both formats and paths relative to the corpus directory in `files_sha256`. Use forward slashes and omit `.`, `..`, and drive prefixes. Symbolic links and Windows reparse points are rejected at the corpus entry, in its parent directories inside the repository, and among per-article directory members.
+
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
 ---

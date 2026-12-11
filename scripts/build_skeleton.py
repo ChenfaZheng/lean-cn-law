@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
+from corpus_checksums import inspect_corpus_paths  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -959,12 +960,13 @@ def main() -> int:
 
     civil_counts = civil_article_counts()
     for c in corpora:
+        path, _ = inspect_corpus_paths(ROOT, c)
         if c.get("format", "single_md") == "per_article_dir":
-            arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
+            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
         elif c.get("format") == "unnumbered_reply":
-            arts = parse_unnumbered_reply(c["id"], ROOT / c["local_file"], c["local_file"])
+            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
         else:
-            arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+            arts = parse_single_markdown(c["id"], path, c["local_file"])
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1006,7 +1008,8 @@ def main() -> int:
     archived = manifest.get("historical_editions", [])
     editions = corpora + archived
     for c in archived:
-        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        path, _ = inspect_corpus_paths(ROOT, c)
+        arts = parse_single_markdown(c["id"], path, c["local_file"])
         parsed_articles[c["id"]] = arts
     from dated_references import collect_repeal_rows, render_dated_references
 

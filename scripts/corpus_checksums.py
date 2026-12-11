@@ -3,7 +3,8 @@
 import hashlib
 import json
 import re
-from pathlib import Path, PurePosixPath
+import stat
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from parsers import china_law_article_paths
 
@@ -19,35 +20,80 @@ def _require_digest(relative_path: str, expected: str, actual: str) -> None:
         raise ValueError(f"Checksum mismatch for {relative_path}: expected {expected}, got {actual}")
 
 
+def _relative_path(value: object, field: str) -> PurePosixPath:
+    if not isinstance(value, str) or any(
+        part in ("", ".", "..")
+        or part.endswith((".", " "))
+        or re.search(r'[<>:"\\|?*\x00-\x1f]', part)
+        or PureWindowsPath(part).is_reserved()
+        for part in value.split("/")
+    ):
+        raise ValueError(f"{field}: invalid relative path {value!r}")
+    return PurePosixPath(value)
+
+
+def _plain_mode(path: Path, label: str) -> int:
+    info = path.lstat()
+    reparse_point = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    if stat.S_ISLNK(info.st_mode) or reparse_point:
+        raise ValueError(f"Links and reparse points are not allowed in corpus paths: {label}")
+    return info.st_mode
+
+
+def _scan_directory(directory: Path, root: Path) -> dict[str, Path]:
+    members = {}
+    pending = [directory]
+    while pending:
+        for path in sorted(pending.pop().iterdir()):
+            label = path.relative_to(root).as_posix()
+            mode = _plain_mode(path, label)
+            if stat.S_ISDIR(mode):
+                pending.append(path)
+            elif stat.S_ISREG(mode):
+                members[path.relative_to(directory).as_posix()] = path
+            else:
+                raise ValueError(f"Unsupported corpus file type: {label}")
+    return members
+
+
+def inspect_corpus_paths(root: Path, entry: dict) -> tuple[Path, dict[str, Path]]:
+    """Validate an entry and enumerate its regular members without following links."""
+    relative = _relative_path(entry["local_file"], "local_file")
+    is_directory = entry.get("format") == "per_article_dir"
+    expected_type = "directory" if is_directory else "file"
+    path = root
+    try:
+        if not stat.S_ISDIR(_plain_mode(root, ".")):
+            raise NotADirectoryError(root)
+        for index, part in enumerate(relative.parts):
+            path = path / part
+            mode = _plain_mode(path, path.relative_to(root).as_posix())
+            expected_directory = is_directory or index < len(relative.parts) - 1
+            if not (stat.S_ISDIR(mode) if expected_directory else stat.S_ISREG(mode)):
+                raise NotADirectoryError(path)
+    except (FileNotFoundError, NotADirectoryError) as error:
+        raise ValueError(f"Missing corpus {expected_type}: {relative}") from error
+    return path, _scan_directory(path, root) if is_directory else {}
+
+
 def read_verified_corpus(root: Path, entry: dict) -> dict[str, bytes]:
     """Verify every pinned file and return only the source bytes used by the parser."""
     relative_path = entry["local_file"]
-    path = root / relative_path
+    path, members = inspect_corpus_paths(root, entry)
     expected = entry.get("sha256", "")
     if entry.get("format") != "per_article_dir":
-        if not path.is_file():
-            raise ValueError(f"Missing corpus file: {relative_path}")
         data = path.read_bytes()
         _require_digest(relative_path, expected, hashlib.sha256(data).hexdigest())
         return {relative_path: data}
 
-    if not path.is_dir():
-        raise ValueError(f"Missing corpus directory: {relative_path}")
     pins = entry.get("files_sha256")
     if not isinstance(pins, dict) or not pins:
         raise ValueError(f"{relative_path}: per_article_dir requires a nonempty files_sha256 map")
     for name, digest in pins.items():
-        relative = PurePosixPath(name)
-        if (not relative.parts or relative.is_absolute() or ".." in relative.parts
-                or relative.as_posix() != name or "\\" in name):
-            raise ValueError(f"{relative_path}: invalid relative path in files_sha256: {name!r}")
+        _relative_path(name, f"{relative_path}/files_sha256")
         if not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
             raise ValueError(f"{relative_path}/{name}: expected a lowercase SHA-256 digest")
 
-    members = {
-        member.relative_to(path).as_posix(): member
-        for member in path.rglob("*") if member.is_file()
-    }
     missing = pins.keys() - members.keys()
     added = members.keys() - pins.keys()
     if missing or added:

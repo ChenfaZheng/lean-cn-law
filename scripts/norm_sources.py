@@ -86,7 +86,6 @@ class CorpusIndex:
         self.parsed = {}
         self.line_data = {}
         for law, entry in self.meta.items():
-            path = root / entry["local_file"]
             for source, data in read_verified_corpus(root, entry).items():
                 raw = self.raw[source] = data.decode("utf-8")
                 lines = raw.splitlines(keepends=True)
@@ -96,6 +95,7 @@ class CorpusIndex:
                     offsets.append(offset)
                     offset += len(line)
                 self.line_data[source] = lines, offsets
+            path = root / entry["local_file"]
             kind = entry.get("format", "single_md")
             if kind == "per_article_dir":
                 articles = parse_china_law_dir(law, path, rel_root=root)

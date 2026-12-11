@@ -1,19 +1,31 @@
 import hashlib
 import json
 import re
+import stat
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import build_skeleton
 import verify
-from corpus_checksums import article_directory_digest
+from corpus_checksums import article_directory_digest, read_verified_corpus
+from extract_definitions import definition_report
 from norm_sources import CorpusIndex, Position, Rejection
 
 
 class CorpusChecksumsTests(unittest.TestCase):
+    invalid_paths = (
+        "/corpus/test.md", "//share/corpus/test.md", "C:/corpus/test.md",
+        "C:corpus/test.md", "C:\\corpus\\test.md", "\\\\share\\corpus\\test.md",
+        "../test.md", "corpus/../test.md", "corpus/./test.md", "corpus//test.md",
+        "corpus/test.md/", "corpus/test.md:stream", "corpus/CON.md",
+        "corpus/alias./test.md", "corpus/alias /test.md", "corpus/test\x00.md",
+    )
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -61,6 +73,101 @@ class CorpusChecksumsTests(unittest.TestCase):
               patch("corpus_sources.verify_official_corpus", return_value=0),
               patch("civil_sources.verify_civil_corpus")):
             verify.verify_corpus_checksums()
+
+    def assert_rejected_before_read(self, entry, error_pattern):
+        with (patch.object(Path, "read_bytes", side_effect=AssertionError("unexpected corpus read")),
+              self.assertRaisesRegex(ValueError, error_pattern)):
+            read_verified_corpus(self.root, entry)
+
+    def symlink_or_skip(self, link, target):
+        try:
+            link.symlink_to(target, target_is_directory=target.is_dir())
+        except (NotImplementedError, OSError) as error:
+            self.skipTest(f"Cannot create a symlink on this host: {error}")
+
+    def test_rejects_noncanonical_local_file_paths(self):
+        for entry in (self.single, self.current):
+            for name in self.invalid_paths:
+                with self.subTest(format=entry.get("format", "single_md"), name=name):
+                    self.assert_rejected_before_read(dict(entry, local_file=name), r"local_file: invalid relative path")
+
+    def test_rejects_noncanonical_directory_pin_paths(self):
+        for name in self.invalid_paths:
+            with self.subTest(name=name):
+                entry = dict(self.current, files_sha256={name: "0" * 64})
+                self.assert_rejected_before_read(entry, r"corpus/demo/files_sha256: invalid relative path")
+
+    def test_rejects_linked_entries_and_ancestors(self):
+        linked_file = self.root / "linked.md"
+        linked_dir = self.root / "linked"
+        self.symlink_or_skip(linked_file, self.single_file)
+        self.symlink_or_skip(linked_dir, self.first.parent)
+        for entry, name, label in (
+            (self.single, "linked.md", "linked.md"),
+            (self.current, "linked", "linked"),
+            (self.single, f"linked/{self.first.name}", "linked"),
+        ):
+            with self.subTest(name=name):
+                self.assert_rejected_before_read(
+                    dict(entry, local_file=name), rf"Links and reparse points .*: {re.escape(label)}$",
+                )
+
+    def test_rejects_linked_members_even_if_not_pinned(self):
+        for target in (self.single_file, self.attachment.parent):
+            with self.subTest(target=target.name):
+                link = self.first.parent / f"link-{target.name}"
+                self.symlink_or_skip(link, target)
+                try:
+                    self.assert_rejected_before_read(
+                        self.current, rf"Links and reparse points .*: corpus/demo/{re.escape(link.name)}$",
+                    )
+                finally:
+                    if sys.platform == "win32" and target.is_dir():
+                        link.rmdir()
+                    else:
+                        link.unlink()
+
+    def test_rejects_directory_reparse_points_at_entry_ancestor_and_member(self):
+        lstat = Path.lstat
+        iterdir = Path.iterdir
+        for entry, point, label in (
+            (self.current, self.first.parent, "corpus/demo"),
+            (self.single, self.single_file.parent, "corpus"),
+            (self.current, self.attachment.parent, "corpus/demo/attachments"),
+        ):
+            with self.subTest(label=label):
+                def reparse_stat(path):
+                    info = lstat(path)
+                    if path == point:
+                        return SimpleNamespace(
+                            st_mode=info.st_mode, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT,
+                        )
+                    return info
+
+                def reject_traversal(path):
+                    self.assertNotEqual(path, point)
+                    return iterdir(path)
+
+                with (patch.object(Path, "lstat", reparse_stat),
+                      patch.object(Path, "iterdir", reject_traversal)):
+                    self.assert_rejected_before_read(entry, rf"Links and reparse points .*: {label}$")
+
+    def test_generators_reject_unsafe_paths_before_parsing(self):
+        manifest_path = self.root / "corpus" / "manifest.json"
+        unsafe = dict(self.single, local_file="C:/unavailable.md", norm_level="nationalLaw")
+        for corpus_group, sources in (("corpora", {"corpora": [unsafe]}),
+                                      ("historical", {"corpora": [], "historical_editions": [unsafe]})):
+            with self.subTest(group=corpus_group):
+                manifest_path.write_text(json.dumps(sources), encoding="utf-8")
+                with (patch.object(build_skeleton, "ROOT", self.root),
+                      patch.object(sys, "argv", ["build_skeleton.py", "--check"]),
+                      patch.object(build_skeleton, "parse_single_markdown",
+                                   side_effect=AssertionError("unexpected corpus parse")),
+                      self.assertRaisesRegex(ValueError, r"local_file: invalid relative path")):
+                    build_skeleton.main()
+        manifest_path.write_text(json.dumps({"corpora": [unsafe]}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, r"local_file: invalid relative path"):
+            definition_report(self.root)
 
     def test_valid_directory_and_legacy_markdown(self):
         self.check()
