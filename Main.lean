@@ -71,6 +71,11 @@ def main : IO Unit := do
   IO.println s!"    - 第14条与解释（二）第10条：一次固定期限合同，协商累计延长恰满一年，延长期已届满。次数条件满足={twoFixedTermsEstablished renewal.actualConsecutive renewal.art10Applies renewal.events}"
   IO.println s!"      已核实解释（二）适用且生效。劳动者请求续订、单位不同意、无法定排除情形，应订立无固定期限合同：{repr (mustSignOpenEndedAt 20250901 (some ⟨renewal, true⟩))}"
   IO.println s!"      仅作历史对照，双方同意口径在同一事实上的结果：{mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
+
+  for months in [60, 120, 240] do
+    let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
+      | throw (IO.userError "已核实年休假工龄和151/214日切分应得到结果")
+    IO.println s!"    - 年休假累计{months}个月、原单位已安排2天：原单位折算{x.formerWhole}天，离职计薪{x.formerPayDays}天，新单位折算{x.newWhole}天。假设一次承接余数{x.formerRemainder}/365，新单位为{x.newWithCarry}天。"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元
@@ -131,6 +136,12 @@ def main : IO Unit := do
   for (who, sh) in out.firstOrderShares do
     IO.println s!"      * {who}: {formatFrac sh}"
   IO.println s!"      * 分配总和: {formatFrac (Frac.sum (out.firstOrderShares.map Prod.snd))}（Lean 4 已证对任意家庭结构恒等于 1/1）"
+  let some charges := CnLaw.Semantics.EstateDebts.mixedSettlement true 90_000_000 60_000_000 [30_000_000, 30_000_000]
+    | throw (IO.userError "已确认的混合继承算例应适用第1163条")
+  let [willShare, legacyShare] := charges.laterNumerators
+    | throw (IO.userError "本例应包含遗嘱继承和遗赠两笔所得")
+  IO.println "    - 第1163条：法定继承所得60万元，遗嘱继承与遗赠各30万元，应清偿税债90万元。"
+  IO.println s!"      * 法定继承先清偿 {formatFen charges.intestatePaid}，遗嘱继承和遗赠分别负担 {formatExactFen willShare charges.denominator}、{formatExactFen legacyShare charges.denominator}。"
 
   IO.println ""
   IO.println "[5] 专题四：《企业破产法》清偿顺位守恒与表决门槛核验"
@@ -231,6 +242,12 @@ def main : IO Unit := do
   IO.println s!"    - 可赔损失2500元、可支持违约金3000元，分别选择的净救济（不含本金返还）:"
   IO.println s!"      * 定金条款 {formatFifthFen (chosenNetReliefFifthFen .deposit deposit 250_000 300_000)} / 违约金条款 {formatFifthFen (chosenNetReliefFifthFen .liquidatedDamages deposit 250_000 300_000)}，二者不得叠加"
   IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
+  IO.println ""
+  IO.println s!"债权人代位权：裁判确认两层债权为 8 万、5 万元，累计收款 3 万元后余额（分）为 {repr (CnLaw.Semantics.CreditorSubrogation.settle .ordinary (some 5_000_000) .ordinary 8_000_000 5_000_000 3_000_000)}。"
+  IO.println "《民法典》第716–718条：经同意转租，出租人与承租人未另行约定"
+  let some term := CnLaw.Semantics.LeaseTerms.subletTerm (some true) (some false) 8 12
+    | throw (IO.userError "已知同意和确定租期的转租应当适用第717条")
+  IO.println s!"    - 原租期剩8个月，转租12个月。其中 {term.withinRemaining} 个月在剩余租期内，超出的 {term.excessAgainstLessor} 个月对出租人无约束力。"
   IO.println ""
   IO.println "[11] 《民法典》普通还款抵充核验（适用条件与合法余额已确认）"
   let debt : CnLaw.Semantics.ContractPayment.DebtAmounts := ⟨10_000, 20_000, 1_000_000⟩

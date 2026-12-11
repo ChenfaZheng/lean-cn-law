@@ -1,14 +1,15 @@
 """Pinned source locations and the explicit dated evidence used by the offline compiler."""
 from dataclasses import dataclass
 from functools import lru_cache
-from hashlib import sha256
 import json
 from pathlib import Path
 import re
 
+from corpus_checksums import read_verified_corpus
 from dated_references import collect_dated_reference_data, collect_repeal_rows
 from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, article_parts,
-                     parse_cn_numeral, parse_single_markdown, parse_unnumbered_reply)
+                     parse_china_law_dir, parse_cn_numeral, parse_single_markdown,
+                     parse_unnumbered_reply)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,23 +86,25 @@ class CorpusIndex:
         self.parsed = {}
         self.line_data = {}
         for law, entry in self.meta.items():
+            for source, data in read_verified_corpus(root, entry).items():
+                raw = self.raw[source] = data.decode("utf-8")
+                lines = raw.splitlines(keepends=True)
+                offset = 0
+                offsets = []
+                for line in lines:
+                    offsets.append(offset)
+                    offset += len(line)
+                self.line_data[source] = lines, offsets
             path = root / entry["local_file"]
-            data = path.read_bytes()
-            if sha256(data).hexdigest() != entry["sha256"]:
-                raise ValueError(f"Corpus digest mismatch: {law}")
-            raw = self.raw[law] = data.decode("utf-8")
-            lines = raw.splitlines(keepends=True)
-            offset = 0
-            offsets = []
-            for line in lines:
-                offsets.append(offset)
-                offset += len(line)
-            self.line_data[law] = lines, offsets
-            parser = {"single_md": parse_single_markdown, "unnumbered_reply": parse_unnumbered_reply}
             kind = entry.get("format", "single_md")
-            if kind not in parser:
+            if kind == "per_article_dir":
+                articles = parse_china_law_dir(law, path, rel_root=root)
+            elif kind == "single_md":
+                articles = parse_single_markdown(law, path, entry["local_file"])
+            elif kind == "unnumbered_reply":
+                articles = parse_unnumbered_reply(law, path, entry["local_file"])
+            else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
-            articles = parser[kind](law, path, entry["local_file"])
             self.parsed[law] = {a.article_no: a for a in articles}
             for art in articles:
                 key = (law, *article_parts(art.article_no))
@@ -117,8 +120,9 @@ class CorpusIndex:
 
     @lru_cache(maxsize=256)
     def excerpts(self, key):
-        law = key[0]
-        return indexed_excerpts(self.articles[key], self.raw[law], *self.line_data[law])
+        article = self.articles[key]
+        source = article.source_file
+        return indexed_excerpts(article, self.raw[source], *self.line_data[source])
 
     def locate(self, p, field):
         if p.corpus not in self.meta:
@@ -142,7 +146,7 @@ class CorpusIndex:
             and (day < begins or (ends is not None and ends[0] <= day))
             for start, stop in article_spans.get(path, [])
         ]
-        raw = self.raw[p.corpus]
+        raw = self.raw[self.articles[article_key].source_file]
         found_in_inactive_text = False
         for first, last in spans:
             offset = raw.find(quote, first, last)
