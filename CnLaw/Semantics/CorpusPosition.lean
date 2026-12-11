@@ -29,6 +29,37 @@ def pinAt (instrument : String) (day : Edition.Day) (article : ArticleId) (path 
   let .unique v := Edition.lookup Generated.EditionHistory.versions instrument day | none
   pinPath v.corpusId article path
 
+/-- Every returned position comes from the unique recorded edition and an existing
+path in that edition. This selects text, not a case-specific applicable rule. -/
+theorem pinAt_some_iff (instrument : String) (day : Edition.Day) (article : ArticleId)
+    (path : List Nat) (position : TextPosition) :
+    pinAt instrument day article path = some position ↔
+      ∃ version, Edition.lookup Generated.EditionHistory.versions instrument day =
+        .unique version ∧ pinPath version.corpusId article path = some position := by
+  cases h : Edition.lookup Generated.EditionHistory.versions instrument day <;>
+    simp [pinAt, h]
+
+/-- Unknown instruments, dates outside recorded periods, conflicting editions,
+and absent structural paths cannot produce a pinned position. -/
+theorem pinAt_none_iff (instrument : String) (day : Edition.Day) (article : ArticleId)
+    (path : List Nat) :
+    pinAt instrument day article path = none ↔
+      ∀ version, Edition.lookup Generated.EditionHistory.versions instrument day =
+        .unique version → pinPath version.corpusId article path = none := by
+  cases h : Edition.lookup Generated.EditionHistory.versions instrument day <;>
+    simp [pinAt, h]
+
+/-- Every current corpus has an edition record, including texts whose legislative
+events have not been ingested. Historical intervals remain separately recorded. -/
+theorem current_editions_registered (statute : Statute) (h : statute ∈ Generated.allStatutes) :
+    ∃ version ∈ Generated.EditionHistory.versions,
+      version.instrument = statute.id ∧ version.corpusId = statute.id := by
+  have covered : Generated.allStatutes.all (fun s =>
+      Generated.EditionHistory.versions.any (fun v =>
+        v.instrument == s.id && v.corpusId == s.id)) = true := by decide
+  have present := (List.all_eq_true.mp covered) statute h
+  simpa only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] using present
+
 /-- Query text validity for any pinned position (article, paragraph, item, subitem or deeper)
 on a calendar day, with an independently verified boundary-exception layer. -/
 def resolveAtWith (verify : DatedReference.BoundaryException → Bool)
@@ -417,5 +448,17 @@ theorem disjoint_and_chained_boundary_exceptions :
       ⟨.provision "late_law" ⟨10, 0⟩ [1], 20200101, some (20260101, .expired)⟩
     DatedReference.resolveProvisionWith (fun ex => ex == narrowEx) [narrowEx] [anc2, broadPara]
       "late_law" ⟨10, 0⟩ [1, 1] 20250601 = .conflict := by decide
+
+/-- A current edition starts at its recorded commencement, without requiring a
+separate amendment event. Unrecorded earlier editions are not substituted. -/
+theorem current_edition_commencement_boundaries :
+    pinAt "company_law" 20240630 ⟨1, 0⟩ [] = none ∧
+    (pinAt "company_law" 20240701 ⟨1, 0⟩ []).map TextPosition.corpusId =
+      some "company_law" ∧
+    pinAt "income_tax_impl" 20181231 ⟨6, 0⟩ [1, 5, 4] = none ∧
+    (pinAt "income_tax_impl" 20190101 ⟨6, 0⟩ [1, 5, 4]).map TextPosition.path =
+      some [1, 5, 4] ∧
+    pinAt "income_tax_impl" 20190101 ⟨6, 0⟩ [1, 5, 5] = none ∧
+    pinAt "unknown_law" 20240701 ⟨1, 0⟩ [] = none := by decide
 
 end CnLaw.CorpusPosition

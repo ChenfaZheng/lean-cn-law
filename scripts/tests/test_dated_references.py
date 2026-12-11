@@ -4,7 +4,7 @@ from types import SimpleNamespace as S
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dated_references import day_key, render_dated_references
+from dated_references import collect_repeal_rows, day_key, render_dated_references
 from parsers import ArticleId
 
 
@@ -156,6 +156,28 @@ class DatedReferencesTest(unittest.TestCase):
         ]
         with self.assertRaisesRegex(ValueError, 'Nested provision repeal date'):
             render_dated_references(self.c, self.s, nested_rows, self.edges)
+
+    def test_unlinked_historical_editions_have_no_corpus_window(self):
+        unlinked = {"id": "unlinked", "effective_date": "2015-03-15"}
+        output = render_dated_references(self.c, self.s, [], [], historical_editions=[unlinked])
+        self.assertNotIn('.corpus "unlinked"', output)
+        self.assertIn('.corpus "older"', output)
+
+    def test_collects_deep_repeals_without_marking_parent_citations(self):
+        self.s["older"][32] = S(
+            paragraphs=[S(para_no=1), S(para_no=2)], child_paths=[[1, 1], [1, 2]]
+        )
+        shared = dict(article=32, paragraph=1, authority_id="newer", authority_article=21,
+                      effective_date="2025-09-01")
+        editions = [dict(self.c[0], repealed_paragraphs=[
+            dict(shared, path=[1, 1]), dict(shared, path=[1, 2])
+        ]), self.c[1]]
+        rows, legacy = collect_repeal_rows(editions, self.s, {"older", "newer"})
+        self.assertEqual(legacy, set())
+        output = render_dated_references(editions, self.s, rows, self.edges)
+        for item in (1, 2):
+            self.assertIn(f'.provision "older" ⟨32, 0⟩ [1, {item}]', output)
+        self.assertNotIn('.provision "older" ⟨32, 0⟩ [1],', output)
 
     def test_historical_edition_partial_repeal_supported(self):
         hist = [{'id': 'older_2015', 'effective_date': '2015-03-15'}]

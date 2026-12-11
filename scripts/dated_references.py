@@ -52,6 +52,28 @@ def _validate_path(row, article_obj):
     return path
 
 
+def collect_repeal_rows(editions, statutes, current_ids):
+    """Collect all scope records while keeping legacy citation flags paragraph-specific."""
+    rows = []
+    legacy_locations = set()
+    for edition in editions:
+        corpus_id = edition["id"]
+        for row in edition.get("repealed_paragraphs", []):
+            article, paragraph = row["article"], row["paragraph"]
+            section = statutes[corpus_id].get(article)
+            if section is None:
+                raise ValueError(f"Missing target article for repeal: {row}")
+            path = _validate_path(row, section)
+            if not any(p.para_no == paragraph for p in section.paragraphs):
+                raise ValueError(f"Missing target paragraph for repeal: {row}")
+            if row["authority_article"] not in statutes.get(row["authority_id"], {}):
+                raise ValueError(f"Missing authority article for repeal: {row}")
+            if corpus_id in current_ids and path == (paragraph,):
+                legacy_locations.add((corpus_id, article, paragraph))
+            rows.append({**row, "law_id": corpus_id})
+    return rows, legacy_locations
+
+
 def render_dated_references(
     corpora,
     statutes,
@@ -93,7 +115,10 @@ def render_dated_references(
         provision_windows[scope_key] = row
 
     corpus_endings = {}
+    linked_editions = set(by_id)
     for ev in edition_events or []:
+        linked_editions.update(ev.get("old_editions", []))
+        linked_editions.update(ev.get("new_editions", []))
         kind = ev["kind"]
         eff = day_key(ev["effective"])
         for old_id in ev.get("old_editions", []):
@@ -111,6 +136,8 @@ def render_dated_references(
 
     for edition in all_editions:
         cid = edition["id"]
+        if cid not in linked_editions:
+            continue
         start = day_key(edition["effective_date"])
         put_provision((cid, 0, 0, 0, ()), start, corpus_endings.get(cid))
 
