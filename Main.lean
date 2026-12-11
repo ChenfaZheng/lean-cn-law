@@ -233,6 +233,11 @@ def main : IO Unit := do
   IO.println s!"    - 标的100.01元、交付20.01元: 精确有效定金 {formatFifthFen (effectiveDepositFifthFen 10_001 2_001)}（不规定不足一分的结算方法）"
   IO.println ""
   IO.println s!"债权人代位权：裁判确认两层债权为 8 万、5 万元，累计收款 3 万元后余额（分）为 {repr (CnLaw.Semantics.CreditorSubrogation.settle .ordinary (some 5_000_000) .ordinary 8_000_000 5_000_000 3_000_000)}。"
+  IO.println "《民法典》第716–718条：经同意转租，出租人与承租人未另行约定"
+  let some term := CnLaw.Semantics.LeaseTerms.subletTerm (some true) (some false) 8 12
+    | throw (IO.userError "已知同意和确定租期的转租应当适用第717条")
+  IO.println s!"    - 原租期剩8个月，转租12个月。其中 {term.withinRemaining} 个月在剩余租期内，超出的 {term.excessAgainstLessor} 个月对出租人无约束力。"
+  IO.println ""
   IO.println "[11] 《民法典》普通还款抵充核验（适用条件与合法余额已确认）"
   let debt : CnLaw.Semantics.ContractPayment.DebtAmounts := ⟨10_000, 20_000, 1_000_000⟩
   let some paid := CnLaw.Semantics.ContractPayment.statutoryAllocation true 100_000 debt

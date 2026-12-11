@@ -182,7 +182,7 @@
 
 根据[社区复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27)与[讨论 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)，收录2020年修正的《破产法规定（二）》48条与主法施行时尚未审结案件规定16条并固定正文指纹。第24条第3款对返还非正常收入形成的债权已有明文，模型分流各类收入，复用主法第113条第3款的工资基准，区分工资部分和可作普通债权清偿的金额。过渡规定第15条限定于相关未决案件的董监高欠薪。规定（二）第10条明确两种转入程序的参照日，联合模型复用主法回溯窗口，验证日期选择、支持范围及未决分支。返还额低于平均工资基准、其他一般欠薪、参照日及其后行为不在相应证明范围内。[条文与证明映射](legal-mapping.md)
 
-## 第三阶段复核 · 债权人分次收款如何扣减两层债务
+### 第三阶段复核 · 债权人分次收款如何扣减两层债务
 
 独立复核覆盖工资生活费保护、受领主体与精确比例分配。分次受领按同一裁判基准累计，已获判 10 分时累计收取 12 分会被拦截。 `VERDICT: CONVERGED`. [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
 
@@ -193,3 +193,7 @@
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
+## 租赁期限与转租的五项边界
+
+独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 `VERDICT: CONVERGED`。[认领议题 #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租)

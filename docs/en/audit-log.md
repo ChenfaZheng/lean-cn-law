@@ -181,7 +181,7 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 
 [Community review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) and [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21) led to pinning all 48 articles of Interpretation II as amended in 2020 and the 16 articles on cases pending when the 2006 Act took effect. Article 24(3) explicitly addresses claims formed by returning abnormal income: the model distinguishes the income categories and checks the Article 113(3) wage reference and the amount eligible as ordinary debt. Transitional Article 15 is restricted to executive wages in the specified pending cases. Article 10 supplies two special avoidance reference dates. The model reuses the original statutory window and checks the chosen date, the supported period and the uncertainty branches. Below-reference returned wages, other ordinary wage arrears and conduct on or after the reference date remain outside these particular proofs. [Provision-to-proof mapping](legal-mapping.md)
 
-## Stage III review · How successive receipts discharge both debts
+### Stage III review · How successive receipts discharge both debts
 
 Independent review covered protected earnings, the recipient and proportional distribution. A cumulative receipt of 12 fen is rejected under an award of 10 fen. `VERDICT: CONVERGED`. [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
 
@@ -192,3 +192,7 @@ Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/iss
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [Civil Code, Arts. 570–574](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Five boundaries in lease terms and subletting
+
+An independent reviewer checked Civil Code Articles 705, 707 and 716–718 and Article 3 of the urban house lease interpretation as amended in 2020. The review reproduced a twelve-month sublet with eight months left on the head lease and identified ambiguity between missing objection records and confirmed silence. The revision distinguishes those states and checks an objection at business closing time against one made a minute later on the same day. The reviewer also verified the requirements for extending a temporary building's use period, the audit registration of all 15 public theorems and both language editions. The review concluded with `VERDICT: CONVERGED`. [Issue #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [Provision-to-proof mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#lease-terms-and-subletting)
