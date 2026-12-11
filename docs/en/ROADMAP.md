@@ -105,9 +105,10 @@ Drawing directly on the architecture of [`lexifina/lean-us-law`](https://github.
 - [ ] **Automated Logic Screener & Batch Z3 Witness Generation**: Build a PRC logic screener (mirroring `screen_logic.py`) that cross-checks candidate faults against verbatim text, expiry/exception clauses, and linked judicial interpretations to filter obvious false positives, and connect batch Z3 boundary search across numeric/threshold `Norm` rules to generate a ranked candidate queue with reproducible witnesses.
 - [ ] **Git-Level Legislative Archaeology**: Connect `lexifina/china-law`'s per-amendment Git timeline so every confirmed fault automatically reports *which year and amendment introduced it, what prior issue it addressed, and what new boundary appeared*, backed by before/after date-regression proofs.
 
-#### M3.5 (`v0.7`): Funnel-Style Deep Proofs, Legal-Community Review & Domain Focus
+#### M3.5 (`v0.7`): Funnel-Style Deep Proofs, Doctrinal Review & Case-Law Calibration
 - [ ] **Ranked Candidate Triage & Deep Patch Proofs**: Work down the ranked M3.2–M3.4 candidate queue with legal scholars and community contributors, turning top findings into custom executable Lean 4 models, universal amendment patch proofs, and honest false-positive filters.
-- [ ] **Mandatory Judicial-Interpretation Pairing**: Automatically attach applicable State Council regulations and SPC/SPP judicial interpretations to every candidate promoted into Layer 3 so doctrinal review never evaluates a statutory clause in isolation.
+- [ ] **Mandatory Judicial-Interpretation & Regulation Pairing**: Automatically attach applicable State Council regulations, SPC/SPP judicial interpretations, and authoritative judicial conference minutes to every candidate promoted into Layer 3, filtering out false positives already settled by downstream rules.
+- [ ] **Case-Law & Public Judgment Calibration**: Cross-check top candidates against SPC Guiding Cases, the People's Court Case Library, and publicly available anonymized judgments (China Judgments Online) for two-way empirical calibration—**correcting over-rigid models** whenever courts share a settled implicit reading, and **documenting real-world judicial splits** (divergent outcomes across regions on the exact same statutory boundary) as empirical backing for legislative reform. Case texts are used strictly to calibrate statutory models and separate true defects from false positives, never to auto-grade individual court decisions.
 
 ### System-Wide Batch Coverage Targets (Anchored to NPC & `lexifina/china-law` Baselines)
 
