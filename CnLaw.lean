@@ -45,6 +45,7 @@ import CnLaw.Semantics.Legislation.RecordReview
 import CnLaw.Semantics.Legislation.Procedure
 import CnLaw.Semantics.CorpusPosition
 import CnLaw.Semantics.ContractDeposit
+import CnLaw.Semantics.StatutoryDeposit
 
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractPayment
