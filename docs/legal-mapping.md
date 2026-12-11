@@ -603,3 +603,9 @@
 Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对照了最高人民法院 2024 年张某与某公交公司典型案例、法答网第六批第 2 问和自 2025 年 9 月 1 日施行的法释〔2025〕12 号第 10、11 条。典型案例明确，在符合第 14 条续订条件且劳动者作出相应请求的场景，用人单位不能以自己不同意为由拒绝。第 10 条核验连续订约次数，第 11 条规定期满继续用工及符合无固定期限合同条件的续订请求。第 39 条、第 40 条第一、二项排除及劳动者提出固定期限合同的情形仍按法条核对。
 
 `mustSignOpenEndedAt` 复用原次数与请求条件，通过现有多解释内核核验解释的生效日期和个案适用。原先使用“双方同意”得到相反结果的定理留作历史比较。2025 年 8 月 31 日不能调用这项新解释作答，个案是否适用解释未核实也保留待查。施行日与已确认的典型输入组合时，单位不同意不改变结果。违法终止、继续履行与赔偿仍须各查具体依据。[最高法解释](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [2024 年典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html) · [法答网第六批](https://www.court.gov.cn/zixun/xiangqing/434921.html) · [Lean 模型](../CnLaw/Semantics/LaborContract.lean)
+
+## 上海残疾人就业保障金的三十人免征边界
+
+适用上海普通企业 2025 年度、2026 年 8 月 19 日开始征收，试点只覆盖当年内的申报。税务指南第三部分对职工人数四舍五入，残联核定就业人月则按实际参保月数计算平均值。指南第十部分和财政部公告规定，企业取整后职工人数不超过 30 时免征。地方实施办法第 8 条以核定的社保缴费基数之和计算，优惠公告规定低于 1% 按 90% 缴纳、达到 1% 但低于上海 1.5% 的按 50% 缴纳。[上海实施办法](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/fssr/202008/t455007.html) · [有效期通知](https://shanghai.chinatax.gov.cn/zzzb/zcwj/202601/t479013.html) · [财政部公告](https://app.www.gov.cn/govdata/gov/202303/29/498539/article.html) · [上海 2025 年度申报指南](https://shanghai.chinatax.gov.cn/tax/xwdt/ztzl/zcgll/cjrbzj/jfzy/202608/t481322.html)
+
+`smallEnterpriseThreshold` 对任意非零参保月数证明，月均至少 30.5 时跨出免征线。`assess` 分开处理主体、年度、免征、就业认证和费率。普通申报用已核定的计费基数和残联认可的人月，非免征支路中就业数据未核定则保留待核。受集中就业豁免及特殊减免等影响的主体需按各自依据处理。主模型以申报表取整后的人数判断免征，并将同一人数用于第 8 条的就业比例。第 8 条对照模型保留免征判断，仅对就业比例改用未取整的人数。两种算法均给出精确分数，系统实际使用的分母和中间精度留作实务核验。[Lean 源码](../CnLaw/Semantics/ShanghaiDisabilityFund.lean) · [讨论 #223](https://github.com/lean-cn-law/lean-cn-law/issues/223)
