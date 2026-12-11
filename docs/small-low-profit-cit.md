@@ -7,3 +7,7 @@
 Under Articles 4 and 28 and Announcement No. 12 (2023), the model compares the specified 2023–2027 relief with the 25% general rate in the absence of other relief. Eligibility uses the verified annual taxable income, industry classification and exact annual quarterly averages. No rounding is applied to those averages or to the model tax. Filing rules, prepayments, losses, credits, and assessment of partial-year averages are out of scope.
 
 With other conditions fixed, raising the taxable base from CNY 3,000,000 to CNY 3,000,001 changes model tax from CNY 150,000 to CNY 750,000.25. The residual (tax base less model tax) stays below its threshold value precisely when the positive increase is less than CNY 800,000. The residual is not accounting profit.
+
+适用前提：已核实为适用政策的居民企业。设有不具法人资格的分支机构时，从业人数、资产总额及年度应纳税所得额均按总分机构汇总，以汇总数判断，不对单一分支独立套用门槛。依据[税务总局公告2023年第6号](https://app.www.gov.cn/govdata/gov/202303/29/498537/article.html)。`qualifies` 仅比较门槛，不能脱离 `supported` 和上述适用前提作资格判断。
+
+The caller confirms resident-enterprise applicability and uses consolidated head-office and non-legal-person branch indicators. The threshold predicate alone is not an eligibility decision.
