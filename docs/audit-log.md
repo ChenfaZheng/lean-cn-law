@@ -190,6 +190,10 @@
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
 
+## 租赁期限与转租的五项边界
+
+独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 `VERDICT: CONVERGED`。[认领议题 #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租)
+
 ## 遗产分割、必要保留与税债清偿
 
 独立审查将民法典第1153、1159、1161–1163条与继承编解释（一）、最高法遗产管理人典型案例二逐项对读。首轮发现直接拿继承人的全部所得计算清偿，可能动用其必要保留额。修订后的入口核对分配给该人的税债与所得内的保留额，全部所得均受保护时强制清偿额为零。复核覆盖比例清偿不足一分、遗产不足、放弃继承待认定和自愿支付，核对了15条公开定理及中英文报告，结论为 `VERDICT: CONVERGED`。[认领议题 #166](https://github.com/lean-cn-law/lean-cn-law/issues/166) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗产分割与税债清偿)

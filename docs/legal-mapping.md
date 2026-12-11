@@ -604,6 +604,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 `mustSignOpenEndedAt` 复用原次数与请求条件，通过现有多解释内核核验解释的生效日期和个案适用。原先使用“双方同意”得到相反结果的定理留作历史比较。2025 年 8 月 31 日不能调用这项新解释作答，个案是否适用解释未核实也保留待查。施行日与已确认的典型输入组合时，单位不同意不改变结果。违法终止、继续履行与赔偿仍须各查具体依据。[最高法解释](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [2024 年典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html) · [法答网第六批](https://www.court.gov.cn/zixun/xiangqing/434921.html) · [Lean 模型](../CnLaw/Semantics/LaborContract.lean)
 
+## 租赁期限与转租
+
+| 条款 | 已查明的事实与计算结果 | Lean 定理 |
+|---|---|---|
+| 705 | 固定租期截至约定末日与二十年上限中的较早者。期满续订的，从续订之日另算。 | `term_end_spec`、`renewal_excess_only` |
+| 707 | 恰好六个月即应书面订立。未书面订立且期限无法确定时，视为不定期租赁。 | `writing_threshold`、`unwritten_indefinite_iff`、`invalid_term_dates` |
+| 716 | 经同意转租，原合同继续有效，第三人造成租赁物损失时由承租人赔偿。未经同意转租，出租人可以解除合同。 | `sublet_effects`、`consent_resolution` |
+| 717 | 已获同意、期限已知且出租人与承租人无其他约定时，超出剩余租期的部分对出租人无约束力。另有约定须审查其内容。 | `sublet_term_domain`、`sublet_term_partition`、`eight_months_remaining` |
+| 718 | 从出租人知道或应当知道转租时起算，末日截止时刻仍可异议。已核实期满无异议形成的同意可用于第716、717条。证据未知时保留待查。 | `deemed_consent_silent`、`deemed_consent_objection`、`deemed_consent_domain`、`unknown_objection_record`、`silent_sublet` |
+
+固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/LeaseTerms.lean)
+
 ## 遗产分割与税债清偿
 
 | 条款 | 模型适用条件与输出 | Lean 定理 |
