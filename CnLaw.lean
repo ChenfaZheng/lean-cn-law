@@ -19,6 +19,7 @@ import CnLaw.Generated.CriminalLawGeneral
 import CnLaw.Generated.BeneficialOwnershipMeasures
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
+import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.Succession
