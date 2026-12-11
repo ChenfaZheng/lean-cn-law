@@ -682,3 +682,12 @@ The pilot concerns two known victims of one accident who share the same compulso
 Article 276-1(3) of the Criminal Law and Article 6(1) of the 2013 SPC interpretation address cases where no serious consequences resulted and the offender paid the wages and fulfilled the applicable compensation obligations. The model distinguishes completion before criminal filing, after filing but before prosecution, and after prosecution but before the first-instance judgment. Article 6(3) separately permits discretionary leniency for serious consequences if payment and compensation were completed before the applicable judgment. Unverified severity, completion or timing leaves the question open. [Criminal Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [SPC interpretation, Articles 5–6](https://www.court.gov.cn/fabu/xiangqing/5041.html)
 
 Article 67(1) requires a finding of voluntary surrender and a comparatively minor offence for an exemption on that ground. Article 37 checks whether the circumstances were minor and no punishment was needed. The model verifies these grounds independently. The Shenzhen appeal granted exemption under both provisions. The Shaoxing example reports voluntary surrender, full payment before judgment and a suspended sentence. Its published reasoning leaves some model inputs open, including the findings on the seriousness of the offence and the need to punish. The judgments provide a comparison for the rule checks. [Shenzhen decision, reproduced text](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [SPC and ministry case 5](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [Lean source](../../CnLaw/Semantics/UnpaidWagesSentencing.lean)
+
+### VAT general method and credit rollover across return forms
+
+| Authority | Fields and verified boundary | Lean declaration |
+| --- | --- | --- |
+| VAT Law Arts. 14, 16, 21, 22 and legacy return | General-items rows 17, 18, 20; nonnegative available credit and zero in rows 15 and 16. Pre-credit tax equals row 19 only when the actual additional credit is zero | `VatCreditTransition.split_conserves`, `split_branches` |
+| STA Announcement No. 24 of 2026, para. 4, and official explanation §7 | General-items legacy row 20 to first new-form row 0B03, without inferring refund eligibility | `VatCreditTransition.migrate_preserves_ending` |
+
+See the [source table and scope](../vat-credit-transition.md).

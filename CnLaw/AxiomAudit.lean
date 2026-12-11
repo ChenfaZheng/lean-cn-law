@@ -1224,3 +1224,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.surrender_alone_leaves_exemption_open
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_unconfirmed_cure_stays_open
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.distinct_routes_can_coexist
+
+-- VAT general-method credit: legacy return and first new-form rollover.
+#print axioms CnLaw.Semantics.VatCreditTransition.used_le_both
+#print axioms CnLaw.Semantics.VatCreditTransition.split_conserves
+#print axioms CnLaw.Semantics.VatCreditTransition.split_branches
+#print axioms CnLaw.Semantics.VatCreditTransition.computeLegacy_none_iff
+#print axioms CnLaw.Semantics.VatCreditTransition.newOpening_some_iff
+#print axioms CnLaw.Semantics.VatCreditTransition.migrate_preserves_ending
+#print axioms CnLaw.Semantics.VatCreditTransition.migrate_refuses_nonlegacy
+#print axioms CnLaw.Semantics.VatCreditTransition.migrate_refuses_later_filing
+#print axioms CnLaw.Semantics.VatCreditTransition.acceptance_three_cases
+#print axioms CnLaw.Semantics.VatCreditTransition.acceptance_additional_credit_boundary
+#print axioms CnLaw.Semantics.VatCreditTransition.acceptance_bridge
