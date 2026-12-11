@@ -954,6 +954,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceRegistration.actual_withdrawal_precludes_deemed
 #print axioms CnLaw.Semantics.DivorceRegistration.certificate_iff
 #print axioms CnLaw.Semantics.DivorceRegistration.calendar_boundaries
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_common_intent
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_daily_needs
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_supported_iff
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_beyond_daily_not_established_iff
+#print axioms CnLaw.Semantics.SpousalJointDebt.art1064_needs_scope_unresolved
+#print axioms CnLaw.Semantics.SpousalJointDebt.art34_ground_controls
+#print axioms CnLaw.Semantics.SpousalJointDebt.art34_review_unresolved
+#print axioms CnLaw.Semantics.SpousalJointDebt.joint_business_evidence_boundary
 
 #print axioms CnLaw.Generated.civil_code_tort_numbering_ok
 #print axioms CnLaw.Generated.civil_code_tort_increasing_ok
