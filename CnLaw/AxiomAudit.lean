@@ -32,6 +32,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
 #print axioms CnLaw.Semantics.Legislation.department_local_routes
 
+-- Annual tax base for domestic resident enterprises.
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.out_of_scope_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row_identities
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row28_zero_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.nonnegative_residual_exact
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.deductions_cannot_raise_taxable
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.profit_to_tax_base_example
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.loss_is_preserved_before_floor
+
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
 #print axioms CnLaw.Semantics.CompanyLaw.capital_reduction_all_classes
