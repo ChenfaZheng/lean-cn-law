@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Small low-profit enterprise income tax.
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.discounted
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.standard
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.one_yuan_boundary
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.exact_average_boundaries
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.post_threshold_residual_lower_iff
+
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
@@ -32,15 +41,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
 #print axioms CnLaw.Semantics.Legislation.department_local_routes
 
--- A106000: ordinary domestic five-year losses.
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_is_used_first
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.younger_cannot_skip_oldest
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.income_conservation
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.loss_conservation
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
-#print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
+-- Annual tax base for domestic resident enterprises.
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.out_of_scope_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row_identities
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row28_zero_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.nonnegative_residual_exact
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.deductions_cannot_raise_taxable
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.profit_to_tax_base_example
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.loss_is_preserved_before_floor
 
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
@@ -94,6 +102,10 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
+#print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
+#print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
+#print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -512,6 +524,13 @@ import CnLaw
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
+#print axioms CnLaw.CorpusPosition.pinAt_some_iff
+#print axioms CnLaw.CorpusPosition.pinAt_none_iff
+#print axioms CnLaw.CorpusPosition.current_editions_registered
+#print axioms CnLaw.CorpusPosition.current_edition_commencement_boundaries
+
+#print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+#print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
@@ -922,6 +941,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
 
+-- 企业职工年休假折算（实施办法第5、12条）
+#print axioms CnLaw.Semantics.AnnualLeave.termination_pay_exact
+#print axioms CnLaw.Semantics.AnnualLeave.termination_pay_zero_iff
+#print axioms CnLaw.Semantics.AnnualLeave.termination_accounted_days
+#print axioms CnLaw.Semantics.AnnualLeave.full_common_year
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_exact_cuts
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split_when_full_prorated_leave
+#print axioms CnLaw.Semantics.AnnualLeave.split_151_214
+
 #print axioms CnLaw.Generated.civil_code_supplementary_numbering_ok
 #print axioms CnLaw.Generated.civil_code_supplementary_increasing_ok
 #print axioms CnLaw.Semantics.CivilCodeSupplement.exact_endpoint
@@ -964,3 +993,64 @@ import CnLaw
 #print axioms CnLaw.Interpretation.inactive_source_not_eligible
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_older_registration_conclusion_open
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_registration_conclusion
+
+-- Unified structural paths and provision-level validity (Issue #136)
+#print axioms CnLaw.Sec.hasPath_nil
+#print axioms CnLaw.Sec.hasPath_paragraph
+#print axioms CnLaw.Loc.structuralPath_hasPath
+#print axioms CnLaw.DatedReference.pathPrefix_refl
+#print axioms CnLaw.DatedReference.pathPrefix_length_le
+#print axioms CnLaw.DatedReference.pathPrefix_same_length_eq
+#print axioms CnLaw.DatedReference.ValidityScope.isExact_covers
+#print axioms CnLaw.DatedReference.ValidityScope.covers_specificity_le
+#print axioms CnLaw.DatedReference.ValidityScope.isExact_specificity
+#print axioms CnLaw.DatedReference.ValidityScope.covers_same_specificity_eq
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_before_begins
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_inForce_iff
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_ended
+#print axioms CnLaw.DatedReference.ProvisionWindow.not_inForce_cases
+#print axioms CnLaw.DatedReference.intervalsCoverRange_sound
+#print axioms CnLaw.DatedReference.resolveProvisionWith_determined_sound
+#print axioms CnLaw.DatedReference.resolveProvision_determined_sound
+#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
+#print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
+#print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
+#print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
+#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_late_child_end
+#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_early_child_start
+#print axioms CnLaw.DatedReference.resolveProvision_inherits_corpus_end
+#print axioms CnLaw.DatedReference.resolveProvisionWith_authorized_child_inForce
+#print axioms CnLaw.TextPosition.ofLoc_hasPath
+#print axioms CnLaw.TextPosition.ofPath_hasPath
+#print axioms CnLaw.TextPosition.resolveValidity_unverified_digest
+#print axioms CnLaw.TextPosition.resolveValidity_nonexistent_position
+#print axioms CnLaw.TextPosition.resolveValidityWith_determined_sound
+#print axioms CnLaw.TextPosition.resolveValidity_determined_sound
+#print axioms CnLaw.TextPosition.resolveValidityWith_inForce_ancestors_authorized
+#print axioms CnLaw.TextPosition.resolveValidity_inForce_all_ancestors_inForce
+#print axioms CnLaw.PinnedRef.validIn_sound
+#print axioms CnLaw.CorpusPosition.resolveAt_determined_sound
+#print axioms CnLaw.CorpusPosition.resolveAtWith_inForce_ancestors_authorized
+#print axioms CnLaw.CorpusPosition.resolveAt_inForce_all_ancestors_inForce
+#print axioms CnLaw.CorpusPosition.income_tax_subitem_validity
+#print axioms CnLaw.CorpusPosition.labor_2007_superseded_validity
+#print axioms CnLaw.CorpusPosition.pinned_deep_citation_example
+#print axioms CnLaw.CorpusPosition.provision_validity_cases
+#print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
+#print axioms CnLaw.CorpusPosition.disjoint_and_chained_boundary_exceptions
+
+#print axioms CnLaw.Semantics.SurvivorPension.exact_shares_conserve_cap
+#print axioms CnLaw.Semantics.SurvivorPension.unknown_province_open
+#print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
+
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_is_used_first
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.younger_cannot_skip_oldest
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.income_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.loss_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
