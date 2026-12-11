@@ -56,6 +56,8 @@ lean-cn-law/
 
 通用时间与位置模块只依赖 `Kernel`。`Generated.EditionHistory` 从语料清单与事件生成数据，领域语义模块按需导入。新增历史版本时登记文本、效力日期和沿革关系，运行 `build_skeleton.py` 后核验；其他法律的语义模块无需调整。
 
+沿革生成器会拒绝同一变化条目内重复的来源或目标位置，以及同一事件内重复的来源→目标关联（包括重复插入或删除）。不同关联仍可共享来源或目标，以支持拆分、合并及多对多变化；错误信息定位到事件和变化条目。此检查只保证已登记关联不重复，不证明映射完整或忠实于正式修改决定；空的事件变化列表也不被当作删除。
+
 ## 二、开发环境与一键校验流水线
 
 - **锁定 Lean 工具链**：参见根目录 [`lean-toolchain`](../lean-toolchain)（纯 Lean 4 `v4.36.0`，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF `\n` 换行）。
@@ -100,9 +102,9 @@ python scripts/verify.py
    - 对返回 `Option` 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 `none` 分支与边界值的全称量化定理。
 4. **注册审计入口与结构化报表**：将新模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若存在经严格证明的漏洞或规则盲区，将其登记入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 并重跑 `python scripts/build_skeleton.py`。
 5. **双语文档同步与全量核验**：
-   - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）的 **`<!-- phase:v0.2 -->` 标记下方**追加增量内容（保持第一期归档纯度零变动）；
+   - 第三阶段的研究发现、修法建议和法条映射分别更新到 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 及英文版的 `<!-- phase:v0.3 -->` 分区。第一、二期研究报告以 `v0.2.0` 标签中的文件为归档基准。
    - 不要在开发 PR 中混入 `site/public/` 图文公众报告；
-   - 运行 `python scripts/build_site.py`（第二期语料与定理计数将通过 `compute_repo_metrics()` 自动实时聚合，无需手改硬编码数字）；
+   - 运行 `python scripts/build_site.py` 生成中英文第三期研究报告并检查已发布归档。
    - 依次跑通 `build_skeleton.py --check`、`build_site.py --check`、`sync_contributors.py --check` 与 `verify.py`。
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.5）
@@ -115,6 +117,12 @@ python scripts/verify.py
 4. **第 3 层案例与裁判文书校准边界**：引入司法解释、指导性案例、人民法院案例库与公开脱敏裁判文书时，仅用于反向校准法条建模（纠偏过严假设）与佐证实务分歧（“同案不同判”），不得将其改造为自动化个案裁判打分工具。
 
 `OpenTextureTag` 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。[开放纹理讨论 #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
+
+#### 明文定义抽取（M3.2）
+
+在仓库根目录运行 `python scripts/extract_definitions.py`，离线生成 UTF-8 JSON。脚本扫描语料清单 `corpora` 中的编号条文，识别款首“本法／本办法／本编等所称……是指／包括”的直接表述。每条记录保留款文、同款下解析到的项文、条款定位、源文件行号及语料版本。清单已登记的款级废止信息随记录输出，无编号批复列入 `skipped_unnumbered`。
+
+例如，《公司法》第 2 条可定位到“公司”，《刑法》第 91 条保留“公共财产”定义下的三项列举。`same_term_candidates` 列出两份以上语料中同字形术语的位置，供后续人工比较。首版覆盖上述款首句式，跨条隐含定义与术语含义仍需结合原文核对。[《公司法》](../corpus/company_law.md) · [《刑法》总则](../corpus/criminal_law_general.md)
 
 ---
 

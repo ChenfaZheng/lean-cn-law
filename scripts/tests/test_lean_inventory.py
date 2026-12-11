@@ -48,7 +48,7 @@ def count : Nat → Nat
   | n + 1 => count n + 1
 end
 end InventoryOuter
-""", encoding="utf-8")
+""", encoding="utf-8", newline="\r\n")
         cls.expected = {
             "InventoryOuter.multiline", "InventoryOuter.α", "InventoryOuter.«中文定理»",
             "InventoryOuter.«a.b»", "InventoryOuter.a.b", "InventoryOuter.«a b'»",

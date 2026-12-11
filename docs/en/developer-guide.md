@@ -56,6 +56,8 @@ lean-cn-law/
 
 The generic time and position modules depend only on `Kernel`. `Generated.EditionHistory` is built from corpus metadata and legislative events. Domain semantics import these modules as needed. To add an edition, record its text, effective date and links, then regenerate with `build_skeleton.py`. Unrelated laws need no semantic changes.
 
+The history generator rejects duplicate source or target positions within a change, and duplicate source-to-target links within an event, including repeated insertions or deletions. Distinct links may still share endpoints to support splits, mergers and many-to-many changes; errors identify the event and change entry. This check only ensures that recorded links are not repeated. It does not prove completeness or fidelity to the official amending decision, and an empty event change list is not treated as deletion.
+
 ## 2. Development Environment & Verification Pipeline
 
 - **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
@@ -100,9 +102,9 @@ This repository supports two parallel engineering tracks: the **5-step single-st
    - For `Option`-returning rules, enforce fail-closed defensive guards (e.g., class separation, positive-claim checks) and prove universal theorems for both `none` branches and boundary values.
 4. **Register Audit & Structured Findings**: Import the new module in `CnLaw.lean`, `Main.lean`, and `CnLaw/AxiomAudit.lean`; add any formally proved defects to `SEMANTIC_FAULTS` in `scripts/build_skeleton.py` and regenerate.
 5. **Sync Bilingual Documentation & Verify**:
-   - Place all Stage II (v0.2) additions strictly **below `<!-- phase:v0.2 -->`** in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) so Phase-1 archives remain untouched;
+   - Add Stage III findings, amendment proposals and provision mappings below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md` and `docs/legal-mapping.md` and their English counterparts. The `v0.2.0` tag pins both published research reports.
    - Keep development PRs separate from illustrated public reports (`site/public/`);
-   - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
+   - Run `python scripts/build_site.py` to generate the bilingual Phase-3 report and check the published archives.
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)
@@ -115,6 +117,12 @@ For automated batch compilation across national laws, administrative regulations
 4. **Case-Law Calibration Boundary for Layer 3**: Use judicial interpretations, SPC Guiding Cases, the People's Court Case Library, and publicly available anonymized judgments strictly to calibrate statutory models and document judicial splits—never to auto-grade individual court decisions.
 
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
+
+#### Extracting explicit definitions (M3.2)
+
+Run `python scripts/extract_definitions.py` from the repository root to produce UTF-8 JSON offline. The script scans numbered articles under `corpora` in the corpus manifest and recognizes paragraph openings that say a term “as used in this law, instrument or book” means or includes something. Each record retains the paragraph text, its parsed items, the provision locator, the source line and the corpus version. The output carries any paragraph repeal recorded in the manifest and lists unnumbered replies under `skipped_unnumbered`.
+
+For example, Company Law Article 2 yields the term for “company”, and Criminal Law Article 91 retains all three items under the definition of public property. `same_term_candidates` lists identical forms found in at least two corpus entries for manual comparison. This first version covers the explicit paragraph openings above. Implicit definitions across provisions and the meaning of terms require review of the source text. [Company Law](../../corpus/company_law.md) · [Criminal Law, General Provisions](../../corpus/criminal_law_general.md)
 
 ---
 

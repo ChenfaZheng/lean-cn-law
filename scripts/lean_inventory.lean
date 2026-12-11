@@ -66,7 +66,9 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     unless env.header.moduleNames.contains mod do
       throwError "Project source module was not imported for inventory: {mod}"
     let path := mod.components.foldl (fun path part => path / part.getString!) root
-    let source ← liftIO <| IO.FS.readFile (path.addExtension "lean")
+    let raw ← liftIO <| IO.FS.readFile (path.addExtension "lean")
+    -- Use the same newline positions as the compiled declarations.
+    let source := raw.replace "\r\n" "\n"
     sources := sources.insert mod source
     let parsed ← liftIO <| Parser.testParseModule env path.toString source
     let mut spans := #[]
