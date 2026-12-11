@@ -503,6 +503,25 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
 
+-- Civil Code Arts. 570–574: statutory deposit, collection and recovery
+#print axioms CnLaw.Semantics.StatutoryDeposit.difficulty_required
+#print axioms CnLaw.Semantics.StatutoryDeposit.listed_grounds
+#print axioms CnLaw.Semantics.StatutoryDeposit.original_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.sale_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.original_effects
+#print axioms CnLaw.Semantics.StatutoryDeposit.offer_is_insufficient
+#print axioms CnLaw.Semantics.StatutoryDeposit.nonconforming_rejected
+#print axioms CnLaw.Semantics.StatutoryDeposit.death_does_not_cancel_notice
+#print axioms CnLaw.Semantics.StatutoryDeposit.collection_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.state_destination_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.expiry_recovery_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.waiver_recovery_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.expiry_boundary
+#print axioms CnLaw.Semantics.StatutoryDeposit.timely_exercise_prevents_disposition
+#print axioms CnLaw.Semantics.StatutoryDeposit.missing_calendar
+#print axioms CnLaw.Semantics.StatutoryDeposit.invalid_date_order
+#print axioms CnLaw.Semantics.StatutoryDeposit.hundred_units
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds

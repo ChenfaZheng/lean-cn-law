@@ -61,9 +61,15 @@
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
       <section id="findings"><h2>研究发现与复核</h2><h3>已开始的第三阶段核验</h3>
-<ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul></section>
+<ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul>
+<h3>合同提存的成立、领取与取回</h3>
+<p>欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回" target="_blank" rel="noopener">条文、算例与适用前提</a></p></section>
 <section id="amendments"><h2>修法建议</h2><p>本分区暂无条目。</p></section>
-<section id="mapping"><h2>法条与证明映射</h2><p>本分区暂无条目。</p></section>
+<section id="mapping"><h2>法条与证明映射</h2><h3>合同提存的成立、领取与取回</h3>
+<p>第570条要求难以履行且具备法定事由，包括无正当理由拒绝受领、债权人下落不明、死亡后未确定继承人或遗产管理人、丧失民事行为能力后未确定监护人，以及法律规定的其他情形。不适于提存或费用过高时，可以依法变价提存。第571条以原物或依法变价所得交付提存部门为成立时点。另查第531条的部分履行条件和原物是否相符。在该部分依法可受领的单项同质给付中，欠100件、有效提存40件，则40件视为交付，剩余60件。变价路径仍按对应原物数量计算范围。</p>
+<p>第572条要求及时通知适当的债权人、继承人、遗产管理人、监护人或财产代管人。适当收件人待查时，已成立的提存仍产生及时通知义务，死者本人不能作为收件人。提存后标的物毁损、灭失风险及费用由债权人负担，期间孳息归债权人。第574条第1款下，债权人对债务人负有到期债务且债务人提出要求时，履行或提供担保前应拒绝领取。</p>
+<p>五年期限以公历和依法调整的末日计算。第203条规定一般截止于末日24时，有业务时间的以停止业务时为界；末日恰在截止时与截止后一分钟分别核验，截止时刻待查时保留未定。本模型在五年未行使的场景核验归属，通常扣费后归国家；债权人未履行对债务人的到期债务，或向提存部门书面放弃领取时，债务人负担费用后有权取回。另有独立的书面弃领路径：债权人向提存部门书面放弃，提存物仍在并由债务人负担费用时，可以取回，无须等待五年。核验依据包括司法部《提存公证规则》第26条。送达事实及实物变价金额另行审查。 <a href="https://www.moj.gov.cn/policyManager/attach/downloadFile?realfilename=5316f6e9c8a349158e8704fd4b5c160b-2021-12-28.pdf" target="_blank" rel="noopener">提存公证规则</a> <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">《民法典》第570至574条</a></p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/StatutoryDeposit.lean" target="_blank" rel="noopener">StatutoryDeposit</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/187" target="_blank" rel="noopener">#187</a></p></section>
     </article>
   </main>
 

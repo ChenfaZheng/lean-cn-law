@@ -248,6 +248,11 @@ def main : IO Unit := do
   let excess := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 101 100 100
   IO.println s!"    - 合法指定第二债优先: {repr designated}；顺位未确认: {repr unknown}；指定超额: {repr excess}（none 表示待判断）"
   IO.println ""
+  IO.println "《民法典》第570至574条 法定提存"
+  let deposited := CnLaw.Semantics.StatutoryDeposit.effects true true .missingCreditor (.original 40) 100 (some .creditor)
+  if let some delivery := deposited then
+    IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
+  IO.println ""
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
