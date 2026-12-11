@@ -113,6 +113,12 @@ For automated batch compilation across national laws, administrative regulations
 
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
 
+#### Extracting explicit definitions (M3.2)
+
+Run `python scripts/extract_definitions.py` from the repository root to produce UTF-8 JSON offline. The script scans numbered articles under `corpora` in the corpus manifest and recognizes paragraph openings that say a term “as used in this law, instrument or book” means or includes something. Each record retains the paragraph text, its parsed items, the provision locator, the source line and the corpus version. The output carries any paragraph repeal recorded in the manifest and lists unnumbered replies under `skipped_unnumbered`.
+
+For example, Company Law Article 2 yields the term for “company”, and Criminal Law Article 91 retains all three items under the definition of public property. `same_term_candidates` lists identical forms found in at least two corpus entries for manual comparison. This first version covers the explicit paragraph openings above. Implicit definitions across provisions and the meaning of terms require review of the source text. [Company Law](../../corpus/company_law.md) · [Criminal Law, General Provisions](../../corpus/criminal_law_general.md)
+
 ---
 
 ## 4. Common Engineering Conventions & Pitfalls
