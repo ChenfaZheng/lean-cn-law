@@ -97,9 +97,9 @@ python scripts/verify.py
    - 对返回 `Option` 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 `none` 分支与边界值的全称量化定理。
 4. **注册审计入口与结构化报表**：将新模块引入 `CnLaw.lean`、`Main.lean` 与 `CnLaw/AxiomAudit.lean`；若存在经严格证明的漏洞或规则盲区，将其登记入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 并重跑 `python scripts/build_skeleton.py`。
 5. **双语文档同步与全量核验**：
-   - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）的 **`<!-- phase:v0.2 -->` 标记下方**追加增量内容（保持第一期归档纯度零变动）；
+   - 第三阶段的研究发现、修法建议和法条映射分别更新到 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 及英文版的 `<!-- phase:v0.3 -->` 分区。第一、二期研究报告以 `v0.2.0` 标签中的文件为归档基准。
    - 不要在开发 PR 中混入 `site/public/` 图文公众报告；
-   - 运行 `python scripts/build_site.py`（第二期语料与定理计数将通过 `compute_repo_metrics()` 自动实时聚合，无需手改硬编码数字）；
+   - 运行 `python scripts/build_site.py` 生成中英文第三期研究报告并检查已发布归档。
    - 依次跑通 `build_skeleton.py --check`、`build_site.py --check`、`sync_contributors.py --check` 与 `verify.py`。
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.5）
