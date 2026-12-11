@@ -922,3 +922,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilCodeSupplement.nine_distinct_repeals
 #print axioms CnLaw.Semantics.CivilCodeSupplement.commencement_boundaries
 #print axioms CnLaw.CivilCode.complete_numbering
+
+-- Tax collection: ordinary and extended recovery windows for calculation mistakes.
+#print axioms CnLaw.Semantics.TaxRecovery.invalid_iff
+#print axioms CnLaw.Semantics.TaxRecovery.ordinary_iff
+#print axioms CnLaw.Semantics.TaxRecovery.extension_iff
+#print axioms CnLaw.Semantics.TaxRecovery.outside_iff
+#print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
+#print axioms CnLaw.Semantics.TaxRecovery.end_day_examples
