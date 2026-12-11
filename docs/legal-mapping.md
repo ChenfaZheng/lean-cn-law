@@ -527,3 +527,9 @@
 [附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
 
 <!-- phase:v0.3 -->
+
+## 法学复核后如何验证一个具体结论
+
+先确定待比较的事实、日期、适用地区和需要由有权机关确认的条件。`Candidate.eligibleAt` 同时检查候选解释的复核状态、依据的生效区间及对该案的适用性。`ConclusionAt` 要求至少有一条可适用的解释，并检查**所有**这类解释对该案是否给出同一结论。适用面只覆盖一部分案件的地方规则或特别规则，也会参与它所覆盖的个案。
+
+首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
