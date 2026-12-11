@@ -265,6 +265,7 @@ def verify_axiom_output_allowlist(audit_out: str) -> None:
 
 def main() -> int:
     from tax_schedules import comprehensive_schedule_check
+    from norm_batch import CorpusIndex, compile_lines, render_lean
 
     verify_corpus_checksums()
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
@@ -274,6 +275,12 @@ def main() -> int:
     public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
     run_cmd(lean_cmd("lake build"))
+    index = CorpusIndex()
+    with (ROOT / "scripts/tests/fixtures/norm_candidates.jsonl").open("rb") as candidates:
+        batch = compile_lines(candidates, index)
+    if [record["line"] for record in batch["accepted"]] != [1, 2]:
+        raise RuntimeError("Unexpected accepted records in the norm compiler fixture")
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=render_lean(batch, index))
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")

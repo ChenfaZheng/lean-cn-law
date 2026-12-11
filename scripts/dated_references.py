@@ -10,7 +10,7 @@ def day_key(value):
     return int(value.replace("-", ""))
 
 
-def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
+def recorded_windows(corpora, statutes, repeal_rows, historical_refs):
     by_id = {c["id"]: c for c in corpora}
     if len(by_id) != len(corpora):
         raise ValueError("Duplicate corpus id")
@@ -20,9 +20,6 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
     def norm(law, art, para):
         base, suffix = (art.base, art.suffix) if hasattr(art, "base") else (art, 0)
         return (law, base, suffix, para)
-
-    def key(law, base, suffix, para):
-        return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     def put(t, start, end=None):
         row = (start, end)
@@ -67,6 +64,15 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
         ep = norm(authority, aa, source_para)
         put(ep, authority_first, cutoffs.get(ep))
         events.append((ep, target_key, change))
+
+    return endpoints, events
+
+
+def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
+    endpoints, events = recorded_windows(corpora, statutes, repeal_rows, historical_refs)
+
+    def key(law, base, suffix, para):
+        return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     lines = ["import CnLaw.Kernel.DatedReference",
              "", "-- Auto-generated from explicit corpus repeal and resolved authority records.",
