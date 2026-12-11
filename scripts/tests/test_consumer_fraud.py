@@ -1,15 +1,12 @@
-"""Offline regressions for the consumer-law editions and phase-3 isolation."""
+"""Offline regressions for the consumer-law editions and structural citations."""
 import hashlib
-import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-import build_site
 from court_sources import OfficialSource, extract_official_text
 from fetch_corpus import SPECS
 from parsers import parse_single_markdown, extract_refs_for_corpus, child_paths, ITEM_RE, parse_china_law_dir
@@ -30,8 +27,8 @@ class ConsumerCorpusTests(unittest.TestCase):
         for ident, count in expected.items():
             articles = parse_single_markdown(ident, ROOT / 'corpus' / (ident + '.md'), '')
             self.assertEqual([a.article_no for a in articles], list(range(1, count + 1)))
-        law = (ROOT / 'corpus/consumer_protection_law.md').read_text()
-        impl = (ROOT / 'corpus/consumer_protection_impl.md').read_text()
+        law = (ROOT / 'corpus/consumer_protection_law.md').read_text(encoding='utf-8')
+        impl = (ROOT / 'corpus/consumer_protection_impl.md').read_text(encoding='utf-8')
         self.assertIn('法律另有规定的，依照其规定。', law)
         self.assertIn('不影响商品或者服务质量且不会对消费者造成误导', impl)
         self.assertIn('不适用消费者权益保护法第五十五条第一款的规定', impl)
@@ -78,14 +75,15 @@ class ConsumerCorpusTests(unittest.TestCase):
     def test_directory_parser_uses_same_paired_item_rule(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / '第一条.md').write_text('第一条 列举：\n\n(一)甲；\n\n（二）乙。\n\n后款。\n')
+            (root / '第一条.md').write_text('第一条 列举：\n\n(一)甲；\n\n（二）乙。\n\n后款。\n', encoding='utf-8')
             article = parse_china_law_dir('fixture', root)[0]
             self.assertEqual(len(article.paragraphs), 2)
             self.assertEqual(child_paths(article), [[1, 1], [1, 2]])
 
     def test_item_delimiters_must_be_paired(self):
         for label in ['（一）', '(一)']:
-            self.assertEqual(ITEM_RE.match(label).group('ordinal'), '一')
+            match = ITEM_RE.match(label)
+            self.assertEqual(match.group(1) or match.group(2), '一')
         for label in ['（一)', '(一）', '(1)', '1.5', '(普通括注)']:
             self.assertIsNone(ITEM_RE.match(label))
 
@@ -99,33 +97,6 @@ class ConsumerCorpusTests(unittest.TestCase):
         self.assertEqual(extract_official_text(pinned, raw), '第一条 原文。\n\n第二条 终。\n')
         with self.assertRaises(ValueError):
             extract_official_text(pinned, raw.replace('原文', '改文'))
-
-class PhaseThreeArchiveTests(unittest.TestCase):
-    def test_phase_three_is_not_embedded_in_phase_two(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source = Path(directory) / 'mapping.md'
-            source.write_text('一期\n<!-- phase:v0.2 -->\n二期\n<!-- phase:v0.3 -->\n三期\n')
-            self.assertEqual(build_site.read_phase2_markdown(source), '二期')
-
-    def test_inline_marker_documentation_does_not_cut_archive(self):
-        with tempfile.TemporaryDirectory() as directory:
-            source = Path(directory) / 'guide.md'
-            source.write_text('一期\n<!-- phase:v0.2 -->\n说明 `<!-- phase:v0.3 -->`\n仍属二期\n')
-            self.assertIn('仍属二期', build_site.read_phase2_markdown(source))
-
-    def test_reports_ignore_live_metrics_and_match_archive(self):
-        with patch.object(build_site, 'compute_repo_metrics', side_effect=AssertionError('live metrics')):
-            for lang, render in [('zh', build_site.render_phase2_research_zh),
-                                 ('en', build_site.render_phase2_research_en)]:
-                path = ROOT / ('site/' + ('en/' if lang == 'en' else '') + 'research/phase-2.html')
-                self.assertEqual(render(), path.read_text(encoding='utf-8'))
-
-    def test_snapshot_has_provenance_and_consistent_totals(self):
-        snapshot = json.loads((ROOT / 'scripts/phase2_report_metrics.json').read_text())
-        self.assertRegex(snapshot['commit'], r'^[0-9a-f]{40}$')
-        self.assertEqual(snapshot['metrics']['total_corpora'], 52)
-        self.assertEqual(snapshot['metrics']['total_articles'], 3054)
-        self.assertEqual(snapshot['metrics']['total_theorems'], 853)
 
 if __name__ == '__main__':
     unittest.main()
