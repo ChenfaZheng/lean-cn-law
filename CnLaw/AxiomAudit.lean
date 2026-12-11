@@ -643,7 +643,46 @@ import CnLaw
 #print axioms CnLaw.Semantics.OwnersVoting.invalid_input_examples
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_none_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_false_iff
--- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 24–29
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_agreed_600
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAt_after_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_statutory_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_agreement_regressions
+#print axioms CnLaw.Semantics.PrivateLending.termInterest_evidence_iff
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_no_claim
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_before_default
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterest_first_day
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
+#print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
+#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_none_of_ge
+#print axioms CnLaw.Semantics.PrivateLending.art26_pre_deduction_exceeds_four_lpr_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_single_period_no_gap
+#print axioms CnLaw.Semantics.PrivateLending.art27_compound_strictly_exceeds_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_supported_le_simple_cap
+#print axioms CnLaw.Semantics.PrivateLending.art27_two_period_concrete_100k
+#print axioms CnLaw.Semantics.PrivateLending.art29_none_components
+#print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
+#print axioms CnLaw.Semantics.PrivateLending.art29_monotone
+#print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
+#print axioms CnLaw.Semantics.PrivateLending.termRateFinding_preserves_raw
+#print axioms CnLaw.Semantics.PrivateLending.termInterestWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_unresolved
+#print axioms CnLaw.Semantics.PrivateLending.overdueInterestAtWithFinding_priority
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_outcome_well_formed
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_outcome_well_formed
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_lower_ge_art70
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_ge_art70_when_no_threshold_drop
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_strictly_below_art70_inversion
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_exceeds_cap
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
+#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
+
+-- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
 -- Insurance Law (2015 edition), Article 56(2), (4).
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok
 #print axioms CnLaw.Generated.insurance_law_2015_article_56_increasing_ok
@@ -675,32 +714,6 @@ import CnLaw
 #print axioms CnLaw.Semantics.DoubleInsurance.coinsurance_contract_routes
 #print axioms CnLaw.Semantics.DoubleInsurance.contract_count_ledger_boundaries
 
-#print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
-#print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
-#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
-#print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_none_of_ge
-#print axioms CnLaw.Semantics.PrivateLending.art26_pre_deduction_exceeds_four_lpr_cap
-#print axioms CnLaw.Semantics.PrivateLending.art27_single_period_no_gap
-#print axioms CnLaw.Semantics.PrivateLending.art27_compound_strictly_exceeds_simple_cap
-#print axioms CnLaw.Semantics.PrivateLending.art27_supported_le_simple_cap
-#print axioms CnLaw.Semantics.PrivateLending.art27_two_period_concrete_100k
-#print axioms CnLaw.Semantics.PrivateLending.art29_none_components
-#print axioms CnLaw.Semantics.PrivateLending.art29_total_capped_at_four_lpr
-#print axioms CnLaw.Semantics.PrivateLending.art29_monotone
-#print axioms CnLaw.Semantics.PrivateLending.art26_art29_concrete_anchor
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_none_when_served_ge_prior
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_none_when_served_ge_prior
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_art71_agree_when_unserved
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_outcome_well_formed
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_outcome_well_formed
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_lower_ge_art70
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_ge_art70_when_no_threshold_drop
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art71_total_upper_strictly_below_art70_inversion
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_exceeds_cap
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_35y_inversion
-#print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
-
--- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
 #print axioms CnLaw.Semantics.MortgagePriority.earlier_registration_first
 #print axioms CnLaw.Semantics.MortgagePriority.later_registration_second
 #print axioms CnLaw.Semantics.MortgagePriority.registered_before_unregistered
