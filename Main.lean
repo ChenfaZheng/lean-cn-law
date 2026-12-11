@@ -3,6 +3,7 @@ import CnLaw
 open CnLaw
 open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
+open CnLaw.Semantics.AnnualLeave
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.OwnersVoting
@@ -254,6 +255,17 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, some ⟨1, .ownership⟩, 1⟩
+  let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
+    ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000, some 2⟩
+  IO.println "《保险法》第56条第2、4款：普通财产保险，已核实两份独立有效保单及完整保险人名册，保险价值100万元，保额80万元和40万元，应赔60万元"
+  match CnLaw.Semantics.DoubleInsurance.settle .ordinaryProperty .complete
+      (some insured) (some 60_000_000) .statutoryDefault with
+  | .statutory shares =>
+    for (insurer, num) in shares.numerators do
+      IO.println s!"    - 保险人 {insurer} 承担 {formatExactFen num shares.denominator}"
+  | outcome => IO.println s!"    - {repr outcome}"
+  IO.println ""
   IO.println "[13] 专题九：民间借贷司法解释（第25–27、29条）利率上限、砍头息与复利双约束核验"
   let plLpr := 345
   let plCap := lprCapBps plLpr
@@ -330,14 +342,10 @@ def main : IO Unit := do
   let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
-  let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, some ⟨1, .ownership⟩, 1⟩
-  let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
-    ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000, some 2⟩
-  IO.println "《保险法》第56条第2、4款：普通财产保险，已核实两份独立有效保单及完整保险人名册，保险价值100万元，保额80万元和40万元，应赔60万元"
-  match CnLaw.Semantics.DoubleInsurance.settle .ordinaryProperty .complete
-      (some insured) (some 60_000_000) .statutoryDefault with
-  | .statutory shares =>
-    for (insurer, num) in shares.numerators do
-      IO.println s!"    - 保险人 {insurer} 承担 {formatExactFen num shares.denominator}"
-  | outcome => IO.println s!"    - {repr outcome}"
+  IO.println ""
+  IO.println "《企业职工带薪年休假实施办法》第5、12条：同年度换单位的年休假折算"
+  let oldArranged := 2
+  let newLeave := proratedDays 214 .five
+  let oldPay := terminationPayDays 151 .five oldArranged
+  IO.println s!"    - 平年连续就业，5天档，原单位151个日历日已安排{oldArranged}天，离职未休假计薪{oldPay}天；新单位214个日历日可休{newLeave}天。新单位按折算数安排时，两单位共安排{oldArranged + newLeave}天。"
   IO.println "======================================================================"

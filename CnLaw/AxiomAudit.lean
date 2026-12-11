@@ -102,6 +102,10 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
+#print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
+#print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
+#print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -967,6 +971,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
+
+-- 企业职工年休假折算（实施办法第5、12条）
+#print axioms CnLaw.Semantics.AnnualLeave.termination_pay_exact
+#print axioms CnLaw.Semantics.AnnualLeave.termination_pay_zero_iff
+#print axioms CnLaw.Semantics.AnnualLeave.termination_accounted_days
+#print axioms CnLaw.Semantics.AnnualLeave.full_common_year
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_exact_cuts
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split_when_full_prorated_leave
+#print axioms CnLaw.Semantics.AnnualLeave.split_151_214
 
 #print axioms CnLaw.Generated.civil_code_supplementary_numbering_ok
 #print axioms CnLaw.Generated.civil_code_supplementary_increasing_ok
