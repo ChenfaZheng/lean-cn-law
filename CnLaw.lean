@@ -51,6 +51,7 @@ import CnLaw.Semantics.ContractPayment
 
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PrivateLending
+import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.CriminalSentenceMerge
 import CnLaw.Semantics.MortgagePriority
 import CnLaw.Semantics.BeneficialOwnership
