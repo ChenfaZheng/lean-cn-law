@@ -80,6 +80,8 @@ python scripts/verify.py
 7. `lake build` 与 `lake exe cnlaw-audit`（全项目编译与实务算例输出）；
 8. `lake env lean CnLaw/AxiomAudit.lean`（断言全部定理仅依赖 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx` 与 `Lean.ofReduceBool`）。
 
+引用去重同时区分来源、目标、解析状态与错误诊断。同一端点的合法引用和非法引用分别保留，不同错误各有独立的机械发现 ID；同一诊断的重复引用仍合并。因此，调整两处引用的排列顺序不会把错误诊断隐藏在合法引用之后。
+
 ---
 
 ## 三、新增法规与第三阶段批量流水线开发

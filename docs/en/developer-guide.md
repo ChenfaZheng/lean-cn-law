@@ -80,6 +80,8 @@ python scripts/verify.py
 7. Builds the entire project (`lake build`) and executes `lake exe cnlaw-audit`;
 8. Runs `lake env lean CnLaw/AxiomAudit.lean` and asserts axiom dependencies remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
 
+Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
+
 ---
 
 ## 3. Adding Statutes & Stage III Batch Pipeline Development
