@@ -163,11 +163,12 @@
 
 ### 对已登记发现的法学复核
 
-22 条登记中，19 条沿用原定性。第一期列为“立法技术瑕疵”的代通知金、同日遗嘱与同时死亡推定三项保留登记编号，移出已确认瑕疵统计，定性待复核。[第一期报告存档](../site/research/phase-1.html#findings) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [现行分类统计](../results/summary.json)
+22 条登记中，18 条沿用原定性。第一期列为“立法技术瑕疵”的代通知金、同日遗嘱与同时死亡推定三项，以及第二期登记的公司法失权减资表决分母项，共 4 项保留登记编号，移出已确认统计，定性待复核。[第一期报告存档](../site/research/phase-1.html#findings) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [多解释架构 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [现行分类统计](../results/summary.json)
 
 - **代通知金与经济补偿（`bd47a752954c`，定性待复核）。** 劳动合同法第 40 条允许在规定条件下以额外支付一个月工资代替提前三十日书面通知，实施条例第 20 条取上一个月的工资标准。经济补偿依据劳动合同法第 47 条第 3 款取十二个月平均工资。Lean 算例证明，上月工资低于此前平均水平时，两笔给付的基数可以不同。两条规定分别处理通知和补偿；是否存在需要修法的实务损害，仍需结合具体解除事由、工资构成及裁判依据复核。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md)
 - **同日抵触遗嘱（`7947be8b21d0`，定性待复核）。** 民法典第 1142 条第 3 款采用最后遗嘱。Lean 构造了两个落款同日、受益人不同的例子，只比较落款的年月日，两份都无法被判为更晚。设立先后还可由见证、录音录像等证据查明。需要复核的是证据穷尽后仍无法区分的案件，其举证规则和处理后果。转入法定继承是项目曾验证的一种候选方案。[民法典第 1134–1137、1142 条](../corpus/civil_code_succession.md)
 - **同时死亡推定（`a74b04053355`，定性待复核）。** 旧模型忽略配对中的另一人，产生互推先死的结果。修正后的成对模型在双方均无其他继承人时返回未确定。下文说明模型更正、案例前提与仍待复核的法学问题。[反馈 #19](https://github.com/lean-cn-law/lean-cn-law/issues/19)
+- **失权股权减资表决分母（`98879a7ec5f6`，定性待复核）。** 社区法学复核（[#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169)）指出：一方面第 66 条以表决权而非注册资本计票，需结合第 52、58、65 条作体系理解；另一方面国家市场监督管理总局于 2026 年 1 月 6 日印发[国市监注发〔2026〕5号](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html)，其附件 2《经营主体登记提交材料规范（2026年版）》[第 9 页第 3 项（7）③](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。该文件属行政登记规范而非司法解释，但已明确登记实务口径，原有未扣减分母定理仅作条件对照保留；仓库已新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`，在 `CompanyLaw.lean` 第十二节形式化区分表决权与注册资本、施行日前后及章程例外，并证明单分支死锁不构成跨现行解释的稳健结论（`art52_art66_deadlock_not_robust`）。第 52 条第 2 款六个月未转让注销后的按比例补缴分母与按分尾差规则仍留待后续复核。
 - **全年一次性奖金（`1f03e093e401`）。** 六处税后奖金倒挂对应居民个人选择单独计税的情形，规则来源为财政部、税务总局公告 2023 年第 30 号这一税收规范性文件，执行至 2027 年 12 月 31 日。定理核验的是该政策公式，纳税人也可选择并入当年综合所得计税。[财政部、税务总局公告](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468460.html)
 
 ### 专题四：《企业破产法》清偿顺位与表决门槛
@@ -307,14 +308,14 @@
   - 未按期实缴 **100 万元**：情节严重法定区间为 **5 万–15 万元**，上限仍低于一般情形的 **20 万元**。只要未出资额低于 **1,333,333.34 元**，法定区间上限倒挂就持续存在。
 - **Lean 4 证明**：[`art252_discrete_bounds_iff`](../CnLaw/Semantics/CompanyLaw.lean)、[`art252_disjoint_penalty_inversion`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art252_ceiling_inversion`](../CnLaw/Semantics/CompanyLaw.lean)。
 
-#### 19. 【司法解释待填补空白】第52条第2款、第66条第3款：股权失权后的减资表决分母与补缴分摊口径未明
+#### 19. 【定性待复核 · 登记口径已回应】第52条第2款、第66条第3款：失权减资表决分母多解释复核与补缴分摊边界
 - **法条原文**（《公司法》第五十二条第二款、第六十六条第三款）：
   > “依照前款规定丧失的股权应当依法转让，或者相应减少注册资本并注销该股权；六个月内未转让或者注销的，由公司其他股东按照其出资比例足额缴纳相应出资。”
   > “股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经代表三分之二以上表决权的股东通过。”
-- **两项待明确规则**：
-  1. **减资表决权分母是否扣减失权股权**：这是一个条件命题——**若**将已失权股权留在第 66 条第 3 款表决权分母中，一旦失权超过三分之一（如 **40%**），哪怕其余 **60%** 守约股东全票赞成，也永远达不到 `2/3`（实际可通过解释扣减失权股权表决权化解）；
-  2. **按出资比例补缴的分母与按“分”尾差分配规则**：若按原总资本比例计算（例如甲 30 万、乙 30 万、丙 40 万且丙失权，甲乙各按 30% 合计仅缴 24 万元），必然与“足额缴纳”矛盾；且无其他有效出资股东时（`others.sum = 0`）无法补缴。在存在其他有出资股东（`others.sum > 0`）的前提下，按其相对出资比例重归一化时，精确有理数总和等于应补缴总额；按“分”向下取整后采用**最大余数法（Hamilton 方法，余数相等按原列表顺序）**分配 1 分尾差，可以同时保证：**零权重股东分得 0 分**（`[0, 1, 1]` 分 1 分得 `[0, 1, 0]`）、**每户实缴额位于其精确比例份额向下取整与向上取整的闭区间内（含端点）**（`[2, 1, 1]` 分 2 分得 `[1, 1, 0]`、`[1, 2]` 分 1 分得 `[0, 1]`），且**全公司实缴总额精确守恒**（`[1, 1, 1]` 分 100 分得 `[34, 33, 33]`）。
-- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **复核更正与余留边界**：
+  1. **减资表决权分母（已由 2026 年登记规范明确，原条件定理留作对照）**：原有定理证明的是一个条件命题——**若**将已失权股权留在第 66 条第 3 款表决权分母中，一旦失权超过三分之一（如 **40%**），其余 **60%** 守约股东全票赞成仍达不到 `2/3`。经 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 社区法学复核，国家市场监管总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③自 2026 年 5 月 1 日起已明确：有限责任公司因股东失权减少注册资本的决议，**扣除失权股权、以剩余有效表决权计三分之二，章程另有规定的从其规定**。修订模型已在 `CnLaw.Kernel.Interpretation` 框架下区分注册资本与表决权权重、施行日前后及章程例外，证明该单分支死锁在现行登记口径下不再构成跨解释稳健结论（`art52_art66_deadlock_not_robust`），故 `98879a7ec5f6` 移入待复核统计；
+  2. **按出资比例补缴的分母与按“分”尾差分配规则（仍待后续司法解释与案例复核）**：若按原总资本比例计算（例如甲 30 万、乙 30 万、丙 40 万且丙失权，甲乙各按 30% 合计仅缴 24 万元），必然与“足额缴纳”矛盾；且无其他有效出资股东时（`others.sum = 0`）无法补缴。在存在其他有出资股东（`others.sum > 0`）的前提下，按其相对出资比例重归一化时，精确有理数总和等于应补缴总额；按“分”向下取整后采用**最大余数法（Hamilton 方法，余数相等按原列表顺序）**分配 1 分尾差，可以同时保证：**零权重股东分得 0 分**（`[0, 1, 1]` 分 1 分得 `[0, 1, 0]`）、**每户实缴额位于其精确比例份额向下取整与向上取整的闭区间内（含端点）**（`[2, 1, 1]` 分 2 分得 `[1, 1, 0]`、`[1, 2]` 分 1 分得 `[0, 1]`），且**全公司实缴总额精确守恒**（`[1, 1, 1]` 分 100 分得 `[34, 33, 33]`）。
+- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CompanyLaw.lean)（条件对照）、[`art52_art66_effective_unanimous_passes`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_art66_deadlock_not_robust`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_art66_charter_override_controls`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CompanyLaw.lean)。
 
 #### 20. 【司法解释待填补空白】第15条第3款：全员回避时“出席会议的其他股东”为空集，一人股份公司尚无衔接条款
 - **法条原文**（《公司法》第十五条第三款）：
@@ -482,15 +483,11 @@
   - 第二十六条：“借据、收据、欠条等债权凭证载明的借款金额，一般认定为本金。预先在本金中扣除利息的，人民法院应当将实际出借的金额认定为本金。”
   - 第二十七条：“借贷双方对前期借款本息结算后将利息计入后期借款本金并重新出具债权凭证，如果前期利率没有超过合同成立时一年期贷款市场报价利率四倍，重新出具的债权凭证载明的金额可认定为后期借款本金。超过部分的利息，不应认定为后期借款本金。按前款计算，借款人在借款期间届满后应当支付的本息之和，超过以最初借款本金与以最初借款本金为基数、以合同成立时一年期贷款市场报价利率四倍计算的整个借款期间的利息之和的，人民法院不予支持。”
   - 第二十九条：“出借人与借款人既约定了逾期利率，又约定了违约金或者其他费用，出借人可以选择主张逾期利息、违约金或者其他费用，也可以一并主张，但是总计超过合同成立时一年期贷款市场报价利率四倍的部分，人民法院不予支持。”
-- **本专题原有的 13 条公开定理**覆盖第 25–27 条和第 29 条，其中 4 条检验实质算例或数学边界，9 条刻画接口或 `Option.none` 分支。后续第 24、28 条的定理另计。
+- **建模假设与反空洞锚结论**（模块共 13 条公开定理，其中 **4 条为反空洞锚定理**，其余 9 条为接口/`Option.none` 规格刻画，不包装为独立发现）：
   - **砍头息实付本金与卡线 4 倍 LPR 超限（第 26 条）**：在存在正预扣额、有效还原实付本金且 `lprBps > 0` 的前提下，证明按借据名义本金与 4 倍 LPR 计算的利息分子严格大于按实付本金计算的 4 倍 LPR 上限分子（[`art26_pre_deduction_exceeds_four_lpr_cap`](../CnLaw/Semantics/PrivateLending.lean)）；具体数字锚验证 10 万元借据预扣 1 万元还原为 9 万元实付本金（预扣 10 万元返回 `none`），按 13.80% 4 倍 LPR 计息时名义年息 13,800 元高于实付本金上限 12,420 元（[`art26_art29_concrete_anchor`](../CnLaw/Semantics/PrivateLending.lean)）。
   - **等长多期复利与第 27 条第 2 款总封顶（第 27 条）**：在**各复利结算期等长且每期适用同一正利率**的显式前提下，经数学归纳法证明对任意正本金、正利率与 `periods ≥ 2` 期，第 1 款复利分子严格大于同利率全程单利分子（[`art27_compound_strictly_exceeds_simple_cap`](../CnLaw/Semantics/PrivateLending.lean)），故每期满额卡线 4 倍 LPR 时必然触发第 2 款二次截断。双向具体数字锚（[`art27_two_period_concrete_100k`](../CnLaw/Semantics/PrivateLending.lean)）验证 10 万元本金、3.45% LPR（4 倍 13.80%）、等长 2 期下：满额 13.80% 复利得 **129,504.40 元**，依法截断至单利封顶 **127,600.00 元**（削平 1,904.40 元）；若改按低息 6.00% 复利 2 期得 **112,360.00 元**，未超单利封顶则完整保留。
   - **逾期利率、违约金与其他费用并存总封顶（第 29 条）**：三项费用均以 `Option Nat` 建模（假设违约金与其他费用已按同年度基准折算为基点），具体数字锚验证 10%+5%+3% 拆单截断为 13.80%、单主张逾期利率 8%（其余 `none`）保持 8%（[`art26_art29_concrete_anchor`](../CnLaw/Semantics/PrivateLending.lean)）。
 - **法条原文**：[`corpus/private_lending_interp.md`](../corpus/private_lending_interp.md) · **Lean 4 模块**：[`CnLaw/Semantics/PrivateLending.lean`](../CnLaw/Semantics/PrivateLending.lean)
-
-**只约定借期内免息，还款逾期后怎样处理？** 在已经确认无息仅限借期、双方没有另行约定逾期利息时，模型支持出借人自逾期首日起主张参照当日一年期 LPR 的逾期责任。若明确约定逾期也免息，逾期利息为零。若连借期内是否付息也无法从补充协议和其他证据确定，已知双方均为自然人的，模型仍走逾期首日 LPR 分支；有一方不是自然人或身份待查的，须进一步认定。已经约定付息，但计息单位不清的，须先查明对应利率。[司法解释第24、28条](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [法答网问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [东阿法院案例说明](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
-
-**欠条只写利息万分之十三，该按什么期间计算？** 长乐一案的欠条就缺了这个单位。单凭欠条，模型把借期内和逾期利息都留待认定。该案法院认为两名自然人对借期内利息约定不明，对这部分请求不予支持。双方没有约定逾期利率，法院自2022年7月2日起按年利率3.70%计付逾期利息。录入法院对借期内利率的认定后，模型可以复核这两个结果。在另案中，如果交易习惯等证据能说明当事人指的是月利率还是年利率，法院可以据此认定利率。[长乐区法院一审判决（转载）](https://zh.wikisource.org/wiki/Special:PermanentLink/7725034) · [最高法2024年法答网答疑，问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html)
 
 ### 专题增量：《刑法》第 70、71 条漏罪“先并后减”与新罪“先减后并”区间核验（v0.2）
 
@@ -580,3 +577,17 @@
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
+
+<!-- phase:v0.3 -->
+
+## 民间借贷的利息怎样确定？
+
+**只约定借期内免息，还款逾期后怎样处理？** 在已经确认无息仅限借期、双方没有另行约定逾期利息时，模型支持出借人自逾期首日起主张参照当日一年期 LPR 的逾期责任。若明确约定逾期也免息，逾期利息为零。若连借期内是否付息也无法从补充协议和其他证据确定，已知双方均为自然人的，模型仍走逾期首日 LPR 分支；有一方不是自然人或身份待查的，须进一步认定。已经约定付息，但计息单位不清的，须先查明对应利率。[司法解释第24、28条](https://cicc.court.gov.cn/html/1/380/385/12844.html) · [法答网问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [东阿法院案例说明](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
+
+**欠条只写利息万分之十三，该按什么期间计算？** 长乐一案的欠条就缺了这个单位。单凭欠条，模型把借期内和逾期利息都留待认定。该案法院认为两名自然人对借期内利息约定不明，对这部分请求不予支持。双方没有约定逾期利率，法院自2022年7月2日起按年利率3.70%计付逾期利息。录入法院对借期内利率的认定后，模型可以复核这两个结果。在另案中，如果交易习惯等证据能说明当事人指的是月利率还是年利率，法院可以据此认定利率。[长乐区法院一审判决（转载）](https://zh.wikisource.org/wiki/Special:PermanentLink/7725034) · [最高法2024年法答网答疑，问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html)
+
+
+## 已开始的第三阶段核验
+
+- **跨版本条文定位。** 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。[案例与证明](https://github.com/lean-cn-law/lean-cn-law/pull/54)
+- **跨条文冲突与误报复核。** 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。[两组可复现实例](rule-pairs.md)

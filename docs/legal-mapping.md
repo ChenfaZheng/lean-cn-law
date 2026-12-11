@@ -159,7 +159,7 @@
 
 - `all_resolved_refs_sound`（在既有 274 处基础上新增《公司法》84 处法内交叉引用及《生态环境侵权司法解释》第 14 条指向《公司法》第 21 条的 1 处跨法引用，全库累计 **359 处**唯一去重目标经证明全部真实存在且现行有效，另有 1 处已废止历史引用及 329 处《民法典》跨编外部引用）。
 
-### 2. 语义建模与证明映射（共 55 条公开语义定理 + 2 条骨架定理）
+### 2. 语义建模与证明映射（共 68 条公司法语义定理 + 12 条多解释内核定理 + 2 条骨架定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -169,7 +169,8 @@
 | 《公司法》第265条第（二）项（对照 2018 年第216条及补丁） | “控股股东”严格字面模型在 50% 处的漏空与单调补丁 | `isControllingLiteral`, `isControlling2018`, `isControllingPatched` | `art265_exact_half_excluded`, `art265_non_monotone_at_half`, `art265_2018_had_no_half_gap`, `art265_patched_monotone`, `art265_patched_exact_half_semantics`, `art265_patched_agrees_away_from_half` |
 | 《公司法》第252条（及政策备选补丁） | 虚假出资/未按期出资法定罚款区间潜在倒挂（精确交叉相乘与按分上下取整） | `art252OrdinaryFineValid`, `art252SeriousFineValid`, `art252SeriousMinCeilFen`, `art252SeriousMaxFloorFen`, `art252SeriousFinePatchedValid` | `art252_discrete_bounds_iff`, `art252_disjoint_penalty_inversion`, `art252_ceiling_inversion`, `art252_concrete_inversion`, `art252_patched_no_inversion`, `art252_patched_nonempty`, `art252_patched_iff_original_above_4m` |
 | 《公司法》第115条第1款、第159条第2款（排期模型观察，未计入缺陷表） | 临时股东会 15 日最短通知与 20 日名册冻结期排期窗口重叠及可兼容路径 | `MeetingKind`, `minNoticeDays`, `noticeValid`, `inRegisterFreezeLiteral`, `inRegisterFreezePatched` | `art159_egm_15day_overlaps_freeze_window`, `art159_egm_20day_notice_avoids_overlap`, `art159_concrete_scheduling_contrast`, `art159_patched_no_overlap_before_notice` |
-| 《公司法》第52条第2款、第66条第3款（及最大余数法补缴规则） | 失权股权减资表决权条件僵局、有效分母守恒与按分最大余数法逐户/总额守恒 | `llcSpecialResolutionLiteral`, `llcSpecialResolutionPatched`, `backfillNumerator`, `backfillFloorFen`, `maxRem`, `countPosRem`, `bumpFirstEq`, `applyBumps`, `backfillExactFen` | `art52_art66_reduction_deadlock_if_unadjusted`, `art52_art66_concrete_deadlock`, `art52_art66_patched_unanimous_passes`, `art52_backfill_empty_others_impossible`, `art52_raw_ratio_shortfall`, `art52_renormalized_rational_conserved`, `art52_floor_sum_le_forfeited`, `art52_exact_fen_conserved`, `art52_exact_fen_pointwise_bracket`, `art52_exact_fen_zero_weight_pays_zero`, `art52_backfill_concrete` |
+| 《公司法》第52条第2款、第58、65、66条第3款（及最大余数法补缴规则、国市监注发〔2026〕5号多解释复核） | 失权股权减资表决权条件对照、良构性守卫与有效表决权分母（区分注册资本、施行日与章程例外）、反面与临界边界、跨解释非稳健证明及按分最大余数法补缴守恒 | `llcSpecialResolutionLiteral`, `llcSpecialResolutionPatched`, `ForfeitureVoteCase`, `ForfeitureVoteCase.consistent`, `forfeitureSamr2026Basis`, `art52_66_unadjustedHolds`, `art52_66_effectiveHolds`, `art52_66_effectiveCeilForm`, `forfeitureCandidates`, `backfillExactFen` | `art52_art66_reduction_deadlock_if_unadjusted`, `art52_art66_concrete_deadlock`, `art52_art66_patched_unanimous_passes`, `art52_art66_samr2026_active_boundaries`, `art52_art66_samr2026_not_applicable_before_effective_date`, `art52_art66_effective_equiv_ceil`, `art52_art66_effective_no_false_conflict`, `art52_art66_effective_unanimous_passes`, `art52_art66_effective_zero_remaining_false`, `art52_art66_effective_exceeds_remaining_false`, `art52_art66_effective_below_two_thirds_false`, `art52_art66_effective_threshold_boundary`, `art52_art66_charter_override_controls`, `art52_art66_voting_rights_independent_of_capital`, `art52_art66_branches_disagree_above_one_third`, `art52_art66_deadlock_not_robust`, `art52_backfill_empty_others_impossible`, `art52_raw_ratio_shortfall`, `art52_renormalized_rational_conserved`, `art52_floor_sum_le_forfeited`, `art52_exact_fen_conserved`, `art52_exact_fen_pointwise_bracket`, `art52_exact_fen_zero_weight_pays_zero`, `art52_backfill_concrete` |
+| 通用多解释语义内核（`CnLaw/Kernel/Interpretation.lean`） | 多解释候选、法源与生效区间、等价写法零误报冲突、按域隔离的跨解释稳健性（`RobustPropertyOn`）与状态/适用域隔离 | `Method`, `AuthorityKind`, `AuthorityBasis`, `CandidateStatus`, `Candidate`, `Candidate.appliesTo`, `EquivalentOn`, `DisagreeOn`, `RobustPropertyOn` | `not_disagree_of_equivalent`, `disagree_symmetric`, `disjoint_domains_no_disagreement`, `unverified_not_in_current`, `superseded_not_in_current`, `counterfactual_not_in_current`, `robustOn_not_vacuous_nil`, `single_branch_failure_refutes_robustOn`, `non_current_branch_isolated`, `out_of_scope_branch_isolated`, `authority_activeOn_before_start_false`, `authority_activeOn_after_end_false` |
 | 《公司法》第15条第3款（联动《担保制度解释》第10条及补丁） | 特定全员回避场景（含 `.guaranteedControllerControlsAll`）内部决议空集与一人股份公司空白 | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
 | 《公司法》第152条第1款 | 授权资本制“三年内 50%”普通股股本数量占比（静态累计 vs 假设动态滚雪球及全称超限拒否边界） | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
 | 《公司法》第116条第2–3款、第103条、第104条 | 限定前提下股份公司股东会无最低出席门槛 vs 成立大会过半出席门槛 | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
@@ -309,24 +310,16 @@
 
 ---
 
-## 《民间借贷司法解释》（2020 第二次修正）第 24–29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
 |---|---|---|---|
-| 《民间借贷司法解释》第24条 | 借期内未约定利息的，法院不支持付息请求。付息合意经解释仍不明时，双方均为自然人的，作同样处理；其余情形由法院结合合同和交易事实确定。已约定付息、只是计息单位或利率数额待查的，须另行认定。 | `RateAgreement`、`termInterest` | `termInterest_evidence_iff`、`termInterest_agreed_600` |
 | 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | 规格刻画：`art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
 | 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与卡线 4 倍 LPR 精确交叉相乘超限 | `art26ActualPrincipalFen` | **反空洞锚**：`art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`；规格刻画：`art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
 | 《民间借贷司法解释》第27条第1款、第2款 | 等长周期复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与 `periods ≥ 2` 归纳） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **反空洞锚**：`art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`；规格刻画：`art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
-| 《民间借贷司法解释》第28条 | 自逾期还款之日起审查出借人的请求。约定了正的逾期利率时，模型转入第一款，须另行核对合同成立时四倍一年期 LPR 的上限；第二款在逾期利率未约定或约定不明时，区分参照逾期首日一年期 LPR 和沿用受保护的借期内利率。 | `overdueInterest`、`overdueInterestAt` | `overdueInterest_statutory_iff`、`overdueInterestAt_after_default`、`overdueInterest_agreement_regressions` |
 | 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用（`Option Nat` 可选约定项）并存的 4 倍 LPR 总封顶 | `art29ProtectedTotalBps` | **反空洞锚**：`art26_art29_concrete_anchor`；规格刻画：`art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
 
-先核实补充协议，解释借期内和逾期各自的约定。模型将明确仅限借期内的免息条款与逾期免息条款分别处理。若无逾期付息约定，前者仍允许出借人自逾期首日起主张参照当日一年期 LPR 的违约责任；明确约定逾期利率为零的，逾期利息按该约定免除。东阿法院的案例报道中，借条未载利息，文末法官提示另谈及约定无息借款；该提示供理解实务口径，现行利率依据见第二十八条。[《民法典》第676、680条](../corpus/civil_code_contracts.md) · [最高法公布的第24、28条](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [东阿法院案例说明](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
-
-若经解释仍不能确定是否约定借期内付息，且没有可确定的逾期付息约定，已确认双方均为自然人时，模型参照逾期首日一年期 LPR。至少一方不是自然人，或身份待查时，先查明事实。若已明确约定借期内或逾期付息，只是不清楚说的是月利率还是年利率，则相应利率仍待认定。借期内正利率已查明、而逾期利率未约定或经解释仍不明时，沿用受合同成立时四倍一年期 LPR 限制的借期内利率。`overdueInterestAt` 分别按合同成立日和逾期首日查询报价，后续观察日只用于判断是否已经逾期。模型输出利率依据和起算日，金额还取决于本金和期间。[最高法网站《法答网精选答问》第三批问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [法答网关于逾期利率取值日的答疑（转载，问题 C2024120300095）](https://www.thepaper.cn/newsDetail_forward_33699075)
-
-在长乐区法院 2022 年审理的一起案件中，两名自然人的欠条记载利息万分之十三，却未写明按日、月还是年计算。单凭欠条，`termInterestWithFinding` 和 `overdueInterestAtWithFinding` 均将该利率转交认定。法院将该约定认定为不明，对借期内利息请求不予支持。双方也没有约定逾期利率，法院依第二十八条第二款第一项自2022年7月2日起按年利率3.70%计付逾期利息。单独录入法院关于借期内利率的认定即可复核这两个结果。最高法2024年答疑指出，对自然人已经约定付息、只是计息单位不清的，可按交易习惯等证据认定利率。若查明了年利率，模型对其适用第二十五条上限。[长乐区法院一审判决（转载）](https://zh.wikisource.org/wiki/Special:PermanentLink/7725034) · [最高法2024年法答网答疑，问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) [两案复测脚本](../scripts/judgments/private_lending.lean)
-
-显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
+显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、借期内利息未约定或约定不明（第24条）、逾期利率未约定或约定不明（第28条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
 
 ## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/CriminalSentenceMerge.lean`）
 
@@ -532,3 +525,37 @@
 原文以2020年5月28日通过、2021年1月1日起施行的公布本为准，分别与最高人民法院全文及岳阳市政府刊载的主席令第四十五号核对。比较依次保留阿拉伯数字条号、每段正文及各项的换行和标点，仅忽略段内排版空白。两个公布文本与仓库全部1260条产生相同的 SHA-256。测试另扫描正文与项中的每个明确条号，共62次，逐一核对其对应的实际引用。合同编第466、474、475、484、485条分别指向总则第142、137、141、137、141条。全库现有外部目标中已无《民法典》条号。[最高人民法院全文](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [岳阳市政府公布本](https://www.yueyang.gov.cn/web/2570/2611/3940/content_1738813.html) · [全文与引用回归测试](../scripts/test_civil_code_complete.py)
 
 [附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
+
+<!-- phase:v0.3 -->
+
+## 民间借贷的借期内利息与逾期责任（第 24、28 条）
+
+| 条款 | 核验规则 | Lean 模型 | 定理 |
+|---|---|---|---|
+| 《民间借贷司法解释》第24条 | 借期内未约定利息的，法院不支持付息请求。付息合意经解释仍不明时，双方均为自然人的，作同样处理；其余情形由法院结合合同和交易事实确定。已约定付息、只是计息单位或利率数额待查的，须另行认定。 | `RateAgreement`、`termInterest` | `termInterest_evidence_iff`、`termInterest_agreed_600` |
+| 《民间借贷司法解释》第28条 | 自逾期还款之日起审查出借人的请求。约定了正的逾期利率时，模型转入第一款，须另行核对合同成立时四倍一年期 LPR 的上限；第二款在逾期利率未约定或约定不明时，区分参照逾期首日一年期 LPR 和沿用受保护的借期内利率。 | `overdueInterest`、`overdueInterestAt` | `overdueInterest_statutory_iff`、`overdueInterestAt_after_default`、`overdueInterest_agreement_regressions` |
+
+先核实补充协议，解释借期内和逾期各自的约定。模型将明确仅限借期内的免息条款与逾期免息条款分别处理。若无逾期付息约定，前者仍允许出借人自逾期首日起主张参照当日一年期 LPR 的违约责任；明确约定逾期利率为零的，逾期利息按该约定免除。东阿法院的案例报道中，借条未载利息，文末法官提示另谈及约定无息借款；该提示供理解实务口径，现行利率依据见第二十八条。[《民法典》第676、680条](../corpus/civil_code_contracts.md) · [最高法公布的第24、28条](https://cicc.court.gov.cn/html/1/380/385/12844.html) · [东阿法院案例说明](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
+
+若经解释仍不能确定是否约定借期内付息，且没有可确定的逾期付息约定，已确认双方均为自然人时，模型参照逾期首日一年期 LPR。至少一方不是自然人，或身份待查时，先查明事实。若已明确约定借期内或逾期付息，只是不清楚说的是月利率还是年利率，则相应利率仍待认定。借期内正利率已查明、而逾期利率未约定或经解释仍不明时，沿用受合同成立时四倍一年期 LPR 限制的借期内利率。`overdueInterestAt` 分别按合同成立日和逾期首日查询报价，后续观察日只用于判断是否已经逾期。模型输出利率依据和起算日，金额还取决于本金和期间。[最高法网站《法答网精选答问》第三批问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [法答网关于逾期利率取值日的答疑（转载，问题 C2024120300095）](https://www.thepaper.cn/newsDetail_forward_33699075)
+
+在长乐区法院 2022 年审理的一起案件中，两名自然人的欠条记载利息万分之十三，却未写明按日、月还是年计算。单凭欠条，`termInterestWithFinding` 和 `overdueInterestAtWithFinding` 均将该利率转交认定。法院将该约定认定为不明，对借期内利息请求不予支持。双方也没有约定逾期利率，法院依第二十八条第二款第一项自2022年7月2日起按年利率3.70%计付逾期利息。单独录入法院关于借期内利率的认定即可复核这两个结果。最高法2024年答疑指出，对自然人已经约定付息、只是计息单位不清的，可按交易习惯等证据认定利率。若查明了年利率，模型对其适用第二十五条上限。[长乐区法院一审判决（转载）](https://zh.wikisource.org/wiki/Special:PermanentLink/7725034) · [最高法2024年法答网答疑，问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) [两案复测脚本](../scripts/judgments/private_lending.lean)
+
+
+## 法学复核后如何验证一个具体结论
+
+先确定待比较的事实、日期、适用地区和需要由有权机关确认的条件。`Candidate.eligibleAt` 同时检查候选解释的复核状态、依据的生效区间及对该案的适用性。`ConclusionAt` 要求至少有一条可适用的解释，并检查**所有**这类解释对该案是否给出同一结论。适用面只覆盖一部分案件的地方规则或特别规则，也会参与它所覆盖的个案。
+
+首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+
+## 工亡抚恤金首次核定的地区差异
+
+[#171](https://github.com/lean-cn-law/lean-cn-law/issues/171) 给出了同一家庭在不同地区的分配差异。模型限定于资格、经办地、适用版本和计发基数均已核定的配偶及普通受供养子女，且初算到达或超过全国上限。按全国条例的普通比例初算，配偶占 40%，其他亲属每人占 30%。[《工伤保险条例》第 39 条](https://www.court.gov.cn/shenpan/xiangqing/2182.html)
+
+| 首次核定口径 | 月基数 13,000 元，配偶及三名子女 |
+| --- | --- |
+| 广东按比例压缩 | 配偶 4,000 元，每名子女 3,000 元 |
+| 山西平均扣减超额 | 配偶 4,225 元，每名子女 2,925 元 |
+| 陕西先核配偶，其余均分 | 配偶 5,200 元，每名子女 2,600 元 |
+
+三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
