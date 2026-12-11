@@ -26,6 +26,7 @@ import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.IncomeTax
+import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
