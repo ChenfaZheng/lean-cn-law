@@ -50,6 +50,7 @@ import CnLaw.Semantics.StatutoryDeposit
 
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractPayment
+import CnLaw.Semantics.CreditorSubrogation
 
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PrivateLending
@@ -72,6 +73,7 @@ import CnLaw.Generated.BoundaryWitnesses
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.PortraitLicence
 import CnLaw.Semantics.DivorceRegistration
+import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.CivilCode
