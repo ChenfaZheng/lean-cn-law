@@ -330,4 +330,8 @@ def main : IO Unit := do
   let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
+  IO.println "《税收征收管理法》第52条第2款：已过三年、仍在五年以内的累计少缴金额边界"
+  let dates : CnLaw.Semantics.TaxRecovery.Dates := ⟨1, 100, 200, 101⟩
+  let classify := fun amount => CnLaw.Semantics.TaxRecovery.classify amount dates
+  IO.println s!"    - 99,999.99 元: {repr (classify 9_999_999)}；100,000.00 元: {repr (classify 10_000_000)}（仅满足延长条件）"
   IO.println "======================================================================"
