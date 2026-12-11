@@ -1,4 +1,4 @@
-import Std
+import CnLaw.Semantics.AnnualLeave
 
 /-!
 # 企业职工平年内更换单位的年休假对账
@@ -156,5 +156,14 @@ theorem two_employer_examples :
     compareForService ⟨12, 240, some false⟩ 251 151 8 = some ⟨6, 0, 8, 75, 9⟩ ∧
     compareSplit 5 146 2 = some ⟨2, 0, 3, 0, 3⟩ ∧
     compareForService ⟨12, 119, some false⟩ 130 151 2 = none := by decide
+
+/-- Agree with the existing statutory calculation on both sides of the transfer. -/
+theorem agrees_with_annual_leave (band : AnnualLeave.AnnualLeaveBand) (d used : Nat)
+    (positive : 0 < d) (within : d < 365) :
+    (compareSplit band.days d used).map (fun x => (x.formerWhole, x.formerPayDays, x.newWhole)) =
+      some (AnnualLeave.proratedDays d band, AnnualLeave.terminationPayDays d band used,
+        AnnualLeave.proratedDays (365 - d) band) := by
+  cases band <;> simp [compareSplit, AnnualLeave.proratedDays, AnnualLeave.terminationPayDays,
+    AnnualLeave.AnnualLeaveBand.days, positive, within]
 
 end CnLaw.Semantics.AnnualLeaveTransfer
