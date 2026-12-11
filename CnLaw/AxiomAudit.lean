@@ -1004,3 +1004,9 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.provision_validity_cases
 #print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
 #print axioms CnLaw.CorpusPosition.disjoint_and_chained_boundary_exceptions
+
+#print axioms CnLaw.Semantics.SurvivorPension.exact_shares_conserve_cap
+#print axioms CnLaw.Semantics.SurvivorPension.unknown_province_open
+#print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
