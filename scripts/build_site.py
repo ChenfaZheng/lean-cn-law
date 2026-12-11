@@ -1056,8 +1056,13 @@ def compute_repo_metrics() -> dict[str, int]:
     }
 
 
+def phase2_metrics() -> dict[str, int]:
+    """Use the published Phase II snapshot instead of live Phase III totals."""
+    return json.loads((ROOT / "scripts" / "phase2_metrics.json").read_text(encoding="utf-8"))["metrics"]
+
+
 def render_phase2_research_zh() -> str:
-    m = compute_repo_metrics()
+    m = phase2_metrics()
     findings_src = ROOT / "docs" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "legal-mapping.md"
@@ -1151,7 +1156,7 @@ def render_phase2_research_zh() -> str:
 
 
 def render_phase2_research_en() -> str:
-    m = compute_repo_metrics()
+    m = phase2_metrics()
     findings_src = ROOT / "docs" / "en" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "en" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "en" / "legal-mapping.md"
