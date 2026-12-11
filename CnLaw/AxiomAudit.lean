@@ -1069,6 +1069,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
 
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_is_used_first
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.younger_cannot_skip_oldest
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.income_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.loss_conservation
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
+#print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
+
+-- Legislation Law (Issue #137).
+#print axioms CnLaw.Edition.predecessor_iff_successor
+#print axioms CnLaw.CorpusPosition.legislation_edition_switch
+#print axioms CnLaw.CorpusPosition.legislation_renumbering_and_split
+
 #print axioms CnLaw.Semantics.TaxRecovery.invalid_iff
 #print axioms CnLaw.Semantics.TaxRecovery.ordinary_iff
 #print axioms CnLaw.Semantics.TaxRecovery.extension_iff

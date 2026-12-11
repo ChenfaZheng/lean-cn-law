@@ -61,6 +61,17 @@ structure Event where
 def Event.successors (event : Event) (p : TextPosition) : List TextPosition :=
   (event.changes.filter (fun c => c.before.contains p)).flatMap Change.after
 
+/-- Reverse lookup along the same explicit provision changes. -/
+def Event.predecessors (event : Event) (p : TextPosition) : List TextPosition :=
+  (event.changes.filter (fun c => c.after.contains p)).flatMap Change.before
+
+theorem predecessor_iff_successor (event : Event) (old new : TextPosition) :
+    old ∈ event.predecessors new ↔ new ∈ event.successors old := by
+  simp only [Event.predecessors, Event.successors, List.mem_flatMap,
+    List.mem_filter, List.contains_iff_mem]
+  constructor <;> rintro ⟨change, ⟨present, matched⟩, linked⟩ <;>
+    exact ⟨change, ⟨present, linked⟩, matched⟩
+
 /-- A unique result is an edition of the requested law that was in force that day. -/
 theorem unique_sound {vs : List Version} {law : String} {day : Day} {v : Version}
     (h : lookup vs law day = .unique v) :
