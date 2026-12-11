@@ -115,7 +115,8 @@ def compile_lines(lines, index):
         except Rejection as exc:
             bad.append(dict(line=number, code=exc.code, field=exc.field))
         else:
-            good.append(dict(line=number, rule=row, validity_bases=bases))
+            good.append(dict(line=number, rule=row, validity_bases=bases,
+                             semantic_review="pending"))
     return {"accepted": good, "rejected": bad,
             "counts": {"accepted": len(good), "rejected": len(bad),
                        "by_reason": dict(sorted(Counter(x["code"] for x in bad).items()))}}
@@ -150,6 +151,8 @@ def owner_loc(p):
 def render_lean(result, index):
     out = ["import CnLaw.Kernel.Norm", "import CnLaw.Semantics.CorpusPosition", "",
            "namespace CnLaw.OfflineNormBatch",
+           "/-- A candidate with checked provenance; its legal interpretation is pending review.",
+           "The compiler checks only the references supplied with the candidate. -/",
            "structure Record where", "  rule : Norm", "  source : TextPosition",
            "  targets : List TextPosition", "  asOf : Nat", "  schema : String",
            "  model : String", "  prompt : String", "  externalFacts : List String", ""]

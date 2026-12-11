@@ -171,4 +171,4 @@ lake env lean NormSample.lean
 
 程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据复用仓库已登记的条款窗口和带有版本沿革记录的版本窗口。对已登记局部废止的语料，优先采用准确的条款证据，缺少该位置的窗口就报告 `unknown_validity`。当前许多语料虽已定位，仍缺条款或版本沿革的日期证据。草案、未收录的法域和个案时际适用须另行判断。
 
-Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。这些核验约束原文及出处；行为和主体的法律理解仍需复核。完整核验会实际编译示例产物。 [混合样本](../scripts/tests/fixtures/norm_candidates.jsonl) · [议题 #188](https://github.com/lean-cn-law/lean-cn-law/issues/188)
+Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。 [混合样本](../scripts/tests/fixtures/norm_candidates.jsonl) · [议题 #188](https://github.com/lean-cn-law/lean-cn-law/issues/188)

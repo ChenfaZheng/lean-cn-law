@@ -31,6 +31,7 @@ class NormBatchTest(unittest.TestCase):
     def test_mixed_batch_and_reproducible_lean(self):
         result = compile_lines(self.lines, self.index)
         self.assertEqual([x["line"] for x in result["accepted"]], [1, 2])
+        self.assertEqual([x["semantic_review"] for x in result["accepted"]], ["pending", "pending"])
         self.assertEqual(result["accepted"][0]["validity_bases"], ["provision"])
         self.assertEqual(result["accepted"][1]["validity_bases"], ["edition"] * 4)
         self.assertEqual(result["counts"]["by_reason"], {"quote_mismatch": 1, "no_longer_effective": 1})
