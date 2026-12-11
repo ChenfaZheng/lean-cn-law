@@ -330,4 +330,10 @@ def main : IO Unit := do
   let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
+  IO.println "消费欺诈增加赔偿（第55条第1款、条例第49条；仅限已查明的有偿交易）"
+  let consumerFacts := CnLaw.Semantics.ConsumerFraud.ordinaryClaim
+  let consumerResult := fun p => CnLaw.Semantics.ConsumerFraud.evaluate (some consumerFacts) p
+  IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
+  IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
+  IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
   IO.println "======================================================================"

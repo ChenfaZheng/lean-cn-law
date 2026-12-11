@@ -90,4 +90,4 @@
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
-   - 站点第二期研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。
+   - 第二期研究报告读取 `scripts/phase2_report_metrics.json` 的固定提交指标，第三阶段文档位于独立行 `<!-- phase:v0.3 -->` 之后，不进入前两期归档。`compute_repo_metrics()` 仍从骨架审计与公理清单提供实时统计；增补模块时更新当前文档与审查日志，并核对两期中英报告与来源提交逐字节一致。

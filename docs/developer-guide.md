@@ -21,7 +21,7 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
 │   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
-│   ├── build_site.py       # 合成双语研究报告（实时计算定理与语料指标）与在线项目文档（含 --check）
+│   ├── build_site.py       # 合成双语研究报告（分期归档指标）与在线项目文档（含 --check）
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
 │   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试
@@ -97,7 +97,7 @@ python scripts/verify.py
 5. **双语文档同步与全量核验**：
    - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）的 **`<!-- phase:v0.2 -->` 标记下方**追加增量内容（保持第一期归档纯度零变动）；
    - 不要在开发 PR 中混入 `site/public/` 图文公众报告；
-   - 运行 `python scripts/build_site.py`（第二期语料与定理计数将通过 `compute_repo_metrics()` 自动实时聚合，无需手改硬编码数字）；
+   - 运行 `python scripts/build_site.py`（第二期读取已归档指标；实时查询仍可用 `compute_repo_metrics()`）；
    - 依次跑通 `build_skeleton.py --check`、`build_site.py --check`、`sync_contributors.py --check` 与 `verify.py`。
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.5）
@@ -133,3 +133,9 @@ lake build
 《立法法》第 27、44、52 条的搜索条件是赞成票超过出席人数的一半，同时未超过全体人数的一半。约束另取至少三分之二出席且有反对或弃权者的情形。最小人数例是全体 4 人、出席 3 人、赞成 2 人，在线性的整数约束中可以复现，无须指定会议规模。示例检验表决分母。年终奖示例在所有非负整数分上搜索，多发一分钱会使单独计税模型的税后净额降低的输入共有六个。求解器每找到一个输入，就排除它并继续搜索；Lean 独立证明每一对输入的净额关系。法学复核时应保留“居民个人符合单独计税条件并选择该方式”的前提。[2023 年《立法法》](../corpus/legislation_law.md) · [财政部、税务总局公告 2023 年第 30 号第一项及附表](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
 
 两个跨条文算例沿用相同的复现命令，分别核验期满续延的例外和旧继承模型中的互斥推定。[规则、事实和核验结果](rule-pairs.md)
+
+### 第三阶段与已发布研究报告隔离
+
+第三阶段在双语映射和规则说明中使用独立行 `<!-- phase:v0.3 -->`，位于第二阶段标记之后；第一、二期研究报告不读取该标记后的内容。第二期统计从 `scripts/phase2_report_metrics.json` 的来源提交固定快照读取，`compute_repo_metrics()` 仍提供实时统计。该隔离实现沿用 [PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177) 的方案；本分支快照从 `69f8f9d75b94818fa7c3e977c619a88ca2c79cae` 重算，两期中英报告须与该提交逐字节一致。
+
+消费者权益语料的项号采用成对半角 `(一)`；解析器同时支持它与全角 `（一）`，不改官方原文字形。真实回归核对法律第25、37、39、48、56条及既有合同编通则解释第16条，混合括号和普通括注不视为项。

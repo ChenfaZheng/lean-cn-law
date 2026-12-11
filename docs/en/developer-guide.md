@@ -21,7 +21,7 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # Fetches verbatim texts and maintains corpus/manifest.json
 │   ├── parsers.py          # Multi-format statutory parser (single-file, per-article dirs, unnumbered replies)
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
-│   ├── build_site.py       # Builds bilingual research reports (live repo metrics) and docs pages (--check)
+│   ├── build_site.py       # Builds bilingual research reports (archived phase metrics) and docs pages (--check)
 │   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
@@ -97,7 +97,7 @@ This repository supports two parallel engineering tracks: the **5-step single-st
 5. **Sync Bilingual Documentation & Verify**:
    - Place all Stage II (v0.2) additions strictly **below `<!-- phase:v0.2 -->`** in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) so Phase-1 archives remain untouched;
    - Keep development PRs separate from illustrated public reports (`site/public/`);
-   - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
+   - Run `python scripts/build_site.py` (Phase 2 uses archived metrics; `compute_repo_metrics()` remains available for live queries);
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)
@@ -133,3 +133,9 @@ lake build
 For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority of those present that falls short of a majority of the whole body. Within contested votes with at least two-thirds attendance, the smallest counts are four members, three present and two in favour. The witness tests the denominator. The annual bonus query searches all nonnegative integer amounts in fen for which one extra fen lowers net pay under the separate-tax model. Blocking each returned input until exhaustion finds six amounts. Lean independently verifies the inequality for each pair. The model assumes a qualifying resident who elects separate taxation. [2023 Legislation Law](../../corpus/legislation_law.md) · [Ministry of Finance and State Taxation Administration Notice 30 (2023), part I and schedule](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
 
 Two rule-pair examples use the same commands to check a contract extension and opposing presumptions in an archived succession model. [Rules, facts and results](rule-pairs.md)
+
+### Phase 3 and published research archives
+
+Place phase-3 mapping and rule notes after a standalone `<!-- phase:v0.3 -->` marker, following the phase-2 marker. Neither published research report reads this new section. Phase-2 statistics use the source-commit snapshot in `scripts/phase2_report_metrics.json`; `compute_repo_metrics()` remains a live query. This isolation follows [PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177). This branch recomputes the snapshot at `69f8f9d75b94818fa7c3e977c619a88ca2c79cae`; both language editions of both reports must match that commit byte for byte.
+
+Consumer-law item labels use paired ASCII `(一)` delimiters. The parser accepts these and full-width `（一）` without changing official typography. Real-corpus regressions check Law Arts. 25, 37, 39, 48 and 56, plus existing Contract General Interpretation Art. 16; mismatched delimiters and ordinary parenthetical text are not items.

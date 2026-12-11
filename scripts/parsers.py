@@ -137,7 +137,7 @@ def parse_article_label(label: str) -> ArticleNumber:
     return number if number.suffix else number.base
 
 
-ITEM_RE = re.compile(r"^（([一二三四五六七八九十百零]+)）")
+ITEM_RE = re.compile(r"^(?:(?P<ascii>\()|（)(?P<ordinal>[一二三四五六七八九十百零]+)(?(ascii)\)|）)")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
@@ -202,7 +202,7 @@ def child_paths(article: Article) -> list[list[int]]:
         for item in para.items:
             lines = item.splitlines()
             label = ITEM_RE.match(lines[0])
-            ordinal = parse_cn_numeral(label.group(1)) if label else None
+            ordinal = parse_cn_numeral(label.group("ordinal")) if label else None
             if ordinal is None or ordinal < 1:
                 raise ValueError(f"Invalid item label in {article.law_id}: {lines[0]}")
             prefix = [para.para_no, ordinal]
@@ -435,6 +435,8 @@ def parse_china_law_dir(
 
 # Regexes for Chinese statutory cross-references
 SELF_SCOPE_MAP = {
+    "consumer_protection_law": "本法",
+    "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
@@ -458,6 +460,7 @@ SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
