@@ -90,6 +90,49 @@ SPECS: List[CorpusSpec] = [
         parent_law_id="labor_contract_law",
     ),
     CorpusSpec(
+        id="annual_leave_regulation",
+        local_file="annual_leave_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="职工带薪年休假条例",
+        title_en="Regulations on Paid Annual Leave for Employees",
+        norm_level="adminRegulation",
+        enacted_date="2007-12-07",
+        amended_date="2007-12-14",
+        effective_date="2008-01-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=208",
+            body_selector="class:law-chapter",
+            start_marker="第一条",
+            end_marker="第十条",
+            expected_text_sha256="f8f66ae0c2fbc98767635971c57d3bee2821853d4f6956e3fd9b68c6cd29270a",
+        ),
+        document_number="中华人民共和国国务院令第514号",
+    ),
+    CorpusSpec(
+        id="annual_leave_measures",
+        local_file="annual_leave_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业职工带薪年休假实施办法",
+        title_en="Implementing Measures for Paid Annual Leave for Enterprise Employees",
+        norm_level="departmentalRule",
+        enacted_date="2008-07-17",
+        amended_date="2008-09-18",
+        effective_date="2008-09-18",
+        expected_start_article=1,
+        parent_law_id="annual_leave_regulation",
+        official_source=OfficialSource(
+            url="https://www.gov.cn/zhengce/2022-08/31/content_5711300.htm",
+            body_selector="id:UCAP-CONTENT",
+            start_marker="第一条",
+            end_marker="第十九条",
+            expected_text_sha256="a47fbc14b8cd41203fbc822d4de934c95a898b66daf2c918a03e4556764ed40d",
+        ),
+        document_number="中华人民共和国人力资源和社会保障部令第1号",
+    ),
+    CorpusSpec(
         id="income_tax_law",
         local_file="income_tax_law.md",
         lawrefbook_path="经济法/个人所得税法(2018-08-31).md",
@@ -440,6 +483,22 @@ SPECS.extend([
         document_number="法释〔2007〕10号",
     ),
 ])
+
+SPECS.append(CorpusSpec(
+    id="legislation_law_2015", local_file="legislation_law_2015.md",
+    lawrefbook_path="", china_law_path="", title_zh="中华人民共和国立法法（2015年修正）",
+    title_en="Legislation Law of the People's Republic of China (2015 revision)",
+    norm_level="nationalLaw", enacted_date="2000-03-15", amended_date="2015-03-15",
+    effective_date="2015-03-15", expected_start_article=1,
+    document_number="中华人民共和国主席令第二十号（2015年修改决定）",
+    historical_edition_of="legislation_law",
+    official_source=OfficialSource(
+        url="https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm",
+        body_selector="class:TRS_Editor", start_marker="第一章 总则",
+        end_marker="第一百零五条 本法自2000年7月1日起施行。",
+        expected_text_sha256="0d7b96225142142e2a5a8413381deb496c2555a94ff8070d7ea1527c8029cfdd",
+    ),
+))
 
 SPECS.append(CorpusSpec(
     id="labor_contract_law_2007", local_file="labor_contract_law_2007.md",
