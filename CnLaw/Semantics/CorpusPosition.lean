@@ -30,9 +30,17 @@ def pinAt (instrument : String) (day : Edition.Day) (article : ArticleId) (path 
   pinPath v.corpusId article path
 
 /-- Query text validity for any pinned position (article, paragraph, item, subitem or deeper)
+on a calendar day, with an independently verified boundary-exception layer. -/
+def resolveAtWith (verify : DatedReference.BoundaryException → Bool)
+    (exceptions : List DatedReference.BoundaryException)
+    (p : TextPosition) (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
+  p.resolveValidityWith Generated.corpusDigest? allCheckedStatutes verify exceptions
+    DatedReference.Generated.provisionWindows d
+
+/-- Query text validity for any pinned position (article, paragraph, item, subitem or deeper)
 on a calendar day. Verifies the snapshot digest and structural existence first, then applies
-explicit inheritance from enclosing scopes and local partial-repeal/commencement overrides.
-Text validity is kept separate from case-specific intertemporal applicability. -/
+explicit inheritance from enclosing scopes and local partial-repeal/commencement overrides
+within ancestor bounds. Text validity is kept separate from case-specific intertemporal applicability. -/
 def resolveAt (p : TextPosition) (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
   p.resolveValidity Generated.corpusDigest? allCheckedStatutes
     DatedReference.Generated.provisionWindows d
@@ -58,6 +66,30 @@ theorem resolveAt_determined_sound
     basis.window.statusAt d = st ∧
     basis.isDirect = basis.window.scope.isExact p.corpusId p.article p.path :=
   TextPosition.resolveValidity_determined_sound h
+
+/-- Cross-window invariant for `resolveAtWith`: whenever a query determines `inForce`,
+every covering ancestor window that is not itself `inForce` on day `d` must have a
+verified `BoundaryException` authorizing that position and day. -/
+theorem resolveAtWith_inForce_ancestors_authorized
+    {verify : DatedReference.BoundaryException → Bool}
+    {exceptions : List DatedReference.BoundaryException}
+    {p : TextPosition} {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    (h : resolveAtWith verify exceptions p d = .determined .inForce basis) :
+    ∀ anc ∈ DatedReference.Generated.provisionWindows,
+      anc.scope.covers p.corpusId p.article p.path = true →
+      anc.statusAt d ≠ .inForce →
+      ∃ ex ∈ exceptions, ex.authorizes verify anc p.corpusId p.article p.path d = true :=
+  TextPosition.resolveValidityWith_inForce_ancestors_authorized h
+
+/-- Cross-window containment invariant for default `resolveAt`: without verified boundary
+exceptions, `resolveAt` returns `inForce` only if every covering ancestor window is also `inForce`. -/
+theorem resolveAt_inForce_all_ancestors_inForce
+    {p : TextPosition} {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    (h : resolveAt p d = .determined .inForce basis) :
+    ∀ anc ∈ DatedReference.Generated.provisionWindows,
+      anc.scope.covers p.corpusId p.article p.path = true →
+      anc.statusAt d = .inForce :=
+  TextPosition.resolveValidity_inForce_all_ancestors_inForce h
 
 /-- Article 17-1 is an article in its own right; Article 17 paragraph 1 has a
 different article identifier and a one-step paragraph path. -/
@@ -173,5 +205,89 @@ theorem provision_validity_cases :
       .unknown .missingValidityData ∧
     DatedReference.resolveProvision [corpus, corpus] "demo_law" ⟨1, 0⟩ [] 20240701 =
       .conflict := by decide
+
+/-- Regression checks for ancestor-boundary containment and independently verified exceptions:
+1. Whole-law repeal is consistent with or without an independent end date on a child;
+2. Unverified late-end and early-start boundary overflows return `conflict`, even if an
+   unverified exception carries an arbitrary `authorityRef` string;
+3. Independently verified `retainedValidity` and `earlyCommencement` exceptions authorize
+   only their target subtree and period without affecting sibling provisions;
+4. Arbitrary-depth chains (`corpus` -> `[1]` -> `[1, 5]` -> `[1, 5, 4, 2]`) enforce the
+   same containment, inheritance, conflict detection, and sibling isolation rules. -/
+theorem ancestor_boundary_invariants :
+    let corpusEnded : DatedReference.ProvisionWindow :=
+      ⟨.corpus "demo_law", 20200101, some (20250101, .repealed)⟩
+    let art10Open : DatedReference.ProvisionWindow :=
+      ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, none⟩
+    let art10SameEnd : DatedReference.ProvisionWindow :=
+      ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, some (20250101, .repealed)⟩
+    let art10EarlyExp : DatedReference.ProvisionWindow :=
+      ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, some (20240101, .expired)⟩
+    let art10LateEnd : DatedReference.ProvisionWindow :=
+      ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, some (20260101, .expired)⟩
+    let retainedEx : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "demo_law", .provision "demo_law" ⟨10, 0⟩ [],
+        20250101, some 20260101, "verified-authority-decision"⟩
+    let verifyRetained : DatedReference.BoundaryException → Bool := fun ex => ex == retainedEx
+    let corpus2021 : DatedReference.ProvisionWindow :=
+      ⟨.corpus "demo_law", 20210101, none⟩
+    let art10EarlyStart : DatedReference.ProvisionWindow :=
+      ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200701, none⟩
+    let earlyEx : DatedReference.BoundaryException :=
+      ⟨.earlyCommencement, .corpus "demo_law", .provision "demo_law" ⟨10, 0⟩ [],
+        20200701, some 20210101, "verified-early-commencement"⟩
+    let verifyEarly : DatedReference.BoundaryException → Bool := fun ex => ex == earlyEx
+    -- Deep hierarchy: corpus -> para [1] (repealed 2025) -> item [1, 5] -> depth-4 [1, 5, 4, 2]
+    let corpusOpen : DatedReference.ProvisionWindow :=
+      ⟨.corpus "deep_law", 20200101, none⟩
+    let para1Repealed : DatedReference.ProvisionWindow :=
+      ⟨.provision "deep_law" ⟨6, 0⟩ [1], 20200101, some (20250101, .repealed)⟩
+    let item15Late : DatedReference.ProvisionWindow :=
+      ⟨.provision "deep_law" ⟨6, 0⟩ [1, 5], 20200101, some (20260101, .expired)⟩
+    let item15Delayed : DatedReference.ProvisionWindow :=
+      ⟨.provision "deep_law" ⟨6, 0⟩ [1, 5], 20210101, none⟩
+    let deepEx : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .provision "deep_law" ⟨6, 0⟩ [1], .provision "deep_law" ⟨6, 0⟩ [1, 5],
+        20250101, some 20260101, "verified-deep-retention"⟩
+    let verifyDeep : DatedReference.BoundaryException → Bool := fun ex => ex == deepEx
+    -- 1. Whole-law repeal consistent with/without independent end date; earlier partial expiry works
+    DatedReference.resolveProvision [corpusEnded, art10Open] "demo_law" ⟨10, 0⟩ [] 20250601 =
+      .determined .repealed (.inherited corpusEnded) ∧
+    DatedReference.resolveProvision [corpusEnded, art10SameEnd] "demo_law" ⟨10, 0⟩ [] 20250601 =
+      .determined .repealed (.direct art10SameEnd) ∧
+    DatedReference.resolveProvision [corpusEnded, art10EarlyExp] "demo_law" ⟨10, 0⟩ [] 20240601 =
+      .determined .expired (.direct art10EarlyExp) ∧
+    -- 2. Unverified late end date returns conflict (even with an unverified exception record)
+    DatedReference.resolveProvision [corpusEnded, art10LateEnd] "demo_law" ⟨10, 0⟩ [] 20250601 =
+      .conflict ∧
+    DatedReference.resolveProvisionWith (fun _ => false) [retainedEx] [corpusEnded, art10LateEnd]
+      "demo_law" ⟨10, 0⟩ [] 20250601 = .conflict ∧
+    -- 3. Verified retainedValidity authorizes Art. 10 without affecting sibling Art. 11
+    DatedReference.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
+      "demo_law" ⟨10, 0⟩ [] 20250601 = .determined .inForce (.direct art10LateEnd) ∧
+    DatedReference.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
+      "demo_law" ⟨10, 0⟩ [] 20260101 = .determined .expired (.direct art10LateEnd) ∧
+    DatedReference.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
+      "demo_law" ⟨11, 0⟩ [] 20250601 = .determined .repealed (.inherited corpusEnded) ∧
+    -- 4. Earlier-than-ancestor start: conflict unverified; authorized when verified, sibling unaffected
+    DatedReference.resolveProvision [corpus2021, art10EarlyStart] "demo_law" ⟨10, 0⟩ [] 20200901 =
+      .conflict ∧
+    DatedReference.resolveProvisionWith verifyEarly [earlyEx] [corpus2021, art10EarlyStart]
+      "demo_law" ⟨10, 0⟩ [] 20200901 = .determined .inForce (.direct art10EarlyStart) ∧
+    DatedReference.resolveProvisionWith verifyEarly [earlyEx] [corpus2021, art10EarlyStart]
+      "demo_law" ⟨11, 0⟩ [] 20200901 = .determined .notYetInForce (.inherited corpus2021) ∧
+    -- 5. Arbitrary depth (depth-4 `[1, 5, 4, 2]`): conflict, verified retention, sibling isolation, delayed inheritance
+    DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Late]
+      "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .conflict ∧
+    DatedReference.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
+      "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .determined .inForce (.inherited item15Late) ∧
+    DatedReference.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
+      "deep_law" ⟨6, 0⟩ [1, 6, 1] 20250601 = .determined .repealed (.inherited para1Repealed) ∧
+    DatedReference.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
+      "deep_law" ⟨6, 0⟩ [2, 1] 20250601 = .determined .inForce (.inherited corpusOpen) ∧
+    DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
+      "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20200601 = .determined .notYetInForce (.inherited item15Delayed) ∧
+    DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
+      "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .determined .repealed (.inherited para1Repealed) := by decide
 
 end CnLaw.CorpusPosition

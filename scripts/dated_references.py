@@ -103,6 +103,9 @@ def render_dated_references(
         authority_first = day_key(by_id[authority]["effective_date"])
         if not first < change or authority_first > change:
             raise ValueError(f"Invalid commencement/repeal timeline for {row}")
+        corpus_end = corpus_endings.get(law)
+        if corpus_end is not None and change > corpus_end[0]:
+            raise ValueError(f"Provision repeal date exceeds edition end for {row}")
         parsed_target = {para.para_no for para in statutes[law][a].paragraphs}
         if p not in parsed_target:
             raise ValueError(f"Missing target paragraph for {row}")

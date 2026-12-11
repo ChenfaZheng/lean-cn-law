@@ -83,10 +83,13 @@ def verifiedIn (digestFor : String → Option String) (statutes : List Statute)
     (p : TextPosition) : Bool :=
   (digestFor p.corpusId == some p.sha256) && p.existsInStatutes statutes
 
-/-- Unified provision-level text validity query for arbitrary-depth positions.
+/-- Unified provision-level text validity query for arbitrary-depth positions with an
+independently verified boundary-exception layer (`verify`, `exceptions`).
 Verifies the snapshot digest and structural existence first, then resolves validity
-via `DatedReference.resolveProvision` without silently degrading to parent scopes. -/
-def resolveValidity (digestFor : String → Option String) (statutes : List Statute)
+via `DatedReference.resolveProvisionWith` without silently degrading to parent scopes. -/
+def resolveValidityWith (digestFor : String → Option String) (statutes : List Statute)
+    (verify : DatedReference.BoundaryException → Bool)
+    (exceptions : List DatedReference.BoundaryException)
     (rows : List DatedReference.ProvisionWindow) (p : TextPosition)
     (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
   if digestFor p.corpusId != some p.sha256 then
@@ -94,7 +97,13 @@ def resolveValidity (digestFor : String → Option String) (statutes : List Stat
   else if !p.existsInStatutes statutes then
     .unknown .nonexistentPosition
   else
-    DatedReference.resolveProvision rows p.corpusId p.article p.path d
+    DatedReference.resolveProvisionWith verify exceptions rows p.corpusId p.article p.path d
+
+/-- Unified provision-level text validity query with no boundary exceptions. -/
+def resolveValidity (digestFor : String → Option String) (statutes : List Statute)
+    (rows : List DatedReference.ProvisionWindow) (p : TextPosition)
+    (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
+  p.resolveValidityWith digestFor statutes (fun _ => false) [] rows d
 
 /-- Adapt a position to the legacy article/paragraph window lookup.
 A different text, a deeper path, and an invalid paragraph cannot fall back
@@ -146,7 +155,7 @@ theorem resolveValidity_unverified_digest (digestFor : String → Option String)
     (p : TextPosition) (d : DatedReference.Day)
     (h : digestFor p.corpusId ≠ some p.sha256) :
     p.resolveValidity digestFor statutes rows d = .unknown .unverifiedDigest := by
-  unfold resolveValidity
+  unfold resolveValidity resolveValidityWith
   have hne : (digestFor p.corpusId != some p.sha256) = true := by
     simp [bne, h]
   simp [hne]
@@ -157,15 +166,17 @@ theorem resolveValidity_nonexistent_position (digestFor : String → Option Stri
     (hdig : digestFor p.corpusId = some p.sha256)
     (hmiss : p.existsInStatutes statutes = false) :
     p.resolveValidity digestFor statutes rows d = .unknown .nonexistentPosition := by
-  unfold resolveValidity
+  unfold resolveValidity resolveValidityWith
   simp [hdig, hmiss]
 
-theorem resolveValidity_determined_sound
+theorem resolveValidityWith_determined_sound
     {digestFor : String → Option String} {statutes : List Statute}
+    {verify : DatedReference.BoundaryException → Bool}
+    {exceptions : List DatedReference.BoundaryException}
     {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
     {d : DatedReference.Day} {st : DatedReference.ValidityStatus}
     {basis : DatedReference.ValidityBasis}
-    (h : p.resolveValidity digestFor statutes rows d = .determined st basis) :
+    (h : p.resolveValidityWith digestFor statutes verify exceptions rows d = .determined st basis) :
     digestFor p.corpusId = some p.sha256 ∧
     (∃ statute ∈ statutes, statute.id = p.corpusId ∧
       ∃ sec ∈ statute.sections, sec.articleId = p.article ∧ sec.hasPath p.path = true) ∧
@@ -173,7 +184,7 @@ theorem resolveValidity_determined_sound
     basis.window.scope.covers p.corpusId p.article p.path = true ∧
     basis.window.statusAt d = st ∧
     basis.isDirect = basis.window.scope.isExact p.corpusId p.article p.path := by
-  unfold resolveValidity at h
+  unfold resolveValidityWith at h
   cases hdig : (digestFor p.corpusId != some p.sha256) with
   | true => simp [hdig] at h
   | false =>
@@ -190,8 +201,57 @@ theorem resolveValidity_determined_sound
         simp only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at hex
         rcases hex with ⟨statute, hstMem, hstId, sec, hsecMem, hsecArt, hsecPath⟩
         exact ⟨statute, hstMem, hstId, sec, hsecMem, hsecArt, hsecPath⟩
-      have hprov := DatedReference.resolveProvision_determined_sound h
+      have hprov := DatedReference.resolveProvisionWith_determined_sound h
       exact ⟨hdigEq, hexStruct, hprov.1, hprov.2.1, hprov.2.2.1, hprov.2.2.2⟩
+
+theorem resolveValidity_determined_sound
+    {digestFor : String → Option String} {statutes : List Statute}
+    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
+    {d : DatedReference.Day} {st : DatedReference.ValidityStatus}
+    {basis : DatedReference.ValidityBasis}
+    (h : p.resolveValidity digestFor statutes rows d = .determined st basis) :
+    digestFor p.corpusId = some p.sha256 ∧
+    (∃ statute ∈ statutes, statute.id = p.corpusId ∧
+      ∃ sec ∈ statute.sections, sec.articleId = p.article ∧ sec.hasPath p.path = true) ∧
+    basis.window ∈ rows ∧
+    basis.window.scope.covers p.corpusId p.article p.path = true ∧
+    basis.window.statusAt d = st ∧
+    basis.isDirect = basis.window.scope.isExact p.corpusId p.article p.path :=
+  resolveValidityWith_determined_sound h
+
+theorem resolveValidityWith_inForce_ancestors_authorized
+    {digestFor : String → Option String} {statutes : List Statute}
+    {verify : DatedReference.BoundaryException → Bool}
+    {exceptions : List DatedReference.BoundaryException}
+    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
+    {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    (h : p.resolveValidityWith digestFor statutes verify exceptions rows d = .determined .inForce basis) :
+    ∀ anc ∈ rows, anc.scope.covers p.corpusId p.article p.path = true →
+      anc.statusAt d ≠ .inForce →
+      ∃ ex ∈ exceptions, ex.authorizes verify anc p.corpusId p.article p.path d = true := by
+  unfold resolveValidityWith at h
+  cases hdig : (digestFor p.corpusId != some p.sha256) with
+  | true => simp [hdig] at h
+  | false =>
+    cases hex : p.existsInStatutes statutes with
+    | false => simp [hdig, hex] at h
+    | true =>
+      simp only [hdig, hex, Bool.false_eq_true, Bool.not_true, ↓reduceIte] at h
+      exact DatedReference.resolveProvisionWith_inForce_ancestors_authorized h
+
+theorem resolveValidity_inForce_all_ancestors_inForce
+    {digestFor : String → Option String} {statutes : List Statute}
+    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
+    {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    (h : p.resolveValidity digestFor statutes rows d = .determined .inForce basis) :
+    ∀ anc ∈ rows, anc.scope.covers p.corpusId p.article p.path = true →
+      anc.statusAt d = .inForce := by
+  intro anc hrow hcov
+  by_cases hst : anc.statusAt d = .inForce
+  · exact hst
+  · exfalso
+    obtain ⟨ex, hmem, _⟩ := resolveValidityWith_inForce_ancestors_authorized h anc hrow hcov hst
+    cases hmem
 
 end TextPosition
 

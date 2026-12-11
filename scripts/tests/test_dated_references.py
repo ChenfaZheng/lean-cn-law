@@ -113,3 +113,14 @@ class DatedReferencesTest(unittest.TestCase):
         self.r[0]['path'] = [1, 0]
         with self.assertRaisesRegex(ValueError, 'Invalid structural path'):
             self.output()
+
+    def test_provision_repeal_after_edition_end_rejected(self):
+        ev = [{
+            'event_id': 'older_repeal',
+            'kind': 'repeal',
+            'effective': '2025-01-01',
+            'old_editions': ['older'],
+            'new_editions': [],
+        }]
+        with self.assertRaisesRegex(ValueError, 'exceeds edition end'):
+            render_dated_references(self.c, self.s, self.r, self.edges, edition_events=ev)
