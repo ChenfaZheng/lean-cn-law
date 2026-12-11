@@ -190,6 +190,10 @@
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
 
+## 租赁期限与转租的五项边界
+
+独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 `VERDICT: CONVERGED`。[认领议题 #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租)
+
 ## 跨单位年休假的资格与余数
 
 对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)
