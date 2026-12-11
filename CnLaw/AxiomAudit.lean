@@ -1077,3 +1077,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
+
+-- Legislation Law (Issue #137).
+#print axioms CnLaw.Edition.predecessor_iff_successor
+#print axioms CnLaw.CorpusPosition.legislation_edition_switch
+#print axioms CnLaw.CorpusPosition.legislation_renumbering_and_split
