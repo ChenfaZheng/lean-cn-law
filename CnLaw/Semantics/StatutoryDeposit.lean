@@ -80,15 +80,28 @@ inductive Destination where
 
 /-- Art. 574(2), destination at the five-year unexercised-right endpoint.
 Before this point the function makes no determination about a separate right to recover. -/
-def unclaimedDestination (expiredUnexercised unpaidMatureDebt writtenWaiver : Bool) : Destination :=
-  if !expiredUnexercised then .noExpiryDisposition
-  else if unpaidMatureDebt || writtenWaiver then .debtorMayRecoverAfterFees
-  else .stateNetOfFees
+def unclaimedDestination (expiredUnexercised unpaidMatureDebt : Bool)
+    (validWrittenWaiver : Option Bool) : Option Destination :=
+  if !expiredUnexercised then some .noExpiryDisposition
+  else if unpaidMatureDebt then some .debtorMayRecoverAfterFees
+  else validWrittenWaiver.map fun waived =>
+    if waived then .debtorMayRecoverAfterFees else .stateNetOfFees
 
-/-- Written waiver to the authority is an independent basis for recovery of a
-still-held deposit upon bearing the fees (Art. 574(2); Notarial Deposit Rules Art. 26). -/
-def canRecoverOnWaiver (stillHeld waivedToAuthorityInWriting feesBorne : Bool) : Bool :=
-  stillHeld && waivedToAuthorityInWriting && feesBorne
+/-- A waiver must be directed in writing to the authority by the holder of a live
+right. The action date is the date of the waiver, not the later request to
+recover the deposit. Timeliness alone does not establish the other facts. -/
+def validWaiver (cal : CivilTimeLimits.Calendar) (depositDay waiverDay : Nat)
+    (liveRightOtherwiseVerified writtenToAuthority : Bool)
+    (pastCutoffAtWaiver : Option Bool) : Option Bool := do
+  if !(liveRightOtherwiseVerified && writtenToAuthority) then return false
+  let last ← CivilTimeLimits.lastDay cal depositDay .fiveYears
+  return !(← CivilTimeLimits.afterCutoff depositDay last waiverDay pastCutoffAtWaiver)
+
+/-- Art. 574(2) and the written form in Notarial Deposit Rules Art. 26.
+The deposit must still be legally available for recovery and the fees borne. -/
+def canRecoverOnWaiver (legallyAvailable feesBorne : Bool)
+    (validWrittenWaiver : Option Bool) : Option Bool :=
+  if legallyAvailable && feesBorne then validWrittenWaiver else some false
 
 /-- Compare Gregorian day ordinals to the certified last eligible calendar day.
 On that day the caller establishes whether the Art. 203 closing instant has
@@ -98,11 +111,7 @@ def expiredUnexercised (cal : CivilTimeLimits.Calendar) (depositDay today : Nat)
   let last ← CivilTimeLimits.lastDay cal depositDay .fiveYears
   if today < depositDay ∨ last ≤ depositDay then none
   else if exercisedInTime then some false
-  else if today = last then pastCutoffToday else some (decide (last < today))
-
-/-- Minute of day, including 24:00. Use the certified local cutoff. -/
-def pastClosing (minute cutoff : Nat) : Option Bool :=
-  if minute ≤ 1440 ∧ cutoff ≤ 1440 then some (decide (cutoff < minute)) else none
+  else CivilTimeLimits.afterCutoff depositDay last today pastCutoffToday
 
 theorem difficulty_required (g : Ground) : mayDeposit false g = false := rfl
 
@@ -148,32 +157,54 @@ theorem collection_iff (live mature requests done security : Bool) :
       live = true ∧ (mature = false ∨ requests = false ∨ done = true ∨ security = true) := by
   cases live <;> cases mature <;> cases requests <;> cases done <;> cases security <;> decide
 
-theorem state_destination_iff (expired unpaid waiver : Bool) :
-    unclaimedDestination expired unpaid waiver = .stateNetOfFees ↔
-      expired = true ∧ unpaid = false ∧ waiver = false := by
-  cases expired <;> cases unpaid <;> cases waiver <;> decide
+theorem state_destination_iff (expired unpaid : Bool) (waiver : Option Bool) :
+    unclaimedDestination expired unpaid waiver = some .stateNetOfFees ↔
+      expired = true ∧ unpaid = false ∧ waiver = some false := by
+  cases expired <;> cases unpaid <;> cases waiver <;> simp [unclaimedDestination]
 
-theorem expiry_recovery_iff (expired unpaid waiver : Bool) :
-    unclaimedDestination expired unpaid waiver = .debtorMayRecoverAfterFees ↔
-      expired = true ∧ (unpaid = true ∨ waiver = true) := by
-  cases expired <;> cases unpaid <;> cases waiver <;> decide
+theorem expiry_recovery_iff (expired unpaid : Bool) (waiver : Option Bool) :
+    unclaimedDestination expired unpaid waiver = some .debtorMayRecoverAfterFees ↔
+      expired = true ∧ (unpaid = true ∨ waiver = some true) := by
+  cases expired <;> cases unpaid <;> cases waiver <;> simp [unclaimedDestination]
 
-theorem waiver_recovery_iff (held waived fees : Bool) :
-    canRecoverOnWaiver held waived fees = true ↔ held = true ∧ waived = true ∧ fees = true := by
-  simp [canRecoverOnWaiver, and_assoc]
+theorem waiver_recovery_iff (available fees : Bool) (waiver : Option Bool) :
+    canRecoverOnWaiver available fees waiver = some true ↔
+      available = true ∧ fees = true ∧ waiver = some true := by
+  cases available <;> cases fees <;> simp [canRecoverOnWaiver]
+
+theorem late_waiver_has_no_effect (cal : CivilTimeLimits.Calendar) (start last day : Nat)
+    (clock : Option Bool) (available fees : Bool)
+    (known : CivilTimeLimits.lastDay cal start .fiveYears = some last)
+    (period : start < last) (late : last < day) :
+    let waiver := validWaiver cal start day true true clock
+    canRecoverOnWaiver available fees waiver = some false ∧
+    unclaimedDestination true false waiver = some .stateNetOfFees := by
+  have lateWaiver : validWaiver cal start day true true clock = some false := by
+    simp [validWaiver, known, CivilTimeLimits.after_cutoff_later start last day clock period late]
+  simp [lateWaiver, canRecoverOnWaiver, unclaimedDestination]
+
+theorem waiver_on_cutoff_day (cal : CivilTimeLimits.Calendar) (start last : Nat)
+    (known : CivilTimeLimits.lastDay cal start .fiveYears = some last) (period : start < last) :
+    canRecoverOnWaiver true true
+      (validWaiver cal start last true true (CivilTimeLimits.afterClosing 1020 1020)) = some true ∧
+    canRecoverOnWaiver true true
+      (validWaiver cal start last true true (CivilTimeLimits.afterClosing 1021 1020)) = some false ∧
+    canRecoverOnWaiver true true (validWaiver cal start last true true none) = none := by
+  simp [validWaiver, canRecoverOnWaiver, known, CivilTimeLimits.afterCutoff,
+    CivilTimeLimits.afterClosing, Nat.not_le.mpr period, Nat.not_lt.mpr (Nat.le_of_lt period)]
 
 theorem expiry_boundary (cal : CivilTimeLimits.Calendar) (start last : Nat)
     (known : CivilTimeLimits.lastDay cal start .fiveYears = some last) (h : start < last) :
-    expiredUnexercised cal start last false (pastClosing 1020 1020) = some false ∧
-    expiredUnexercised cal start last false (pastClosing 1021 1020) = some true ∧
+    expiredUnexercised cal start last false (CivilTimeLimits.afterClosing 1020 1020) = some false ∧
+    expiredUnexercised cal start last false (CivilTimeLimits.afterClosing 1021 1020) = some true ∧
     expiredUnexercised cal start last false none = none ∧
     expiredUnexercised cal start (last + 1) false none = some true ∧
     expiredUnexercised cal start (last + 1) true none = some false := by
   simp [expiredUnexercised, known, Nat.not_le.mpr h, Nat.not_lt.mpr (Nat.le_of_lt h),
-    pastClosing, show ¬last + 1 < start by omega]
+    CivilTimeLimits.afterClosing, CivilTimeLimits.afterCutoff, show ¬last + 1 < start by omega]
 
-theorem timely_exercise_prevents_disposition (unpaid waived : Bool) :
-    unclaimedDestination false unpaid waived = .noExpiryDisposition := rfl
+theorem timely_exercise_prevents_disposition (unpaid : Bool) (waived : Option Bool) :
+    unclaimedDestination false unpaid waived = some .noExpiryDisposition := rfl
 
 theorem missing_calendar (cal : CivilTimeLimits.Calendar) (start today : Nat) (used : Bool)
     (cutoff : Option Bool) (h : CivilTimeLimits.lastDay cal start .fiveYears = none) :

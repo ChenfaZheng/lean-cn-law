@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Small low-profit enterprise income tax.
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.discounted
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.standard
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.one_yuan_boundary
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.exact_average_boundaries
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.post_threshold_residual_lower_iff
+
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
@@ -31,6 +40,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.favorable_retroactivity
 #print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
 #print axioms CnLaw.Semantics.Legislation.department_local_routes
+
+-- Annual tax base for domestic resident enterprises.
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.out_of_scope_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row_identities
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row28_zero_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.nonnegative_residual_exact
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.deductions_cannot_raise_taxable
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.profit_to_tax_base_example
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.loss_is_preserved_before_floor
 
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
@@ -502,6 +520,13 @@ import CnLaw
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
+#print axioms CnLaw.CorpusPosition.pinAt_some_iff
+#print axioms CnLaw.CorpusPosition.pinAt_none_iff
+#print axioms CnLaw.CorpusPosition.current_editions_registered
+#print axioms CnLaw.CorpusPosition.current_edition_commencement_boundaries
+
+#print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+#print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 
 -- Civil Code Arts. 570–574: statutory deposit, collection and recovery
 #print axioms CnLaw.Semantics.StatutoryDeposit.difficulty_required
@@ -515,7 +540,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.StatutoryDeposit.collection_iff
 #print axioms CnLaw.Semantics.StatutoryDeposit.state_destination_iff
 #print axioms CnLaw.Semantics.StatutoryDeposit.expiry_recovery_iff
+#print axioms CnLaw.Semantics.CivilTimeLimits.after_cutoff_later
+#print axioms CnLaw.Semantics.CivilTimeLimits.cutoff_day_needs_clock
 #print axioms CnLaw.Semantics.StatutoryDeposit.waiver_recovery_iff
+#print axioms CnLaw.Semantics.StatutoryDeposit.late_waiver_has_no_effect
+#print axioms CnLaw.Semantics.StatutoryDeposit.waiver_on_cutoff_day
 #print axioms CnLaw.Semantics.StatutoryDeposit.expiry_boundary
 #print axioms CnLaw.Semantics.StatutoryDeposit.timely_exercise_prevents_disposition
 #print axioms CnLaw.Semantics.StatutoryDeposit.missing_calendar
@@ -973,3 +1002,9 @@ import CnLaw
 #print axioms CnLaw.Interpretation.inactive_source_not_eligible
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_older_registration_conclusion_open
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_registration_conclusion
+
+#print axioms CnLaw.Semantics.SurvivorPension.exact_shares_conserve_cap
+#print axioms CnLaw.Semantics.SurvivorPension.unknown_province_open
+#print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
+#print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
