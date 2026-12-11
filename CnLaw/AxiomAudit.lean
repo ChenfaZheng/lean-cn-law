@@ -722,6 +722,37 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
 
 -- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
+-- Insurance Law (2015 edition), Article 56(2), (4).
+#print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok
+#print axioms CnLaw.Generated.insurance_law_2015_article_56_increasing_ok
+#print axioms CnLaw.Semantics.DoubleInsurance.regime_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.roster_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.zero_value_with_cover
+#print axioms CnLaw.Semantics.DoubleInsurance.three_equal_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.three_unequal_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.incomplete_pairs_pending
+#print axioms CnLaw.Semantics.DoubleInsurance.invalid_ledger
+#print axioms CnLaw.Semantics.DoubleInsurance.outside_definition
+#print axioms CnLaw.Semantics.DoubleInsurance.equality_excluded
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_facts
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_indemnity
+#print axioms CnLaw.Semantics.DoubleInsurance.cap_all_terms
+#print axioms CnLaw.Semantics.DoubleInsurance.within_ceiling_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.insurer_share
+#print axioms CnLaw.Semantics.DoubleInsurance.statutory_conserves
+#print axioms CnLaw.Semantics.DoubleInsurance.two_insurer_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.definition_boundaries
+#print axioms CnLaw.Semantics.DoubleInsurance.fractional_fen
+#print axioms CnLaw.Semantics.DoubleInsurance.zero_and_ceiling
+#print axioms CnLaw.Semantics.DoubleInsurance.conflicting_interests
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_interest
+#print axioms CnLaw.Semantics.DoubleInsurance.policyholder_invariant
+#print axioms CnLaw.Semantics.DoubleInsurance.interest_settlement_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.single_contract_excluded
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_policy_count
+#print axioms CnLaw.Semantics.DoubleInsurance.coinsurance_contract_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.contract_count_ledger_boundaries
+
 #print axioms CnLaw.Semantics.MortgagePriority.earlier_registration_first
 #print axioms CnLaw.Semantics.MortgagePriority.later_registration_second
 #print axioms CnLaw.Semantics.MortgagePriority.registered_before_unregistered
