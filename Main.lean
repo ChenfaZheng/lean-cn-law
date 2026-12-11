@@ -3,6 +3,7 @@ import CnLaw
 open CnLaw
 open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
+open CnLaw.Semantics.AnnualLeave
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.OwnersVoting
@@ -333,4 +334,10 @@ def main : IO Unit := do
   let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
+  IO.println ""
+  IO.println "《企业职工带薪年休假实施办法》第5、12条：同年度换单位的年休假折算"
+  let oldArranged := 2
+  let newLeave := proratedDays 214 .five
+  let oldPay := terminationPayDays 151 .five oldArranged
+  IO.println s!"    - 平年连续就业，5天档，原单位151个日历日已安排{oldArranged}天，离职未休假计薪{oldPay}天；新单位214个日历日可休{newLeave}天。新单位按折算数安排时，两单位共安排{oldArranged + newLeave}天。"
   IO.println "======================================================================"
