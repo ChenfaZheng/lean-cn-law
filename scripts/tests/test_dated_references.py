@@ -70,3 +70,46 @@ class DatedReferencesTest(unittest.TestCase):
             got.index('⟨"older", 17, 0, 1⟩'),
             got.index('⟨"older", 17, 1, 1⟩'),
         )
+
+    def test_provision_windows_cover_corpora_historical_editions_and_partial_repeals(self):
+        hist = [{'id': 'older_2015', 'effective_date': '2015-03-15'}]
+        ev = [{
+            'event_id': 'older_2020_amendment',
+            'kind': 'amendment',
+            'effective': '2020-02-29',
+            'old_editions': ['older_2015'],
+            'new_editions': ['older'],
+        }]
+        got = render_dated_references(
+            self.c, self.s, self.r, self.edges,
+            historical_editions=hist, edition_events=ev,
+        )
+        self.assertIn('⟨.corpus "older", 20200229, none⟩', got)
+        self.assertIn('⟨.corpus "newer", 20250901, none⟩', got)
+        self.assertIn('⟨.corpus "older_2015", 20150315, some (20200229, .superseded)⟩', got)
+        self.assertIn('⟨.provision "older" ⟨32, 0⟩ [1], 20200229, some (20250901, .repealed)⟩', got)
+        self.assertNotIn('⟨.provision "older" ⟨32, 0⟩ [2]', got)
+
+    def test_provision_windows_support_deep_paths_and_reject_invalid_events(self):
+        self.r[0]['path'] = [1, 5, 4]
+        self.r[0]['end_reason'] = 'expired'
+        got = self.output()
+        self.assertIn('⟨.provision "older" ⟨32, 0⟩ [1, 5, 4], 20200229, some (20250901, .expired)⟩', got)
+
+        bad_ev = [{
+            'event_id': 'bad_end',
+            'kind': 'amendment',
+            'effective': '2015-03-15',
+            'old_editions': ['older_2015'],
+            'new_editions': ['older'],
+        }]
+        with self.assertRaisesRegex(ValueError, 'Invalid edition timeline'):
+            render_dated_references(
+                self.c, self.s, [], [],
+                historical_editions=[{'id': 'older_2015', 'effective_date': '2015-03-15'}],
+                edition_events=bad_ev,
+            )
+
+        self.r[0]['path'] = [1, 0]
+        with self.assertRaisesRegex(ValueError, 'Invalid structural path'):
+            self.output()

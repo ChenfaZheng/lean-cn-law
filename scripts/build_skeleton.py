@@ -1104,7 +1104,12 @@ def main() -> int:
     from dated_references import render_dated_references
 
     outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
-        corpora, statutes, repeal_rows, historical_refs
+        corpora,
+        statutes,
+        repeal_rows,
+        historical_refs,
+        historical_editions=archived,
+        edition_events=events,
     )
 
     audit_report = {

@@ -1,6 +1,14 @@
-"""Generate only dated-window fixtures justified by explicit partial-repeal metadata."""
+"""Generate dated-window fixtures from corpus metadata, edition events, and partial-repeal records."""
 from datetime import date
 import json
+
+
+END_REASON_BY_EVENT = {
+    "amendment": "superseded",
+    "repeal": "repealed",
+    "expiry": "expired",
+}
+VALID_END_REASONS = set(END_REASON_BY_EVENT.values())
 
 
 def day_key(value):
@@ -10,12 +18,33 @@ def day_key(value):
     return int(value.replace("-", ""))
 
 
-def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
+def _format_ending(ending):
+    if ending is None:
+        return "none"
+    stop, reason = ending
+    return f"some ({stop}, .{reason})"
+
+
+def render_dated_references(
+    corpora,
+    statutes,
+    repeal_rows,
+    historical_refs,
+    *,
+    historical_editions=None,
+    edition_events=None,
+):
     by_id = {c["id"]: c for c in corpora}
     if len(by_id) != len(corpora):
         raise ValueError("Duplicate corpus id")
+    all_editions = list(corpora) + list(historical_editions or [])
+    all_by_id = {c["id"]: c for c in all_editions}
+    if len(all_by_id) != len(all_editions):
+        raise ValueError("Duplicate corpus or historical edition id")
+
     endpoints = {}
     events = []
+    provision_windows = {}
 
     def norm(law, art, para):
         base, suffix = (art.base, art.suffix) if hasattr(art, "base") else (art, 0)
@@ -29,6 +58,34 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
         if t in endpoints and endpoints[t] != row:
             raise ValueError(f"Inconsistent recorded windows at {t}")
         endpoints[t] = row
+
+    def put_provision(scope_key, start, ending=None):
+        row = (start, ending)
+        if scope_key in provision_windows and provision_windows[scope_key] != row:
+            raise ValueError(f"Inconsistent provision validity window at {scope_key}")
+        provision_windows[scope_key] = row
+
+    corpus_endings = {}
+    for ev in edition_events or []:
+        kind = ev["kind"]
+        eff = day_key(ev["effective"])
+        for old_id in ev.get("old_editions", []):
+            if kind not in END_REASON_BY_EVENT:
+                raise ValueError(f"Event kind {kind!r} cannot end edition {old_id!r}")
+            if old_id not in all_by_id:
+                raise ValueError(f"Unknown edition {old_id!r} in event {ev.get('event_id')!r}")
+            start = day_key(all_by_id[old_id]["effective_date"])
+            if not start < eff:
+                raise ValueError(f"Invalid edition timeline for {old_id!r}: {start} >= {eff}")
+            end_pair = (eff, END_REASON_BY_EVENT[kind])
+            if old_id in corpus_endings and corpus_endings[old_id] != end_pair:
+                raise ValueError(f"Conflicting end dates for edition {old_id!r}")
+            corpus_endings[old_id] = end_pair
+
+    for edition in all_editions:
+        cid = edition["id"]
+        start = day_key(edition["effective_date"])
+        put_provision((cid, 0, 0, 0, ()), start, corpus_endings.get(cid))
 
     cutoffs = {}
     for row in repeal_rows:
@@ -52,6 +109,14 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
         for para in statutes[law][a].paragraphs:
             ep = norm(law, a, para.para_no)
             put(ep, first, cutoffs.get(ep))
+        reason = row.get("end_reason", "repealed")
+        if reason not in VALID_END_REASONS:
+            raise ValueError(f"Invalid end_reason {reason!r} for {row}")
+        path = tuple(row["path"]) if "path" in row else (p,)
+        if any(not isinstance(step, int) or step <= 0 for step in path):
+            raise ValueError(f"Invalid structural path {path!r} for {row}")
+        base, suffix = target_key[1], target_key[2]
+        put_provision((law, 1, base, suffix, path), first, (change, reason))
         # Unlike a current citation, authority may point to an endpoint ending on its start.
         authority_art_key = norm(authority, aa, 0)[:3]
         edges = [r for r in historical_refs
@@ -68,14 +133,28 @@ def render_dated_references(corpora, statutes, repeal_rows, historical_refs):
         put(ep, authority_first, cutoffs.get(ep))
         events.append((ep, target_key, change))
 
-    lines = ["import CnLaw.Kernel.DatedReference",
-             "", "-- Auto-generated from explicit corpus repeal and resolved authority records.",
-             "namespace CnLaw.DatedReference.Generated", "def windows : List Window := ["]
-    for t,(start,end) in sorted(endpoints.items()):
+    lines = [
+        "import CnLaw.Kernel.DatedReference",
+        "",
+        "-- Auto-generated from explicit corpus metadata, edition events, and partial-repeal records.",
+        "namespace CnLaw.DatedReference.Generated",
+        "def windows : List Window := [",
+    ]
+    for t, (start, end) in sorted(endpoints.items()):
         stop = "none" if end is None else f"some {end}"
         lines.append(f"  ⟨{key(*t)}, {start}, {stop}⟩,")
     lines += ["]", "", "def events : List RepealEvent := ["]
-    for source,target,d in sorted(events):
+    for source, target, d in sorted(events):
         lines.append(f"  ⟨{key(*source)}, {key(*target)}, {d}⟩,")
+    lines += ["]", "", "def provisionWindows : List ProvisionWindow := ["]
+    for scope_key, (start, ending) in sorted(provision_windows.items()):
+        cid, kind_rank, base, suffix, path = scope_key
+        cid_lit = json.dumps(cid, ensure_ascii=False)
+        if kind_rank == 0:
+            scope_expr = f".corpus {cid_lit}"
+        else:
+            path_expr = "[" + ", ".join(str(x) for x in path) + "]"
+            scope_expr = f".provision {cid_lit} ⟨{base}, {suffix}⟩ {path_expr}"
+        lines.append(f"  ⟨{scope_expr}, {start}, {_format_ending(ending)}⟩,")
     lines += ["]", "", "end CnLaw.DatedReference.Generated", ""]
     return "\n".join(lines)

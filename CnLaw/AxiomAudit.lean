@@ -922,3 +922,34 @@ import CnLaw
 #print axioms CnLaw.Semantics.CivilCodeSupplement.nine_distinct_repeals
 #print axioms CnLaw.Semantics.CivilCodeSupplement.commencement_boundaries
 #print axioms CnLaw.CivilCode.complete_numbering
+
+-- Unified structural paths and provision-level validity (Issue #136)
+#print axioms CnLaw.Sec.hasPath_nil
+#print axioms CnLaw.Sec.hasPath_paragraph
+#print axioms CnLaw.Loc.structuralPath_hasPath
+#print axioms CnLaw.DatedReference.pathPrefix_refl
+#print axioms CnLaw.DatedReference.pathPrefix_length_le
+#print axioms CnLaw.DatedReference.pathPrefix_same_length_eq
+#print axioms CnLaw.DatedReference.ValidityScope.isExact_covers
+#print axioms CnLaw.DatedReference.ValidityScope.covers_specificity_le
+#print axioms CnLaw.DatedReference.ValidityScope.isExact_specificity
+#print axioms CnLaw.DatedReference.ValidityScope.covers_same_specificity_eq
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_before_begins
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_inForce_iff
+#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_ended
+#print axioms CnLaw.DatedReference.resolveProvision_determined_sound
+#print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
+#print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
+#print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
+#print axioms CnLaw.DatedReference.resolveProvision_inherits_corpus_end
+#print axioms CnLaw.TextPosition.ofLoc_hasPath
+#print axioms CnLaw.TextPosition.ofPath_hasPath
+#print axioms CnLaw.TextPosition.resolveValidity_unverified_digest
+#print axioms CnLaw.TextPosition.resolveValidity_nonexistent_position
+#print axioms CnLaw.TextPosition.resolveValidity_determined_sound
+#print axioms CnLaw.PinnedRef.validIn_sound
+#print axioms CnLaw.CorpusPosition.resolveAt_determined_sound
+#print axioms CnLaw.CorpusPosition.income_tax_subitem_validity
+#print axioms CnLaw.CorpusPosition.labor_2007_superseded_validity
+#print axioms CnLaw.CorpusPosition.pinned_deep_citation_example
+#print axioms CnLaw.CorpusPosition.provision_validity_cases
