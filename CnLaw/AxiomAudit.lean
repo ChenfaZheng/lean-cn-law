@@ -1181,6 +1181,15 @@ import CnLaw
 
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave
 
+-- Motor insurance reservation under Guangdong's trial guidance.
+#print axioms CnLaw.Semantics.TrafficVictimReservation.split_filing_does_not_select_article19
+#print axioms CnLaw.Semantics.TrafficVictimReservation.completed_notice_leaves_reservation_to_waiver_record
+#print axioms CnLaw.Semantics.TrafficVictimReservation.outstanding_notice_independent_of_reservation
+#print axioms CnLaw.Semantics.TrafficVictimReservation.unresolved_waiver_stays_unresolved
+#print axioms CnLaw.Semantics.TrafficVictimReservation.outside_guangdong_scope_stays_open
+#print axioms CnLaw.Semantics.TrafficVictimReservation.express_waiver_takes_this_victim_out_of_reservation
+#print axioms CnLaw.Semantics.TrafficVictimReservation.concurrent_claims_follow_article19
+
 -- Special and general sentencing routes for unpaid wages.
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.post_prosecution_special_route
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_consequences_apply_separate_discretion
