@@ -139,4 +139,42 @@ theorem security_section_heading_boundaries :
     (pinPath "civil_code_security_interp" ⟨54, 0⟩ [1, 4]).map TextPosition.path = some [1, 4] := by
   decide
 
+private def legislationAmendment : Option Edition.Event :=
+  Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
+
+private def successorsInLegislationAmendment (position : Option TextPosition) :
+    List (Nat × List Nat) :=
+  ((legislationAmendment.map fun event =>
+    position.toList.flatMap event.successors).getD []).map (fun pos => (pos.article.base, pos.path))
+
+private def predecessorsInLegislationAmendment (position : Option TextPosition) :
+    List (Nat × List Nat) :=
+  ((legislationAmendment.map fun event =>
+    position.toList.flatMap event.predecessors).getD []).map (fun pos => (pos.article.base, pos.path))
+
+theorem legislation_edition_switch :
+    pinAt "legislation_law" 20150314 ⟨61, 0⟩ [] = none ∧
+    (pinAt "legislation_law" 20150315 ⟨61, 0⟩ []).map TextPosition.corpusId =
+      some "legislation_law_2015" ∧
+    (pinAt "legislation_law" 20230314 ⟨61, 0⟩ []).map TextPosition.corpusId =
+      some "legislation_law_2015" ∧
+    (pinAt "legislation_law" 20230315 ⟨65, 0⟩ []).map TextPosition.corpusId =
+      some "legislation_law" := by decide
+
+theorem legislation_renumbering_and_split :
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨61, 0⟩ []) =
+      [(65, [])] ∧
+    predecessorsInLegislationAmendment (pinPath "legislation_law" ⟨65, 0⟩ []) =
+      [(61, [])] ∧
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨3, 0⟩ []) =
+      [(3, []), (4, [])] ∧
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨72, 0⟩ []) =
+      [(80, []), (81, [])] ∧
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨72, 0⟩ [1]) =
+      [(80, [])] ∧
+    predecessorsInLegislationAmendment (pinPath "legislation_law" ⟨81, 0⟩ [1]) =
+      [(72, [2])] ∧
+    predecessorsInLegislationAmendment (pinPath "legislation_law" ⟨81, 0⟩ [5]) =
+      [(72, [6])] := by decide
+
 end CnLaw.CorpusPosition

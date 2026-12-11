@@ -999,3 +999,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.exact_cap_13000_yuan
 #print axioms CnLaw.Semantics.SurvivorPension.different_provinces_no_conflict
+
+-- Legislation Law (Issue #137).
+#print axioms CnLaw.Edition.predecessor_iff_successor
+#print axioms CnLaw.CorpusPosition.legislation_edition_switch
+#print axioms CnLaw.CorpusPosition.legislation_renumbering_and_split
