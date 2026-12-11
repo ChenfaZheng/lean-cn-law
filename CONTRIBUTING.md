@@ -35,7 +35,7 @@
 为了适应社区并行共建并在规模扩大时保持零 `sorry` 与归档严谨性，提交 PR 时请遵循以下约定：
 
 1. **聚焦范围、与公众报告分离**
-   - **一个 PR 只聚焦一个明确目标**（例如新增某部法律语料骨架、为一个特定条款编写 Lean 4 边界模型、补充司法解释映射或改进基建脚本）。
+   - **一个 PR 只聚焦一个明确目标**（例如推进第三阶段 M3.1–M3.4 批量编译/扫描基建、为一个特定条款编写 Lean 4 深度边界模型、开展司法解释/案例反演复核，或改进测试与文档）。
    - **不要在开发 PR 中混入图文公众报告**（`site/public/`）；通俗图文长文请另开专门 PR 或 Issue 协同完成。
    - 第二阶段（v0.2）在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及英文版）的新增内容**必须放在 `<!-- phase:v0.2 -->` 标记下方**，不得改动第一期研究报告归档。
 2. **法条忠实度与形式化质量要求**
@@ -56,4 +56,4 @@
    - 若修改了 `docs/` Markdown，请先运行 `python scripts/build_site.py` 重新生成 HTML 页面；若修改了语料或 `scripts/build_skeleton.py`，请运行 `python scripts/build_skeleton.py` 更新自动生成文件（严禁手改 `CnLaw/Generated/`、`reports/` 与 `results/`）。
 4. **PR 审查流程与文档体系**
    - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。
-   - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构与新增法律 5 步指南见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
+   - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构、单部法规 5 步指南与第三阶段批量流水线规范见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；阶段状态与决策记录见 [`docs/STATUS.md`](docs/STATUS.md) 与 [`docs/decisions.md`](docs/decisions.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
