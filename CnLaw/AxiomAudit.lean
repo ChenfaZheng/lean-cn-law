@@ -1082,3 +1082,7 @@ import CnLaw
 #print axioms CnLaw.Edition.predecessor_iff_successor
 #print axioms CnLaw.CorpusPosition.legislation_edition_switch
 #print axioms CnLaw.CorpusPosition.legislation_renumbering_and_split
+
+-- Pronounced custody months at the cross-kind combination boundary.
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_to_imprisonment_month_boundary
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.principal_months_six_against_ten
