@@ -290,4 +290,132 @@ theorem ancestor_boundary_invariants :
     DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
       "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .determined .repealed (.inherited para1Repealed) := by decide
 
+/-- Regression checks for exact set-difference protrusion coverage:
+1. Disjoint early child `[2024-01-01, 2024-07-01)` under `[2025-01-01, 2030-01-01)` with
+   exception covering `[2024-01-01, 2024-07-01)` (exact `min(anc.begins, child.ending)`);
+2. Disjoint post-termination child `[2026-01-01, 2027-01-01)` under `[2020-01-01, 2025-01-01)`
+   with exception covering `[2026-01-01, 2027-01-01)` (exact `max(anc.ending, child.begins)`);
+3. Chained consecutive extensions vs. gapped extensions;
+4. Child protruding on both ends requiring both early and retained verified exceptions. -/
+theorem disjoint_and_chained_boundary_exceptions :
+    -- Case 1: Disjoint early child
+    let anc1 : DatedReference.ProvisionWindow :=
+      ⟨.corpus "early_law", 20250101, some (20300101, .repealed)⟩
+    let child1 : DatedReference.ProvisionWindow :=
+      ⟨.provision "early_law" ⟨10, 0⟩ [], 20240101, some (20240701, .expired)⟩
+    let ex1 : DatedReference.BoundaryException :=
+      ⟨.earlyCommencement, .corpus "early_law", .provision "early_law" ⟨10, 0⟩ [],
+        20240101, some 20240701, "verified-disjoint-early"⟩
+    let ex1Short : DatedReference.BoundaryException :=
+      ⟨.earlyCommencement, .corpus "early_law", .provision "early_law" ⟨10, 0⟩ [],
+        20240101, some 20240601, "verified-too-short"⟩
+    let v1 : DatedReference.BoundaryException → Bool := fun ex => ex == ex1 || ex == ex1Short
+    -- Case 2: Disjoint post-termination child
+    let anc2 : DatedReference.ProvisionWindow :=
+      ⟨.corpus "late_law", 20200101, some (20250101, .repealed)⟩
+    let child2 : DatedReference.ProvisionWindow :=
+      ⟨.provision "late_law" ⟨10, 0⟩ [], 20260101, some (20270101, .expired)⟩
+    let ex2 : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨10, 0⟩ [],
+        20260101, some 20270101, "verified-disjoint-late"⟩
+    let ex2Late : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨10, 0⟩ [],
+        20260201, some 20270101, "verified-late-start"⟩
+    let v2 : DatedReference.BoundaryException → Bool := fun ex => ex == ex2 || ex == ex2Late
+    -- Case 3: Chained consecutive extensions vs. gapped extensions
+    let child3 : DatedReference.ProvisionWindow :=
+      ⟨.provision "late_law" ⟨12, 0⟩ [], 20200101, some (20270101, .expired)⟩
+    let extA : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨12, 0⟩ [],
+        20250101, some 20260101, "extension-1"⟩
+    let extB : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨12, 0⟩ [],
+        20260101, some 20270101, "extension-2"⟩
+    let extGap : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨12, 0⟩ [],
+        20260201, some 20270101, "extension-gapped"⟩
+    let v3 : DatedReference.BoundaryException → Bool :=
+      fun ex => ex == extA || ex == extB || ex == extGap
+    -- Case 4: Both-ends protrusion
+    let anc4 : DatedReference.ProvisionWindow :=
+      ⟨.corpus "both_law", 20210101, some (20250101, .repealed)⟩
+    let child4 : DatedReference.ProvisionWindow :=
+      ⟨.provision "both_law" ⟨3, 0⟩ [], 20200101, some (20260101, .expired)⟩
+    let ex4Early : DatedReference.BoundaryException :=
+      ⟨.earlyCommencement, .corpus "both_law", .provision "both_law" ⟨3, 0⟩ [],
+        20200101, some 20210101, "early-end"⟩
+    let ex4Late : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "both_law", .provision "both_law" ⟨3, 0⟩ [],
+        20250101, some 20260101, "late-end"⟩
+    let v4 : DatedReference.BoundaryException → Bool := fun ex => ex == ex4Early || ex == ex4Late
+    -- Assertions for Case 1 (exact disjoint early span)
+    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240301 =
+      .determined .inForce (.direct child1) ∧
+    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240701 =
+      .determined .expired (.direct child1) ∧
+    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20231231 =
+      .determined .notYetInForce (.direct child1) ∧
+    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨11, 0⟩ [] 20240301 =
+      .determined .notYetInForce (.inherited anc1) ∧
+    DatedReference.resolveProvisionWith v1 [ex1Short] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240301 =
+      .conflict ∧
+    -- Assertions for Case 2 (exact disjoint late span)
+    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20250601 =
+      .determined .notYetInForce (.direct child2) ∧
+    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20260601 =
+      .determined .inForce (.direct child2) ∧
+    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20270101 =
+      .determined .expired (.direct child2) ∧
+    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨11, 0⟩ [] 20260601 =
+      .determined .repealed (.inherited anc2) ∧
+    DatedReference.resolveProvisionWith v2 [ex2Late] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20260601 =
+      .conflict ∧
+    -- Assertions for Case 3 (chained vs. gapped extensions)
+    DatedReference.resolveProvisionWith v3 [extA, extB] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20250601 =
+      .determined .inForce (.direct child3) ∧
+    DatedReference.resolveProvisionWith v3 [extA, extB] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20260601 =
+      .determined .inForce (.direct child3) ∧
+    DatedReference.resolveProvisionWith v3 [extA, extGap] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20250601 =
+      .conflict ∧
+    -- Assertions for Case 4 (both-ends protrusion)
+    DatedReference.resolveProvisionWith v4 [ex4Early] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20200601 =
+      .conflict ∧
+    DatedReference.resolveProvisionWith v4 [ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20250601 =
+      .conflict ∧
+    DatedReference.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20200601 =
+      .determined .inForce (.direct child4) ∧
+    DatedReference.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20230101 =
+      .determined .inForce (.direct child4) ∧
+    DatedReference.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20250601 =
+      .determined .inForce (.direct child4) ∧
+    -- Case 5: 3-level early-commencement pilot ancestor + open-ended delayed child
+    let pilotCorp : DatedReference.ProvisionWindow :=
+      ⟨.corpus "pilot_law", 20250101, none⟩
+    let pilotPara : DatedReference.ProvisionWindow :=
+      ⟨.provision "pilot_law" ⟨1, 0⟩ [1], 20200101, some (20230101, .expired)⟩
+    let pilotItem : DatedReference.ProvisionWindow :=
+      ⟨.provision "pilot_law" ⟨1, 0⟩ [1, 1], 20210101, none⟩
+    let pilotEx : DatedReference.BoundaryException :=
+      ⟨.earlyCommencement, .corpus "pilot_law", .provision "pilot_law" ⟨1, 0⟩ [1],
+        20200101, some 20230101, "pilot-auth"⟩
+    let vPilot : DatedReference.BoundaryException → Bool := fun ex => ex == pilotEx
+    DatedReference.resolveProvisionWith vPilot [pilotEx] [pilotCorp, pilotPara, pilotItem]
+      "pilot_law" ⟨1, 0⟩ [1, 1] 20220601 = .determined .inForce (.direct pilotItem) ∧
+    DatedReference.resolveProvisionWith vPilot [pilotEx] [pilotCorp, pilotPara, pilotItem]
+      "pilot_law" ⟨1, 0⟩ [1, 1] 20240601 = .determined .expired (.inherited pilotPara) ∧
+    -- Case 6: Standalone `authorizes` rejects a non-enclosing cross-law ancestor
+    let otherAnc : DatedReference.ProvisionWindow := ⟨.corpus "OTHER_LAW", 20250101, none⟩
+    let crossLawEx : DatedReference.BoundaryException :=
+      ⟨.earlyCommencement, .corpus "OTHER_LAW", .provision "MY_LAW" ⟨1, 0⟩ [],
+        20240101, some 20250101, "cross-law"⟩
+    crossLawEx.authorizes (fun _ => true) otherAnc "MY_LAW" ⟨1, 0⟩ [] 20240601 = false ∧
+    -- Case 7: Narrower item-only exception does NOT excuse a broader unauthorized paragraph window
+    let narrowEx : DatedReference.BoundaryException :=
+      ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨10, 0⟩ [1, 1],
+        20250101, some 20260101, "item-only"⟩
+    let broadPara : DatedReference.ProvisionWindow :=
+      ⟨.provision "late_law" ⟨10, 0⟩ [1], 20200101, some (20260101, .expired)⟩
+    DatedReference.resolveProvisionWith (fun ex => ex == narrowEx) [narrowEx] [anc2, broadPara]
+      "late_law" ⟨10, 0⟩ [1, 1] 20250601 = .conflict := by decide
+
 end CnLaw.CorpusPosition

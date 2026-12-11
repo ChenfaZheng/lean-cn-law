@@ -2,6 +2,8 @@
 from datetime import date
 import json
 
+from parsers import child_paths
+
 
 END_REASON_BY_EVENT = {
     "amendment": "superseded",
@@ -23,6 +25,31 @@ def _format_ending(ending):
         return "none"
     stop, reason = ending
     return f"some ({stop}, .{reason})"
+
+
+def _validate_path(row, article_obj):
+    p = row["paragraph"]
+    if "path" in row:
+        raw_path = row["path"]
+        if not isinstance(raw_path, (list, tuple)):
+            raise ValueError(f"Invalid structural path {raw_path!r} for {row}")
+        path = tuple(raw_path)
+    else:
+        path = (p,)
+    if any(isinstance(step, bool) or not isinstance(step, int) or step <= 0 for step in path):
+        raise ValueError(f"Invalid structural path {path!r} for {row}")
+    if len(path) >= 1 and path[0] != p:
+        raise ValueError(f"Structural path {path!r} disagrees with paragraph {p} for {row}")
+    if len(path) >= 2:
+        if hasattr(article_obj, "child_paths"):
+            known_children = {tuple(cp) for cp in article_obj.child_paths}
+        elif all(hasattr(para, "text") for para in article_obj.paragraphs):
+            known_children = {tuple(cp) for cp in child_paths(article_obj)}
+        else:
+            known_children = None
+        if known_children is not None and path not in known_children:
+            raise ValueError(f"Unknown deep structural path {path!r} for {row}")
+    return path
 
 
 def render_dated_references(
@@ -87,20 +114,50 @@ def render_dated_references(
         start = day_key(edition["effective_date"])
         put_provision((cid, 0, 0, 0, ()), start, corpus_endings.get(cid))
 
-    cutoffs = {}
-    for row in repeal_rows:
-        k = norm(row["law_id"], row["article"], row["paragraph"])
-        if k in cutoffs:
-            raise ValueError(f"Duplicate repeal endpoint {k}")
-        cutoffs[k] = day_key(row["effective_date"])
-
+    # Validate repeal rows keyed by full structural path so sibling deep-path repeals
+    # in the same paragraph do not collide, while legacy paragraph windows only record
+    # exact paragraph-level (`path == (p,)`) cutoffs.
+    provision_cutoffs = {}
+    legacy_cutoffs = {}
+    prepared_rows = []
     for row in repeal_rows:
         law, a, p = row["law_id"], row["article"], row["paragraph"]
+        if law not in all_by_id:
+            raise ValueError(f"Unknown edition {law!r} for {row}")
+        article_obj = statutes[law][a]
+        path = _validate_path(row, article_obj)
         target_key = norm(law, a, p)
-        change = cutoffs[target_key]
+        base, suffix = target_key[1], target_key[2]
+        prov_key = (law, base, suffix, path)
+        if prov_key in provision_cutoffs:
+            raise ValueError(f"Duplicate repeal endpoint {prov_key}")
+        change = day_key(row["effective_date"])
+        provision_cutoffs[prov_key] = change
+        if path == (p,):
+            legacy_cutoffs[target_key] = change
+        prepared_rows.append((row, target_key, path, change))
+
+    # Reject nested provision repeals where a narrower child ends strictly later than an enclosing provision.
+    for (law, base, suffix, child_path), child_end in provision_cutoffs.items():
+        for (olaw, obase, osuffix, anc_path), anc_end in provision_cutoffs.items():
+            if (
+                law == olaw
+                and base == obase
+                and suffix == osuffix
+                and len(anc_path) < len(child_path)
+                and child_path[: len(anc_path)] == anc_path
+                and child_end > anc_end
+            ):
+                raise ValueError(
+                    f"Nested provision repeal date {child_end} at {child_path!r} "
+                    f"exceeds enclosing repeal {anc_end} at {anc_path!r}"
+                )
+
+    for row, target_key, path, change in prepared_rows:
+        law, a, p = row["law_id"], row["article"], row["paragraph"]
         authority, aa = row["authority_id"], row["authority_article"]
-        first = day_key(by_id[law]["effective_date"])
-        authority_first = day_key(by_id[authority]["effective_date"])
+        first = day_key(all_by_id[law]["effective_date"])
+        authority_first = day_key(all_by_id[authority]["effective_date"])
         if not first < change or authority_first > change:
             raise ValueError(f"Invalid commencement/repeal timeline for {row}")
         corpus_end = corpus_endings.get(law)
@@ -109,17 +166,18 @@ def render_dated_references(
         parsed_target = {para.para_no for para in statutes[law][a].paragraphs}
         if p not in parsed_target:
             raise ValueError(f"Missing target paragraph for {row}")
-        for para in statutes[law][a].paragraphs:
-            ep = norm(law, a, para.para_no)
-            put(ep, first, cutoffs.get(ep))
         reason = row.get("end_reason", "repealed")
         if reason not in VALID_END_REASONS:
             raise ValueError(f"Invalid end_reason {reason!r} for {row}")
-        path = tuple(row["path"]) if "path" in row else (p,)
-        if any(not isinstance(step, int) or step <= 0 for step in path):
-            raise ValueError(f"Invalid structural path {path!r} for {row}")
         base, suffix = target_key[1], target_key[2]
         put_provision((law, 1, base, suffix, path), first, (change, reason))
+
+        # Only exact paragraph-level repeals populate the legacy paragraph-only `windows`/`events`.
+        if path != (p,):
+            continue
+        for para in statutes[law][a].paragraphs:
+            ep = norm(law, a, para.para_no)
+            put(ep, first, legacy_cutoffs.get(ep))
         # Unlike a current citation, authority may point to an endpoint ending on its start.
         authority_art_key = norm(authority, aa, 0)[:3]
         edges = [r for r in historical_refs
@@ -133,7 +191,7 @@ def render_dated_references(
         # cannot uniquely refine its paragraph. 0 denotes the article root.
         source_para = next(iter(candidates)) if len(candidates) == 1 else 0
         ep = norm(authority, aa, source_para)
-        put(ep, authority_first, cutoffs.get(ep))
+        put(ep, authority_first, legacy_cutoffs.get(ep))
         events.append((ep, target_key, change))
 
     lines = [

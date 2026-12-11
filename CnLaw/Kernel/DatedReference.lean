@@ -280,61 +280,119 @@ structure BoundaryException where
 
 namespace BoundaryException
 
+/-- Whether `ex` is certified by `verify`, has a well-formed half-open interval,
+and targets `(anc, cid, art, path)` (where `anc` itself encloses `(cid, art, path)`)
+for boundary direction `kind`. -/
+def applicable (verify : BoundaryException → Bool) (kind : BoundaryExceptionKind)
+    (ex : BoundaryException) (anc : ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath) : Bool :=
+  verify ex &&
+  (ex.kind == kind) &&
+  (ex.ancestorScope == anc.scope) &&
+  anc.scope.covers cid art path &&
+  ex.targetScope.covers cid art path &&
+  decide (anc.scope.specificity < ex.targetScope.specificity) &&
+  (ex.ending.isNone || decide (ex.begins < ex.ending.getD 0))
+
 /-- Whether `ex` is certified by `verify` and authorizes position `(cid, art, path)` on day `d`
 to depart from the boundary of enclosing ancestor `anc`. -/
 def authorizes (verify : BoundaryException → Bool) (ex : BoundaryException)
     (anc : ProvisionWindow) (cid : String) (art : ArticleId)
     (path : StructuralPath) (d : Day) : Bool :=
-  verify ex &&
-  (ex.ancestorScope == anc.scope) &&
-  ex.targetScope.covers cid art path &&
-  decide (anc.scope.specificity < ex.targetScope.specificity) &&
+  let dirOk := match ex.kind with
+    | .earlyCommencement => decide (d < anc.begins)
+    | .retainedValidity => anc.isEndedAt d
+  ex.applicable verify ex.kind anc cid art path &&
   decide (ex.begins ≤ d) &&
   (ex.ending.isNone || decide (d < ex.ending.getD 0)) &&
-  match ex.kind with
-  | .earlyCommencement => decide (d < anc.begins)
-  | .retainedValidity => anc.isEndedAt d
-
-/-- Whether `ex` is certified by `verify` and covers the full early-commencement protrusion
-`[childBegins, anc.begins)` for `(anc, cid, art, path)`. -/
-def coversEarlySpan (verify : BoundaryException → Bool) (ex : BoundaryException)
-    (anc : ProvisionWindow) (childBegins : Day)
-    (cid : String) (art : ArticleId) (path : StructuralPath) : Bool :=
-  verify ex &&
-  (ex.kind == .earlyCommencement) &&
-  (ex.ancestorScope == anc.scope) &&
-  ex.targetScope.covers cid art path &&
-  decide (anc.scope.specificity < ex.targetScope.specificity) &&
-  decide (ex.begins ≤ childBegins) &&
-  (ex.ending.isNone || decide (anc.begins ≤ ex.ending.getD 0))
-
-/-- Whether `ex` is certified by `verify` and covers the full retained-validity protrusion
-`[ancStop, childStop)` past a terminated ancestor for `(anc, cid, art, path)`. -/
-def coversRetainedSpan (verify : BoundaryException → Bool) (ex : BoundaryException)
-    (anc : ProvisionWindow) (ancStop childStop : Day)
-    (cid : String) (art : ArticleId) (path : StructuralPath) : Bool :=
-  verify ex &&
-  (ex.kind == .retainedValidity) &&
-  (ex.ancestorScope == anc.scope) &&
-  ex.targetScope.covers cid art path &&
-  decide (anc.scope.specificity < ex.targetScope.specificity) &&
-  decide (ex.begins ≤ ancStop) &&
-  (ex.ending.isNone || decide (childStop ≤ ex.ending.getD 0))
-
-/-- Whether `ex` is certified by `verify` for an open-ended retained provision starting
-at or after a terminated ancestor's stop day. -/
-def coversOpenRetained (verify : BoundaryException → Bool) (ex : BoundaryException)
-    (anc : ProvisionWindow) (childBegins : Day)
-    (cid : String) (art : ArticleId) (path : StructuralPath) : Bool :=
-  verify ex &&
-  (ex.kind == .retainedValidity) &&
-  (ex.ancestorScope == anc.scope) &&
-  ex.targetScope.covers cid art path &&
-  decide (anc.scope.specificity < ex.targetScope.specificity) &&
-  decide (ex.begins ≤ childBegins) &&
-  ex.ending.isNone
+  dirOk
 
 end BoundaryException
+
+/-- Check whether a list of half-open intervals `[begins, ending)` completely covers
+the finite half-open interval `[lo, hi)` without gaps (supports single or chained extensions). -/
+def intervalsCoverRange : Nat → Day → Day → List (Day × Option Day) → Bool
+  | 0, lo, hi, _ => decide (hi ≤ lo)
+  | fuel + 1, lo, hi, ivs =>
+    if hi ≤ lo then true
+    else
+      let covering := ivs.filter (fun iv => decide (iv.1 ≤ lo))
+      if covering.any (fun iv => iv.2.isNone) then true
+      else
+        let nextLo := covering.foldl (fun acc iv => Nat.max acc (iv.2.getD 0)) lo
+        if nextLo ≤ lo then false
+        else intervalsCoverRange fuel nextLo hi ivs
+
+private theorem foldl_max_exists :
+    ∀ (l : List (Day × Option Day)) (init d : Day),
+      init ≤ d → d < l.foldl (fun acc iv => Nat.max acc (iv.2.getD 0)) init →
+      ∃ iv ∈ l, d < iv.2.getD 0
+  | [], init, d, hle, hlt => by
+    simp only [List.foldl] at hlt
+    exact absurd hlt (Nat.not_lt.mpr hle)
+  | x :: xs, init, d, hle, hlt => by
+    simp only [List.foldl] at hlt
+    by_cases hdx : d < x.2.getD 0
+    · exact ⟨x, List.mem_cons_self, hdx⟩
+    · have hmax : Nat.max init (x.2.getD 0) ≤ d := Nat.max_le.mpr ⟨hle, Nat.le_of_not_lt hdx⟩
+      obtain ⟨iv, hmem, hiv⟩ := foldl_max_exists xs (Nat.max init (x.2.getD 0)) d hmax hlt
+      exact ⟨iv, List.mem_cons_of_mem x hmem, hiv⟩
+
+/-- Soundness of greedy interval-union coverage: whenever `intervalsCoverRange` returns `true`,
+every calendar day `d ∈ [lo, hi)` is covered by some interval in `ivs`. -/
+theorem intervalsCoverRange_sound :
+    ∀ (fuel : Nat) (lo hi : Day) (ivs : List (Day × Option Day)),
+      intervalsCoverRange fuel lo hi ivs = true →
+      ∀ d, lo ≤ d → d < hi →
+        ∃ iv ∈ ivs, iv.1 ≤ d ∧ (iv.2.isNone = true ∨ d < iv.2.getD 0)
+  | 0, lo, hi, _, h, d, hlo, hhi => by
+    simp only [intervalsCoverRange, decide_eq_true_eq] at h
+    exact absurd hhi (Nat.not_lt.mpr (Nat.le_trans h hlo))
+  | fuel + 1, lo, hi, ivs, h, d, hlo, hhi => by
+    unfold intervalsCoverRange at h
+    split at h
+    · rename_i hge
+      exact absurd hhi (Nat.not_lt.mpr (Nat.le_trans hge hlo))
+    · dsimp only at h
+      split at h
+      · rename_i hopen
+        obtain ⟨iv, hmem, hnone⟩ := List.any_eq_true.mp hopen
+        obtain ⟨hiv_in, hiv_le⟩ := List.mem_filter.mp hmem
+        have h1 : iv.1 ≤ lo := of_decide_eq_true hiv_le
+        exact ⟨iv, hiv_in, Nat.le_trans h1 hlo, Or.inl hnone⟩
+      · split at h
+        · cases h
+        · let nextLo := (ivs.filter (fun iv => decide (iv.1 ≤ lo))).foldl
+            (fun acc iv => Nat.max acc (iv.2.getD 0)) lo
+          by_cases hd : d < nextLo
+          · obtain ⟨iv, hmem, hiv_lt⟩ := foldl_max_exists _ lo d hlo hd
+            obtain ⟨hiv_in, hiv_le⟩ := List.mem_filter.mp hmem
+            have h1 : iv.1 ≤ lo := of_decide_eq_true hiv_le
+            exact ⟨iv, hiv_in, Nat.le_trans h1 hlo, Or.inr hiv_lt⟩
+          · have hge : nextLo ≤ d := Nat.le_of_not_lt hd
+            exact intervalsCoverRange_sound fuel nextLo hi ivs h d hge hhi
+
+/-- Exact early-commencement protrusion `[child.begins, min(anc.begins, child.ending))`
+when `child` starts before `anc`. Returns `none` when `anc.begins ≤ child.begins`. -/
+def earlyProtrusion (anc child : ProvisionWindow) : Option (Day × Day) :=
+  if child.begins < anc.begins then
+    let hi := match child.ending with
+      | some (cStop, _) => Nat.min anc.begins cStop
+      | none => anc.begins
+    some (child.begins, hi)
+  else
+    none
+
+/-- Exact retained-validity protrusion `[max(ancStop, child.begins), childStop)` when
+both `anc` and `child` have finite end dates and `ancStop < childStop`. -/
+def finiteRetainedProtrusion (anc child : ProvisionWindow) : Option (Day × Day) :=
+  match anc.ending, child.ending with
+  | some (ancStop, _), some (childStop, _) =>
+    if ancStop < childStop then
+      some (Nat.max ancStop child.begins, childStop)
+    else
+      none
+  | _, _ => none
 
 /-- Provenance of a determined validity status: either directly recorded on the exact
 structural position, or explicitly inherited from an enclosing ancestor scope. -/
@@ -391,33 +449,85 @@ def basisFor (w : ProvisionWindow) (corpusId : String) (article : ArticleId)
     (path : StructuralPath) : ValidityBasis :=
   if w.scope.isExact corpusId article path then .direct w else .inherited w
 
+/-- Effective end date of `child` when checking early protrusion against `anc` inside
+a matched ancestor chain `matched`: if `child` has its own finite end, use it; if `child`
+is open-ended, cap it by the earliest end date of any intermediate ancestor between `anc`
+and `child` that has no verified `retainedValidity` exception. -/
+def effectiveEndFor (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (matched : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath)
+    (anc child : ProvisionWindow) : Option Day :=
+  match child.ending with
+  | some (cStop, _) => some cStop
+  | none =>
+    let mids := matched.filter (fun m =>
+      decide (anc.scope.specificity < m.scope.specificity) &&
+      decide (m.scope.specificity < child.scope.specificity) &&
+      m.ending.isSome &&
+      !(exceptions.any (fun ex => ex.applicable verify .retainedValidity m cid art path)))
+    mids.foldl (fun acc m =>
+      match m.ending with
+      | some (mStop, _) =>
+        match acc with
+        | none => some mStop
+        | some cur => some (Nat.min cur mStop)
+      | none => acc) none
+
 /-- Check whether `child` protrudes outside its strictly enclosing ancestor `anc`'s
-validity interval without a certified `BoundaryException` covering that protrusion. -/
-def pairBoundaryConflict (verify : BoundaryException → Bool)
-    (exceptions : List BoundaryException) (cid : String) (art : ArticleId)
-    (path : StructuralPath) (anc child : ProvisionWindow) : Bool :=
+validity interval without certified `BoundaryException`(s) covering the exact
+set-difference protrusion(s) and scoping over `child.scope`:
+- Early span: `[child.begins, min(anc.begins, effectiveEnd))`;
+- Finite retained span: `[max(anc.ending, child.begins), child.ending)`;
+- Open-ended child starting at or after `anc.ending`: requires at least one certified
+  retained exception covering `child.begins`. -/
+def pairBoundaryConflictWith (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (matched : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath)
+    (anc child : ProvisionWindow) : Bool :=
   if decide (anc.scope.specificity < child.scope.specificity) then
+    let childScoped (kind : BoundaryExceptionKind) (ex : BoundaryException) : Bool :=
+      ex.applicable verify kind anc cid art path &&
+      decide (ex.targetScope.specificity ≤ child.scope.specificity)
     let earlyViol :=
-      decide (child.begins < anc.begins) &&
-      !(exceptions.any (fun ex => ex.coversEarlySpan verify anc child.begins cid art path))
+      if child.begins < anc.begins then
+        let hi := match effectiveEndFor verify exceptions matched cid art path anc child with
+          | some effStop => Nat.min anc.begins effStop
+          | none => anc.begins
+        let ivs := (exceptions.filter (childScoped .earlyCommencement)).map
+            (fun ex => (ex.begins, ex.ending))
+        !(intervalsCoverRange (ivs.length + 1) child.begins hi ivs)
+      else
+        false
     let lateViol :=
-      match anc.ending, child.ending with
-      | some (ancStop, _), some (childStop, _) =>
-        decide (ancStop < childStop) &&
-        !(exceptions.any (fun ex => ex.coversRetainedSpan verify anc ancStop childStop cid art path))
-      | some (ancStop, _), none =>
-        decide (ancStop ≤ child.begins) &&
-        !(exceptions.any (fun ex => ex.coversOpenRetained verify anc child.begins cid art path))
-      | none, _ => false
+      match finiteRetainedProtrusion anc child with
+      | some (lo, hi) =>
+        let ivs := (exceptions.filter (childScoped .retainedValidity)).map
+            (fun ex => (ex.begins, ex.ending))
+        !(intervalsCoverRange (ivs.length + 1) lo hi ivs)
+      | none =>
+        match anc.ending, child.ending with
+        | some (ancStop, _), none =>
+          decide (ancStop ≤ child.begins) &&
+          !(exceptions.any (fun ex =>
+            childScoped .retainedValidity ex &&
+            decide (ex.begins ≤ child.begins) &&
+            (ex.ending.isNone || decide (child.begins < ex.ending.getD 0))))
+        | _, _ => false
     earlyViol || lateViol
   else
     false
+
+/-- Two-window specialization of `pairBoundaryConflictWith` (no intermediate ancestors). -/
+def pairBoundaryConflict (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (cid : String) (art : ArticleId)
+    (path : StructuralPath) (anc child : ProvisionWindow) : Bool :=
+  pairBoundaryConflictWith verify exceptions [anc, child] cid art path anc child
 
 def hasBoundaryConflict (verify : BoundaryException → Bool)
     (exceptions : List BoundaryException) (cid : String) (art : ArticleId)
     (path : StructuralPath) (matched : List ProvisionWindow) : Bool :=
   matched.any (fun anc =>
-    matched.any (fun child => pairBoundaryConflict verify exceptions cid art path anc child))
+    matched.any (fun child => pairBoundaryConflictWith verify exceptions matched cid art path anc child))
 
 /-- Internal resolver on an already-filtered list of matching windows, enforcing
 parent-child interval containment unless backed by a verified `BoundaryException`. -/
@@ -438,23 +548,23 @@ private def resolveMatchedWith (verify : BoundaryException → Bool)
     | [w] =>
       let st := w.statusAt d
       if st == .inForce then
-        let unexcusedNotStarted := matched.filter (fun u =>
-          decide (u.scope.specificity < w.scope.specificity) &&
-          decide (d < u.begins) &&
-          !(exceptions.any (fun ex => ex.authorizes verify u corpusId article path d)))
         let unexcusedEnded := matched.filter (fun u =>
           decide (u.scope.specificity < w.scope.specificity) &&
           u.isEndedAt d &&
           !(exceptions.any (fun ex => ex.authorizes verify u corpusId article path d)))
-        if !unexcusedNotStarted.isEmpty then
-          .conflict
-        else if !unexcusedEnded.isEmpty then
+        let unexcusedNotStarted := matched.filter (fun u =>
+          decide (u.scope.specificity < w.scope.specificity) &&
+          decide (d < u.begins) &&
+          !(exceptions.any (fun ex => ex.authorizes verify u corpusId article path d)))
+        if !unexcusedEnded.isEmpty then
           if w.ending.isNone then
             match unexcusedEnded.filter (fun u => u.scope.specificity == maxSpecificity unexcusedEnded) with
             | [a] => .determined (a.statusAt d) (.inherited a)
             | _ => .conflict
           else
             .conflict
+        else if !unexcusedNotStarted.isEmpty then
+          .conflict
         else
           .determined st (basisFor w corpusId article path)
       else
@@ -513,36 +623,36 @@ private theorem resolveMatchedWith_determined_sound
             have hw_matched : w ∈ matched := (List.mem_filter.mp hw_mem_top).1
             split at h
             · split at h
-              · cases h
               · split at h
                 · split at h
-                  · split at h
-                    · rename_i a ha_eq
-                      cases h
-                      let unexcusedEnded := matched.filter (fun u =>
-                        decide (u.scope.specificity < w.scope.specificity) &&
-                        u.isEndedAt d &&
-                        !(exceptions.any (fun ex => ex.authorizes verify u cid art path d)))
-                      have ha_mem_top : a ∈ unexcusedEnded.filter
-                          (fun u => u.scope.specificity == maxSpecificity unexcusedEnded) := by
-                        rw [ha_eq]; simp
-                      have ha_ended : a ∈ unexcusedEnded := (List.mem_filter.mp ha_mem_top).1
-                      have ha_pair := List.mem_filter.mp ha_ended
-                      have ha_lt : a.scope.specificity < w.scope.specificity := by
-                        have h1 := (Bool.and_eq_true_iff.mp ha_pair.2).1
-                        have h2 := (Bool.and_eq_true_iff.mp h1).1
-                        exact of_decide_eq_true h2
-                      have hw_le : w.scope.specificity ≤ path.length + 1 :=
-                        ValidityScope.covers_specificity_le (hall w hw_matched)
-                      have ha_not_exact : a.scope.isExact cid art path = false := by
-                        cases hex : a.scope.isExact cid art path
-                        · rfl
-                        · have heq := ValidityScope.isExact_specificity hex
-                          omega
-                      exact ⟨ha_pair.1, rfl,
-                        by simp [ValidityBasis.isDirect, ValidityBasis.window, ha_not_exact]⟩
-                    · cases h
+                  · rename_i a ha_eq
+                    cases h
+                    let unexcusedEnded := matched.filter (fun u =>
+                      decide (u.scope.specificity < w.scope.specificity) &&
+                      u.isEndedAt d &&
+                      !(exceptions.any (fun ex => ex.authorizes verify u cid art path d)))
+                    have ha_mem_top : a ∈ unexcusedEnded.filter
+                        (fun u => u.scope.specificity == maxSpecificity unexcusedEnded) := by
+                      rw [ha_eq]; simp
+                    have ha_ended : a ∈ unexcusedEnded := (List.mem_filter.mp ha_mem_top).1
+                    have ha_pair := List.mem_filter.mp ha_ended
+                    have ha_lt : a.scope.specificity < w.scope.specificity := by
+                      have h1 := (Bool.and_eq_true_iff.mp ha_pair.2).1
+                      have h2 := (Bool.and_eq_true_iff.mp h1).1
+                      exact of_decide_eq_true h2
+                    have hw_le : w.scope.specificity ≤ path.length + 1 :=
+                      ValidityScope.covers_specificity_le (hall w hw_matched)
+                    have ha_not_exact : a.scope.isExact cid art path = false := by
+                      cases hex : a.scope.isExact cid art path
+                      · rfl
+                      · have heq := ValidityScope.isExact_specificity hex
+                        omega
+                    exact ⟨ha_pair.1, rfl,
+                      by simp [ValidityBasis.isDirect, ValidityBasis.window, ha_not_exact]⟩
                   · cases h
+                · cases h
+              · split at h
+                · cases h
                 · cases h
                   exact ⟨by simpa [basisFor_window] using hw_matched,
                     by simp [basisFor_window],
@@ -606,38 +716,38 @@ private theorem resolveMatchedWith_inForce_ancestors_authorized
             · rename_i hw_inForce_beq
               have hw_inForce : w.statusAt d = .inForce := beq_iff_eq.mp hw_inForce_beq
               split at h
-              · cases h
-              · rename_i hns_not_nonempty
-                split at h
+              · split at h
                 · split at h
-                  · split at h
-                    · rename_i a ha_eq
-                      injection h with hst_eq _
-                      let unexcusedEnded := matched.filter (fun u =>
-                        decide (u.scope.specificity < w.scope.specificity) &&
-                        u.isEndedAt d &&
-                        !(exceptions.any (fun ex => ex.authorizes verify u cid art path d)))
-                      have ha_mem_top : a ∈ unexcusedEnded.filter
-                          (fun u => u.scope.specificity == maxSpecificity unexcusedEnded) := by
-                        rw [ha_eq]; simp
-                      have ha_ended : a ∈ unexcusedEnded := (List.mem_filter.mp ha_mem_top).1
-                      have ha_isEnded : a.isEndedAt d = true := by
-                        have h1 := (Bool.and_eq_true_iff.mp (List.mem_filter.mp ha_ended).2).1
-                        exact (Bool.and_eq_true_iff.mp h1).2
-                      -- Contradiction: an ended window cannot have statusAt d = inForce.
-                      exfalso
-                      unfold ProvisionWindow.isEndedAt at ha_isEnded
-                      cases he : a.ending with
-                      | none => simp [he] at ha_isEnded
-                      | some pair =>
-                        rcases pair with ⟨stop, reason⟩
-                        simp [he] at ha_isEnded
-                        have hst := ProvisionWindow.statusAt_ended a d stop reason ha_isEnded.1 he ha_isEnded.2
-                        rw [hst_eq] at hst
-                        cases reason <;> simp [ValidityStatus.ofEndReason] at hst
-                    · cases h
+                  · rename_i a ha_eq
+                    injection h with hst_eq _
+                    let unexcusedEnded := matched.filter (fun u =>
+                      decide (u.scope.specificity < w.scope.specificity) &&
+                      u.isEndedAt d &&
+                      !(exceptions.any (fun ex => ex.authorizes verify u cid art path d)))
+                    have ha_mem_top : a ∈ unexcusedEnded.filter
+                        (fun u => u.scope.specificity == maxSpecificity unexcusedEnded) := by
+                      rw [ha_eq]; simp
+                    have ha_ended : a ∈ unexcusedEnded := (List.mem_filter.mp ha_mem_top).1
+                    have ha_isEnded : a.isEndedAt d = true := by
+                      have h1 := (Bool.and_eq_true_iff.mp (List.mem_filter.mp ha_ended).2).1
+                      exact (Bool.and_eq_true_iff.mp h1).2
+                    -- Contradiction: an ended window cannot have statusAt d = inForce.
+                    exfalso
+                    unfold ProvisionWindow.isEndedAt at ha_isEnded
+                    cases he : a.ending with
+                    | none => simp [he] at ha_isEnded
+                    | some pair =>
+                      rcases pair with ⟨stop, reason⟩
+                      simp [he] at ha_isEnded
+                      have hst := ProvisionWindow.statusAt_ended a d stop reason ha_isEnded.1 he ha_isEnded.2
+                      rw [hst_eq] at hst
+                      cases reason <;> simp [ValidityStatus.ofEndReason] at hst
                   · cases h
-                · rename_i he_not_nonempty
+                · cases h
+              · rename_i he_not_nonempty
+                split at h
+                · cases h
+                · rename_i hns_not_nonempty
                   have hns_empty : (matched.filter (fun u =>
                       decide (u.scope.specificity < w.scope.specificity) &&
                       decide (d < u.begins) &&
@@ -761,12 +871,10 @@ private theorem resolveMatchedWith_unknown_iff_nil
           · split at h
             · split at h
               · split at h
-                · cases h
                 · split at h
-                  · split at h
-                    · split at h <;> cases h
-                    · cases h
+                  · split at h <;> cases h
                   · cases h
+                · split at h <;> cases h
               · cases h
             · cases h
     · intro h; cases h
@@ -786,6 +894,16 @@ theorem resolveProvision_unknown_iff_no_match
   · intro h w hw
     simp [h w hw]
 
+private theorem effectiveEndFor_pair (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (cid : String) (art : ArticleId)
+    (path : StructuralPath) (anc child : ProvisionWindow) :
+    effectiveEndFor verify exceptions [anc, child] cid art path anc child =
+      child.ending.map Prod.fst := by
+  unfold effectiveEndFor
+  cases hc : child.ending with
+  | some pair => rfl
+  | none => simp
+
 theorem resolveProvision_sibling_isolation
     (cid : String) (begins : Day) (ending : Option (Day × EndReason))
     (override : ProvisionWindow) (art : ArticleId) (path : StructuralPath) (d : Day)
@@ -797,7 +915,7 @@ theorem resolveProvision_sibling_isolation
   have hcm : cw.scope.covers cid art path = true := by simp [cw, ValidityScope.covers]
   have hce : cw.scope.isExact cid art path = false := by simp [cw, ValidityScope.isExact]
   unfold resolveProvision resolveProvisionWith resolveMatchedWith
-  simp [hcm, hno, hvalid, hasScopeConflict, hasBoundaryConflict, pairBoundaryConflict,
+  simp [hcm, hno, hvalid, hasScopeConflict, hasBoundaryConflict, pairBoundaryConflictWith,
     maxSpecificity, basisFor, hce, cw]
 
 /-- A direct provision window within its corpus bounds overrides the corpus window
@@ -825,30 +943,30 @@ theorem resolveProvision_direct_overrides_corpus
     simp [ValidityScope.isExact]
   have hmax : maxSpecificity [cw, ow] = path.length + 1 := by
     simp [maxSpecificity, ValidityScope.specificity, cw, ow]
-  have hnoEarly : ¬ oBegins < cBegins := Nat.not_lt.mpr hStart
-  have hnoPair : pairBoundaryConflict (fun _ => false) [] cid art path cw ow = false := by
-    unfold pairBoundaryConflict
+  have hnotEarly : ¬ oBegins < cBegins := Nat.not_lt.mpr hStart
+  have hnoPair : pairBoundaryConflictWith (fun _ => false) [] [cw, ow] cid art path cw ow = false := by
+    unfold pairBoundaryConflictWith
     simp only [ValidityScope.specificity, Nat.zero_lt_succ, decide_true, ↓reduceIte,
-      List.any_nil, Bool.not_false, Bool.and_true, hnoEarly, decide_false, Bool.false_or, cw, ow]
+      hnotEarly, Bool.false_or, cw, ow]
     cases hc : cEnding with
-    | none => rfl
+    | none => simp [finiteRetainedProtrusion]
     | some cpair =>
       rcases cpair with ⟨cStop, cReason⟩
       obtain ⟨hLt, hLe⟩ := hEnd cStop cReason hc
       cases ho : oEnding with
       | none =>
         have hnot : ¬ cStop ≤ oBegins := Nat.not_le.mpr hLt
-        simp [hnot]
+        simp [finiteRetainedProtrusion, hnot]
       | some opair =>
         rcases opair with ⟨oStop, oReason⟩
         have hnot : ¬ cStop < oStop := Nat.not_lt.mpr (hLe oStop oReason ho)
-        simp [hnot]
-  have hnoPairSelfC : pairBoundaryConflict (fun _ => false) [] cid art path cw cw = false := by
-    simp [pairBoundaryConflict]
-  have hnoPairSelfO : pairBoundaryConflict (fun _ => false) [] cid art path ow ow = false := by
-    simp [pairBoundaryConflict]
-  have hnoPairRev : pairBoundaryConflict (fun _ => false) [] cid art path ow cw = false := by
-    simp [pairBoundaryConflict, ValidityScope.specificity, cw, ow]
+        simp [finiteRetainedProtrusion, hnot]
+  have hnoPairSelfC : pairBoundaryConflictWith (fun _ => false) [] [cw, ow] cid art path cw cw = false := by
+    simp [pairBoundaryConflictWith]
+  have hnoPairSelfO : pairBoundaryConflictWith (fun _ => false) [] [cw, ow] cid art path ow ow = false := by
+    simp [pairBoundaryConflictWith]
+  have hnoPairRev : pairBoundaryConflictWith (fun _ => false) [] [cw, ow] cid art path ow cw = false := by
+    simp [pairBoundaryConflictWith, ValidityScope.specificity, cw, ow]
   have hnoBound : hasBoundaryConflict (fun _ => false) [] cid art path [cw, ow] = false := by
     simp only [hasBoundaryConflict, List.any_cons, List.any_nil,
       hnoPairSelfC, hnoPair, hnoPairRev, hnoPairSelfO, Bool.or_false]
@@ -884,16 +1002,25 @@ theorem resolveProvision_conflict_of_late_child_end
   have hcm : cw.scope.covers cid art path = true := by simp [cw, ValidityScope.covers]
   have hom : ow.scope.covers cid art path = true := by
     simp [ow, ValidityScope.covers, pathPrefix_refl]
-  have hpair : pairBoundaryConflict (fun _ => false) [] cid art path cw ow = true := by
-    simp [pairBoundaryConflict, ValidityScope.specificity, hLate, cw, ow]
-  have hbound : hasBoundaryConflict (fun _ => false) [] cid art path [cw, ow] = true := by
-    unfold hasBoundaryConflict
-    simp [hpair]
   unfold resolveProvision resolveProvisionWith resolveMatchedWith
-  simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte, hbound]
-  split
-  · rfl
-  · split
+  simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte]
+  cases hv : ([cw, ow].all ProvisionWindow.validInterval) with
+  | false => simp
+  | true =>
+    simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at hv
+    have hoLt : oBegins < oStop := by
+      simpa [ProvisionWindow.validInterval, ow] using hv.2
+    have hMaxLt : Nat.max cStop oBegins < oStop := Nat.max_lt.mpr ⟨hLate, hoLt⟩
+    have hnotLe : ¬ oStop ≤ Nat.max cStop oBegins := Nat.not_le.mpr hMaxLt
+    have hpair : pairBoundaryConflictWith (fun _ => false) [] [cw, ow] cid art path cw ow = true := by
+      unfold pairBoundaryConflictWith
+      simp [ValidityScope.specificity, finiteRetainedProtrusion, hLate,
+        intervalsCoverRange, hnotLe, cw, ow]
+    have hbound : hasBoundaryConflict (fun _ => false) [] cid art path [cw, ow] = true := by
+      unfold hasBoundaryConflict
+      simp [hpair]
+    simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte, hbound]
+    split
     · rfl
     · simp
 
@@ -911,16 +1038,33 @@ theorem resolveProvision_conflict_of_early_child_start
   have hcm : cw.scope.covers cid art path = true := by simp [cw, ValidityScope.covers]
   have hom : ow.scope.covers cid art path = true := by
     simp [ow, ValidityScope.covers, pathPrefix_refl]
-  have hpair : pairBoundaryConflict (fun _ => false) [] cid art path cw ow = true := by
-    simp [pairBoundaryConflict, ValidityScope.specificity, hEarly, cw, ow]
-  have hbound : hasBoundaryConflict (fun _ => false) [] cid art path [cw, ow] = true := by
-    unfold hasBoundaryConflict
-    simp [hpair]
   unfold resolveProvision resolveProvisionWith resolveMatchedWith
-  simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte, hbound]
-  split
-  · rfl
-  · split
+  simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte]
+  cases hv : ([cw, ow].all ProvisionWindow.validInterval) with
+  | false => simp
+  | true =>
+    simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at hv
+    have heff : effectiveEndFor (fun _ => false) [] [cw, ow] cid art path cw ow =
+        ow.ending.map Prod.fst := effectiveEndFor_pair _ _ _ _ _ cw ow
+    have hpair : pairBoundaryConflictWith (fun _ => false) [] [cw, ow] cid art path cw ow = true := by
+      unfold pairBoundaryConflictWith
+      rw [heff]
+      cases ho : oEnding with
+      | none =>
+        have hnotLe : ¬ cBegins ≤ oBegins := Nat.not_le.mpr hEarly
+        simp [ValidityScope.specificity, hEarly, ho, intervalsCoverRange, hnotLe, cw, ow]
+      | some opair =>
+        rcases opair with ⟨oStop, oReason⟩
+        have hoLt : oBegins < oStop := by
+          simpa [ProvisionWindow.validInterval, ow, ho] using hv.2
+        have hMinGt : oBegins < Nat.min cBegins oStop := Nat.lt_min.mpr ⟨hEarly, hoLt⟩
+        have hnotLe : ¬ Nat.min cBegins oStop ≤ oBegins := Nat.not_le.mpr hMinGt
+        simp [ValidityScope.specificity, hEarly, ho, intervalsCoverRange, hnotLe, cw, ow]
+    have hbound : hasBoundaryConflict (fun _ => false) [] cid art path [cw, ow] = true := by
+      unfold hasBoundaryConflict
+      simp [hpair]
+    simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte, hbound]
+    split
     · rfl
     · simp
 
@@ -949,11 +1093,179 @@ theorem resolveProvision_inherits_corpus_end
     ProvisionWindow.statusAt_ended cw d cStop cReason hcStart rfl hcStop
   have hnoEarly : ¬ oBegins < cBegins := Nat.not_lt.mpr hOrder
   have hnoLate : ¬ cStop ≤ oBegins := Nat.not_le.mpr hBeforeStop
-  have hnotLtC : ¬ d < cBegins := Nat.not_lt.mpr hcStart
   unfold resolveProvision resolveProvisionWith resolveMatchedWith
   simp [List.filter, hcm, hom, ProvisionWindow.validInterval, hcLtStop,
-    hasScopeConflict, hasBoundaryConflict, pairBoundaryConflict,
-    hnoEarly, hnoLate, maxSpecificity, ValidityScope.specificity,
-    cw, ow, host, hnotLtC, hcend, hcst]
+    hasScopeConflict, hasBoundaryConflict, pairBoundaryConflictWith,
+    finiteRetainedProtrusion, hnoEarly, hnoLate, maxSpecificity,
+    ValidityScope.specificity, cw, ow, host, hcend, hcst]
+
+/-- Completeness for verified boundary exceptions: whenever a valid child window `child`
+strictly narrower than a valid ancestor `anc` has no boundary conflict (`pairBoundaryConflict = false`)
+and is `inForce` on day `d` (with open-ended retention authorized if `child.ending = none` and
+`anc` has already ended), `resolveProvisionWith` returns `.determined .inForce`.
+In particular, for finite child intervals (including disjoint early-commencement or
+post-termination intervals), covering the exact set-difference protrusions `earlyProtrusion`
+and `finiteRetainedProtrusion` is sufficient for every `inForce` day of `child`. -/
+theorem resolveProvisionWith_authorized_child_inForce
+    {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
+    {anc child : ProvisionWindow} {cid : String} {art : ArticleId}
+    {path : StructuralPath} {d : Day}
+    (hAncCov : anc.scope.covers cid art path = true)
+    (hChildCov : child.scope.covers cid art path = true)
+    (hSpec : anc.scope.specificity < child.scope.specificity)
+    (hAncValid : anc.validInterval = true)
+    (hChildValid : child.validInterval = true)
+    (hNoConflict : pairBoundaryConflict verify exceptions cid art path anc child = false)
+    (hInForce : child.statusAt d = .inForce)
+    (hOpenRetained : child.ending = none → anc.isEndedAt d = true →
+      ∃ ex ∈ exceptions, ex.authorizes verify anc cid art path d = true) :
+    resolveProvisionWith verify exceptions [anc, child] cid art path d =
+      .determined .inForce (basisFor child cid art path) := by
+  have hNeScope : child.scope ≠ anc.scope := by
+    intro heq
+    rw [heq] at hSpec
+    exact Nat.lt_irrefl _ hSpec
+  have hMax : maxSpecificity [anc, child] = child.scope.specificity := by
+    simp only [maxSpecificity, Nat.max_zero]
+    exact Nat.max_eq_right (Nat.le_of_lt hSpec)
+  have hNoSelfA : pairBoundaryConflictWith verify exceptions [anc, child] cid art path anc anc = false := by
+    simp [pairBoundaryConflictWith]
+  have hNoSelfC : pairBoundaryConflictWith verify exceptions [anc, child] cid art path child child = false := by
+    simp [pairBoundaryConflictWith]
+  have hNoRev : pairBoundaryConflictWith verify exceptions [anc, child] cid art path child anc = false := by
+    have hnot : ¬ child.scope.specificity < anc.scope.specificity := Nat.not_lt.mpr (Nat.le_of_lt hSpec)
+    simp [pairBoundaryConflictWith, hnot]
+  have hNoPairW : pairBoundaryConflictWith verify exceptions [anc, child] cid art path anc child = false :=
+    hNoConflict
+  have hNoBound : hasBoundaryConflict verify exceptions cid art path [anc, child] = false := by
+    simp only [hasBoundaryConflict, List.any_cons, List.any_nil,
+      hNoSelfA, hNoPairW, hNoRev, hNoSelfC, Bool.or_false]
+  have hChildBounds := (ProvisionWindow.statusAt_inForce_iff child d).mp hInForce
+  have hPairFalse := hNoPairW
+  unfold pairBoundaryConflictWith at hPairFalse
+  simp only [hSpec, decide_true, ↓reduceIte, Bool.or_eq_false_iff] at hPairFalse
+  -- 1. If `d < anc.begins`, the exact early protrusion is covered so an early exception authorizes `d`
+  have hNotStartAuth : d < anc.begins →
+      exceptions.any (fun ex => ex.authorizes verify anc cid art path d) = true := by
+    intro hlt
+    have hcLtA : child.begins < anc.begins := Nat.lt_of_le_of_lt hChildBounds.1 hlt
+    have heff : effectiveEndFor verify exceptions [anc, child] cid art path anc child =
+        child.ending.map Prod.fst := effectiveEndFor_pair _ _ _ _ _ anc child
+    have hdLtHi : d < match child.ending.map Prod.fst with
+        | some effStop => Nat.min anc.begins effStop
+        | none => anc.begins := by
+      cases hc : child.ending with
+      | none => exact hlt
+      | some pair =>
+        rcases pair with ⟨cStop, cReason⟩
+        exact Nat.lt_min.mpr ⟨hlt, hChildBounds.2 cStop cReason hc⟩
+    have hCov : intervalsCoverRange
+        (((exceptions.filter (fun ex =>
+          ex.applicable verify .earlyCommencement anc cid art path &&
+          decide (ex.targetScope.specificity ≤ child.scope.specificity))).map
+          (fun ex => (ex.begins, ex.ending))).length + 1)
+        child.begins
+        (match child.ending.map Prod.fst with
+          | some effStop => Nat.min anc.begins effStop
+          | none => anc.begins)
+        ((exceptions.filter (fun ex =>
+          ex.applicable verify .earlyCommencement anc cid art path &&
+          decide (ex.targetScope.specificity ≤ child.scope.specificity))).map
+          (fun ex => (ex.begins, ex.ending))) = true := by
+      have h1 := hPairFalse.1
+      rw [heff] at h1
+      simpa [hcLtA] using h1
+    obtain ⟨iv, hivMem, hivLo, hivHi⟩ :=
+      intervalsCoverRange_sound _ _ _ _ hCov d hChildBounds.1 hdLtHi
+    obtain ⟨ex, hexFilt, rfl⟩ := List.mem_map.mp hivMem
+    obtain ⟨hexIn, hexCond⟩ := List.mem_filter.mp hexFilt
+    have hexApp : ex.applicable verify .earlyCommencement anc cid art path = true :=
+      (Bool.and_eq_true_iff.mp hexCond).1
+    have hexKind : ex.kind = .earlyCommencement := by
+      unfold BoundaryException.applicable at hexApp
+      simp only [Bool.and_eq_true, beq_iff_eq] at hexApp
+      exact hexApp.1.1.1.1.1.2
+    apply List.any_eq_true.mpr
+    refine ⟨ex, hexIn, ?_⟩
+    unfold BoundaryException.authorizes
+    rw [hexKind]
+    rcases hivHi with hnone | hstop
+    · simp [hexApp, hivLo, hnone, hlt]
+    · simp [hexApp, hivLo, hstop, hlt]
+  -- 2. If `anc.isEndedAt d = true`, a retained exception authorizes `d`
+  have hEndedAuth : anc.isEndedAt d = true →
+      exceptions.any (fun ex => ex.authorizes verify anc cid art path d) = true := by
+    intro hAncEnded
+    cases hc : child.ending with
+    | none =>
+      obtain ⟨ex, hexIn, hexAuth⟩ := hOpenRetained hc hAncEnded
+      exact List.any_eq_true.mpr ⟨ex, hexIn, hexAuth⟩
+    | some cpair =>
+      rcases cpair with ⟨cStop, cReason⟩
+      cases ha : anc.ending with
+      | none => simp [ProvisionWindow.isEndedAt, ha] at hAncEnded
+      | some apair =>
+        rcases apair with ⟨aStop, aReason⟩
+        have haLeD : aStop ≤ d := by
+          unfold ProvisionWindow.isEndedAt at hAncEnded
+          simp [ha] at hAncEnded
+          exact hAncEnded.2
+        have hdLtC : d < cStop := hChildBounds.2 cStop cReason hc
+        have haLtC : aStop < cStop := Nat.lt_of_le_of_lt haLeD hdLtC
+        have hMaxLeD : Nat.max aStop child.begins ≤ d := Nat.max_le.mpr ⟨haLeD, hChildBounds.1⟩
+        have hProt : finiteRetainedProtrusion anc child = some (Nat.max aStop child.begins, cStop) := by
+          simp [finiteRetainedProtrusion, ha, hc, haLtC]
+        have hCov : intervalsCoverRange
+            (((exceptions.filter (fun ex =>
+              ex.applicable verify .retainedValidity anc cid art path &&
+              decide (ex.targetScope.specificity ≤ child.scope.specificity))).map
+              (fun ex => (ex.begins, ex.ending))).length + 1)
+            (Nat.max aStop child.begins) cStop
+            ((exceptions.filter (fun ex =>
+              ex.applicable verify .retainedValidity anc cid art path &&
+              decide (ex.targetScope.specificity ≤ child.scope.specificity))).map
+              (fun ex => (ex.begins, ex.ending))) = true := by
+          have h2 := hPairFalse.2
+          rw [hProt] at h2
+          simpa using h2
+        obtain ⟨iv, hivMem, hivLo, hivHi⟩ :=
+          intervalsCoverRange_sound _ _ _ _ hCov d hMaxLeD hdLtC
+        obtain ⟨ex, hexFilt, rfl⟩ := List.mem_map.mp hivMem
+        obtain ⟨hexIn, hexCond⟩ := List.mem_filter.mp hexFilt
+        have hexApp : ex.applicable verify .retainedValidity anc cid art path = true :=
+          (Bool.and_eq_true_iff.mp hexCond).1
+        have hexKind : ex.kind = .retainedValidity := by
+          unfold BoundaryException.applicable at hexApp
+          simp only [Bool.and_eq_true, beq_iff_eq] at hexApp
+          exact hexApp.1.1.1.1.1.2
+        apply List.any_eq_true.mpr
+        refine ⟨ex, hexIn, ?_⟩
+        unfold BoundaryException.authorizes
+        rw [hexKind]
+        rcases hivHi with hnone | hstop
+        · simp [hexApp, hivLo, hnone, hAncEnded]
+        · simp [hexApp, hivLo, hstop, hAncEnded]
+  have hSpecNe : (anc.scope.specificity == child.scope.specificity) = false :=
+    beq_false_of_ne (Nat.ne_of_lt hSpec)
+  have hNsFlag :
+      (decide (anc.scope.specificity < child.scope.specificity) &&
+        decide (d < anc.begins) &&
+        !(exceptions.any (fun ex => ex.authorizes verify anc cid art path d))) = false := by
+    by_cases hlt : d < anc.begins
+    · simp [hSpec, hlt, hNotStartAuth hlt]
+    · simp [hlt]
+  have hEndFlag :
+      (decide (anc.scope.specificity < child.scope.specificity) &&
+        anc.isEndedAt d &&
+        !(exceptions.any (fun ex => ex.authorizes verify anc cid art path d))) = false := by
+    cases hend : anc.isEndedAt d with
+    | false => simp
+    | true => simp [hSpec, hEndedAuth hend]
+  unfold resolveProvisionWith resolveMatchedWith
+  simp only [List.filter, hAncCov, hChildCov, List.isEmpty, Bool.false_eq_true, ↓reduceIte,
+    List.all_cons, List.all_nil, hAncValid, hChildValid, Bool.and_true, Bool.not_true,
+    hasScopeConflict, List.any, Bool.or_self, hNoBound, hMax, hSpecNe, beq_self_eq_true,
+    hInForce, hNsFlag, hEndFlag, Nat.lt_irrefl, decide_false, Bool.false_and]
+  simp [hNeScope]
 
 end CnLaw.DatedReference

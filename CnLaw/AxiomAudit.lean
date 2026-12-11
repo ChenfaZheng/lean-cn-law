@@ -938,6 +938,7 @@ import CnLaw
 #print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_inForce_iff
 #print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_ended
 #print axioms CnLaw.DatedReference.ProvisionWindow.not_inForce_cases
+#print axioms CnLaw.DatedReference.intervalsCoverRange_sound
 #print axioms CnLaw.DatedReference.resolveProvisionWith_determined_sound
 #print axioms CnLaw.DatedReference.resolveProvision_determined_sound
 #print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
@@ -948,6 +949,7 @@ import CnLaw
 #print axioms CnLaw.DatedReference.resolveProvision_conflict_of_late_child_end
 #print axioms CnLaw.DatedReference.resolveProvision_conflict_of_early_child_start
 #print axioms CnLaw.DatedReference.resolveProvision_inherits_corpus_end
+#print axioms CnLaw.DatedReference.resolveProvisionWith_authorized_child_inForce
 #print axioms CnLaw.TextPosition.ofLoc_hasPath
 #print axioms CnLaw.TextPosition.ofPath_hasPath
 #print axioms CnLaw.TextPosition.resolveValidity_unverified_digest
@@ -965,3 +967,4 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.pinned_deep_citation_example
 #print axioms CnLaw.CorpusPosition.provision_validity_cases
 #print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
+#print axioms CnLaw.CorpusPosition.disjoint_and_chained_boundary_exceptions
