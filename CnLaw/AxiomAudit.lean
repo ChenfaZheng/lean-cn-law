@@ -537,6 +537,14 @@ import CnLaw
 #print axioms CnLaw.Edition.unique_sound
 #print axioms CnLaw.Edition.unique_of_singleton
 #print axioms CnLaw.Edition.successor_iff
+#print axioms CnLaw.Edition.successor_iff_origin
+#print axioms CnLaw.CorpusPosition.legislation_edition_cutover
+#print axioms CnLaw.CorpusPosition.legislation_recorded_origins
+#print axioms CnLaw.Edition.successors?_agrees
+#print axioms CnLaw.Edition.recorded_removal
+#print axioms CnLaw.CorpusPosition.legislation_split_and_unknown_source
+#print axioms CnLaw.Edition.origins?_agrees
+#print axioms CnLaw.CorpusPosition.legislation_paragraph_origins
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
@@ -1160,5 +1168,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.EstateDebts.mixed_conservation
 #print axioms CnLaw.Semantics.EstateDebts.mixed_individual_cap
 #print axioms CnLaw.Semantics.EstateDebts.mixed_cash_example
+
+-- Shanghai 2025 disability employment security fund pilot (#223).
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.smallEnterpriseThreshold
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.exemption_independent_of_disability_certification
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.nonExempt_unconfirmed_stays_open
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.positive_fee_below_required_ratio
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.earlier_hire_crosses_exemption
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.same_headcount_employment_credit
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.unrounded_ratio_comparison
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.other_assessment_year_open
 
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave

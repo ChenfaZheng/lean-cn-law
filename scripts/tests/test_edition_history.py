@@ -126,6 +126,13 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(output.count(old57), 2)
         self.assertEqual(output.count(new5711), 2)
 
+    def test_inserted_or_removed_endpoint_cannot_have_an_arc(self):
+        ordinary = self.event["changes"][0]
+        for one_sided in (dict(ordinary, to=[]), dict(ordinary, **{"from": []})):
+            for changes in ([one_sided, ordinary], [ordinary, one_sided]):
+                with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "Conflicting"):
+                    self.build(dict(self.event, changes=changes))
+
     def test_distinct_insertions_and_removals_are_preserved(self):
         changes = [
             {"from": [], "to": deepcopy(change["to"])} for change in self.event["changes"][:2]
