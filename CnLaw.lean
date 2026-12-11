@@ -76,4 +76,6 @@ import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.CivilCode
 import CnLaw.Semantics.SurvivorPension
 
+import CnLaw.Semantics.PersonalNotice
+
 import CnLaw.Semantics.VatCreditTransition

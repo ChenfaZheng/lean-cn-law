@@ -1103,6 +1103,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
 #print axioms CnLaw.Semantics.TaxRecovery.end_day_examples
 
+-- Personal knowledge and time to act in organisational notice records.
+#print axioms CnLaw.Semantics.PersonalNotice.opportunity_iff
+#print axioms CnLaw.Semantics.PersonalNotice.company_receipt_is_independent
+#print axioms CnLaw.Semantics.PersonalNotice.unproved_transmission
+#print axioms CnLaw.Semantics.PersonalNotice.no_opportunity_despite_knowledge
+
 -- VAT general-method credit: legacy return and first new-form rollover.
 #print axioms CnLaw.Semantics.VatCreditTransition.used_le_both
 #print axioms CnLaw.Semantics.VatCreditTransition.split_conserves
