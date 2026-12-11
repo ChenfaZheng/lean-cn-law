@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Small low-profit enterprise income tax.
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.discounted
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.standard
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.one_yuan_boundary
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.exact_average_boundaries
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
+#print axioms CnLaw.Semantics.SmallLowProfitCIT.post_threshold_residual_lower_iff
+
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
@@ -31,6 +40,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.Legislation.favorable_retroactivity
 #print axioms CnLaw.Semantics.Legislation.referral_requires_evidence
 #print axioms CnLaw.Semantics.Legislation.department_local_routes
+
+-- Annual tax base for domestic resident enterprises.
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.out_of_scope_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row_identities
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.row28_zero_iff
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.nonnegative_residual_exact
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.deductions_cannot_raise_taxable
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.profit_to_tax_base_example
+#print axioms CnLaw.Semantics.DomesticAnnualTaxBase.loss_is_preserved_before_floor
 
 -- Company capital, repurchases, class meetings and reorganization approval.
 #print axioms CnLaw.Semantics.CompanyLaw.missing_class_ballot
@@ -84,6 +102,10 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
+#print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
+#print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
+#print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -507,6 +529,9 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.current_editions_registered
 #print axioms CnLaw.CorpusPosition.current_edition_commencement_boundaries
 
+#print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+#print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds
@@ -915,6 +940,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.equal_fraction_only_on_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.group_boundaries
+
+-- 企业职工年休假折算（实施办法第5、12条）
+#print axioms CnLaw.Semantics.AnnualLeave.termination_pay_exact
+#print axioms CnLaw.Semantics.AnnualLeave.termination_pay_zero_iff
+#print axioms CnLaw.Semantics.AnnualLeave.termination_accounted_days
+#print axioms CnLaw.Semantics.AnnualLeave.full_common_year
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_exact_cuts
+#print axioms CnLaw.Semantics.AnnualLeave.five_day_band_split_when_full_prorated_leave
+#print axioms CnLaw.Semantics.AnnualLeave.split_151_214
 
 #print axioms CnLaw.Generated.civil_code_supplementary_numbering_ok
 #print axioms CnLaw.Generated.civil_code_supplementary_increasing_ok
