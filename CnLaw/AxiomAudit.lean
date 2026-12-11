@@ -624,6 +624,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractDebtAllocation.fractional_fen_preserved
 #print axioms CnLaw.Semantics.ContractDebtAllocation.priority_dimension_examples
 #print axioms CnLaw.Semantics.ContractDebtAllocation.designation_and_review_examples
+#print axioms CnLaw.Semantics.CreditorSubrogation.known_inaction_is_permissive
+#print axioms CnLaw.Semantics.CreditorSubrogation.wage_protected_iff
+#print axioms CnLaw.Semantics.CreditorSubrogation.wage_one_fen
+#print axioms CnLaw.Semantics.CreditorSubrogation.personal_right_excluded
+#print axioms CnLaw.Semantics.CreditorSubrogation.ordinary_limit
+#print axioms CnLaw.Semantics.CreditorSubrogation.unknown_wage_reserve
+#print axioms CnLaw.Semantics.CreditorSubrogation.preservation_destinations
+#print axioms CnLaw.Semantics.CreditorSubrogation.eligible_le_balance
+#print axioms CnLaw.Semantics.CreditorSubrogation.receipts_conserve_both
+#print axioms CnLaw.Semantics.CreditorSubrogation.cumulative_receipt_limit
+#print axioms CnLaw.Semantics.CreditorSubrogation.collection_requires_ordinary
+#print axioms CnLaw.Semantics.CreditorSubrogation.protected_wage_receipt
+#print axioms CnLaw.Semantics.CreditorSubrogation.shares_conserve
+#print axioms CnLaw.Semantics.CreditorSubrogation.two_debts_example
+
 #print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_iff
 #print axioms CnLaw.Semantics.ContractPayment.statutoryAllocation_none_iff
 #print axioms CnLaw.Semantics.ContractPayment.allocation_total
