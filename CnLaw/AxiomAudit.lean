@@ -245,6 +245,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
+-- Annual leave: eligibility and exact whole-year transfer comparison.
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.uncertain_or_inconsistent
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.ineligible_or_excluded
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.service_and_exclusion_edges
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.invalid_or_changed_band
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.split_none_iff
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.separate_floors
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.exact_cut_all_bands
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.carry_conserves
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.no_clawback
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
+
 -- Individual Income Tax Law semantics & patch theorems
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
@@ -1165,6 +1178,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiDisabilityFund.same_headcount_employment_credit
 #print axioms CnLaw.Semantics.ShanghaiDisabilityFund.unrounded_ratio_comparison
 #print axioms CnLaw.Semantics.ShanghaiDisabilityFund.other_assessment_year_open
+
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave
 
 -- Motor insurance reservation under Guangdong's trial guidance.
 #print axioms CnLaw.Semantics.TrafficVictimReservation.split_filing_does_not_select_article19
