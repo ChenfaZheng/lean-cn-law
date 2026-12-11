@@ -238,6 +238,18 @@
 
 **适用边界**：[《民法典》正式文本](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html)第 588 条第 1 款的选择以双方同时约定违约金与定金、一方违约后对方作出选择为前提；第 2 款的差额赔偿须由对方请求，损失金额由外部审查确定。以上17条定理是算术与选择结构证明，前提为有效主合同、普通违约定金性质及整体适用罚则已依法确认。未建模特殊定金、一般部分履行、双方均有根本违约、不可抗力、损失认定、违约金调整及超额款的返还依据。[最高人民法院合同编通则解释第67—68条](https://www.court.gov.cn/zixun/xiangqing/419382.html)仅作为法律适用边界参照。本专题不注册新的 `SEMANTIC_FAULTS`。
 
+## 租赁期限与转租（民法典第705、707、716–718条）
+
+| 条款 | 已查明的事实与计算结果 | Lean 定理 |
+|---|---|---|
+| 705 | 固定租期截至约定末日与二十年上限中的较早者。期满续订的，从续订之日另算。 | `term_end_spec`、`renewal_excess_only` |
+| 707 | 恰好六个月即应书面订立。未书面订立且期限无法确定时，视为不定期租赁。 | `writing_threshold`、`unwritten_indefinite_iff`、`invalid_term_dates` |
+| 716 | 经同意转租，原合同继续有效，第三人造成租赁物损失时由承租人赔偿。未经同意转租，出租人可以解除合同。 | `sublet_effects`、`consent_resolution` |
+| 717 | 已获同意、期限已知且出租人与承租人无其他约定时，超出剩余租期的部分对出租人无约束力。另有约定须审查其内容。 | `sublet_term_domain`、`sublet_term_partition`、`eight_months_remaining` |
+| 718 | 从出租人知道或应当知道转租时起算，末日截止时刻仍可异议。已核实期满无异议形成的同意可用于第716、717条。证据未知时保留待查。 | `deemed_consent_silent`、`deemed_consent_objection`、`deemed_consent_domain`、`unknown_objection_record`、`silent_sublet` |
+
+固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/LeaseTerms.lean)
+
 ## 十二、《民法典》第560—561条清偿抵充映射（第二阶段 v0.2 增量）
 
 本专题复用 [`corpus/civil_code_contracts.md`](../corpus/civil_code_contracts.md)，不增加语料或缺陷记录。普通自愿还款的法律适用、约定与指定的效力，以及合法债务余额由外部确定。第560条的两债模型与第561条的单债模型独立，不宣称存在已经验证的全场景组合算法。

@@ -238,6 +238,18 @@ Inputs are in fen; return values named `FifthFen` are in fifths of a fen. This p
 
 **Scope:** Under [the published Civil Code](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html), Article 588(1) presupposes both clauses were agreed and, following breach by one party, the other elects a remedy. Under paragraph (2) the other party must claim the excess loss, and recoverability is determined externally. These 17 theorems prove arithmetic and choice structure, assuming a valid principal contract, ordinary default earnest money, and legally established applicability of the whole-contract penalty. Special deposit types, ordinary partial performance, purpose-defeating breaches by both parties, force majeure, assessment of loss, adjustment of liquidated damages, and the restitution basis for excess payments are not modeled. [Articles 67–68 of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) provide scope guidance only. This topic registers no new `SEMANTIC_FAULTS`.
 
+## Lease Terms and Subletting (Civil Code Articles 705, 707 and 716–718)
+
+| Article | Established facts and result | Lean theorems |
+|---|---|---|
+| 705 | A fixed term ends at the earlier of its agreed end and the twenty-year limit for this term. Renewal at expiry starts a fresh limit on the date of renewal. | `term_end_spec`, `renewal_excess_only` |
+| 707 | The writing requirement includes a term of exactly six months. An unwritten lease with an unascertainable term is deemed indefinite. | `writing_threshold`, `unwritten_indefinite_iff`, `invalid_term_dates` |
+| 716 | With consent, the head lease continues and the tenant owes compensation for damage the third party causes to the leased property. An unauthorized sublet gives the lessor the option to terminate. | `sublet_effects`, `consent_resolution` |
+| 717 | Where consent and both fixed terms are established and the lessor and tenant have no contrary agreement, the excess over the remaining head term has no binding force on the lessor. A contrary agreement needs its own assessment. | `sublet_term_domain`, `sublet_term_partition`, `eight_months_remaining` |
+| 718 | The period runs from actual or constructive knowledge and includes the final admissible instant. Confirmed silence through expiry can supply consent under Articles 716 and 717. An unknown objection record leaves the result open. | `deemed_consent_silent`, `deemed_consent_objection`, `deemed_consent_domain`, `unknown_objection_record`, `silent_sublet` |
+
+The fixed-term thresholds use Gregorian day numbers. For Article 718, the caller establishes the deadline from the knowledge time, applying Article 203 on holidays and business closing hours. The observation, first effective objection and deadline must use one time scale with intraday precision where needed. Evidence can establish the first objection, confirm silence through observation, or remain unknown. Missing evidence or inconsistent chronology leaves the result open. [Contracts Book](../../corpus/civil_code_contracts.md) · [General Provisions, Articles 200–204](../../corpus/civil_code_general.md) · [Model and proofs](../../CnLaw/Semantics/LeaseTerms.lean)
+
 ## XII. Civil Code Payment Allocation, Articles 560–561 (Stage II v0.2)
 
 This topic reuses [`corpus/civil_code_contracts.md`](../../corpus/civil_code_contracts.md), without adding a corpus text or defect record. Legal applicability to voluntary payment, the effect of agreements and designations, and lawful balances are established externally. The two-debt Article 560 model and the single-debt Article 561 model are independent, not a verified combined algorithm for every case.
