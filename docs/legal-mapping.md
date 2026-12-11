@@ -546,6 +546,14 @@
 
 三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
 
+## 企业职工同年度换单位的年休假折算
+
+《职工带薪年休假条例》（国务院令第514号，2008年1月1日起施行）第3条设定5、10、15天档。《企业职工带薪年休假实施办法》（人力资源和社会保障部令第1号，2008年9月18日起施行）第5条以新单位当年剩余日历天数折算可休天数，第12条以原单位当年已过日历天数折算并扣减已安排天数，计算离职未休年休假的计薪天数。两条均以365为分母并舍去不满整天的部分。第12条第3款保留已安排的超额天数，第13条保留较高标准。`termination_pay_exact` 验证先扣减再取整的精确算式，`termination_pay_zero_iff` 和 `termination_accounted_days` 核验零结算及已安排天数的边界。[《条例》](../corpus/annual_leave_regulation.md) · [《实施办法》](../corpus/annual_leave_measures.md) · [模型与定理](../CnLaw/Semantics/AnnualLeave.lean)
+
+`five_day_band_split` 核验平年、全年连续就业、年内只换一次单位、全年处于5天档的每个切分点。原单位日历日数为73、146、219或292时，两段折算整天数之和为5，其余切分点为4。原单位工作151天并已休2天时，离职时另付工资报酬的计薪天数为0。新单位的214天折算为2天，安排并休完这2天时，全年实际休4天。实际休假天数须依据安排与休假记录判断。[验收线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+人社厅函〔2009〕149号释明跨单位连续工作资格和累计工作时间。芜湖人社问答和中国就业网刊载的北仑仲裁案例分别说明资格与折算，但在2026年12月11日核对的这几份材料中未见同年度跨单位承接小数余量的规则。一天差额在此作为算术边界记录，补休或付款责任及其法学定性仍待复核。[人社部复函（江苏人社厅转发）](https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html) · [芜湖人社问答](https://rsj.wuhu.gov.cn/ztzl/rsfy/8467328.html) · [中国就业网案例](https://chinajob.mohrss.gov.cn/c/2021-11-09/329686.shtml)
+
 ## 第三人致伤与工伤保险待遇
 
 法释〔2014〕9号自2014年9月1日起施行。第八条处理职工因第三人原因受伤后，职工或者其近亲属有关工伤认定与待遇的请求。模型以致伤原因、诉讼经过、收款和医疗费归属的查明结果为输入。[最高人民法院公布文本](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [归档条文](../corpus/work_injury_admin_interp.md) · [模型与定理](../CnLaw/Semantics/ThirdPartyWorkInjury.lean)

@@ -582,6 +582,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
 
+## Stage III (v0.3) rule checks
+
+### Annual leave after one employer change in a 365-day year
+
+A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
 ### What if the third party pays the injured worker’s hospital directly?
 
 Suppose an agency refuses work-injury benefits because the worker has sued the third party that caused the injury. The third party has paid the hospital RMB 4,000 towards a verified RMB 10,000 bill. Article 8(3)’s exception covers RMB 4,000. The remaining RMB 6,000 requires a benefits assessment. The hospital’s receipt alone does not establish that the worker or relative received civil compensation. If the agency’s claim that a suit was filed is disproved, its reason contradicts the record. An uncertain suit calls for evidence, and a genuinely different reason needs separate review. None of these findings automatically awards benefits. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model and examples](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)

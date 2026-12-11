@@ -114,4 +114,29 @@ theorem current_edition_commencement_boundaries :
     pinAt "income_tax_impl" 20190101 ⟨6, 0⟩ [1, 5, 5] = none ∧
     pinAt "unknown_law" 20240701 ⟨1, 0⟩ [] = none := by decide
 
+/-- The three paragraphs preceding printed subdivision headings have no item
+below them. No item number or deeper suffix can turn a heading into a provision. -/
+theorem security_section_headings_not_item_paths (item : Nat) (rest : List Nat) :
+    pinPath "civil_code_security_interp" ⟨36, 0⟩ (4 :: item :: rest) = none ∧
+    pinPath "civil_code_security_interp" ⟨45, 0⟩ (3 :: item :: rest) = none ∧
+    pinPath "civil_code_security_interp" ⟨52, 0⟩ (2 :: item :: rest) = none := by
+  change TextPosition.ofPath? Generated.corpusDigest? Generated.CivilCodeSecurityInterp.sec_36
+      (4 :: item :: rest) = none ∧
+    TextPosition.ofPath? Generated.corpusDigest? Generated.CivilCodeSecurityInterp.sec_45
+      (3 :: item :: rest) = none ∧
+    TextPosition.ofPath? Generated.corpusDigest? Generated.CivilCodeSecurityInterp.sec_52
+      (2 :: item :: rest) = none
+  simp [TextPosition.ofPath?, Generated.corpusDigest?, Generated.CivilCodeSecurityInterp.sec_36,
+    Generated.CivilCodeSecurityInterp.sec_45, Generated.CivilCodeSecurityInterp.sec_52, guard]
+
+/-- The affected paragraphs and nearby genuine items remain addressable after
+subdivision headings are removed from the item inventory. -/
+theorem security_section_heading_boundaries :
+    (pinPath "civil_code_security_interp" ⟨36, 0⟩ [4]).map TextPosition.path = some [4] ∧
+    (pinPath "civil_code_security_interp" ⟨45, 0⟩ [3]).map TextPosition.path = some [3] ∧
+    (pinPath "civil_code_security_interp" ⟨52, 0⟩ [2]).map TextPosition.path = some [2] ∧
+    (pinPath "civil_code_security_interp" ⟨45, 0⟩ [2, 3]).map TextPosition.path = some [2, 3] ∧
+    (pinPath "civil_code_security_interp" ⟨54, 0⟩ [1, 4]).map TextPosition.path = some [1, 4] := by
+  decide
+
 end CnLaw.CorpusPosition
