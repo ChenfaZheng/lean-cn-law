@@ -1077,3 +1077,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.no_setoff_when_income_nonpositive
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.oldest_balance_expires
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
+
+-- Personal knowledge and time to act in organisational notice records.
+#print axioms CnLaw.Semantics.PersonalNotice.opportunity_iff
+#print axioms CnLaw.Semantics.PersonalNotice.company_receipt_is_independent
+#print axioms CnLaw.Semantics.PersonalNotice.unproved_transmission
+#print axioms CnLaw.Semantics.PersonalNotice.no_opportunity_despite_knowledge
