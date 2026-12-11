@@ -254,12 +254,15 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
-  IO.println "[13] 专题九：民间借贷司法解释（第25–27、29条）利率上限、砍头息与复利双约束核验"
+  IO.println "[13] 专题九：民间借贷司法解释（第24–29条）借期与逾期利息、本金及利率上限"
   let plLpr := 345
   let plCap := lprCapBps plLpr
   let plPrincipal := 10_000_000
   let plComp := compoundAmountNum plPrincipal plCap 2
   let plSimp := simpleCapAmountNum plPrincipal plCap 2
+  let .contemporaneousLpr fromDay rate := overdueInterest true (.agreed 0) .absent 21 30 300 plLpr
+    | throw (IO.userError "应核对仅免借期利息时的逾期起算日与利率")
+  IO.println s!"    - 仅免借期利息，未约定逾期利率，出借人已主张逾期违约责任。第30日核算，自第{fromDay}日起按 {rate} bps。"
   IO.println s!"    - 第25条 4倍LPR上限（1年期LPR=3.45%）: {plCap} bps (13.80%)"
   IO.println s!"    - 第26条砍头息本金还原（借据10万元预扣1万元）: 实付本金 = {repr (art26ActualPrincipalFen 10_000_000 1_000_000)} 分"
   IO.println s!"    - 第27条复利双约束（本金10万元、满额13.80%复利2期）: 第1款复利分子 = {plComp}, 第2款单利封顶分子 = {plSimp}, 最终支持 = {art27SupportedAmountNum plPrincipal plCap plLpr 2}（差额 1,904.40 元依法不予支持）"

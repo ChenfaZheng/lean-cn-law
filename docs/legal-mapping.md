@@ -309,16 +309,24 @@
 
 ---
 
-## 《民间借贷司法解释》（2020 第二次修正）第 25–27、29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
+## 《民间借贷司法解释》（2020 第二次修正）第 24–29 条映射（`CnLaw/Semantics/PrivateLending.lean`，第二阶段 v0.2 增量）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理（区分反空洞锚与规格刻画） |
 |---|---|---|---|
+| 《民间借贷司法解释》第24条 | 借期内未约定利息的，法院不支持付息请求。付息合意经解释仍不明时，双方均为自然人的，作同样处理；其余情形由法院结合合同和交易事实确定。已约定付息、只是计息单位或利率数额待查的，须另行认定。 | `RateAgreement`、`termInterest` | `termInterest_evidence_iff`、`termInterest_agreed_600` |
 | 《民间借贷司法解释》第25条第1款 | 借期内 4 倍一年期 LPR 利率保护上限（万分率 bps 精确建模） | `bpsScale`, `lprCapBps`, `art25ProtectedRateBps` | 规格刻画：`art25_protected_le_bounds`, `art25_protected_eq_agreed_iff` |
 | 《民间借贷司法解释》第26条 | 预先扣除利息（“砍头息”）实付本金还原（`Option Nat` 防御边界）与卡线 4 倍 LPR 精确交叉相乘超限 | `art26ActualPrincipalFen` | **反空洞锚**：`art26_pre_deduction_exceeds_four_lpr_cap`, `art26_art29_concrete_anchor`；规格刻画：`art26_actual_principal_some_iff`, `art26_actual_principal_none_of_ge` |
 | 《民间借贷司法解释》第27条第1款、第2款 | 等长周期复利滚算与最初本金全程 4 倍 LPR 单利总封顶双约束（同分母精确分子与 `periods ≥ 2` 归纳） | `compoundAmountNum`, `simpleCapAmountNum`, `art27SupportedAmountNum` | **反空洞锚**：`art27_compound_strictly_exceeds_simple_cap`, `art27_two_period_concrete_100k`；规格刻画：`art27_single_period_no_gap`, `art27_supported_le_simple_cap` |
+| 《民间借贷司法解释》第28条 | 自逾期还款之日起审查出借人的请求。约定了正的逾期利率时，模型转入第一款，须另行核对合同成立时四倍一年期 LPR 的上限；第二款在逾期利率未约定或约定不明时，区分参照逾期首日一年期 LPR 和沿用受保护的借期内利率。 | `overdueInterest`、`overdueInterestAt` | `overdueInterest_statutory_iff`、`overdueInterestAt_after_default`、`overdueInterest_agreement_regressions` |
 | 《民间借贷司法解释》第29条 | 逾期利率、违约金与其他费用（`Option Nat` 可选约定项）并存的 4 倍 LPR 总封顶 | `art29ProtectedTotalBps` | **反空洞锚**：`art26_art29_concrete_anchor`；规格刻画：`art29_none_components`, `art29_total_capped_at_four_lpr`, `art29_monotone` |
 
-显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、借期内利息未约定或约定不明（第24条）、逾期利率未约定或约定不明（第28条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
+先核实补充协议，解释借期内和逾期各自的约定。模型将明确仅限借期内的免息条款与逾期免息条款分别处理。若无逾期付息约定，前者仍允许出借人自逾期首日起主张参照当日一年期 LPR 的违约责任；明确约定逾期利率为零的，逾期利息按该约定免除。东阿法院的案例报道中，借条未载利息，文末法官提示另谈及约定无息借款；该提示供理解实务口径，现行利率依据见第二十八条。[《民法典》第676、680条](../corpus/civil_code_contracts.md) · [最高法公布的第24、28条](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [东阿法院案例说明](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
+
+若经解释仍不能确定是否约定借期内付息，且没有可确定的逾期付息约定，已确认双方均为自然人时，模型参照逾期首日一年期 LPR。至少一方不是自然人，或身份待查时，先查明事实。若已明确约定借期内或逾期付息，只是不清楚说的是月利率还是年利率，则相应利率仍待认定。借期内正利率已查明、而逾期利率未约定或经解释仍不明时，沿用受合同成立时四倍一年期 LPR 限制的借期内利率。`overdueInterestAt` 分别按合同成立日和逾期首日查询报价，后续观察日只用于判断是否已经逾期。模型输出利率依据和起算日，金额还取决于本金和期间。[最高法网站《法答网精选答问》第三批问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [法答网关于逾期利率取值日的答疑（转载，问题 C2024120300095）](https://www.thepaper.cn/newsDetail_forward_33699075)
+
+在长乐区法院 2022 年审理的一起案件中，两名自然人的欠条记载利息万分之十三，却未写明按日、月还是年计算。单凭欠条，`termInterestWithFinding` 和 `overdueInterestAtWithFinding` 均将该利率转交认定。法院将该约定认定为不明，对借期内利息请求不予支持。双方也没有约定逾期利率，法院依第二十八条第二款第一项自2022年7月2日起按年利率3.70%计付逾期利息。单独录入法院关于借期内利率的认定即可复核这两个结果。最高法2024年答疑指出，对自然人已经约定付息、只是计息单位不清的，可按交易习惯等证据认定利率。若查明了年利率，模型对其适用第二十五条上限。[长乐区法院一审判决（转载）](https://zh.wikisource.org/wiki/Special:PermanentLink/7725034) · [最高法2024年法答网答疑，问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) [两案复测脚本](../scripts/judgments/private_lending.lean)
+
+显式假设与未建模事项：第 27 条模型显式假设各复利结算期长度相等且每期适用同一期利率；第 29 条假设违约金与其他费用已折算为同年度基点。未建模事项包括 2020年8月20日之后新受理、且合同成立于该日之前的一审民间借贷案件的分段计息（第31条第2款）、第30条提前还款例外、多期部分清偿冲抵顺序，以及职业放贷人或合同效力认定等个案事实裁量。
 
 ## 专题增量：《刑法》第 70、71 条漏罪先并后减与新罪先减后并（`CnLaw/Semantics/CriminalSentenceMerge.lean`）
 
