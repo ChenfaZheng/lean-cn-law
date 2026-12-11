@@ -1116,6 +1116,38 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_to_imprisonment_month_boundary
 #print axioms CnLaw.Semantics.CriminalPenaltyCombination.principal_months_six_against_ten
 
+#print axioms CnLaw.Semantics.LeaseTerms.term_end_spec
+#print axioms CnLaw.Semantics.LeaseTerms.renewal_excess_only
+#print axioms CnLaw.Semantics.LeaseTerms.writing_threshold
+#print axioms CnLaw.Semantics.LeaseTerms.invalid_term_dates
+#print axioms CnLaw.Semantics.LeaseTerms.unwritten_indefinite_iff
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_effects
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_term_domain
+#print axioms CnLaw.Semantics.LeaseTerms.sublet_term_partition
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_silent
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_objection
+#print axioms CnLaw.Semantics.LeaseTerms.deemed_consent_domain
+#print axioms CnLaw.Semantics.LeaseTerms.unknown_objection_record
+#print axioms CnLaw.Semantics.LeaseTerms.consent_resolution
+#print axioms CnLaw.Semantics.LeaseTerms.silent_sublet
+#print axioms CnLaw.Semantics.LeaseTerms.eight_months_remaining
+
+#print axioms CnLaw.Semantics.EstateDebts.ownership_domain
+#print axioms CnLaw.Semantics.EstateDebts.ownership_conserved
+#print axioms CnLaw.Semantics.EstateDebts.default_spouse_half
+#print axioms CnLaw.Semantics.EstateDebts.qualified_reserve_iff
+#print axioms CnLaw.Semantics.EstateDebts.reserve_requires_both_conditions
+#print axioms CnLaw.Semantics.EstateDebts.accepting_heir_limits
+#print axioms CnLaw.Semantics.EstateDebts.protected_receipt
+#print axioms CnLaw.Semantics.EstateDebts.renunciation_needs_confirmation
+#print axioms CnLaw.Semantics.EstateDebts.cash_legacy_exact_limit
+#print axioms CnLaw.Semantics.EstateDebts.reserved_cash_legacy
+#print axioms CnLaw.Semantics.EstateDebts.mixed_domain
+#print axioms CnLaw.Semantics.EstateDebts.mixed_priority_and_shares
+#print axioms CnLaw.Semantics.EstateDebts.mixed_conservation
+#print axioms CnLaw.Semantics.EstateDebts.mixed_individual_cap
+#print axioms CnLaw.Semantics.EstateDebts.mixed_cash_example
+
 -- Shanghai 2025 disability employment security fund pilot (#223).
 #print axioms CnLaw.Semantics.ShanghaiDisabilityFund.smallEnterpriseThreshold
 #print axioms CnLaw.Semantics.ShanghaiDisabilityFund.exemption_independent_of_disability_certification
