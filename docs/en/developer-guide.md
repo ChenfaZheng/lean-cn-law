@@ -55,6 +55,8 @@ lean-cn-law/
 
 The generic time and position modules depend only on `Kernel`. `Generated.EditionHistory` is built from corpus metadata and legislative events. Domain semantics import these modules as needed. To add an edition, record its text, effective date and links, then regenerate with `build_skeleton.py`. Unrelated laws need no semantic changes.
 
+The history generator rejects duplicate source or target positions within a change, and duplicate source-to-target links within an event, including repeated insertions or deletions. Distinct links may still share endpoints to support splits, mergers and many-to-many changes; errors identify the event and change entry. This check only ensures that recorded links are not repeated. It does not prove completeness or fidelity to the official amending decision, and an empty event change list is not treated as deletion.
+
 ## 2. Development Environment & Verification Pipeline
 
 - **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
