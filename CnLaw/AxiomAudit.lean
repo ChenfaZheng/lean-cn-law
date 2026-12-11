@@ -502,6 +502,10 @@ import CnLaw
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
+#print axioms CnLaw.CorpusPosition.pinAt_some_iff
+#print axioms CnLaw.CorpusPosition.pinAt_none_iff
+#print axioms CnLaw.CorpusPosition.current_editions_registered
+#print axioms CnLaw.CorpusPosition.current_edition_commencement_boundaries
 
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved

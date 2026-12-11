@@ -39,7 +39,11 @@ def render_history(editions, archived, articles, events, modules):
                 f"⟨{base}, {suffix}⟩, {path}⟩")
 
     old_ends = {}
-    histories = set()
+    # Current editions already have a recorded commencement date, even when
+    # their legislative history has not been ingested. Archived editions still
+    # need an explicit event; do not guess an open-ended historical interval.
+    archived_ids = {entry["id"] for entry in archived}
+    histories = set(meta) - archived_ids
     seen_events = set()
     introduced = set()
     event_rows = []
