@@ -63,3 +63,10 @@ For each counterexample, state the edition, interpretation and factual assumptio
   3. Publish the community discussion group in `README` and the portal to welcome legal specialists and open-source maintainers.
 - **理由 / Rationale**：明确归档边界以消除高频并行 PR 的冲突摩擦，夯实第三阶段长期演进所需的统一内核与协作入口。
 - **适用范围 / Scope**：适用于 `v0.2.0` 归档切分、第三阶段全部 PR/Issue 分流与社区共建。
+
+## 2026-12-11 · 全国基础与部门规章、地方规则试点并行 / National coverage and parallel departmental and local pilots
+
+- **决定**：余荫铠确认继续优先推进 M3.1 的全国法律目录对账、批量导入和分片构建，同时以 M3.5 并行核验部门规章和地方规则。首批可使用 #223、#230 的现有线索。
+- **Decision**: Yinkai Yu confirmed that M3.1 retains priority for the national catalogue, batch importer and sharded builds. M3.5 will run parallel departmental and local pilots, starting from the existing leads in #223 and #230.
+- **理由 / Rationale**：按明确的地域、版本与授权范围比较同一事实，可检验两级规则衔接，也可在全国基础建成前积累能复用的法学复核案例。 / Comparing identical facts across documented territorial and temporal scopes tests how levels of regulation fit together and gives contributors reusable legal review cases.
+- **出处 / Source**：[Penryn-wu 的专题建议 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [第三阶段路线图](ROADMAP.md)
