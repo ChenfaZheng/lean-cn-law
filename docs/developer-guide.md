@@ -82,7 +82,11 @@ python scripts/verify.py
 
 ---
 
-## 三、新增一部中国法律的标准流程（5 步 Recipe）
+## 三、新增法规与第三阶段批量流水线开发
+
+本仓库现已同时支持**单部法规专题精雕（5 步 Recipe）**与**第三阶段自动化批量流水线（M3.1–M3.5）**两条并行研发路径：
+
+### 路径 A：单部法规或深度专题精雕（5 步 Recipe）
 
 1. **收录权威原文**：在 `scripts/fetch_corpus.py`（或专项配置如 `scripts/civil_source_specs.json`）中注册新法律的权威来源、效力位阶（`norm_level`）、路径与生效日期，运行 `python scripts/fetch_corpus.py` 拉取文本并锁定 SHA-256。
 2. **生成规范骨架**：在 `scripts/build_skeleton.py` 的 `MODULE_NAMES` 中添加映射并运行 `python scripts/build_skeleton.py`，自动生成条号连续性、括号配对、开放纹理统计及**分块 `allRefsOk_append` 交叉引用内核证明**（无需全局 `maxRecDepth`）。
@@ -96,6 +100,15 @@ python scripts/verify.py
    - 运行 `python scripts/build_site.py`（第二期语料与定理计数将通过 `compute_repo_metrics()` 自动实时聚合，无需手改硬编码数字）；
    - 依次跑通 `build_skeleton.py --check`、`build_site.py --check`、`sync_contributors.py --check` 与 `verify.py`。
 
+### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.5）
+
+面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 [`docs/ROADMAP.md`](ROADMAP.md)），须遵守四条架构红线：
+
+1. **分片与增量构建**：批量生成的 Lean 骨架与规范模块须按法律部门分包、每文件约 100–120 条分片，并沿用 64 条分块零 `maxRecDepth` 证明，禁止单文件巨石膨胀。
+2. **第 1 层零大模型确定性扫描**：目录对账（对接 `lexifina/china-law` 与全国人大官方目录）、全网跨法互引、废止/重编条号检测、法定定义抽取与《立法法》位阶校验必须完全由确定性 Python 脚本与 Lean 内核完成，可 100% 离线复现。
+3. **第 2 层 `Norm` IR 三道 Fail-Closed 防幻觉门禁**：LLM 批量抽取的类型化规范必须记录模型/Prompt/Schema 版本，经确定性编译器转成 Lean 时严格校验**路径存在于第 1 层骨架、引文与官方原文逐字一致、引用目标存在于结构索引**，未通过项一律丢弃并输出统计，绝不允许未经校验的生成内容进入证明层。
+4. **第 3 层案例与裁判文书校准边界**：引入司法解释、指导性案例、人民法院案例库与公开脱敏裁判文书时，仅用于反向校准法条建模（纠偏过严假设）与佐证实务分歧（“同案不同判”），不得将其改造为自动化个案裁判打分工具。
+
 `OpenTextureTag` 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。[开放纹理讨论 #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
 
 ---
@@ -107,7 +120,7 @@ python scripts/verify.py
 - **GFM 原始 HTML 块**：在 Markdown 文件中，原始 HTML 块（如 `<table>...</table>` 及其后的 `<!-- contributors:end -->`）之后必须保留至少一个空行，后续 Markdown 列表才能被 GitHub 正常渲染。
 - **动态贡献者墙**：网站所有内容页通过 `site/assets/app.js` 自动读取 `site/assets/contributors.json` 渲染页脚头像，新增贡献者时无须手改任何 HTML 文件。
 
-## 自动搜索边界反例
+## 五、自动搜索边界反例
 
 在 Python 虚拟环境中运行以下命令。第一条安装固定版本的 Z3，第二条重新搜索并对照已提交的 Lean 定理，第三条由 Lean 内核验证定理。修改搜索模型后，运行 `python scripts/search_boundaries.py` 更新定理文件。
 

@@ -35,7 +35,7 @@ Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone t
 As our contributor base and statutory corpus grow, please follow these standards so your PR reviews quickly and cleanly:
 
 1. **Keep PRs Focused & Separate Dev Work from Public Reports**
-   - Keep each PR scoped to one clear goal (a corpus skeleton addition, a focused Lean 4 statutory model, a judicial-interpretation cross-check, or tooling/infrastructure).
+   - Keep each PR scoped to one clear goal (a Stage III M3.1–M3.4 batch-compiler/scanner slice, a focused Lean 4 statutory model, a judicial-interpretation or case-law calibration review, or tooling/docs improvements).
    - **Do not include illustrated public reports (`site/public/`) inside development PRs**; handle public-facing visual articles in dedicated PRs or issues.
    - All Stage II (v0.2) additions in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (and their `docs/en/` counterparts) **must be placed below `<!-- phase:v0.2 -->`** so the Phase-1 research archive remains untouched.
 2. **Statutory Fidelity & Formalization Quality**
@@ -56,4 +56,4 @@ As our contributor base and statutory corpus grow, please follow these standards
    - Never hand-edit `CnLaw/Generated/`, `reports/`, or `results/`; regenerate them via `python scripts/build_skeleton.py` and regenerate HTML pages via `python scripts/build_site.py` when editing `docs/`.
 4. **Review Process & Documentation System**
    - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.
-   - Read [`AGENTS.md`](AGENTS.md) for the repository's supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture and the 5-step statute recipe, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.
+   - Read [`AGENTS.md`](AGENTS.md) for supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture, the 5-step statute recipe, and Stage III batch-pipeline rules, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, [`docs/en/STATUS.md`](docs/en/STATUS.md) and [`docs/decisions.md`](docs/decisions.md) for current status and recorded choices, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.

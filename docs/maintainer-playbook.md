@@ -35,6 +35,7 @@
    - **数学与逻辑边界**：检查分支是否真无遗漏、不存在空真（vacuous truth）、`Option` 防御性 `none` 分支与零值/边界值是否均有**全称量化定理**覆盖。
    - **内核纯净度**：全库扫描零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零全局 `maxRecDepth` 膨胀（骨架交叉引用采用分块 `allRefsOk_append` + 显式右结合括号合并）；公开定理与 `CnLaw/AxiomAudit.lean` 一一对应。
    - **文件与测试卫生**：新增脚本具备 fail-closed 错误校验与单元测试；全仓库保持 **LF (`\n`) 换行**，`lean-toolchain` 为 UTF-8 无 BOM 编码。
+   - **第三阶段批量流水线专项核查**：涉及 `Norm` IR 批量编译器 PR 时，须确认“路径存在于第 1 层骨架、引文与官方原文逐字匹配、引用目标存在于索引”三道 Fail-Closed 门禁生效并输出丢弃统计；涉及案例或公开裁判文书反演校准时，须确认其仅用于纠偏法条建模与佐证实务分歧，不越界对个案判决作自动化打分。
 3. **立法技术与双语站点审查（Legislative & Bilingual Site）**
    - 检查中英文文档（`docs/*.md` 与 `docs/en/*.md`）双向一致，工作算例数字在 Lean 代码、`Main.lean`、Markdown 文档与网页正文间完全吻合。
    - 检查标题层级嵌套（如专题下级小节使用 `####`）、内链与锚点无断裂，并在 `docs/audit-log.md`（及英文版）记录影响研究结论的审查与勘误；确认 `python scripts/build_site.py --check` 零误差通过。

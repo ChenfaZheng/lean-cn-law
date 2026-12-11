@@ -82,7 +82,11 @@ python scripts/verify.py
 
 ---
 
-## 3. Five-Step Recipe for Adding a New PRC Statute
+## 3. Adding Statutes & Stage III Batch Pipeline Development
+
+This repository supports two parallel engineering tracks: the **5-step single-statute / deep-rule recipe** and the **Stage III four-layer automated batch pipeline (M3.1–M3.5)**.
+
+### Track A: Single-Statute or Deep-Rule Formalization (5-Step Recipe)
 
 1. **Ingest Verbatim Official Text**: Register the statute's official source, `norm_level`, path, and effective date in `scripts/fetch_corpus.py` (or a dedicated spec like `scripts/civil_source_specs.json`), then run `python scripts/fetch_corpus.py` to pin SHA-256 digests.
 2. **Generate Skeleton & Chunked Citation Proofs**: Add the module mapping to `MODULE_NAMES` in `scripts/build_skeleton.py` and run `python scripts/build_skeleton.py`. Cross-reference proofs are automatically chunked via `allRefsOk_append` without requiring global `maxRecDepth` overrides.
@@ -96,6 +100,15 @@ python scripts/verify.py
    - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
+### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)
+
+For automated batch compilation across national laws, administrative regulations, and SPC/SPP judicial interpretations (see [`ROADMAP.md`](ROADMAP.md)), enforce four architectural rules:
+
+1. **Sharded Incremental Builds**: Keep generated skeletons and rule modules sharded by legal branch (~100–120 articles/file) with 64-section zero-`maxRecDepth` chunk proofs—never monolithic single-file modules.
+2. **Zero-LLM Deterministic Layer 1**: Catalogue reconciliation (`lexifina/china-law` vs. official NPC/SPC catalogues), full-network citation graphs, repealed/renumbered citation scans, statutory definition extraction, and *Legislation Law* hierarchy checks must run 100% deterministically and offline.
+3. **Three Fail-Closed Anti-Hallucination Gates for Layer 2 (`Norm` IR)**: Record exact model, prompt, and schema versions for batch LLM readings; deterministic compilation into Lean must drop any rule whose path is absent from Layer 1, whose quote fails verbatim corpus matching, or whose target citation is unindexed, emitting explicit drop telemetry.
+4. **Case-Law Calibration Boundary for Layer 3**: Use judicial interpretations, SPC Guiding Cases, the People's Court Case Library, and publicly available anonymized judgments strictly to calibrate statutory models and document judicial splits—never to auto-grade individual court decisions.
+
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
 
 ---
@@ -107,7 +120,7 @@ python scripts/verify.py
 - **GFM Raw HTML Blocks**: Always leave a blank line immediately after raw HTML blocks (`</table>` or `<!-- contributors:end -->`) in Markdown so subsequent Markdown lists render cleanly on GitHub.
 - **Dynamic Contributor Wall**: Website footers load `site/assets/contributors.json` dynamically via `site/assets/app.js`, so adding new contributors requires zero HTML edits.
 
-## Searching for boundary counterexamples
+## 5. Searching for Boundary Counterexamples
 
 Run the following commands in a Python virtual environment to install the pinned Z3 solver, repeat the searches and check the witnesses in Lean. After changing a search model, run `python scripts/search_boundaries.py` to regenerate the theorem file.
 

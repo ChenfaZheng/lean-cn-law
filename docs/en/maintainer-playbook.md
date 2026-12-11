@@ -35,6 +35,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    - Verify mathematical soundness, non-vacuity, defensive `Option` (`none`) characterizations, and universal boundary theorems (zero values, exact integer `fen` steps, exact rational `Frac` arithmetic).
    - Enforce pure kernel checks across all `.lean` files: zero `sorry`, `admit`, `native_decide`, custom `axiom`, or global `maxRecDepth` inflation (generated `SkeletonProofs.lean` scales via chunked `allRefsOk_append` lemmas); verify 1-to-1 coverage in `CnLaw/AxiomAudit.lean`.
    - Check fail-closed error handling, Python unit tests, UTF-8 no-BOM `lean-toolchain`, and strict **LF (`\n`)** line endings.
+   - **Stage III Batch-Pipeline & Calibration Checks**: For `Norm` IR batch-compiler PRs, verify all three fail-closed anti-hallucination gates (valid Layer-1 path, verbatim corpus quote match, indexed citation) and explicit drop telemetry; for case-law or public judgment calibration PRs, verify cases are used strictly to calibrate statutory models and document judicial splits, never to auto-grade individual judgments.
 3. **Legislative Technique & Bilingual Site**
    - Verify symmetric ZH/EN parity across `docs/` and `docs/en/`, consistent numeric examples across Lean modules, `Main.lean`, docs, and HTML pages, clean heading hierarchy (`####` under `###`), zero broken internal/asset links, and a bilingual audit-log entry for reviews that change research conclusions.
    - Confirm `python scripts/build_site.py --check` passes cleanly.
