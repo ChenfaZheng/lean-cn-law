@@ -21,7 +21,7 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # Fetches verbatim texts and maintains corpus/manifest.json
 │   ├── parsers.py          # Multi-format statutory parser (single-file, per-article dirs, unnumbered replies)
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
-│   ├── build_site.py       # Builds bilingual research reports (live repo metrics) and docs pages (--check)
+│   ├── build_site.py       # Reproduces bilingual research reports and builds docs pages (--check)
 │   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
@@ -95,9 +95,9 @@ This repository supports two parallel engineering tracks: the **5-step single-st
    - For `Option`-returning rules, enforce fail-closed defensive guards (e.g., class separation, positive-claim checks) and prove universal theorems for both `none` branches and boundary values.
 4. **Register Audit & Structured Findings**: Import the new module in `CnLaw.lean`, `Main.lean`, and `CnLaw/AxiomAudit.lean`; add any formally proved defects to `SEMANTIC_FAULTS` in `scripts/build_skeleton.py` and regenerate.
 5. **Sync Bilingual Documentation & Verify**:
-   - Place all Stage II (v0.2) additions strictly **below `<!-- phase:v0.2 -->`** in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) so Phase-1 archives remain untouched;
+   - Place Stage III additions **below `<!-- phase:v0.3 -->`** in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`). Add the marker when writing the first Stage III entry;
    - Keep development PRs separate from illustrated public reports (`site/public/`);
-   - Run `python scripts/build_site.py` (Phase-2 theorem and corpus totals are computed live via `compute_repo_metrics()`);
+   - Run `python scripts/build_site.py`. The Phase-2 report reads the snapshot totals in `scripts/phase2_report_metrics.json`. `compute_repo_metrics()` reports current repository coverage;
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)

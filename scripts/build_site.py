@@ -760,6 +760,12 @@ def split_by_phase(md: str, marker: str = "<!-- phase:v0.2 -->") -> tuple[str, s
     return p1, p2
 
 
+def read_phase2_markdown(source: Path) -> str:
+    text = source.read_text(encoding="utf-8")
+    before_phase3 = re.split(r"^[ \t]*<!-- phase:v0\.3 -->[ \t]*$", text, maxsplit=1, flags=re.M)[0]
+    return split_by_phase(strip_leading_blockquotes(before_phase3))[1]
+
+
 def strip_leading_section_number(md: str) -> str:
     """Strip standalone Markdown section numbers (e.g. '四、' or 'IV. ') from top-level '## ' headings for embedded rendering."""
     return re.sub(r"^##\s+(?:[一二三四五六七八九十]+、|[IVX]+\.\s+)", "## ", md, flags=re.M)
@@ -1056,16 +1062,20 @@ def compute_repo_metrics() -> dict[str, int]:
     }
 
 
+def load_phase2_metrics() -> dict[str, int]:
+    snapshot = ROOT / "scripts" / "phase2_report_metrics.json"
+    return json.loads(snapshot.read_text(encoding="utf-8"))["metrics"]
+
+
 def render_phase2_research_zh() -> str:
-    m = compute_repo_metrics()
+    m = load_phase2_metrics()
     findings_src = ROOT / "docs" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "legal-mapping.md"
 
-    _, findings_md = split_by_phase(strip_leading_blockquotes(findings_src.read_text(encoding="utf-8")))
-    findings_md = strip_trailing_next_step(findings_md)
-    _, amendments_md = split_by_phase(strip_leading_blockquotes(amendments_src.read_text(encoding="utf-8")))
-    _, mapping_md = split_by_phase(strip_leading_blockquotes(mapping_src.read_text(encoding="utf-8")))
+    findings_md = strip_trailing_next_step(read_phase2_markdown(findings_src))
+    amendments_md = read_phase2_markdown(amendments_src)
+    mapping_md = read_phase2_markdown(mapping_src)
     amendments_md = strip_leading_section_number(amendments_md)
     mapping_md = strip_leading_section_number(mapping_md)
 
@@ -1151,15 +1161,14 @@ def render_phase2_research_zh() -> str:
 
 
 def render_phase2_research_en() -> str:
-    m = compute_repo_metrics()
+    m = load_phase2_metrics()
     findings_src = ROOT / "docs" / "en" / "findings-for-public.md"
     amendments_src = ROOT / "docs" / "en" / "amendment-proposals.md"
     mapping_src = ROOT / "docs" / "en" / "legal-mapping.md"
 
-    _, findings_md = split_by_phase(strip_leading_blockquotes(findings_src.read_text(encoding="utf-8")))
-    findings_md = strip_trailing_next_step(findings_md)
-    _, amendments_md = split_by_phase(strip_leading_blockquotes(amendments_src.read_text(encoding="utf-8")))
-    _, mapping_md = split_by_phase(strip_leading_blockquotes(mapping_src.read_text(encoding="utf-8")))
+    findings_md = strip_trailing_next_step(read_phase2_markdown(findings_src))
+    amendments_md = read_phase2_markdown(amendments_src)
+    mapping_md = read_phase2_markdown(mapping_src)
     amendments_md = strip_leading_section_number(amendments_md)
     mapping_md = strip_leading_section_number(mapping_md)
 
