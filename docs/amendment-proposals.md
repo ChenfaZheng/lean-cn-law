@@ -147,3 +147,9 @@
 新核验 `art81_amount_within_electorate` 证明同意方金额总和不超过该事项有表决权的债权总额。`art81_ineligible_excluded` 与 `art81_absent_eligible_amount_boundary` 分别检验无表决权者和有权但缺席者。其余三行复用已审计的 `art43_pay_as_you_go_path_dependence`、`art113_exec_wage_literal_exceeds_actual_debt` 和 `avoidance_lost_by_acceptance_delay`，只将前提仍然相符的模型结论用于比较。[草案核验](../CnLaw/Semantics/BankruptcyDraft20260828.lean) · [现行法模型](../CnLaw/Semantics/Bankruptcy.lean) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
 
 对应 PDF 的 SHA-256 为 `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`。
+
+<!-- phase:v0.3 -->
+
+## 年休假折算余数的一次承接比较
+
+假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。`carry_conserves` 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。[议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)

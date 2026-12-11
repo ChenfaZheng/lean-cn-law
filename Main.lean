@@ -69,6 +69,10 @@ def main : IO Unit := do
       noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
   IO.println s!"    - 第14条与解释（二）第10条：一次固定期限合同，协商累计延长恰满一年，延长期已届满。次数条件满足={twoFixedTermsEstablished renewal.actualConsecutive renewal.art10Applies renewal.events}"
   IO.println s!"      劳动者提出续订、单位不同意、无法定排除情形。两种历史解读下应订立无固定期限合同：劳动者单方口径={mustSignOpenEndedWithArt10 .employeeUnilateral renewal}，双方同意口径={mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
+  for months in [60, 120, 240] do
+    let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
+      | throw (IO.userError "已核实年休假工龄和151/214日切分应得到结果")
+    IO.println s!"    - 年休假累计{months}个月、原单位已安排2天：原单位折算{x.formerWhole}天，离职计薪{x.formerPayDays}天，新单位折算{x.newWhole}天。假设一次承接余数{x.formerRemainder}/365，新单位为{x.newWithCarry}天。"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元

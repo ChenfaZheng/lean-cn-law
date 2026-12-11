@@ -147,3 +147,9 @@ This comparison uses the second-reading draft released by the NPC Standing Commi
 The new `art81_amount_within_electorate` theorem bounds the yes-vote amount by the total eligible amount. `art81_ineligible_excluded` and `art81_absent_eligible_amount_boundary` check ineligible voters and absent eligible creditors. The other three rows use the audited `art43_pay_as_you_go_path_dependence`, `art113_exec_wage_literal_exceeds_actual_debt` and `avoidance_lost_by_acceptance_delay` results where the stated model premises carry over. [Draft verification](../../CnLaw/Semantics/BankruptcyDraft20260828.lean) · [Enacted-law model](../../CnLaw/Semantics/Bankruptcy.lean) · [Community review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
 
 The PDF SHA-256 is `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`.
+
+<!-- phase:v0.3 -->
+
+## A single transfer of the annual leave remainder
+
+Suppose the former employer records the remainder for the same year in units of 1/365 of a day. The second segment covers all remaining calendar days. The old whole days stay with the first segment and the second uses the remainder once. `carry_conserves` proves that this recovers the full-year total for all three bands. At the 10-day band, a 151/214-day split transfers 50/365 of a day and raises the second segment from 5 to 6 whole days. In the 15-day band the former prorated amount is 6 and the second segment with carry gives 9, so 6+9=15. If the former employer already arranged 8, all 8 remain and 8+9=17. The conservation result concerns the prorated amounts. This checks the arithmetic of the issue's proposal. Legal responsibility, the record system, costs between employers and controls against duplicate claims require separate work. [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
