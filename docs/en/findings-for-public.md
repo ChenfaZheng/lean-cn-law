@@ -584,6 +584,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 **What if the note gives a rate of 13 per 10,000 but omits the period?** That was the wording in Changle. With the note alone, the model refers both the term and overdue interest claims for assessment. The court treated the term-interest agreement between the two individuals as unclear and denied that claim. The parties had also left the overdue rate unspecified, so the court awarded 3.70% per year from 2 July 2022. Recording the court’s term-rate finding lets the model reproduce those two results. In another case, the parties’ trading practice may establish whether they meant a monthly or annual rate. [Changle first-instance judgment, archived copy](https://zh.wikisource.org/wiki/Special:PermanentLink/7725034) · [2024 SPC judicial Q&A, question 1](https://www.court.gov.cn/zixun/xiangqing/428772.html)
 
 
+## Where Article 65(4) of the Legislation Law came from
+
+Item 19 of the 2023 decision added this paragraph. Each of the three paragraphs of former Article 61 has a successor. The reverse lookup distinguishes a recorded insertion from a provision whose history has yet to be recorded. [Item 19 of the amending decision](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
+
 ## Initial Stage III verification
 
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
