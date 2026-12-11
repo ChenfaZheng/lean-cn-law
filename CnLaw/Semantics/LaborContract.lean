@@ -675,7 +675,7 @@ theorem current_renewal_agrees_with_interpretation (day : Nat) (c : CurrentRenew
     cases result <;>
     simp [mustSignOpenEndedAt, Interpretation.ConclusionAt, Interpretation.Candidate.eligibleAt,
       Interpretation.Candidate.isCurrent, Interpretation.CandidateStatus.inCurrentRuleSet,
-      hdate, article14CurrentCandidate, Interpretation.AuthorityBasis.activeOn, happ, hresult] at *
+      article14CurrentCandidate, Interpretation.AuthorityBasis.activeOn, happ, hresult] at *
 
 theorem current_renewal_employer_consent_irrelevant (day : Nat) (c : CurrentRenewalCase) (b : Bool) :
     mustSignOpenEndedAt day (some { c with facts := { c.facts with employerConsentsRenewal := b } }) =
