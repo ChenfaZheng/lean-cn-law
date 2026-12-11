@@ -200,7 +200,8 @@ def render_dated_references(
         put_provision((law, 1, base, suffix, path), first, (change, reason))
 
         # Only exact paragraph-level repeals populate the legacy paragraph-only `windows`/`events`.
-        if path != (p,):
+        # The legacy table carries paragraph references between current editions.
+        if path != (p,) or law not in by_id or authority not in by_id:
             continue
         for para in statutes[law][a].paragraphs:
             ep = norm(law, a, para.para_no)

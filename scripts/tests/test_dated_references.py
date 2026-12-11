@@ -197,3 +197,4 @@ class DatedReferencesTest(unittest.TestCase):
             self.c, self.s, rows, [], historical_editions=hist, edition_events=ev,
         )
         self.assertIn('⟨.provision "older_2015" ⟨32, 0⟩ [1], 20150315, some (20180101, .repealed)⟩', got)
+        self.assertNotIn('⟨⟨"older_2015", 32, 0,', got)
