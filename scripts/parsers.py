@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, Iterator, List, Optional, Tuple, Union
 
-from civil_sources import civil_self_scopes
+from civil_sources import civil_section_headings, civil_self_scopes
 
 
 CN_DIGITS = {
@@ -142,6 +142,7 @@ SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
+SECTION_HEADINGS = civil_section_headings()
 
 
 OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [
@@ -233,6 +234,45 @@ def detect_open_texture(text: str) -> List[str]:
     return tags
 
 
+def _section_heading_lines(
+    law_id: str,
+    documents: List[Tuple[pathlib.Path, List[str]]],
+    *,
+    require_all: bool,
+) -> set[Tuple[pathlib.Path, int]]:
+    """Validate exact headings before excluding them from article structure.
+
+    Whole-source Markdown must contain every configured heading. Per-article
+    exports may omit document divisions, but any included heading must be unique
+    and immediately precede its recorded article, including across file boundaries.
+    """
+    expected = SECTION_HEADINGS.get(law_id, {})
+    if not expected:
+        return set()
+    targets = {text: parse_article_identity(label) for text, label in expected.items()}
+    body = []
+    for path, lines in documents:
+        start = next((i + 1 for i, line in enumerate(lines) if "<!-- INFO END -->" in line), 0)
+        for index in range(start, len(lines)):
+            line = lines[index].strip()
+            if line:
+                printed = line.lstrip("#").strip() if HEADING_RE.match(line) else line
+                body.append((path, index, printed))
+    excluded = set()
+    for text, target in targets.items():
+        matches = [i for i, (_, _, printed) in enumerate(body) if printed == text]
+        if len(matches) != 1:
+            if not matches and not require_all:
+                continue
+            raise ValueError(f"{law_id}: section heading {text!r} occurs {len(matches)} times")
+        at = matches[0]
+        following = ARTICLE_RE.fullmatch(body[at + 1][2]) if at + 1 < len(body) else None
+        if following is None or parse_article_identity(following["label"]) != target:
+            raise ValueError(f"{law_id}: section heading {text!r} must immediately precede {expected[text]}")
+        excluded.add(body[at][:2])
+    return excluded
+
+
 def parse_single_markdown(
     law_id: str,
     path: pathlib.Path,
@@ -241,6 +281,7 @@ def parse_single_markdown(
     """Parse a LawRefBook/Laws single markdown file into structured Articles."""
     raw = path.read_text(encoding="utf-8")
     lines = raw.splitlines()
+    section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
     start_idx = 0
     for i, ln in enumerate(lines):
         if "<!-- INFO END -->" in ln:
@@ -255,6 +296,8 @@ def parse_single_markdown(
         line_no = idx + 1
         stripped = lines[idx].strip()
         if not stripped:
+            continue
+        if (path, idx) in section_headings:
             continue
         if APPENDIX_STOP_RE.match(stripped):
             break
@@ -348,14 +391,16 @@ def parse_china_law_dir(
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
     candidates = sorted(
-        p for p in dir_path.glob("第*条*.md")
-        if p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem)
+        (p for p in dir_path.glob("第*条*.md")
+         if p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem)),
+        key=lambda p: (0, *article_parts(parse_article_label(p.stem)), "")
+        if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
     )
+    documents = [(p, p.read_text(encoding="utf-8").splitlines()) for p in candidates]
+    section_headings = _section_heading_lines(law_id, documents, require_all=False)
 
     articles: List[Article] = []
-    for art_file in candidates:
-        raw = art_file.read_text(encoding="utf-8")
-        lines = raw.splitlines()
+    for art_file, lines in documents:
         start_idx = 0
         for idx, ln in enumerate(lines):
             if "<!-- INFO END -->" in ln:
@@ -372,6 +417,8 @@ def parse_china_law_dir(
             line_no = idx + 1
             stripped = lines[idx].strip()
             if not stripped:
+                continue
+            if (art_file, idx) in section_headings:
                 continue
             if APPENDIX_STOP_RE.match(stripped):
                 break
