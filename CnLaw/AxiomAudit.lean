@@ -1108,3 +1108,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalNotice.company_receipt_is_independent
 #print axioms CnLaw.Semantics.PersonalNotice.unproved_transmission
 #print axioms CnLaw.Semantics.PersonalNotice.no_opportunity_despite_knowledge
+
+-- Pronounced custody months at the cross-kind combination boundary.
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.detention_to_imprisonment_month_boundary
+#print axioms CnLaw.Semantics.CriminalPenaltyCombination.principal_months_six_against_ten
