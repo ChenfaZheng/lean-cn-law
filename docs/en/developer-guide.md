@@ -44,6 +44,14 @@ lean-cn-law/
 
 ---
 
+### Reproducing the 12 March 2026 national statute catalogue
+
+The NPC catalogue records the Constitution and eight departments with 56, 24, 81, 68, 30, 36, 4 and 10 entries respectively, for 310 instruments. Appendices and constitutional amendments stay with their parent. The supplementary table supplies effective dates, including dates after the catalogue cutoff. The repeal footnote for environmental entries 27–36 is recorded by title, with 15 August 2026 confirmed by Article 1242 of the Ecological and Environmental Code. Membership, commencement and the text available in the December mirror are independent facts. [NPC catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) · [Government republication with dates](https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html)
+
+Run `python3 scripts/statute_catalog.py --check` to reproduce the [catalogue and two-way differences](../../reports/statute_catalog_20260312.json) offline. The pinned mirror contains 521 entries in `宪法`, `法律` and `决定`, including single-file decisions. Ambiguous titles retain all candidates. The [source registry](../../corpus/catalog/sources.json) cites the three verified title variants. For 168 catalogue entries the recorded effective dates agree, 130 lack a comparable date, four require version comparison and eight carry repeal notices in the later mirror. Four of those retain older provisions of unverified completeness and four contain only the notice. An equal date verifies metadata alone. Some mirror-only entries reflect the interval between the two snapshots.
+
+To check actual file bytes, check out mirror commit `8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f` with the three directories present and run `python3 scripts/statute_catalog.py --mirror /path/to/china-law --check`. Directory-based texts use ordered relative filenames and SHA-256 hashes, including preambles, appendices and inserted articles. Single-file decisions use the body after the metadata header. To rebuild the official list, extract the PDF with `pdftotext -raw` and run `python3 scripts/npc_catalog.py npc.txt dates.html` with that text and the government date table. The registry pins both inventory inputs by digest.
+
 ### Pinning a citation to a corpus snapshot
 
 `CnLaw.CorpusPosition.pin` looks up an existing `Loc` in the generated skeleton. The resulting `TextPosition` carries the corpus ID, manifest SHA-256, `ArticleId` and path within the article. Criminal Law Article 17-1 has ID `⟨17, 1⟩` and path `[]`. Article 17 paragraph 1 has ID `⟨17, 0⟩` and path `[1]`.
@@ -82,7 +90,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` executes 8 sequential stages:
-1. Verifies whole-file SHA-256 digests for current and historical corpus files against `corpus/manifest.json`; for texts with an official source in `fetch_corpus.SPECS`, also checks pinned body digests and source/version metadata, while retaining the civil-interpretation-specific checks;
+1. Verifies whole-file SHA-256 digests for current and historical corpora against `corpus/manifest.json`, including every file in a per-article directory. For texts with an official source in `fetch_corpus.SPECS`, it also checks pinned body digests and source/version metadata and retains the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
@@ -96,6 +104,10 @@ The theorem inventory uses canonical names supplied by Lean and supports multili
 `CnLaw/AxiomAudit.lean` is a manifest containing only imports, comments, and `#print axioms` commands. Definitions, string containers, and other commands are rejected. Register fully qualified declaration names; Lean's parser performs canonicalization, so `Example.«plain»` and `Example.plain` denote the same name, whereas `Example.«a.b»` and `Example.a.b` are distinct. Runtime results are matched against these canonical names.
 
 Offline verification compares local official bodies with `OfficialSource.expected_text_sha256`. Updating both a corpus file and its manifest SHA does not bypass this independent body pin. Missing required source records or pins, malformed body delimiters, and source/version metadata drift fail verification without network access. Mirror texts without an independent official-body pin retain whole-file SHA verification and their existing specialized checks.
+
+For a per-article corpus, set `format` to `per_article_dir` and `local_file` to the directory path. Set `files_sha256` to an object mapping every file's path relative to that directory (such as `第001条.md` or `attachments/notice.pdf`) to its whole-file SHA-256 digest. The skeleton and source quotation checks read article Markdown files from the top level. The edition's `sha256` hashes the UTF-8 bytes of `json.dumps(files_sha256, ensure_ascii=False, sort_keys=True, separators=(",", ":"))` without a trailing newline. Verification reports the repository-relative path of any missing, added, or changed file.
+
+Use a repository-relative `local_file` for both formats and paths relative to the corpus directory in `files_sha256`. Use forward slashes and omit `.`, `..`, and drive prefixes. Symbolic links and Windows reparse points are rejected at the corpus entry, in its parent directories inside the repository, and among per-article directory members.
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 

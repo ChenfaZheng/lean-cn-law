@@ -245,6 +245,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
+-- Annual leave: eligibility and exact whole-year transfer comparison.
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.uncertain_or_inconsistent
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.ineligible_or_excluded
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.service_and_exclusion_edges
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.invalid_or_changed_band
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.split_none_iff
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.separate_floors
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.exact_cut_all_bands
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.carry_conserves
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.no_clawback
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
+
 -- Individual Income Tax Law semantics & patch theorems
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
@@ -524,6 +537,14 @@ import CnLaw
 #print axioms CnLaw.Edition.unique_sound
 #print axioms CnLaw.Edition.unique_of_singleton
 #print axioms CnLaw.Edition.successor_iff
+#print axioms CnLaw.Edition.successor_iff_origin
+#print axioms CnLaw.CorpusPosition.legislation_edition_cutover
+#print axioms CnLaw.CorpusPosition.legislation_recorded_origins
+#print axioms CnLaw.Edition.successors?_agrees
+#print axioms CnLaw.Edition.recorded_removal
+#print axioms CnLaw.CorpusPosition.legislation_split_and_unknown_source
+#print axioms CnLaw.Edition.origins?_agrees
+#print axioms CnLaw.CorpusPosition.legislation_paragraph_origins
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.CorpusPosition.income_tax_subitem_path
 #print axioms CnLaw.CorpusPosition.labor_amendment_cutover
@@ -1146,3 +1167,31 @@ import CnLaw
 #print axioms CnLaw.Semantics.LeaseTerms.consent_resolution
 #print axioms CnLaw.Semantics.LeaseTerms.silent_sublet
 #print axioms CnLaw.Semantics.LeaseTerms.eight_months_remaining
+
+#print axioms CnLaw.Semantics.EstateDebts.ownership_domain
+#print axioms CnLaw.Semantics.EstateDebts.ownership_conserved
+#print axioms CnLaw.Semantics.EstateDebts.default_spouse_half
+#print axioms CnLaw.Semantics.EstateDebts.qualified_reserve_iff
+#print axioms CnLaw.Semantics.EstateDebts.reserve_requires_both_conditions
+#print axioms CnLaw.Semantics.EstateDebts.accepting_heir_limits
+#print axioms CnLaw.Semantics.EstateDebts.protected_receipt
+#print axioms CnLaw.Semantics.EstateDebts.renunciation_needs_confirmation
+#print axioms CnLaw.Semantics.EstateDebts.cash_legacy_exact_limit
+#print axioms CnLaw.Semantics.EstateDebts.reserved_cash_legacy
+#print axioms CnLaw.Semantics.EstateDebts.mixed_domain
+#print axioms CnLaw.Semantics.EstateDebts.mixed_priority_and_shares
+#print axioms CnLaw.Semantics.EstateDebts.mixed_conservation
+#print axioms CnLaw.Semantics.EstateDebts.mixed_individual_cap
+#print axioms CnLaw.Semantics.EstateDebts.mixed_cash_example
+
+-- Shanghai 2025 disability employment security fund pilot (#223).
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.smallEnterpriseThreshold
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.exemption_independent_of_disability_certification
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.nonExempt_unconfirmed_stays_open
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.positive_fee_below_required_ratio
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.earlier_hire_crosses_exemption
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.same_headcount_employment_credit
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.unrounded_ratio_comparison
+#print axioms CnLaw.Semantics.ShanghaiDisabilityFund.other_assessment_year_open
+
+#print axioms CnLaw.Semantics.AnnualLeaveTransfer.agrees_with_annual_leave
