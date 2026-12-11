@@ -2,9 +2,9 @@
 
 ## 范围 / Scope
 
-这是普通一般计税的**一般项目**列、已核定金额的复算。仅覆盖同一纳税人相邻的两个税款所属期：上一期使用一般纳税人旧表，并取更正后有效的第20栏余额；本期是首次适用正式新表的所属期。以所属期而非提交日期判断，试点身份、表式、相邻性及凭证抵扣资格由调用方独立确认。已使用试行表作为上期来源，不适用此路径，不意味着余额清零。金额为非负人民币整数分，模型不做税率判定或发票舍入。旧表第15、16栏均为零；不处理出口、即征即退、简易计税、留抵退税资格或款项是否获批。对于转出后应抵扣合计小于零的情形，本模型明确不覆盖，不表示该申报必然无效。
+这是普通一般计税的**一般项目**列、已核定金额的复算。仅覆盖同一纳税人相邻的两个税款所属期：上一期使用一般纳税人旧表，并取更正后有效的第20栏余额；本期是首次适用正式新表的所属期。以所属期判断表式。国家税务总局公告2026年第24号自2027年1月1日起施行。对未参加试点的月报纳税人，2026年12月所属期即使在2027年2月补报仍用旧表，2027年1月所属期用正式新表。试点身份、表式、相邻性及凭证抵扣资格由调用方独立确认。已使用试行表作为上期来源，不适用此路径，不意味着余额清零。金额为非负人民币整数分，模型不做税率判定或发票舍入。旧表第15、16栏均为零；不处理出口、即征即退、简易计税、留抵退税资格或款项是否获批。对于转出后应抵扣合计小于零的情形，本模型明确不覆盖，不表示该申报必然无效。
 
-The model recomputes the ordinary general-method column from independently verified integer-fen amounts. For the same taxpayer, it bridges the effective legacy balance for the immediately preceding tax period to the first tax period using the published new form. Tax periods, not submission dates, determine scope. Form applicability, pilot status, adjacency, and qualification of input VAT are external facts; no repeat-call guard is implied. A pilot-form source is outside this model, and is not treated as a zero balance. All inputs are nonnegative integer fen. Legacy rows 15 and 16 are zero. Export, immediate refund, simplified taxation, refund eligibility, and cases with negative net available credits are out of scope.
+The model recomputes the ordinary general-method column from independently verified integer-fen amounts. For the same taxpayer, it bridges the effective legacy balance for the immediately preceding tax period to the first tax period using the published new form. STA Announcement No. 24 of 2026 takes effect on 1 January 2027. For monthly filers outside the pilot, a late February 2027 filing for December 2026 still uses the legacy form. The January 2027 tax period uses the published new form. Form applicability, pilot status, adjacency, and qualification of input VAT are external facts; no repeat-call guard is implied. A pilot-form source is outside this model, and is not treated as a zero balance. All inputs are nonnegative integer fen. Legacy rows 15 and 16 are zero. Export, immediate refund, simplified taxation, refund eligibility, and cases with negative net available credits are out of scope.
 
 ## 依据与映射 / Sources and mapping
 
