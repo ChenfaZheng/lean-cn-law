@@ -44,16 +44,17 @@
    - **精确算术表达**：金额统一使用整数“分”（`Nat`），比例/继承份额采用正分母有理数，杜绝浮点近似。
    - **防御性校验与全称定理**：对外公开的函数（尤其是返回 `Option` 的规则判定）应拦截非法输入（如混入不应属于该表决组的担保债权人、零债权条目等），并为 `none` 分支与零值/一分钱边界补充全称量化定理（避免空真与遗漏分支）。
    - **纯内核零妥协**：严禁出现 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或全局 `set_option maxRecDepth`；所有新增公开定理必须逐一登记到 `CnLaw/AxiomAudit.lean`。
-3. **提交前本地必跑核验（Windows 请保持 LF 换行）**
+3. **自动生成与本地核验（Windows 请保持 LF 换行）**
+   - GitHub Actions 会依次重新生成 Lean 骨架、报表和双语站点。若 CI 提示生成文件未同步，从该次运行的摘要下载 `generated-files-patch`，解压后在 PR 分支的仓库根目录用 `git apply` 应用 `generated-files.patch`，再提交生成的变更。若补丁无法应用，先同步 `main`，再下载新一轮 CI 生成的补丁。
+   - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的 HTML 页面只通过生成脚本更新。
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。
-   - 在提交或由 `Draft` 转为 `Ready for review` 前，请在本地依次跑通：
+   - 在提交审查或由 `Draft` 转为 `Ready for review` 前，请在本地依次跑通：
      ```sh
      python scripts/build_skeleton.py --check
      python scripts/build_site.py --check
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
-   - 若修改了 `docs/` Markdown，请先运行 `python scripts/build_site.py` 重新生成 HTML 页面；若修改了语料或 `scripts/build_skeleton.py`，请运行 `python scripts/build_skeleton.py` 更新自动生成文件（严禁手改 `CnLaw/Generated/`、`reports/` 与 `results/`）。
 4. **PR 审查流程与文档体系**
    - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。
    - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构、单部法规 5 步指南与第三阶段批量流水线规范见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；阶段状态与决策记录见 [`docs/STATUS.md`](docs/STATUS.md) 与 [`docs/decisions.md`](docs/decisions.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
