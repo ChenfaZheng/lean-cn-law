@@ -59,7 +59,8 @@ class NormBatchTest(unittest.TestCase):
     def test_wrong_scoped_quote_even_when_real_elsewhere(self):
         row = self.first()
         row["quote"] = "人民法院应当按劳务关系处理。"
-        self.assertIn(row["quote"], self.index.raw[row["source"]["corpus"]])
+        corpus_path = self.index.meta[row["source"]["corpus"]]["local_file"]
+        self.assertIn(row["quote"], self.index.raw[corpus_path])
         self.rejected(row, "quote_mismatch", "quote")
         row["quote"] = "应当 按劳动关系处理。"
         self.rejected(row, "quote_mismatch", "quote")
