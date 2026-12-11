@@ -413,14 +413,6 @@ The model covers ordinary default earnest money under a valid principal contract
 
 These boundaries follow [Articles 67–68 of the Supreme People's Court's Contracts General Provisions Interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html). The interpretation is cited as a scope source, without claiming that its discretionary judgments have been formalized.
 
-### Can a tenant sublet for a year with eight months left?
-
-The lessor consents to a sublet. Eight months remain on the head lease, but the tenant grants a twelve-month sublease. If both periods start together and the lessor and tenant have no contrary agreement, Article 717 leaves the extra four months without binding force on the lessor. The head lease continues, and the tenant must compensate for damage the third party causes to the leased property. If the sublet is established to be unauthorized, the lessor can choose whether to terminate. [Civil Code Articles 716–717](../../corpus/civil_code_contracts.md)
-
-Consent can also follow from established silence. Once the lessor knows or ought to know about the sublet, six calendar months without an objection give rise to deemed consent on expiry. On the final day an effective objection made by the applicable cutoff, including the cutoff itself, is timely. Where business hours apply, the closing time matters. Unknown objection evidence leaves the result open. The number of days in six calendar months depends on the starting date. [Civil Code Article 718](../../corpus/civil_code_contracts.md) · [Rules on periods](../../corpus/civil_code_general.md)
-
-On a single ordinary fixed lease for twenty-one years, the excess year is invalid. Renewal at expiry starts a fresh twenty-year limit from the date of renewal. A term of exactly six months calls for writing. If other evidence establishes the term of an oral lease, Article 707's condition for deeming the lease indefinite is unsatisfied. A temporary urban building also has an approved use period. If the competent authority extends that period before the close of first-instance court debate, the lease term can be valid during the approved extension. [Civil Code Articles 705 and 707](../../corpus/civil_code_contracts.md) · [Urban House Lease Interpretation, Article 3, as amended in 2020](https://fg.taian.gov.cn/art/2022/11/15/art_47741_3412251.html) · [Executable proofs](../../CnLaw/Semantics/LeaseTerms.lean)
-
 ### Contracts Topic 2: Ordinary Payment Allocation and Exact Proportions
 
 When a payment cannot discharge every obligation, which balances should decrease? Based on the ingested [Civil Code Contracts Book, Articles 560–561](../../corpus/civil_code_contracts.md), this topic separately models allocation between two debts in [`ContractDebtAllocation.lean`](../../CnLaw/Semantics/ContractDebtAllocation.lean) and allocation within one debt between costs, interest and principal in [`ContractPayment.lean`](../../CnLaw/Semantics/ContractPayment.lean). This is **verification of the calculation implementing existing rules**. It adds no legal-defect record or proposed statutory amendment.
@@ -581,3 +573,13 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
+
+<!-- phase:v0.3 -->
+
+## Can a tenant sublet for a year with eight months left?
+
+The lessor consents to a sublet. Eight months remain on the head lease, but the tenant grants a twelve-month sublease. If both periods start together and the lessor and tenant have no contrary agreement, Article 717 leaves the extra four months without binding force on the lessor. The head lease continues, and the tenant must compensate for damage the third party causes to the leased property. If the sublet is established to be unauthorized, the lessor can choose whether to terminate. [Civil Code Articles 716–717](../../corpus/civil_code_contracts.md)
+
+Consent can also follow from established silence. Once the lessor knows or ought to know about the sublet, six calendar months without an objection give rise to deemed consent on expiry. On the final day an effective objection made by the applicable cutoff, including the cutoff itself, is timely. Where business hours apply, the closing time matters. Unknown objection evidence leaves the result open. The number of days in six calendar months depends on the starting date. [Civil Code Article 718](../../corpus/civil_code_contracts.md) · [Rules on periods](../../corpus/civil_code_general.md)
+
+On a single ordinary fixed lease for twenty-one years, the excess year is invalid. Renewal at expiry starts a fresh twenty-year limit from the date of renewal. A term of exactly six months calls for writing. If other evidence establishes the term of an oral lease, Article 707's condition for deeming the lease indefinite is unsatisfied. A temporary urban building also has an approved use period. If the competent authority extends that period before the close of first-instance court debate, the lease term can be valid during the approved extension. [Civil Code Articles 705 and 707](../../corpus/civil_code_contracts.md) · [Urban House Lease Interpretation, Article 3, as amended in 2020](https://fg.taian.gov.cn/art/2022/11/15/art_47741_3412251.html) · [Executable proofs](../../CnLaw/Semantics/LeaseTerms.lean)

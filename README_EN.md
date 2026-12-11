@@ -204,6 +204,12 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Nimm0ny">
+        <img src="https://avatars.githubusercontent.com/u/256015767?v=4&amp;s=96" width="64" height="64" alt="Nimm0ny" /><br />
+        <sub><b>@Nimm0ny</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/Penryn-wu">
         <img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="64" height="64" alt="Penryn-wu" /><br />
         <sub><b>@Penryn-wu</b></sub>
@@ -221,18 +227,24 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
         <sub><b>@Sierror0908</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/taohuang1998th-droid">
         <img src="https://avatars.githubusercontent.com/u/269095561?v=4&amp;s=96" width="64" height="64" alt="taohuang1998th-droid" /><br />
         <sub><b>@taohuang1998th-droid</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/tongkeliu">
+        <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
+        <sub><b>@tongkeliu</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -247,6 +259,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/xueli142">
         <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
@@ -259,8 +273,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@YinkaiYu</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />

@@ -11,7 +11,7 @@
    - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/findings-for-public.md`、`docs/legal-mapping.md`、`docs/amendment-proposals.md` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。
    - 公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
 3. **第一期归档纯度红线**
-   - 涉及第二阶段（v0.2）及后续增量更新时，在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中的所有新增内容**必须置于 `<!-- phase:v0.2 -->` 标记下方**。
+   - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中，第三阶段增量置于 `<!-- phase:v0.3 -->` 标记下方。第二期报告从 `<!-- phase:v0.2 -->` 至该标记截取内容。
    - 合入前须检查 `site/research/phase-1.html` 与 `site/en/research/phase-1.html` 对 `main` 保持零预期外差异。
 4. **堆叠 PR（Stacked PR）安全合并策略**
    - 若开放中的后续 PR（如 PR #B）以先发 PR 的分支（如 PR #A）为 `base`，**先合入 PR #A 时严禁传递 `--delete-branch`**。
@@ -90,4 +90,4 @@
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
-   - 站点第二期研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。
+   - 第二期研究报告的统计取自 `scripts/phase2_report_metrics.json`，其中记录了统计所用的 Git 提交。当前全库统计由 `compute_repo_metrics()` 从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 聚合。增补新模块时，同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。
