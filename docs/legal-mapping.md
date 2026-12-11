@@ -584,6 +584,10 @@
 
 正向和逆向查询共用同一组已核对的沿革关系。查到新第 65 条时可以追溯到旧第 61 条；条号相同本身不足以建立承继。当前事件记录了上述三项。其余条文的映射继续在 #137 核对，缺少记录时保持待查。版本查询提供文本版本，个案适用还要核对时际规则。[2015 年文本](https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm) · [2023 年修改决定](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [法学复核 #137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
 
+## 《立法法》修改决定的逐款查询
+
+修改决定第 19 项把旧第 61 条前三款依次转为新第 65 条前三款，并新增第 4 款。第 24 项将旧第 72 条第 1 款改为新第 80 条，该条只有一款，数据库支持整条和第 1 款两种定位。其余五款对应新第 81 条第 1 至 5 款。沿 `Event.successors?` 正查时，`some []` 表示有明确删除记录；沿 `Event.origins?` 反查时，同一结果表示明确新增。两个方向的 `none` 均表示未登记。核验覆盖三项修改决定、施行日和相反方向的查询。 [2015 年文本](https://www.gzns.gov.cn/rd/flfg/gjflfg/201601/t20160131_306092.html) · [修改决定](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [双向查询](../CnLaw/Kernel/Edition.lean)
+
 ## 税务文书送达、个人知情与实际补缴机会
 
 《刑法》第 201 条第 4 款规定附条件的补救规则，第 211 条另规定单位犯罪中直接负责人员的责任。税收征管法实施细则第 101、102 条规定单位签收及送达回证。模型分别记录单位收件、负责人知悉文书实质内容、知悉是否及时，以及能否在经核定期限内履行或配合补缴。仅有单位收件证据时，个人的事实仍待查。个人受羁押、离任等情况需要结合实际转达和行动能力核实。
@@ -615,3 +619,35 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 718 | 从出租人知道或应当知道转租时起算，末日截止时刻仍可异议。已核实期满无异议形成的同意可用于第716、717条。证据未知时保留待查。 | `deemed_consent_silent`、`deemed_consent_objection`、`deemed_consent_domain`、`unknown_objection_record`、`silent_sublet` |
 
 固定租期按公历日序核定二十年和六个月的界点。第718条另按知情时点核定末日及截止时刻，适用第203条的节假日与业务时间规则。观察时点、首次有效异议及截止时刻须用同一时间单位，必要时精确到日内。异议记录分为未知、截至观察时无异议和已查明首次异议。缺少事实或时序矛盾时返回待查。[合同编原文](../corpus/civil_code_contracts.md) · [总则编第200–204条](../corpus/civil_code_general.md) · [模型与证明](../CnLaw/Semantics/LeaseTerms.lean)
+
+## 遗产分割与税债清偿
+
+| 条款 | 模型适用条件与输出 | Lean 定理 |
+|---|---|---|
+| 1153 | 个人财产、夫妻共有财产和其余家庭共有财产互不重叠。先析出家庭其他成员的财产。夫妻共有财产默认对半析出，另有约定依核定金额处理。 | `ownership_domain`、`default_spouse_half`、`ownership_conserved` |
+| 1159 | 在只有一名待审查继承人的算例中，两项条件须落在同一人身上。遗产为正时，依法核定的必要保留额须大于零且不超过遗产。 | `qualified_reserve_iff`、`reserve_requires_both_conditions` |
+| 1161 | 输入已分配给该继承人的税债及其实际所得。强制清偿须留足所得内受第1159条保护的部分。对超出实际所得总值的税债，自愿用自有资金支付的金额单列。有效放弃继承者可免负该项清偿。 | `accepting_heir_limits`、`protected_receipt`、`renunciation_needs_confirmation` |
+| 1162 | 在已扣除前序保留的现金中，执行遗赠须留下足以清偿税债的部分。按遗赠额与清偿后余额两者中的较低者确定执行上限。 | `cash_legacy_exact_limit`、`reserved_cash_legacy` |
+| 1163 | 已确认法定继承与遗嘱继承或遗赠并存。先以法定继承所得清偿，其余受领人按各自所得比例分担余额，以所得为限。 | `mixed_domain`、`mixed_priority_and_shares`、`mixed_conservation`、`mixed_individual_cap`、`mixed_cash_example` |
+
+分割前先核实权属、共同债务、必要管理费用及应缴税债。第1153条输入按整分估值，默认对半析出的结果以半分表示。后续规则中所有金额须采用同一单位。第1163条保留精确分数和未清偿余额，法定继承人内部份额另行判断。[继承编原文](../corpus/civil_code_succession.md) · [继承编解释（一）第32–35条](../corpus/civil_code_succession_interp1.md) · [模型与证明](../CnLaw/Semantics/EstateDebts.lean)
+
+## 上海残疾人就业保障金的三十人免征边界
+
+适用上海普通企业 2025 年度、2026 年 8 月 19 日开始征收，试点只覆盖当年内的申报。税务指南第三部分对职工人数四舍五入，残联核定就业人月则按实际参保月数计算平均值。指南第十部分和财政部公告规定，企业取整后职工人数不超过 30 时免征。地方实施办法第 8 条以核定的社保缴费基数之和计算，优惠公告规定低于 1% 按 90% 缴纳、达到 1% 但低于上海 1.5% 的按 50% 缴纳。[上海实施办法](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/fssr/202008/t455007.html) · [有效期通知](https://shanghai.chinatax.gov.cn/zzzb/zcwj/202601/t479013.html) · [财政部公告](https://app.www.gov.cn/govdata/gov/202303/29/498539/article.html) · [上海 2025 年度申报指南](https://shanghai.chinatax.gov.cn/tax/xwdt/ztzl/zcgll/cjrbzj/jfzy/202608/t481322.html)
+
+`smallEnterpriseThreshold` 对任意非零参保月数证明，月均至少 30.5 时跨出免征线。`assess` 分开处理主体、年度、免征、就业认证和费率。普通申报用已核定的计费基数和残联认可的人月，非免征支路中就业数据未核定则保留待核。受集中就业豁免及特殊减免等影响的主体需按各自依据处理。主模型以申报表取整后的人数判断免征，并将同一人数用于第 8 条的就业比例。第 8 条对照模型保留免征判断，仅对就业比例改用未取整的人数。两种算法均给出精确分数，系统实际使用的分母和中间精度留作实务核验。[Lean 源码](../CnLaw/Semantics/ShanghaiDisabilityFund.lean) · [讨论 #223](https://github.com/lean-cn-law/lean-cn-law/issues/223)
+
+## 跨单位年休假的档位与余数
+
+《条例》自2008年1月1日起施行，《办法》自2008年9月18日起施行。本专题只适用于两项公式均已生效的完整平年，且限同一平年内一次无缝换单位、全年适用同一法定档位的普通企业职工。累计工龄包括依法认定的视同工作期间，连续工作满12个月可以跨单位。连续资格须在年初已具备。以年初和年末已核实的累计工龄核对同档，年内跨档或工龄倒退时返回待核。年度排除按实际发生顺序核定。档位是全年基准，实际休假还须查安排及休假记录。[国务院令第514号](https://xzfg.moj.gov.cn/front/law/detail?LawID=208) · [人社部令第1号](https://rsj.sjz.gov.cn/atm/7/20220324094537932.pdf) · [人社厅函〔2009〕149号](https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html)
+
+| 依据 | 可复算的边界 | 代码 |
+| --- | --- | --- |
+| 《条例》第2、3条，《办法》第3、4条 | 连续11与12个月决定资格，累计119/120、239/240个月分别跨入10天、15天档。工龄矛盾或符合资格但年度排除待查，返回待核。 | `statutory_days_eligible`、`uncertain_or_inconsistent` |
+| 《条例》第4条，《办法》第7、8条 | 寒暑假严格多于全年应休天数，按规定不扣薪事假满20天，病假按工龄档分别累计满2、3、4个月。先休年假后发生第4条第（二）至（五）项时须核定次年影响。因工作需要寒暑假不足所需补足天数另核。 | `art4Circumstances`、`service_and_exclusion_edges` |
+| 《办法》第5、12条 | 151/214日两段分别取整。10天档得到4和5，原单位已安排2天时离职计薪2天。15天档得到6和8，原单位已安排8天时离职计薪0天，已安排的8天保留。 | `two_employer_examples`、`no_clawback` |
+| 同两条的组合 | 旧段日历天数乘全年档位除以365，分子恰能整除时两段合计全年档位，否则少1天。三个档位共同保全的4个切分点为第73、146、219、292日，其余360个各少1天。 | `separate_floors`、`exact_cut_all_bands` |
+| 议题提出的比较方案 | 后段取平年剩余日数。只向后段加入前段未发整天的余数，原单位折算整天与后段假设整天之和恰为全年档位。15天档中6+9=15，原单位已安排8天则保留8天，8+9=17。 | `carry_conserves` |
+
+《办法》第13条保留劳动合同、集体合同或用人单位规章中的较高标准。算例以没有其他折抵的法定基准为限，工资金额、实际休假、年内跨档及闰年全年切分均须另算。第5、12条公式明定分母365。查核上述规范和人社部复函，未见要求跨单位传递小数余量的条款。原议题由 Nimm0ny 提出，tongkeliu 的独立工作核验了5天档的四个完整切分点并收录两部法规。这里复用其151/214日及146/219日作为对照。[模型与定理](../CnLaw/Semantics/AnnualLeaveTransfer.lean) · [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [五天档与语料 PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177)
