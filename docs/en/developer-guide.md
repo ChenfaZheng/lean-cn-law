@@ -150,6 +150,12 @@ For example, Company Law Article 2 yields the term for “company”, and Crimin
 
 ---
 
+### Compiling one part of the Contracts Book
+
+Articles 463–988 occupy five Lean source files with up to 120 articles each. Run `lake build CnLaw.Generated.CivilCodeContracts.Part001` to compile the first part and its dependencies. Run `lake build CnLaw.Generated.CivilCodeContracts` to compile all five parts and the established aggregation module. Existing imports expose `sec_463`, `sec_988` and `sections` in the original namespace.
+
+`python3 scripts/build_skeleton.py --check` checks both file contents and obsolete generated parts. Running it without `--check` regenerates changed files. Article 602 cites Article 510 across a part boundary. The numbering and reference proofs retain their 64-entry proof chunks.
+
 ## 4. Common Engineering Conventions & Pitfalls
 
 - **Line Endings**: Always use LF (`\n`) on all tracked files so `--check` and WSL `lean-toolchain` parsing stay deterministic.
