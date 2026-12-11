@@ -474,7 +474,7 @@ theorem security_section_headings_not_item_paths (item : Nat) (rest : List Nat) 
     TextPosition.ofPath? Generated.corpusDigest? Generated.CivilCodeSecurityInterp.sec_52
       (2 :: item :: rest) = none
   simp [TextPosition.ofPath?, Generated.corpusDigest?, Generated.CivilCodeSecurityInterp.sec_36,
-    Generated.CivilCodeSecurityInterp.sec_45, Generated.CivilCodeSecurityInterp.sec_52, guard]
+    Generated.CivilCodeSecurityInterp.sec_45, Generated.CivilCodeSecurityInterp.sec_52, Sec.hasPath]
 
 /-- The affected paragraphs and nearby genuine items remain addressable after
 subdivision headings are removed from the item inventory. -/
