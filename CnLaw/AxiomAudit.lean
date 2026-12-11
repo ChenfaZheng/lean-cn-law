@@ -1095,3 +1095,10 @@ import CnLaw
 #print axioms CnLaw.Edition.predecessor_iff_successor
 #print axioms CnLaw.CorpusPosition.legislation_edition_switch
 #print axioms CnLaw.CorpusPosition.legislation_renumbering_and_split
+
+#print axioms CnLaw.Semantics.TaxRecovery.invalid_iff
+#print axioms CnLaw.Semantics.TaxRecovery.ordinary_iff
+#print axioms CnLaw.Semantics.TaxRecovery.extension_iff
+#print axioms CnLaw.Semantics.TaxRecovery.outside_iff
+#print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
+#print axioms CnLaw.Semantics.TaxRecovery.end_day_examples

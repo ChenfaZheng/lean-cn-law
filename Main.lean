@@ -345,4 +345,9 @@ def main : IO Unit := do
   let newLeave := proratedDays 214 .five
   let oldPay := terminationPayDays 151 .five oldArranged
   IO.println s!"    - 平年连续就业，5天档，原单位151个日历日已安排{oldArranged}天，离职未休假计薪{oldPay}天；新单位214个日历日可休{newLeave}天。新单位按折算数安排时，两单位共安排{oldArranged + newLeave}天。"
+
+  IO.println "《税收征收管理法》第52条第2款：已过三年、仍在五年以内的累计少缴金额边界"
+  let dates : CnLaw.Semantics.TaxRecovery.Dates := ⟨1, 100, 200, 101⟩
+  let classify := fun amount => CnLaw.Semantics.TaxRecovery.classify amount dates
+  IO.println s!"    - 99,999.99 元: {repr (classify 9_999_999)}；100,000.00 元: {repr (classify 10_000_000)}（仅满足延长条件）"
   IO.println "======================================================================"
