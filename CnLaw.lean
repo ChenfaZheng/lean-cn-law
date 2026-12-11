@@ -1,5 +1,6 @@
 import CnLaw.Kernel.Basic
 import CnLaw.Kernel.Fault
+import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
@@ -22,7 +23,6 @@ import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.Succession
-import CnLaw.Semantics.EstateDebts
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
@@ -66,3 +66,5 @@ import CnLaw.Semantics.DivorceRegistration
 import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.CivilCode
+
+import CnLaw.Semantics.EstateDebts
