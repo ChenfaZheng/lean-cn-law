@@ -598,3 +598,5 @@ A continuously employed worker in the five-day band spends 151 calendar days wit
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+- **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../vat-credit-transition.md). This verifies the rule rather than alleging a defect.
