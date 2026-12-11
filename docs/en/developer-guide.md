@@ -158,3 +158,25 @@ lake build
 For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority of those present that falls short of a majority of the whole body. Within contested votes with at least two-thirds attendance, the smallest counts are four members, three present and two in favour. The witness tests the denominator. The annual bonus query searches all nonnegative integer amounts in fen for which one extra fen lowers net pay under the separate-tax model. Blocking each returned input until exhaustion finds six amounts. Lean independently verifies the inequality for each pair. The model assumes a qualifying resident who elects separate taxation. [2023 Legislation Law](../../corpus/legislation_law.md) · [Ministry of Finance and State Taxation Administration Notice 30 (2023), part I and schedule](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
 
 Two rule-pair examples use the same commands to check a contract extension and opposing presumptions in an archived succession model. [Rules, facts and results](rule-pairs.md)
+
+## Offline norm candidate checks
+
+Each JSON line is one proposed rule. Run the commands below to inspect the same input and emit its accepted records as Lean. In the fixture, rows 1 and 2 pass, row 3 quotes the adjacent paragraph, and row 4 cites Interpretation I Article 32(1) on its repeal date, 1 September 2025. Each rejection includes its physical line, field and reason. Both modes emit the good records and exit with status 1 when any record is rejected. An empty or wholly accepted batch returns 0.
+
+```sh
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl --emit lean > NormSample.lean
+lake env lean NormSample.lean
+```
+
+| Input | Contract |
+| --- | --- |
+| `schema`, `model`, `prompt` | Use `cnlaw.norm.v1` and identify the model and prompt versions, including hand-labelled fixtures. |
+| `as_of` | ISO Gregorian date for the text-validity query. |
+| `source`, `refs` | Each position contains the corpus edition ID `corpus`, pinned `sha256`, integer `article`, optional inserted-article `suffix` and one-based `path`. An empty path denotes the article. |
+| `kind`, `who`, `what`, `quote` | Norm kind, actor, conduct and a continuous verbatim quote at the specified node. Whitespace, punctuation and structural position matter. |
+| Optional | Strings `when`, `amt`, `scope`, and string lists `cond`, `exc`, `external_facts`. The last list preserves facts that require independent findings. |
+
+The date check shares the provision windows used by Lean. A local repeal applies to its own path and its descendants. Other positions inherit their edition window when available. Missing effectiveness evidence yields `unknown_validity`. A broad source location cannot support a quotation found only in an inactive descendant. Drafts, unrecorded jurisdictions and case-specific temporal application require separate review.
+
+The generated Lean retains full positions, references, provenance and external facts and checks structure, time windows and `Coverage.ok`. Existing `Norm.refs` can represent an article or paragraph. The accompanying `targets` retain exact item/subitem paths. The JSON report marks accepted candidates as `semantic_review: pending`. The proposed norm type, actors, conduct and exceptions still require legal review. Reference checks cover the supplied targets. Review also checks whether the list is complete. Full verification compiles the example output. [Mixed fixture](../../scripts/tests/fixtures/norm_candidates.jsonl) · [Issue #188](https://github.com/lean-cn-law/lean-cn-law/issues/188)
