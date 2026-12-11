@@ -76,7 +76,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` executes 8 sequential stages:
-1. Verifies SHA-256 digests for all corpus files and pinned civil interpretation editions (`corpus/manifest.json`);
+1. Verifies whole-file SHA-256 digests for current and historical corpus files against `corpus/manifest.json`; for texts with an official source in `fetch_corpus.SPECS`, also checks pinned body digests and source/version metadata, while retaining the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
@@ -88,6 +88,8 @@ python scripts/verify.py
 The theorem inventory uses canonical names supplied by Lean and supports multiline declarations, Unicode and `«escaped names»`, namespaces, and `_root_`. Private theorems, structure proof-field projections, and compiler-generated auxiliary theorems are excluded from the explicit public inventory. Every explicit public source declaration must match its compiled declaration location; missing matches fail verification. Supported commands include standard declarations and the listed namespace, section, mutual, and `in` forms. Custom command macros, `run_cmd`, and other unsupported commands fail explicitly instead of being skipped. This check does not claim to support arbitrary Lean metaprogramming.
 
 `CnLaw/AxiomAudit.lean` is a manifest containing only imports, comments, and `#print axioms` commands. Definitions, string containers, and other commands are rejected. Register fully qualified declaration names; Lean's parser performs canonicalization, so `Example.«plain»` and `Example.plain` denote the same name, whereas `Example.«a.b»` and `Example.a.b` are distinct. Runtime results are matched against these canonical names.
+
+Offline verification compares local official bodies with `OfficialSource.expected_text_sha256`. Updating both a corpus file and its manifest SHA does not bypass this independent body pin. Missing required source records or pins, malformed body delimiters, and source/version metadata drift fail verification without network access. Mirror texts without an independent official-body pin retain whole-file SHA verification and their existing specialized checks.
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
