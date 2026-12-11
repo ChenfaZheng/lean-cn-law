@@ -507,6 +507,9 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.current_editions_registered
 #print axioms CnLaw.CorpusPosition.current_edition_commencement_boundaries
 
+#print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+#print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds
