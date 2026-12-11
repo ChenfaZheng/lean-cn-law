@@ -71,7 +71,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` 会按序执行 8 项核验：
-1. 语料 SHA-256 完整性与民事司法解释版本锁定核验（对比 `corpus/manifest.json`）；
+1. 现行及历史语料整文件 SHA-256 核验（对比 `corpus/manifest.json`）；对 `fetch_corpus.SPECS` 中配置官方来源的文本，另行核对固定正文指纹及来源、版本元数据，并保留民事司法解释专项检查；
 2. `scripts/tests/` 单元测试套件；
 3. `build_skeleton.py --check` 与 `sync_contributors.py --check`（离线同步一致性检查）；
 4. `scripts/test_*.py` 语料抓取回归测试；
@@ -79,6 +79,8 @@ python scripts/verify.py
 6. 核对所有公开 `theorem` 与 `SEMANTIC_FAULTS` 声明均已在 `CnLaw/AxiomAudit.lean` 中完成一一登记；
 7. `lake build` 与 `lake exe cnlaw-audit`（全项目编译与实务算例输出）；
 8. `lake env lean CnLaw/AxiomAudit.lean`（断言全部定理仅依赖 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx` 与 `Lean.ofReduceBool`）。
+
+官方正文指纹来自 `OfficialSource.expected_text_sha256`，离线核验直接比对本地正文，即使语料和 manifest 文件 SHA 一起更新，正文变化仍须与固定指纹一致。缺少应有的来源记录或指纹、正文分隔符异常，以及来源或版本元数据漂移都会失败；核验过程不访问网络。没有配置独立官方正文指纹的镜像文本继续接受整文件 SHA 和既有专项检查。
 
 ---
 

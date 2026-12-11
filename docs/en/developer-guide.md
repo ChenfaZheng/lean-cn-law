@@ -71,7 +71,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` executes 8 sequential stages:
-1. Verifies SHA-256 digests for all corpus files and pinned civil interpretation editions (`corpus/manifest.json`);
+1. Verifies whole-file SHA-256 digests for current and historical corpus files against `corpus/manifest.json`; for texts with an official source in `fetch_corpus.SPECS`, also checks pinned body digests and source/version metadata, while retaining the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
@@ -79,6 +79,8 @@ python scripts/verify.py
 6. Verifies 1-to-1 registration of every public theorem and every `SEMANTIC_FAULTS` declaration in `CnLaw/AxiomAudit.lean`;
 7. Builds the entire project (`lake build`) and executes `lake exe cnlaw-audit`;
 8. Runs `lake env lean CnLaw/AxiomAudit.lean` and asserts axiom dependencies remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
+
+Offline verification compares local official bodies with `OfficialSource.expected_text_sha256`. Updating both a corpus file and its manifest SHA does not bypass this independent body pin. Missing required source records or pins, malformed body delimiters, and source/version metadata drift fail verification without network access. Mirror texts without an independent official-body pin retain whole-file SHA verification and their existing specialized checks.
 
 ---
 
