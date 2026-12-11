@@ -159,7 +159,7 @@
 
 - `all_resolved_refs_sound`（在既有 274 处基础上新增《公司法》84 处法内交叉引用及《生态环境侵权司法解释》第 14 条指向《公司法》第 21 条的 1 处跨法引用，全库累计 **359 处**唯一去重目标经证明全部真实存在且现行有效，另有 1 处已废止历史引用及 329 处《民法典》跨编外部引用）。
 
-### 2. 语义建模与证明映射（共 55 条公开语义定理 + 2 条骨架定理）
+### 2. 语义建模与证明映射（共 68 条公司法语义定理 + 12 条多解释内核定理 + 2 条骨架定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -169,7 +169,8 @@
 | 《公司法》第265条第（二）项（对照 2018 年第216条及补丁） | “控股股东”严格字面模型在 50% 处的漏空与单调补丁 | `isControllingLiteral`, `isControlling2018`, `isControllingPatched` | `art265_exact_half_excluded`, `art265_non_monotone_at_half`, `art265_2018_had_no_half_gap`, `art265_patched_monotone`, `art265_patched_exact_half_semantics`, `art265_patched_agrees_away_from_half` |
 | 《公司法》第252条（及政策备选补丁） | 虚假出资/未按期出资法定罚款区间潜在倒挂（精确交叉相乘与按分上下取整） | `art252OrdinaryFineValid`, `art252SeriousFineValid`, `art252SeriousMinCeilFen`, `art252SeriousMaxFloorFen`, `art252SeriousFinePatchedValid` | `art252_discrete_bounds_iff`, `art252_disjoint_penalty_inversion`, `art252_ceiling_inversion`, `art252_concrete_inversion`, `art252_patched_no_inversion`, `art252_patched_nonempty`, `art252_patched_iff_original_above_4m` |
 | 《公司法》第115条第1款、第159条第2款（排期模型观察，未计入缺陷表） | 临时股东会 15 日最短通知与 20 日名册冻结期排期窗口重叠及可兼容路径 | `MeetingKind`, `minNoticeDays`, `noticeValid`, `inRegisterFreezeLiteral`, `inRegisterFreezePatched` | `art159_egm_15day_overlaps_freeze_window`, `art159_egm_20day_notice_avoids_overlap`, `art159_concrete_scheduling_contrast`, `art159_patched_no_overlap_before_notice` |
-| 《公司法》第52条第2款、第66条第3款（及最大余数法补缴规则） | 失权股权减资表决权条件僵局、有效分母守恒与按分最大余数法逐户/总额守恒 | `llcSpecialResolutionLiteral`, `llcSpecialResolutionPatched`, `backfillNumerator`, `backfillFloorFen`, `maxRem`, `countPosRem`, `bumpFirstEq`, `applyBumps`, `backfillExactFen` | `art52_art66_reduction_deadlock_if_unadjusted`, `art52_art66_concrete_deadlock`, `art52_art66_patched_unanimous_passes`, `art52_backfill_empty_others_impossible`, `art52_raw_ratio_shortfall`, `art52_renormalized_rational_conserved`, `art52_floor_sum_le_forfeited`, `art52_exact_fen_conserved`, `art52_exact_fen_pointwise_bracket`, `art52_exact_fen_zero_weight_pays_zero`, `art52_backfill_concrete` |
+| 《公司法》第52条第2款、第58、65、66条第3款（及最大余数法补缴规则、国市监注发〔2026〕5号多解释复核） | 失权股权减资表决权条件对照、良构性守卫与有效表决权分母（区分注册资本、施行日与章程例外）、反面与临界边界、跨解释非稳健证明及按分最大余数法补缴守恒 | `llcSpecialResolutionLiteral`, `llcSpecialResolutionPatched`, `ForfeitureVoteCase`, `ForfeitureVoteCase.consistent`, `forfeitureSamr2026Basis`, `art52_66_unadjustedHolds`, `art52_66_effectiveHolds`, `art52_66_effectiveCeilForm`, `forfeitureCandidates`, `backfillExactFen` | `art52_art66_reduction_deadlock_if_unadjusted`, `art52_art66_concrete_deadlock`, `art52_art66_patched_unanimous_passes`, `art52_art66_samr2026_active_boundaries`, `art52_art66_samr2026_not_applicable_before_effective_date`, `art52_art66_effective_equiv_ceil`, `art52_art66_effective_no_false_conflict`, `art52_art66_effective_unanimous_passes`, `art52_art66_effective_zero_remaining_false`, `art52_art66_effective_exceeds_remaining_false`, `art52_art66_effective_below_two_thirds_false`, `art52_art66_effective_threshold_boundary`, `art52_art66_charter_override_controls`, `art52_art66_voting_rights_independent_of_capital`, `art52_art66_branches_disagree_above_one_third`, `art52_art66_deadlock_not_robust`, `art52_backfill_empty_others_impossible`, `art52_raw_ratio_shortfall`, `art52_renormalized_rational_conserved`, `art52_floor_sum_le_forfeited`, `art52_exact_fen_conserved`, `art52_exact_fen_pointwise_bracket`, `art52_exact_fen_zero_weight_pays_zero`, `art52_backfill_concrete` |
+| 通用多解释语义内核（`CnLaw/Kernel/Interpretation.lean`） | 多解释候选、法源与生效区间、等价写法零误报冲突、按域隔离的跨解释稳健性（`RobustPropertyOn`）与状态/适用域隔离 | `Method`, `AuthorityKind`, `AuthorityBasis`, `CandidateStatus`, `Candidate`, `Candidate.appliesTo`, `EquivalentOn`, `DisagreeOn`, `RobustPropertyOn` | `not_disagree_of_equivalent`, `disagree_symmetric`, `disjoint_domains_no_disagreement`, `unverified_not_in_current`, `superseded_not_in_current`, `counterfactual_not_in_current`, `robustOn_not_vacuous_nil`, `single_branch_failure_refutes_robustOn`, `non_current_branch_isolated`, `out_of_scope_branch_isolated`, `authority_activeOn_before_start_false`, `authority_activeOn_after_end_false` |
 | 《公司法》第15条第3款（联动《担保制度解释》第10条及补丁） | 特定全员回避场景（含 `.guaranteedControllerControlsAll`）内部决议空集与一人股份公司空白 | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
 | 《公司法》第152条第1款 | 授权资本制“三年内 50%”普通股股本数量占比（静态累计 vs 假设动态滚雪球及全称超限拒否边界） | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_dynamic_tranches_some_eq`, `art152_dynamic_tranches_append`, `art152_dynamic_tranches_none_iff`, `art152_static_preserves_two_thirds_share_ratio` |
 | 《公司法》第116条第2–3款、第103条、第104条 | 限定前提下股份公司股东会无最低出席门槛 vs 成立大会过半出席门槛 | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
@@ -525,6 +526,8 @@
 
 [附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
 
+<!-- phase:v0.3 -->
+
 ## 《保险法》第五十六条：财产保险中的重复保险
 
 本模型适用于普通财产保险。依《保险法》第一百八十二条，海上保险优先适用《海商法》的有关规定，另行审查。依第五十六条第四款，应查明至少有两份分别与不同保险人订立的有效合同，承保同一标的、同一保险利益及同一事故，且相应保险金额总和**超过**保险价值。模型保留各合同的投保人，另行记录事故发生时就重合标的享有保险利益的人及其利益基础。两者须逐单查证。若一单保货主的所有权利益、另一单仅保承运人的责任利益，即使货物和事故相同，两单也不构成重复保险。其余条件可能满足而保险利益待查时，暂缓认定。[第五十六条原文](../corpus/insurance_law_2015_article_56.md) · [《保险法》第十二、四十八条](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5211796/content.html)
@@ -540,3 +543,21 @@
 应先逐份按第五十五条等规定查明有效保额，再将同一保险人的同一风险保额归并为一行。模型不将归并数自动截断至保险价值。保险人编号重复、保额为零，或保险价值为零却录入正的有效保额，须纠正数据。第二款的上限约束各保险人**合计赔款**，合同另有分摊约定时也适用。总赔款已核定且未超过保险价值，有适用的约定则依约分摊，否则各保险人按其有效保额占全部有效保额的比例承担。应赔总额或适用的条款待查时不出具分摊额。第一款的通知义务和第三款赋予投保人就超额部分请求各保险人按比例返还保险费的权利另行处理。[模型与定理](../CnLaw/Semantics/DoubleInsurance.lean)
 
 保险价值100万元，保额分别为80万元和40万元，已核定应赔60万元时，法定分摊额分别为40万元和20万元。第二份保额降至20万元时，合计恰等于保险价值。 `two_insurer_awards` 与 `definition_boundaries` 核验上述两例。 `statutory_conserves` 证明任意数量保险人的分摊额合计等于已核定应赔总额。 `fractional_fen` 核验一分钱由两家等额承保的保险人分摊时，各负担精确的二分之一分，尚未作支付取整。
+
+## 法学复核后如何验证一个具体结论
+
+先确定待比较的事实、日期、适用地区和需要由有权机关确认的条件。`Candidate.eligibleAt` 同时检查候选解释的复核状态、依据的生效区间及对该案的适用性。`ConclusionAt` 要求至少有一条可适用的解释，并检查**所有**这类解释对该案是否给出同一结论。适用面只覆盖一部分案件的地方规则或特别规则，也会参与它所覆盖的个案。
+
+首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+
+## 工亡抚恤金首次核定的地区差异
+
+[#171](https://github.com/lean-cn-law/lean-cn-law/issues/171) 给出了同一家庭在不同地区的分配差异。模型限定于资格、经办地、适用版本和计发基数均已核定的配偶及普通受供养子女，且初算到达或超过全国上限。按全国条例的普通比例初算，配偶占 40%，其他亲属每人占 30%。[《工伤保险条例》第 39 条](https://www.court.gov.cn/shenpan/xiangqing/2182.html)
+
+| 首次核定口径 | 月基数 13,000 元，配偶及三名子女 |
+| --- | --- |
+| 广东按比例压缩 | 配偶 4,000 元，每名子女 3,000 元 |
+| 山西平均扣减超额 | 配偶 4,225 元，每名子女 2,925 元 |
+| 陕西先核配偶，其余均分 | 配偶 5,200 元，每名子女 2,600 元 |
+
+三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
