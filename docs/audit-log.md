@@ -207,3 +207,9 @@
 ## 遗产分割、必要保留与税债清偿
 
 独立审查将民法典第1153、1159、1161–1163条与继承编解释（一）、最高法遗产管理人典型案例二逐项对读。首轮发现直接拿继承人的全部所得计算清偿，可能动用其必要保留额。修订后的入口核对分配给该人的税债与所得内的保留额，全部所得均受保护时强制清偿额为零。复核覆盖比例清偿不足一分、遗产不足、放弃继承待认定和自愿支付，核对了15条公开定理及中英文报告，结论为 `VERDICT: CONVERGED`。[认领议题 #166](https://github.com/lean-cn-law/lean-cn-law/issues/166) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗产分割与税债清偿)
+
+## 跨单位年休假的资格与余数
+
+对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)
+
+独立复核逐项比对法源，并将三个档位的两段折算与社区五天档贡献中的通用公式交叉证明一致。对年内跨档、已多安排休假、首末切分及双语归档复核后，结论为 `VERDICT: CONVERGED`。
